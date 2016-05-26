@@ -1,0 +1,1 @@
+This page provides an index to the set of example measures that are currently part of the source for discussion items. Note that although efforts have been made to keep these examples up to date with the latest formatting and usage guidelines, they are the result of effort over time and may not always be current.
