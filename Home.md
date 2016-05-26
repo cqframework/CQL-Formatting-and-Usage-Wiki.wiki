@@ -10,8 +10,8 @@ The Clinical Quality Framework Team
 
 ##Contents
 
-* [Cooking with CQL Examples](../Cooking-with-CQL-Examples)
-* [Discussion Items](../Discussion-Items)
-* [Measure Examples](../Measure-Examples)
+* [Cooking with CQL Examples](Cooking-with-CQL-Examples)
+* [Discussion Items](Discussion-Items)
+* [Measure Examples](Measure-Examples)
 
 
