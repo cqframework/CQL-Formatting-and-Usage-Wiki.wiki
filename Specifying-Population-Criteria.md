@@ -95,6 +95,8 @@ For patient-based ratio measures, all population criteria must return true or fa
 
 The following snippet describes the calculation formulas for a patient-based ratio measure:
 
+    context Patient
+    
     define "Denominator Membership":
       "Initial Population"
         and "Denominator"
