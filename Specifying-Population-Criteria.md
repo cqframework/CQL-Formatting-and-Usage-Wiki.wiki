@@ -169,5 +169,5 @@ This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatt
 
 For cohort definitions, only the Initial Population criteria type is used. For patient-based cohort definitions, the criteria should return a true or false (or null). For other types of cohort definitions, the criteria may return any type.
 
-[Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/06-PatientBasedCohortMeasure.cql).
-[Non-Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/07-EpisodeOfCareBasedCohortMeasure.cql).
+* [Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/06-PatientBasedCohortMeasure.cql).
+* [Non-Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/07-EpisodeOfCareBasedCohortMeasure.cql).
