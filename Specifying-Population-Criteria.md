@@ -35,32 +35,9 @@ The following population criteria types apply to proportion measures:
 * Numerator
 * Numerator Exclusion
 
-The following sample measure defines the measure score for a patient-based proportion measure:
+The following snippet defines the measure score for a patient-based proportion measure:
 
-    library PatientBasedProportionMeasure version '1'
-    
-    using QDM
-
-    parameter "Measurement Period" Interval<DateTime>
-    
     context Patient
-    
-    define "Initial Population": AgeAt(start of "Measurement Period") >= 18
-    define "Denominator": 
-      exists (
-        ["Encounter, Performed": "Inpatient"] Encounter 
-          where Encounter.startDateTime during "Measurement Period"
-      )
-    
-    define "Denominator Exclusion": false
-    define "Denominator Exception": false
-    define "Numerator":
-      exists (
-        ["Procedure, Performed": "Depression Assessment"] Procedure
-          where Procedure.startDateTime during "Measurement Period"
-      )
-    
-    define "Numerator Exclusion": false
     
     define "Denominator Membership":
       "Initial Population"
@@ -81,3 +58,114 @@ The following sample measure defines the measure score for a patient-based propo
       Count("Numerator Membership" IsMember where IsMember is true)
         / Count("Denominator Membership" IsMember where IsMember is true)
       
+This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/01-PatientBasedProportionMeasure.cql).
+
+For non-patient-based measures, the following snippet describes the measure score calculation:
+
+    context Population
+    
+    define "Measure Score":
+      Count(
+        "Initial Population"
+          intersect "Denominator"
+          except "Denominator Exclusion"
+          intersect "Numerator"
+          except "Numerator Exclusion"
+      ) /
+        Count(
+          "Initial Population"
+            intersect "Denominator"
+            except "Denominator Exclusion"
+            except ("Denominator Exception" except "Numerator")
+        )
+
+This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/02-EpisodeOfCareBasedProportionMeasure.cql).
+
+### Ratio Measures
+
+For ratio measures, the following population criteria types are applicable:
+
+* Initial Population
+* Denominator
+* Denominator Exclusion
+* Numerator
+* Numerator Exclusion
+
+For patient-based ratio measures, all population criteria must return true or false (or null). For non-patient-based ratio measures, each population criteria must return the same type, such as an Encounter, or Procedure.
+
+The following snippet describes the calculation formulas for a patient-based ratio measure:
+
+    define "Denominator Membership":
+      "Initial Population"
+        and "Denominator"
+        and not "Denominator Exclusion"
+    
+    define "Numerator Membership":
+      "Initial Population"
+        and "Denominator"
+        and not "Denominator Exclusion"
+        and "Numerator"
+        and not "Numerator Exclusion"
+    
+    context Population
+    
+    define "Measure Ratio Numerator":
+      Count("Numerator Membership" IsMember where IsMember is true)
+    
+    define "Measure Ratio Denominator":
+      Count("Denominator Membership" IsMember where IsMember is true)
+
+This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/03-PatientBasedRatioMeasure.cql).
+
+The following snippet describes the calculation formulas for a non-patient-based ratio measure:
+
+    context Population
+    
+    define "Measure Score Numerator":
+      Count(
+        "Initial Population"
+          intersect "Denominator"
+          except "Denominator Exclusion"
+          intersect "Numerator"
+          except "Numerator Exclusion"
+      )
+    
+    define "Measure Score Denominator":
+      Count(
+        "Initial Population"
+          intersect "Denominator"
+          except "Denominator Exclusion"
+      )
+
+This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/04-EpisodeOfCareBasedRatioMeasure.cql).
+
+### Continuous Variable Measure
+
+For continuous variable measures, the following population criteria types are applicable:
+
+* Initial Population
+* Measure Population
+* Measure Population Exclusion
+* Measure Observation
+
+For continuous variable measures, the measure observation is defined as a function that takes a single parameter of the type of elements returned by the population criteria. Each population criteria other than the measure observation must return the same type.
+
+The following snippet illustrates how a continuous variable measure score is calculated:
+
+    context Population
+    
+    define "Measure Score":
+      Avg(
+        "Measure Population" PopulationMember
+          return "Measure Observation"(PopulationMember)
+      )
+
+Note that the aggregation method (Avg in this case) is specified in the HQMF.
+This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/05-ContinuousVariableMeasure.cql).
+
+### Cohort Definitions
+
+For cohort definitions, only the Initial Population criteria type is used. For patient-based cohort definitions, the criteria should return a true or false (or null). For other types of cohort definitions, the criteria may return any type.
+
+[Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/06-PatientBasedCohortMeasure.cql).
+[Non-Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/07-EpisodeOfCareBasedCohortMeasure.cql).
