@@ -90,8 +90,11 @@ For ratio measures, the following population criteria types are applicable:
 * Denominator Exclusion
 * Numerator
 * Numerator Exclusion
+* Measure Observation
 
 For patient-based ratio measures, all population criteria must return true or false (or null). For non-patient-based ratio measures, each population criteria must return the same type, such as an Encounter, or Procedure.
+
+For ratio measures that include a Measure Observation, the measure observation is specified in the same way as it is for continuous variable measures. In particular, the Measure Observation is defined as a function that takes a single argument of the same type as the elements returned by all the population criteria, and the aggregation method is specified in the HQMF.
 
 The following snippet describes the calculation formulas for a patient-based ratio measure:
 
@@ -140,6 +143,32 @@ The following snippet describes the calculation formulas for a non-patient-based
       )
 
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/04-EpisodeOfCareBasedRatioMeasure.cql).
+
+The following snippet describes the calculation formula for a non-patient-based continuous variable ratio measure:
+
+context Population 
+ 
+    define "Measure Score Numerator": 
+        Avg( 
+            ("Initial Population" 
+                intersect "Denominator" 
+                except "Denominator Exclusion" 
+                intersect "Numerator" 
+                except "Numerator Exclusion" 
+            ) Numerator 
+                return "Measure Observation"(Numerator) 
+        ) 
+    
+    define "Measure Score Denominator": 
+        Avg( 
+            ("Initial Population" 
+                intersect "Denominator" 
+                except "Denominator Exclusion" 
+            ) Denominator 
+                return "Measure Observation"(Denominator) 
+        ) 
+
+This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/08-ContinuousVariableRatioMeasure.cql).
 
 ### Continuous Variable Measure
 
