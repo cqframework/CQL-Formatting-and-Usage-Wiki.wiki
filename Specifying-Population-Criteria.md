@@ -109,8 +109,6 @@ The following snippet describes the calculation formulas for a patient-based rat
     
     define "Numerator Membership":
       "Initial Population"
-        and "Denominator"
-        and not "Denominator Exclusion"
         and "Numerator"
         and not "Numerator Exclusion"
     
@@ -131,8 +129,6 @@ The following snippet describes the calculation formulas for a non-patient-based
     define "Measure Score Numerator":
       Count(
         "Initial Population"
-          intersect "Denominator"
-          except "Denominator Exclusion"
           intersect "Numerator"
           except "Numerator Exclusion"
       )
@@ -153,8 +149,6 @@ context Population
     define "Measure Score Numerator": 
         Avg( 
             ("Initial Population" 
-                intersect "Denominator" 
-                except "Denominator Exclusion" 
                 intersect "Numerator" 
                 except "Numerator Exclusion" 
             ) Numerator 
