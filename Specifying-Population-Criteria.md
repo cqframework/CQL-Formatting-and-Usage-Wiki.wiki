@@ -190,7 +190,7 @@ The following snippet illustrates how a continuous variable measure score is cal
     define "Measure Score":
       Avg(
         "Measure Population" PopulationMember
-          return "Measure Observation"(PopulationMember)
+          return "Median ED Time"(PopulationMember)
       )
 
 Note that the aggregation method (Avg in this case) is specified in the HQMF.
