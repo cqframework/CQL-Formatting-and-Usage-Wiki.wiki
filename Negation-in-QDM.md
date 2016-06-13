@@ -47,6 +47,8 @@ No filter is required because negative statements are no longer included in the 
             where NotDone.actionCode in "Antithrombotic Therapy"
                 and NotDone.negationRationale in "Medical Reason"
 
+However, this approach is still problematic because it only specifies 3 of the 4 critical peices of information within the retrieve (Category, Data Type, and Negation in this case).
+
 ## Negation Type Per Data Type
 
 Another approach involves defining a negation type for each QDM "data type" (e.g. "Not Administered", "Not Performed", etc.). This would enable negation to be expressed in a similar way, but with potentially more applicable attribute names. The positive assertion is the same, but the negative assertion becomes:
@@ -55,6 +57,8 @@ Another approach involves defining a negation type for each QDM "data type" (e.g
         ["Not Administered": "Medication"] NotAdministered
             where NotAdministered.medicationCode in "Antithrombotic Therapy"
                 and NotAdministered.negationRationale in "Medical Reason"
+
+As with the Single Negation Type, this approach is still problematic because it only allows 3 of the 4 required peices of information (Category, Data Type, and Negation).
 
 ## Negation Type Per Category and Data Type
 
