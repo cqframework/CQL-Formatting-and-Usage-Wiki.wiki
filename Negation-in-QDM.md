@@ -72,5 +72,7 @@ This approach is the closest to what QDM 4.2 with HQMF currently does, and has t
 
 Note also that although this approach does involve a separately identifiable type in CQL for each negatable combination of category and data type, it does not necessarily need to be described that way in QDM. It could be described generically, the way the "not done" negation pattern is currently described in QDM.
 
+In addition, with some modifications to the CQL-to-ELM translator (not to CQL itself), we could expand the model info to enable the description of these "negation" types without actually defining any new types within the underlying QDM. This could be accomplished by the use of the "profileId" in the model info, and exanding the model info to allow the specification of a filter for each profile.
 
+With some additional modification to the underlying ELM, this aspect could also be made an explicit part of the Retrieve definition, further facilitating implementation (and aligning with a FHIR implementation as well).
 
