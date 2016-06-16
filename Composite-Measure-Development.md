@@ -1,34 +1,36 @@
+# Composite Measures in CQL
+
 Composite measure make use of multiple component measures to produce a combined score. In the most general case, a composite measure is akin to a continuous variable measure, where the measure observation for each population member is some combination of their measure component measure scores. However, the calculation logic involved is tedious, and a higher-level representation of the most common composite measure calculation approaches would be much simpler to work with and understand.
 
 Based on an analysis of the example composite measures so far, the following calculation methods have been identified:
 
-# Opportunity Scoring
+## Opportunity Scoring
 
 Opportunity scoring simply combines the scores from composite measures by combining the numerators and denominators for each component. In this approach, the measure score uses the same calculation logic as any proportion measure would, but the individual populations are the union of the component measure populations.
 Combining scores from component measures
 
-# Two-Step Calculation Methods (Continuous Variable Composites)
+## Two-Step Calculation Methods (Continuous Variable Composites)
 
 The other calculation approaches all involved a two step process where the first step involved computing the score for each patient based on some calculation method involving component measure populations, and the second step involved aggregating those scores in the same way that a continuous variable measure is defined.
 
 Note that these methods may be applied at any cross-section of the population (i.e. by Provider, by Department, by Institution, etc.)
 
-## All-or-nothing Scoring
+### All-or-nothing Scoring
 
 * Denominator of composite is the union of component denominators
 * Numerator of composite is 1 if all numerators are 1, 0 otherwise
 
-## Linear Scoring
+### Linear Scoring
 
 * Denominator is sum of component denominators
 * Numerator is sum of component numerators
 
-## Weighted Scoring
+### Weighted Scoring
 
 * Denominator of composite is the union of component denominators
 * Each component is assigned some percentage weight
 
-# Proposed Approach
+## Proposed Approach
 
 Rather than require measure authors to write the tedium, only require the unique inputs necessary for each calculation type.
 
