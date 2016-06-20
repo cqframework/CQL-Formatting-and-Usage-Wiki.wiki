@@ -2,7 +2,7 @@ To encourage consistency among measures, the following guidelines for specifying
 
 ## Criteria Names
 
-The name of an expression specifying a population criteria within a measure should always be the name of the population type:
+The name of an expression specifying a population criteria within a measure should always be the name of the criteria type:
 
 * "Initial Population"
 * "Denominator"
@@ -13,6 +13,7 @@ The name of an expression specifying a population criteria within a measure shou
 * "Measure Population"
 * "Measure Population Exclusion"
 * "Measure Observation" (Note that this is the name of a function, see the Continuous Variable section for more)
+* "Stratification"
 
 ### Measures with Multiple Populations
 
@@ -26,6 +27,8 @@ For each type of measure, the set of applicable criteria are defined by the Heal
 
 In addition to the measure type, measures generally fall into two categories, patient-based, and others, such as episode-of-care-based. In general, patient-based measures count the number of patients in each population, while episode-of-care-based measures count the number of encounters in each population. Although the calculation formulas are conceptually the same for both categories, for ease of expression, population criteria for patient-based measures return true or false, while non-patient-based measures return the item to be counted such as an encounter or procedure.
 
+For stratification criteria, each measure type can have any number of stratification criteria, and the name for each one simply adds the number of the criteria, e.g. "Stratification 1", "Stratification 2", etc. The result type of the stratification criteria expressions must be the same as the result type for the other criteria types appropriate for that measure type.
+
 ### Proportion Measures
 
 The following population criteria types apply to proportion measures:
@@ -36,6 +39,7 @@ The following population criteria types apply to proportion measures:
 * Denominator Exception
 * Numerator
 * Numerator Exclusion
+* Stratification
 
 The following snippet defines the measure score for a patient-based proportion measure:
 
@@ -62,6 +66,12 @@ The following snippet defines the measure score for a patient-based proportion m
       
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/01-PatientBasedProportionMeasure.cql).
 
+For patient-based measures, stratifications are determined by adding the stratification criteria for each stratification to the numerator membership expression:
+
+    define "Stratification Membership":
+      "Numerator Membership"
+        and "Stratification 1"
+
 For non-patient-based measures, the following snippet describes the measure score calculation:
 
     context Population
@@ -83,6 +93,25 @@ For non-patient-based measures, the following snippet describes the measure scor
 
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/02-EpisodeOfCareBasedProportionMeasure.cql).
 
+For non-patient-based measures, stratification is computed by adding the stratification expression for each stratification as an intersection to the numerator and denominator expressions:
+
+    define "Stratification 1 Measure Score":
+      Count(
+        "Initial Population"
+          intersect "Denominator"
+          except "Denominator Exclusion"
+          intersect "Numerator"
+          except "Numerator Exclusion"
+          intersect "Stratification 1"
+      ) /
+        Count(
+          "Initial Population"
+            intersect "Denominator"
+            except "Denominator Exclusion"
+            except ("Denominator Exception" except "Numerator")
+            intersect "Stratification 1"
+        )
+
 ### Ratio Measures
 
 For ratio measures, the following population criteria types are applicable:
@@ -93,6 +122,7 @@ For ratio measures, the following population criteria types are applicable:
 * Numerator
 * Numerator Exclusion
 * Measure Observation
+* Stratification
 
 For patient-based ratio measures, all population criteria must return true or false (or null). For non-patient-based ratio measures, each population criteria must return the same type, such as an Encounter, or Procedure.
 
@@ -122,6 +152,8 @@ The following snippet describes the calculation formulas for a patient-based rat
 
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/03-PatientBasedRatioMeasure.cql).
 
+For patient-based ratio measures, the stratifications are computed by adding the stratification criteria for each stratification to the numerator and denominator counts.
+
 The following snippet describes the calculation formulas for a non-patient-based ratio measure:
 
     context Population
@@ -141,6 +173,8 @@ The following snippet describes the calculation formulas for a non-patient-based
       )
 
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/04-EpisodeOfCareBasedRatioMeasure.cql).
+
+For non-patient-based ratio measures, stratifications are produced by intersecting the stratification criteria for each stratification with the numerator and denominator counts.
 
 The following snippet describes the calculation formula for a non-patient-based continuous variable ratio measure:
 
@@ -174,6 +208,7 @@ For continuous variable measures, the following population criteria types are ap
 * Measure Population
 * Measure Population Exclusion
 * Measure Observation
+* Stratification
 
 For continuous variable measures, the measure observation is defined as a function that takes a single parameter of the type of elements returned by the population criteria. Each population criteria other than the measure observation must return the same type.
 
@@ -182,13 +217,17 @@ The following snippet illustrates how a continuous variable measure score is cal
     context Population
     
     define "Measure Score":
-      Avg(
-        "Measure Population" PopulationMember
+      Avg(("Initial Population"
+          intersect "Measure Population"
+          except "Measure Population Exclusion"
+        ) PopulationMember
           return "Median ED Time"(PopulationMember)
       )
 
 Note that the aggregation method (Avg in this case) is specified in the HQMF.
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/05-ContinuousVariableMeasure.cql).
+
+Stratifications for continuous variable measures are computed by intersecting the stratification criteria for each stratification with the measure population expressions.
 
 ### Cohort Definitions
 
