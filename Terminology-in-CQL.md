@@ -40,6 +40,18 @@ When retrieving expansions by profile, the version identifier attribute should b
 
 Here, the `profile` namespace is used to indicate that the identifier is a profile.
 
+### Representation in HQMF
+
+Within the CQL-Based HQMF HTML (Human Readable), value set information would be displayed in the same way as it is now (the OID without the version information). In the underlying HQMF XML, the value set information would be specified using the `valueSet` and `valueSetVersion` attributes of the `code` element within criteria. The value of these attributes would be the full contents of the logical identifiers in the CQL:
+
+    valueSet="urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048"
+    valueSetVersion="urn:version:2016-04-01"
+
+Or using a profile:
+
+    valueSet="urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048"
+    valueSetVersion="urn:profile:MU2%20Update%202016-04-01"
+
 ## Codes
 
 When single codes are represented within CQL, the logical identifier is not recommended to be a URN. Instead, the logical identifier is the `code` from the code system:
