@@ -7,4 +7,3 @@ Because of the flexibility and broad applicability of CQL, it necessarily covers
 In addition, several of the topics in this guide discuss issues related to the use of CQL within Health Quality Measures Format (HQMF) to represent electronic Clinical Quality Measures (eCQMs).
 
 ## Topics
-
