@@ -107,6 +107,8 @@ Quantities in CQL are a number (integer or decimal) followed by a string indicat
     28 'mm[Hg]'
 
 The string is required to be a valid UCUM unit.
+TODO: Add a link to UCUM
+TODO: Add discussion about case-sensitivity of the UCUM string. CQL allows both, need to determine the impact and whether we should make a specific recommendation.
 
 ### DateTime
 
