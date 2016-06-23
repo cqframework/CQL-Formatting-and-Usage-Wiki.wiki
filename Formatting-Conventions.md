@@ -101,7 +101,7 @@ There are two types of number literals:
 
 ### Quantities
 
-Quantities in CQL are a number (integer or decimal) followed by a string indicating the quantity:
+Quantities in CQL are a number (integer or decimal) followed by a string indicating the units:
 
     45 'mg'
     28 'mm[Hg]'
