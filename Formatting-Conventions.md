@@ -25,7 +25,9 @@ This discussion defines the following terms to describe different approaches to 
 These casings are defined by the specification, so they are not conventions per se, but are highlighted here for completeness.
 
 Keywords within CQL are always lowercase.
+
 System library functions are always PascalCase.
+
 System type names are always PascalCase.
 
 ## Spacing Conventions
@@ -106,13 +108,13 @@ Quantities in CQL are a number (integer or decimal) followed by a string indicat
     45 'mg'
     28 'mm[Hg]'
 
-The string is required to be a valid UCUM unit.
-TODO: Add a link to UCUM
+The string is required to be a valid [UCUM](http://unitsofmeasure.org/ucum.html) unit.
+
 TODO: Add discussion about case-sensitivity of the UCUM string. CQL allows both, need to determine the impact and whether we should make a specific recommendation.
 
 ### DateTime
 
-DateTime literals in CQL use the `@` symbol followed by a simplified ISO-8601 date/time value:
+DateTime literals in CQL use the `@` symbol followed by a simplified [ISO-8601](http://www.iso.org/iso/home/standards/iso8601.htm) date/time value:
 
     @2014
     @2014-01
@@ -124,7 +126,7 @@ DateTime literals in CQL use the `@` symbol followed by a simplified ISO-8601 da
 
 ### Time
 
-Time literals in CQL use `@T` followed by a simplified ISO-8601 time value:
+Time literals in CQL use `@T` followed by a simplified [ISO-8601](http://www.iso.org/iso/home/standards/iso8601.htm) time value:
 
     @T12:30:30.0Z
 
