@@ -45,14 +45,14 @@ Never use a space before or after a period. The period in CQL is a qualifier, an
 There are two types of identifiers within CQL, simple identifiers, and quoted identifiers:
 
 * Simple Identifiers - Any alphabetic character or underscore, followed by any number of alpha-numeric characters or underscores. e.g.:
-** SimpleIdentifier
-** _SimpleIdentifier
-** SimpleIdentifier24
+  * SimpleIdentifier
+  * _SimpleIdentifier
+  * SimpleIdentifier24
 * Quoted Identifiers - Any sequence of characters enclosed in double-quotes
-** "QuotedIdentifier"
-** "Quoted Identifier"
-** "Quoted Identifiers Use Double-Quotes"
-** "To include a double-quote in a quoted identifier, use a backslash (\")"
+  * "QuotedIdentifier"
+  * "Quoted Identifier"
+  * "Quoted Identifiers Use Double-Quotes"
+  * "To include a double-quote in a quoted identifier, use a backslash (\")"
 
 ## Operators and Functions
 
@@ -200,14 +200,14 @@ Syntax highlighting is an important aspect of the readability. In order to enabl
 * Keywords
 * Operators
 * Literals
-** Numbers
-** Strings
-** Dates and Times
+  * Numbers
+  * Strings
+  * Dates and Times
 * Comments
 * Identifiers
-** Type Identifiers
-** Variable Identifiers
-** Function Identifiers
+  * Type Identifiers
+  * Variable Identifiers
+  * Function Identifiers
 
 
 
