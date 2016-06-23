@@ -1,5 +1,3 @@
-#Preface
-
 Welcome to the CQL Formatting and Usage Wiki!
 
 This wiki will serve as a collaborative workspace for the development of CQL formatting conventions and usage patterns for measure development.
