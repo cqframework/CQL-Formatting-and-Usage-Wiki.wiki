@@ -8,11 +8,11 @@ In addition, several of the topics in this guide discuss issues related to the u
 
 ## Topics
 
-1 [Formatting Conventions](Formatting-Conventions)
-1 [QDM-Related Formatting Conventions](QDM-Related-Formatting-Conventions)
-1 [Terminology in CQL](Terminology-in-CQL)
-1 [Negation in QDM](Negation-in-QDM)
-1 [Specifying Population Criteria](Specifying-Population-Criteria)
-1 [Supplemental Data Elements](Supplemental-Data-Elements)
-1 [Composite Measure Development](Composite-Measure-Development)
+1. [Formatting Conventions](Formatting-Conventions)
+1. [QDM-Related Formatting Conventions](QDM-Related-Formatting-Conventions)
+1. [Terminology in CQL](Terminology-in-CQL)
+1. [Negation in QDM](Negation-in-QDM)
+1. [Specifying Population Criteria](Specifying-Population-Criteria)
+1. [Supplemental Data Elements](Supplemental-Data-Elements)
+1. [Composite Measure Development](Composite-Measure-Development)
 
