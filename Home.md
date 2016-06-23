@@ -12,6 +12,7 @@ The Clinical Quality Framework Team
 
 ##Contents
 
+* [Formatting and Usage Topics](Formatting-and-Usage-Topics)
 * [Cooking with CQL Examples](Cooking-with-CQL-Examples)
 * [Discussion Items](Discussion-Items)
 * [Example Measures](Example-Measures)
