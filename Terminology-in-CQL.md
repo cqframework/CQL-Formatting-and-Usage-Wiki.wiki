@@ -14,7 +14,7 @@ The local identifier for the codesystem ("SNOMED-CT:March 2016" in this case) sh
 
 The URN for the version part of the identifier uses the namespace `version` to indicate that this is the logical identifier of a version.
 
-Note the use of URN syntax as defined by [RFC 2141](https://www.ietf.org/rfc/rfc2141.txt) requires that names be escaped (hence the use of %20 rather than a space). In addition, [RFC 3406](https://www.ietf.org/rfc/rfc3406.txt) for formal or informal urns, there is an expectation of uniqueness. The prefix `hl7` gives that.
+Note the use of URN syntax as defined by [RFC 2141](https://www.ietf.org/rfc/rfc2141.txt) requires that names be escaped (hence the use of %20 rather than a space). In addition, based on [RFC 3406](https://www.ietf.org/rfc/rfc3406.txt) for formal or informal URNs, there is an expectation of uniqueness. The `hl7` prefix provides this unique namespace.
 
 ## Value Sets
 
