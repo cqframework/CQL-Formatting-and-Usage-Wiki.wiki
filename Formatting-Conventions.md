@@ -198,7 +198,7 @@ When a query needs multiple lines, each clause should start on a new line indent
 
 ## Syntax Highlighting
 
-Syntax highlighting is an important aspect of the readability. In order to enable different environments to provide consistent highlighting, the following syntactic categories are defined for CQL:
+Syntax highlighting is an important aspect of readability. In order to enable different environments to provide consistent highlighting, the following syntactic categories are defined for CQL:
 
 * Symbols
 * Keywords
