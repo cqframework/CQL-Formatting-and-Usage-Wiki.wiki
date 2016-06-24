@@ -8,7 +8,7 @@ The following guidance is proposed for the use of these terminology constructs i
 
 When code systems are referenced within CQL, the OID of the code system should be specified as a URN for the code system. For example:
 
-    codesystem "SNOMED-CT": 'urn:oid:2.16.840.1.113883.6.96' version 'urn:version:March%202016'    
+    codesystem "SNOMED-CT:March 2016": 'urn:oid:2.16.840.1.113883.6.96' version 'urn:version:March%202016'    
 
 The URN for the version part of the identifier uses the namespace `version` to indicate that this is the logical identifier of a version.
 
