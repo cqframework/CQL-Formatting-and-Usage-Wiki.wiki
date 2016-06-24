@@ -8,13 +8,13 @@ The following guidance is proposed for the use of these terminology constructs i
 
 When code systems are referenced within CQL, the OID of the code system should be specified using a URI for the code system. For example:
 
-    codesystem "SNOMED-CT:March 2016": 'urn:oid:2.16.840.1.113883.6.96' version 'urn:version:March%202016'    
+    codesystem "SNOMED-CT:March 2016": 'urn:oid:2.16.840.1.113883.6.96' version 'urn:hl7:version:March%202016'    
 
 The local identifier for the codesystem ("SNOMED-CT:March 2016" in this case) should include the friendly name of the code system and an indication of the version, separated with a colon.
 
 The URN for the version part of the identifier uses the namespace `version` to indicate that this is the logical identifier of a version.
 
-Note the use of URN syntax as defined by [RFC 2141](https://www.ietf.org/rfc/rfc2141.txt) requires that names be escaped (hence the use of %20 rather than a space).
+Note the use of URN syntax as defined by [RFC 2141](https://www.ietf.org/rfc/rfc2141.txt) requires that names be escaped (hence the use of %20 rather than a space). In addition, [RFC 3406](https://www.ietf.org/rfc/rfc3406.txt) for formal or informal urns, there is an expectation of uniqueness. The prefix `hl7` gives that.
 
 ## Value Sets
 
@@ -29,7 +29,7 @@ Note that the because the Value Set Authority Center (VSAC) supports different a
 When retrieving the expansion of a value set by version, the version identifier attribute should be a URN defining the version:
 
     valueset "Face-to-Face Interaction": 'urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048' 
-        version 'urn:version:2016-04-01'
+        version 'urn:hl7:version:2016-04-01'
 
 As with code systems, the `version` namespace is used to indicate that the identifier is a version.
 
@@ -38,7 +38,7 @@ As with code systems, the `version` namespace is used to indicate that the ident
 When retrieving expansions by profile, the version identifier attribute should be a URN defining the profile:
 
     valueset "Face-to-Face Interaction": 'urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048'
-        version 'urn:profile:MU2%20Update%202016-04-01'
+        version 'urn:hl7:profile:MU2%20Update%202016-04-01'
 
 Here, the `profile` namespace is used to indicate that the identifier is a profile.
 
@@ -46,13 +46,15 @@ Here, the `profile` namespace is used to indicate that the identifier is a profi
 
 Within the CQL-Based HQMF HTML (Human Readable), value set information would be displayed in the same way as it is now (the OID without the version information). In the underlying HQMF XML, the value set information would be specified using the `valueSet` and `valueSetVersion` attributes of the `code` element within criteria. The value of these attributes would be the full contents of the logical identifiers in the CQL:
 
-    valueSet="urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048"
-    valueSetVersion="urn:version:2016-04-01"
+    valueSet="2.16.840.1.113883.3.464.1003.101.12.1048"
+    valueSetVersion="urn:hl7:version:2016-04-01"
 
 Or using a profile:
 
-    valueSet="urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048"
-    valueSetVersion="urn:profile:MU2%20Update%202016-04-01"
+    valueSet="2.16.840.1.113883.3.464.1003.101.12.1048"
+    valueSetVersion="urn:hl7:profile:MU2%20Update%202016-04-01"
+
+Note that in the HQMF, the valueset attribute is an OID, and so the urn:oid: prefix is not required (or allowed). This restriction means that for CQL developed for use with HQMF, valueset identifiers must always be OIDs URNs, not URLs in general.
 
 ## Codes
 
