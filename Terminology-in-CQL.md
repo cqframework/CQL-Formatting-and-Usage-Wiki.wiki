@@ -95,13 +95,4 @@ And they would be represented in the underlying HQMF XML as:
 ## Concepts
 
 In addition to codes, CQL supports a concept construct, which is defined as a set of codes that are all semantically equivalent. There is no direct counterpart within HQMF currently, and it is not clear how or when this construct would be used within measure development. As such concepts are not recommended for use and should be avoided in favor of the other terminological constructs.
-
-This structure allows codes from multiple code systems to be represented as a single concept within CQL:
-
-    code "Disorder of breast associated with childbirth": '86196005' system "SNOMED-CT"
-    code "Other disorders of lactation": 'O92.79' system "ICD-10"
-    concept "Breastfeeding disorders": { "Disorder of breast associated with childbirth", "Other disorders of lactation" }
-
-NOTE: The equivalence described here has not been clinically or terminologically validated, it is presented only as an example of the intent of a concept within CQL.
-
        
