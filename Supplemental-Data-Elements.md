@@ -13,10 +13,10 @@ For example, the following QDM data elements describe the Supplemental Data requ
 
 The equivalent CQL would use the QDM Data Elements and the appropriate value set to identify the data element to be returned:
 
-    define "SDE: Ethnicity":
+    define "SDE Ethnicity":
         ["Patient Characteristic Ethnicity": "Ethnicity CDCREC Value Set"] Characteristic
-            return Characteristic.ethnicity
+            return Characteristic.code
 
-By convention, the name of each supplemental data element expression would start with "SDE: ". The supplemental data element expressions would be required to return a single value when evaluated in the context of a member of the population. For example, patient-based measures would return the value of a supplemental data element for a given patient.
+By convention, the name of each supplemental data element expression would start with "SDE ". The supplemental data element expressions would be required to return a single value when evaluated in the context of a member of the population. For example, patient-based measures would return the value of a supplemental data element for a given patient.
 
-Within the CQL-Based HQMF HTML (Human Readable), Supplemental Data Elements would be displayed in the same way that they are for QDM-Based HQMF HTML. In the underlying HQMF XML, the current mechanism would also be used to indicate that the specific criteria was a supplemental data element (the SDE code on the criteria definition).
+Within the CQL-Based HQMF HTML (Human Readable), Supplemental Data Elements would be displayed in the same way that they are currently for QDM-Based HQMF HTML. In the underlying HQMF XML, the current mechanism would also be used to indicate that the specific criteria was a supplemental data element (the SDE code on the criteria definition).
