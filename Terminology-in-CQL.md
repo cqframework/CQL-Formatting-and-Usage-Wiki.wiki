@@ -58,7 +58,7 @@ Or using a profile:
 
 When single codes are represented within CQL, the logical identifier is not recommended to be a URN. Instead, the logical identifier is the `code` from the code system:
 
-    code "Assessment of breastfeeding": '709261005' from "SNOMED-CT" display 'Assessment of breastfeeding'
+    code "Assessment of breastfeeding": '709261005' from "SNOMED-CT:March 2016" display 'Assessment of breastfeeding'
 
 Note that for single code usage, the local identifier "Assessment of breastfeeding" must be the same as the description of the code within the terminology in order to avoid conflicting with any usage or license agreements with the referenced terminologies.
 
