@@ -10,6 +10,8 @@ When code systems are referenced within CQL, the OID of the code system should b
 
     codesystem "SNOMED-CT:March 2016": 'urn:oid:2.16.840.1.113883.6.96' version 'urn:version:March%202016'    
 
+The local identifier for the codesystem ("SNOMED-CT:March 2016" in this case) should include the friendly name of the code system and an indication of the version, separated with a colon.
+
 The URN for the version part of the identifier uses the namespace `version` to indicate that this is the logical identifier of a version.
 
 Note the use of URN syntax as defined by [RFC 2141](https://www.ietf.org/rfc/rfc2141.txt) requires that names be escaped (hence the use of %20 rather than a space).
