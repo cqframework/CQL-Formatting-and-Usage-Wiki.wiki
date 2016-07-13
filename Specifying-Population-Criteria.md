@@ -68,10 +68,14 @@ The following snippet defines the measure score for a patient-based proportion m
       
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/01-PatientBasedProportionMeasure.cql).
 
-For patient-based measures, stratifications are determined by adding the stratification criteria for each stratification to the numerator membership expression:
+For patient-based measures, stratifications are determined by adding the stratification criteria for each stratification to the numerator and denominator membership expressions:
 
-    define "Stratification Membership":
+    define "Stratification Numerator Membership":
       "Numerator Membership"
+        and "Stratification 1"
+
+    define "Stratification Denominator Membership":
+      "Denominator Membership"
         and "Stratification 1"
 
 For non-patient-based measures, the following snippet describes the measure score calculation:
