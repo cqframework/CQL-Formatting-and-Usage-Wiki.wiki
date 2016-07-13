@@ -23,3 +23,14 @@ Identifiers for top-level named expressions should follow these guidelines:
 * Use camelCase
     admissionDateTime
 
+## Aliases
+
+* Never use quoted identifiers
+* Use PascalCase
+    Encounter
+* Don't use abbreviations
+    MedicationOrder
+* Use descriptive names
+    AsthmaMedication
+
+
