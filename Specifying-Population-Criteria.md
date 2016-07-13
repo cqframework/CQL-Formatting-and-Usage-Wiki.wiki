@@ -1,4 +1,4 @@
-To encourage consistency among measures, the following guidelines for specifying population criteria within a measure are proposed.
+To encourage consistency among measures, the following guidelines for specifying population criteria within a measure are proposed. The measure population criteria names and calculation methods used here are based on the [Health Quality Measures Format (HQMF) HL7 standard](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=97).
 
 ## Criteria Names
 
