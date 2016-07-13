@@ -76,22 +76,24 @@ For patient-based measures, stratifications are determined by adding the stratif
 
 For non-patient-based measures, the following snippet describes the measure score calculation:
 
+    define "Numerator Membership":
+      "Initial Population"
+        intersect "Denominator"
+        except "Denominator Exclusion"
+        intersect "Numerator"
+        except "Numerator Exclusion"
+        
+    define "Denominator Membership":
+      "Initial Population"
+        intersect "Denominator"
+        except "Denominator Exclusion"
+        except ("Denominator Exception" except "Numerator")
+    
     context Population
     
     define "Measure Score":
-      Count(
-        "Initial Population"
-          intersect "Denominator"
-          except "Denominator Exclusion"
-          intersect "Numerator"
-          except "Numerator Exclusion"
-      ) /
-        Count(
-          "Initial Population"
-            intersect "Denominator"
-            except "Denominator Exclusion"
-            except ("Denominator Exception" except "Numerator")
-        )
+      Count("Numerator Membership") /
+        Count("Denominator Membership")
 
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/02-EpisodeOfCareBasedProportionMeasure.cql).
 
