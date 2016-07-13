@@ -101,18 +101,11 @@ For non-patient-based measures, stratification is computed by adding the stratif
 
     define "Stratification 1 Measure Score":
       Count(
-        "Initial Population"
-          intersect "Denominator"
-          except "Denominator Exclusion"
-          intersect "Numerator"
-          except "Numerator Exclusion"
+        "Numerator Membership"
           intersect "Stratification 1"
       ) /
         Count(
-          "Initial Population"
-            intersect "Denominator"
-            except "Denominator Exclusion"
-            except ("Denominator Exception" except "Numerator")
+          "Denominator Membership"
             intersect "Stratification 1"
         )
 
@@ -160,21 +153,23 @@ For patient-based ratio measures, the stratifications are computed by adding the
 
 The following snippet describes the calculation formulas for a non-patient-based ratio measure:
 
+    define "Numerator Membership":
+      "Initial Population"
+        intersect "Numerator"
+        except "Numerator Exclusion"
+
+    define "Denominator Membership":
+      "Initial Population"
+        intersect "Denominator"
+        except "Denominator Exclusion"
+
     context Population
     
     define "Measure Score Numerator":
-      Count(
-        "Initial Population"
-          intersect "Numerator"
-          except "Numerator Exclusion"
-      )
+      Count("Numerator Membership")
     
     define "Measure Score Denominator":
-      Count(
-        "Initial Population"
-          intersect "Denominator"
-          except "Denominator Exclusion"
-      )
+      Count("Denominator Membership")
 
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/04-EpisodeOfCareBasedRatioMeasure.cql).
 
@@ -182,23 +177,17 @@ For non-patient-based ratio measures, stratifications are produced by intersecti
 
 The following snippet describes the calculation formula for a non-patient-based continuous variable ratio measure:
 
-context Population 
+    context Population 
  
     define "Measure Score Numerator": 
         Avg( 
-            ("Initial Population" 
-                intersect "Numerator" 
-                except "Numerator Exclusion" 
-            ) Numerator 
+            "Numerator Membership" Numerator 
                 return "Measure Observation"(Numerator) 
         ) 
     
     define "Measure Score Denominator": 
         Avg( 
-            ("Initial Population" 
-                intersect "Denominator" 
-                except "Denominator Exclusion" 
-            ) Denominator 
+            "Denominator Membership" Denominator 
                 return "Measure Observation"(Denominator) 
         ) 
 
@@ -218,13 +207,15 @@ For continuous variable measures, the measure observation is defined as a functi
 
 The following snippet illustrates how a continuous variable measure score is calculated:
 
+    define "Measure Population Membership":
+      "Initial Population"
+        intersect "Measure Population"
+        except "Measure Population Exclusion"
+    
     context Population
     
     define "Measure Score":
-      Avg(("Initial Population"
-          intersect "Measure Population"
-          except "Measure Population Exclusion"
-        ) PopulationMember
+      Avg("Measure Population Membership" PopulationMember
           return "Median ED Time"(PopulationMember)
       )
 
