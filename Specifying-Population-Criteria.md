@@ -27,7 +27,7 @@ Note also that when a measure has multiple population groups, the expectation is
 
 For each type of measure, the set of applicable criteria are defined by the Health Quality Measure Format (HQMF) specification. In addition, the formula for calculating the measure score is implied by the type of the measure. The following sections describe the expected result type for population criteria for each type of measure, as well as explicitly defining the measure score calculation formula.
 
-In addition to the measure type, measures generally fall into two categories, patient-based, and others, such as episode-of-care-based. In general, patient-based measures count the number of patients in each population, while episode-of-care-based measures count the number of encounters in each population. Although the calculation formulas are conceptually the same for both categories, for ease of expression, population criteria for patient-based measures return true or false, while non-patient-based measures return the item to be counted such as an encounter or procedure.
+In addition to the measure type, measures generally fall into two categories, patient-based, and non-patient-based, such as episode-of-care-based. In general, patient-based measures count the number of patients in each population, while non-patient-based measures count the number of items (such as encounters) in each population. Although the calculation formulas are conceptually the same for both categories, for ease of expression, population criteria for patient-based measures return true or false, while non-patient-based measures return the item to be counted such as an encounter or procedure.
 
 For stratification criteria, each measure type can have any number of stratification criteria, and the name for each one simply adds the number of the criteria, e.g. "Stratification 1", "Stratification 2", etc. The result type of the stratification criteria expressions must be the same as the result type for the other criteria types appropriate for that measure type.
 
@@ -234,3 +234,35 @@ For cohort definitions, only the Initial Population criteria type is used. For p
 
 * [Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/06-PatientBasedCohortMeasure.cql).
 * [Non-Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/07-EpisodeOfCareBasedCohortMeasure.cql).
+
+## Population Criteria Makeup
+
+As a general rule, to simplify the expression and implementation of quality measures, criteria should be specified independently. In other words, because the structure of a proportion measure implies that the denominator is a subset of the initial population, it is not necessary to restate the initial population criteria in the definition of the denominator. For example:
+
+    define "Initial Population":
+      AgeInYearsAt(start of "Measurement Period") >= 18
+
+    define "Denominator":
+      exists (
+        ["Encounter, Performed": "Inpatient"] Encounter
+          where Encounter.startDateTime during "Measurement Period"
+      )
+
+In this case, the initial population is all patients who were at least 18 years old at the start of the measurement period. The denominator is then a subset of those patients in the initial population that also had an encounter starting during the measurement period. It is implied that the patients must be in the initial population in order to be in the denominator, so it does not need to be stated explicitly.
+
+However, this is not a strict requirement because for non-patient-based measures, it is often easier to restate at least part of the criteria than to build up a completely independent expression. For example:
+
+    define "Valid Encounter":
+      ["Encounter, Performed": "Inpatient"] Encounter
+        where Encounter.startDateTime during "Measurement Period"
+
+    define "Initial Population":
+      "Valid Encounter" Encounter
+        where AgeInYearsAt(Encounter.startDateTime) >= 18
+
+    define "Denominator":
+      "Valid Encounter" Encounter
+        with ["Diagnosis": "AMI"] AMIDiagnosis
+          such that AMIDiagnosis.startDateTime <= Encounter.startDateTime
+
+In this case, the `Valid Encounter` expression is used to simplify the expression of the initial population and denominator criteria, resulting in some overlap between them. The calculation is unaffected though, because the overlap is effectively just a restatement of the same criteria and will give the correct result when they are combined to calculate the measure score.
