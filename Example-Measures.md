@@ -1,17 +1,17 @@
-# QDM Example Measures
+## QDM Example Measures
 
 The measures in this section are all written with CQL version 1.1, based on QDM 5.0+, and conform to the latest formatting and usage conventions. In addition, they have all been syntactically and semantically validated using the latest CQL-to-ELM translator.
 
-## Patient-based Proportion Measures
+### Patient-based Proportion Measures
 * [CMS137v5 - Initiation and Engagement of Alcohol and Other Drug Dependence Treatment](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/CMS137v5/CMS137v5_QDM.cql)
 
-## Episode-of-care Proportion Measures
+### Episode-of-care Proportion Measures
 * [CMS9v4 - Exclusive Breast Milk Feeding](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/CMS9v4/CMS9v4_QDM.cql)
 
-## Continuous Variable Measures
+### Continuous Variable Measures
 * [CMS55v5 - Median Time from ED Arrival to ED Departure](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/CMS55v5/CMS55v5_QDM.cql)
 
-# Other Examples
+## Other Examples
 
 Example measures in this section are currently part of the source for discussion items. Note that although efforts have been made to keep these examples up to date with the latest formatting and usage guidelines, they are the result of effort over time and may not always be current.
 
