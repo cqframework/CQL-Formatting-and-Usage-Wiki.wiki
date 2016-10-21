@@ -10,3 +10,18 @@ This page provides an index to the examples developed as part of the Cooking Wit
 ##Cooking with CQL - Session 03
 * [Examples - Clean](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/03/Examples_Clean.cql)
 * [Examples - Working](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/03/Examples_Working.cql)
+
+##Cooking with CQL - Session 04
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/04)
+
+##Cooking with CQL - Session 05
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/05)
+
+##Cooking with CQL - Session 06
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/06)
+
+##Cooking with CQL - Session 07
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/07)
+
+##Cooking with CQL - Session 08 (Planned)
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/08)
