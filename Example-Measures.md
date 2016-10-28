@@ -2,7 +2,7 @@
 
 The measures in this section are all written with CQL version 1.1, based on QDM 5.0+, and conform to the latest formatting and usage conventions. In addition, they have all been syntactically and semantically validated using the latest CQL-to-ELM translator.
 
->Note however that these examples are still a work in progress and should not be considered a final specification or recommendation for guidance. These examples will help guide and direct the process of finding conventions and usage patterns that meet the needs of the various stakeholders in the measure development community.
+>Note that these examples are still a work in progress and should not be considered a final specification or recommendation for guidance. These examples will help guide and direct the process of finding conventions and usage patterns that meet the needs of the various stakeholders in the measure development community.
 
 ### Patient-based Proportion Measures
 * [CMS137v5 - Initiation and Engagement of Alcohol and Other Drug Dependence Treatment](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/CMS137v5/CMS137v5_QDM.cql)
