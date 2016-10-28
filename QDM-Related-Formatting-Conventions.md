@@ -10,6 +10,8 @@ Identifiers for top-level constructs including named expressions, functions, par
 * Use Title Case and appropriate spacing
 * Provide a descriptive, meaningful name
 
+For example:
+
     define "Encounters During Measurement Period":
       "Valid Encounters" Encounter
         where Encounter.relevantPeriod during "Measurement Period"
@@ -23,12 +25,16 @@ Identifiers for top-level constructs including named expressions, functions, par
 * Use PascalCase plus appropriate spacing
 * Use the friendly name
 
+For example:
+
     ["Encounter, Performed"]
 
 ## Attribute Names
 
 * Never use quoted identifiers
 * Use camelCase
+
+For example:
 
     relevantPeriod
     authorDatetime
@@ -40,6 +46,8 @@ Identifiers for top-level constructs including named expressions, functions, par
 * Use PascalCase
 * Don't use abbreviations
 * Use descriptive names
+
+For example:
 
     define "Encounters During Measurement Period":
       "Valid Encounters" Encounter
