@@ -68,7 +68,7 @@ Note that for single code usage, the local identifier "Assessment of breastfeedi
 
 When single codes are used within CQL-Based HQMF measures, they would show up in the HQMF HTML (Human-readable) as:
 
-    "Risk Assessment, Performed: Assessment of breastfeeding" 
+    "Assessment, Performed: Assessment of breastfeeding" 
         using "Assessment of breastfeeding SNOMED-CT version March 2016 Code (709261005)"
 
 And they would be represented in the underlying HQMF XML as:
