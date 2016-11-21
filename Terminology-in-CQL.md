@@ -6,7 +6,7 @@ The following guidance is proposed for the use of these terminology constructs i
 
 ## Code Systems
 
-When code systems are referenced within CQL, the OID of the code system should be specified using a URI for the code system. For example:
+When code systems are referenced within CQL, the OID of the code system should be specified using a URN for the code system. For example:
 
     codesystem "SNOMED-CT:March 2016": 'urn:oid:2.16.840.1.113883.6.96' version 'urn:hl7:version:March%202016'    
 
