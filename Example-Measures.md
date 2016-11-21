@@ -9,7 +9,7 @@ The measures in this section are all written with CQL version 1.1, based on QDM 
 
 ### Episode-of-care Proportion Measures
 * [EXM9v4 - Exclusive Breast Milk Feeding](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/EXM9v4/EXM9v4_QDM.cql)
-* [EXM146v3 - Appropriate Testing for Children with Pharyngitis](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/EXM146_QDM/EXM146.cql)
+* [EXM146v4 - Appropriate Testing for Children with Pharyngitis](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/EXM146_QDM/EXM146.cql)
 
 ### Continuous Variable Measures
 * [EXM55v5 - Median Time from ED Arrival to ED Departure](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Example%20Measures/EXM55v5/EXM55v5_QDM.cql)
