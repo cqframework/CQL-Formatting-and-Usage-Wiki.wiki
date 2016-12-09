@@ -165,7 +165,7 @@ and for directly referenced codes:
        </observationCriteria>
     </entry>
 
-The Data Criteria section would then be the same, providing the Data Criteria definitions in terms of the terminology declarations already provided.
+The Data Criteria section would then be the same (except that it no longer contains attribute references), providing the Data Criteria definitions in terms of the terminology declarations already provided.
 
 ## Concepts
 
