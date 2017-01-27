@@ -29,5 +29,8 @@ This page provides an index to the examples developed as part of the Cooking Wit
 ##Cooking with CQL - Session 09
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/09)
 
-##Cooking with CQL - Session 10 (Planned)
+##Cooking with CQL - Session 10
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/10)
+
+##Cooking with CQL - Session 11 (Planned)
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/11)
