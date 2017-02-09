@@ -68,7 +68,13 @@ The following snippet defines the measure score for a patient-based proportion m
       Count("Numerator Membership" IsMember where IsMember is true)
         / Count("Denominator Membership" IsMember where IsMember is true)
       
-This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/01-PatientBasedProportionMeasure.cql).
+The above snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/01-PatientBasedProportionMeasure.cql).
+
+For the Initial Population, for each patient, if the patient meets the Initial Population criteria, the patient is a member of the Initial Population.
+
+For the Denominator Population, for each patient, if the patient meets the Initial Population criteria, and the patient meets the Denominator criteria, then exclusions are considered. If the patient meets a Denominator Exclusion criteria, or if the patient meets a Denominator Exception criteria and does not meet the Numerator criteria, the patient is not a member of the Denominator Population. Otherwise, the patient is a member of the Denominator Population.
+
+For the Numerator Population, for each patient, if the patient meets the Initial Population criteria, and the patient meets the Denominator criteria, and the patient does not meet the Denominator Exclusion criteria, and the patient meets the Numerator criteria, and the patient does not meet the Numerator Exclusion criteria, then the patient is a member of the Numerator Population.
 
 For patient-based measures, stratifications are determined by adding the stratification criteria for each stratification to the numerator and denominator membership expressions:
 
