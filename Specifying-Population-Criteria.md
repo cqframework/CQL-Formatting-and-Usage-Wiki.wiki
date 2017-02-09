@@ -1,5 +1,7 @@
 To encourage consistency among measures, the following guidelines for specifying population criteria within a measure are proposed. The measure population criteria names and calculation methods used here are based on the [Health Quality Measures Format (HQMF) HL7 standard](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=97).
 
+Note that CQL allows both Patient and Population context expressions to be defined. For the purposes of measure definition with HQMF, all criteria expressions are Patient context. The Population context is used here to illustrate the measure scoring calculation as applied to the populations, but the criteria expressions are always Patient context.
+
 ## Criteria Names
 
 The name of an expression specifying a population criteria within a measure should always be the name of the criteria type:
@@ -70,6 +72,8 @@ This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatt
 
 For patient-based measures, stratifications are determined by adding the stratification criteria for each stratification to the numerator and denominator membership expressions:
 
+    context Patient
+
     define "Stratification Numerator Membership":
       "Numerator Membership"
         and "Stratification 1"
@@ -79,6 +83,8 @@ For patient-based measures, stratifications are determined by adding the stratif
         and "Stratification 1"
 
 For non-patient-based measures, the following snippet describes the measure score calculation:
+
+    context Patient
 
     define "Numerator Membership":
       "Initial Population"
@@ -102,6 +108,8 @@ For non-patient-based measures, the following snippet describes the measure scor
 This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/02-EpisodeOfCareBasedProportionMeasure.cql).
 
 For non-patient-based measures, stratification is computed by adding the stratification expression for each stratification as an intersection to the numerator and denominator expressions:
+
+    context Population
 
     define "Stratification 1 Measure Score":
       Count(
@@ -157,6 +165,8 @@ For patient-based ratio measures, the stratifications are computed by adding the
 
 The following snippet describes the calculation formulas for a non-patient-based ratio measure:
 
+    context Patient
+
     define "Numerator Membership":
       "Initial Population"
         intersect "Numerator"
@@ -179,7 +189,7 @@ This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatt
 
 For non-patient-based ratio measures, stratifications are produced by intersecting the stratification criteria for each stratification with the numerator and denominator counts.
 
-The following snippet describes the calculation formula for a non-patient-based continuous variable ratio measure:
+The following snippet describes the calculation formula for a non-patient-based continuous variable ratio measure that uses Avg to aggregate population measurements:
 
     context Population 
  
@@ -211,6 +221,8 @@ For continuous variable measures, the measure observation is defined as a functi
 
 The following snippet illustrates how a continuous variable measure score is calculated:
 
+    context Patient
+
     define "Measure Population Membership":
       "Initial Population"
         intersect "Measure Population"
@@ -239,6 +251,8 @@ For cohort definitions, only the Initial Population criteria type is used. For p
 
 As a general rule, to simplify the expression and implementation of quality measures, criteria should be specified independently. In other words, because the structure of a proportion measure implies that the denominator is a subset of the initial population, it is not necessary to restate the initial population criteria in the definition of the denominator. For example:
 
+    context Patient
+
     define "Initial Population":
       AgeInYearsAt(start of "Measurement Period") >= 18
 
@@ -251,6 +265,8 @@ As a general rule, to simplify the expression and implementation of quality meas
 In this case, the initial population is all patients who were at least 18 years old at the start of the measurement period. The denominator is then a subset of those patients in the initial population that also had an encounter starting during the measurement period. It is implied that the patients must be in the initial population in order to be in the denominator, so it does not need to be stated explicitly.
 
 However, this is not a strict requirement because for non-patient-based measures, it is often easier to restate at least part of the criteria than to build up a completely independent expression. For example:
+
+    context Patient
 
     define "Valid Encounter":
       ["Encounter, Performed": "Inpatient"] Encounter
