@@ -58,4 +58,100 @@ Since the measure is counting encounters, we can return the list in the initial 
     define "Initial Population":
       "Pharyngitis Encounters With Antibiotics"
 
-    
+## Queries
+
+The examples above used one of the central constructs of CQL, the _query_. Queries are a specific type of expression that allow complex relationships between data to be easily and succinctly expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
+
+The general structure of CQL query is:
+
+    <source> <alias>
+      <with or without clauses>
+      <where clause>
+      <return clause>
+      <sort clause>
+
+All the clauses are optional, so the simplest query is just a _source_ and an _alias_:
+
+    "Inpatient Encounters" Encounter
+
+Here, the reference to `Inpatient Encounters`, which is an expression that returns a list of encounters, is given the alias `Encounter`. This query doesn't have any clauses, so it simply returns the same result as the source.
+
+The `where` keyword introduces a where clause, which allows you to filter the results of the source:
+
+    "Inpatient Encounters" Encounter
+      where Encounter.relevantPeriod during "Measurement Period"
+
+### Where versus Such That
+
+For where versus such that, a where clause is only used as a direct clause in a query,
+and a such that is only used in a with or without clause. That's actually why CQL uses a
+different keyword, so that it would always be clear when you were providing a where clause,
+or when you were defining the conditions for a with or without clause.
+
+If you're familiar with SQL, you can think of a with as a subquery with an exists, for example:
+
+    Encounters E with Medications M such that E.relevantPeriod includes M.relevantPeriod
+
+is equivalent to
+
+    select *
+      from Encounters E
+      where exists (select * from Medications M where E.relevantPeriod includes M.relevantPeriod)
+
+(Assuming SQL had the same temporal operators as CQL).
+
+Similarly, a without is like a subquery with a not exists:
+
+    Encounters E without Medications M such that E.relevantPeriod includes M.relevantPeriod
+
+is equivalent to
+
+    select *
+      from Encounters E
+        where not exists (select * from Medications M where E.relevantPeriod includes M.relevantPeriod)
+
+### Combining With/without
+
+Because with and without apply to the whole query, you can't combine them optionally in
+the same query. To do that, you can either:
+
+1) Use a union to combine the results:
+
+    EncountersWithComfortMeasures union EncountersWithASpecificDischarge
+
+2) Combine the logic within a single query using or:
+
+    Encounters E
+      where exists (ComfortMeasures C where C.relevantPeriod during E.relevantPeriod)
+        or E.dischargeStatus in ExpectedDischargeStatuses
+
+    ["Encounter, Performed": "Encounter Inpatient" ] Encounter
+        where "Encounter.dischargeDisposition" in "Patient Expired"
+          and (
+            not "Newborn Hearing Screening Left"
+              or not "Newborn Hearing Screening Right"
+          )
+
+    ["Encounter, Performed": "Encounter Inpatient" ] Encounter
+        where ("Encounter.dischargeDisposition" in "Patient Expired"
+          and not "Newborn Hearing Screening Left")
+              or not "Newborn Hearing Screening Right"
+
+
+behavior is additive
+
+    ["Encounter, Performed": "Encounter Inpatient" ] Encounter
+      without "Newborn Hearing Screening Left" Left such that Left.relevantPeriod during Encounter.relevantPeriod
+      without "Newborn Hearing Screening Right" Right such that Right.relevantPeriod during Encounter.relevantPeriod
+      where Encounter.dischargeDisposition in "Patient Expired"
+
+    define "Encounters Without Left":
+      ["Encounter, Performed": "Encounter Inpatient" ] Encounter
+        without "Newborn Hearing Screening Left" Left such that Left.relevantPeriod during Encounter.relevantPeriod
+
+    define "Encounters Without Right":
+      ["Encounter, Performed": "Encounter Inpatient" ] Encounter
+        without "Newborn Hearing Screening Right" Right such that Right.relevantPeriod during Encounter.relevantPeriod
+
+    define "Encounters Without Screening":
+      "Encounters Without Left" union "Encounters Without Right"
