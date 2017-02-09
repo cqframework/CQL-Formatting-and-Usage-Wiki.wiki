@@ -165,7 +165,13 @@ The following snippet describes the calculation formulas for a patient-based rat
     define "Measure Ratio Denominator":
       Count("Denominator Membership" IsMember where IsMember is true)
 
-This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/03-PatientBasedRatioMeasure.cql).
+The above snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/03-PatientBasedRatioMeasure.cql).
+
+For the Initial Population, for each patient, if the patient meets the Initial Population criteria, the patient is a member of the Initial Population.
+
+For the Denominator Population, for each patient, if the patient meets the Initial Population criteria, and the patient does not meet the Denominator criteria, then the patient is a member of the Denominator Population.
+
+For the Numerator Population, for each patient, if the patient meets the Initial Population criteria, and the patient meets the Numerator criteria, and the patient does not meet the Numerator Exclusion criteria, then the patient is a member of the Numerator Population.
 
 For patient-based ratio measures, the stratifications are computed by adding the stratification criteria for each stratification to the numerator and denominator counts.
 
@@ -242,7 +248,11 @@ The following snippet illustrates how a continuous variable measure score is cal
       )
 
 Note that the aggregation method (Avg in this case) is specified in the HQMF.
-This snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/05-ContinuousVariableMeasure.cql).
+The above snippet is taken from this [example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/05-ContinuousVariableMeasure.cql).
+
+For the Initial Population, for each patient, if the patient meets the Initial Population criteria, the patient is a member of the Initial Population.
+
+For the Measure Population, for each patient, if the patient meets the Initial Population criteria, and the patient meets the Measure Population criteria, and the patient does not meet the Measure Exclusion criteria, the patient is a member of the Measure Population.
 
 Stratifications for continuous variable measures are computed by intersecting the stratification criteria for each stratification with the measure population expressions.
 
@@ -252,6 +262,8 @@ For cohort definitions, only the Initial Population criteria type is used. For p
 
 * [Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/06-PatientBasedCohortMeasure.cql).
 * [Non-Patient-based Cohort Definition Example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Discussion%20Items/PopulationMakeup/07-EpisodeOfCareBasedCohortMeasure.cql).
+
+For the Initial Population, for each patient, if the patient meets the Initial Population criteria, the patient is a member of the Initial Population.
 
 ## Population Criteria Makeup
 
@@ -265,7 +277,7 @@ As a general rule, to simplify the expression and implementation of quality meas
     define "Denominator":
       exists (
         ["Encounter, Performed": "Inpatient"] Encounter
-          where Encounter.startDateTime during "Measurement Period"
+          where Encounter.startDatetime during "Measurement Period"
       )
 
 In this case, the initial population is all patients who were at least 18 years old at the start of the measurement period. The denominator is then a subset of those patients in the initial population that also had an encounter starting during the measurement period. It is implied that the patients must be in the initial population in order to be in the denominator, so it does not need to be stated explicitly.
@@ -276,15 +288,15 @@ However, this is not a strict requirement because for non-patient-based measures
 
     define "Valid Encounter":
       ["Encounter, Performed": "Inpatient"] Encounter
-        where Encounter.startDateTime during "Measurement Period"
+        where Encounter.startDatetime during "Measurement Period"
 
     define "Initial Population":
       "Valid Encounter" Encounter
-        where AgeInYearsAt(Encounter.startDateTime) >= 18
+        where AgeInYearsAt(Encounter.startDatetime) >= 18
 
     define "Denominator":
       "Valid Encounter" Encounter
         with ["Diagnosis": "AMI"] AMIDiagnosis
-          such that AMIDiagnosis.startDateTime <= Encounter.startDateTime
+          such that AMIDiagnosis.startDatetime <= Encounter.startDatetime
 
 In this case, the `Valid Encounter` expression is used to simplify the expression of the initial population and denominator criteria, resulting in some overlap between them. The calculation is unaffected though, because the overlap is effectively just a restatement of the same criteria and will give the correct result when they are combined to calculate the measure score.
