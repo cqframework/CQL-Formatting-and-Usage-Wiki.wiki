@@ -1,6 +1,6 @@
 # Authoring Measures in CQL
 
-This topic will provide a brief overview of using Clinical Quality Language (CQL) to author electronic Clinical Quality Measures (eCQMs). The discussion assumes familiarity with clinical quality measurement in general, and the representation of eCQMs using Health Quality Measure Format (HQMF) and Quality Data Model (QDM) in particular.
+This topic will provide a complete discussion of using Clinical Quality Language (CQL) to author electronic Clinical Quality Measures (eCQMs). The discussion assumes familiarity with clinical quality measurement in general, and the representation of eCQMs using Health Quality Measure Format (HQMF) and Quality Data Model (QDM) in particular.
 
 ## Introduction
 
@@ -10,17 +10,17 @@ One of the central constructs available in CQL is the _expression_, which is any
 
 The type of value that an expression returns is based on the contents of the expression. For example, an expression that consists only of a value, such as `5` will simply return that value. Operators, such as `+` and `*` can be used to create more complex expressions such as `2 + 3`, which will return the result of evaluating the operation, the value `5` in this case. Expressions can also make use of _functions_, such as `CalculateAge()` that allow more complex operations to be defined and reused.
 
-One of the most important types of value available in CQL is the _list_, which is a sequence of values of any type. Lists can contain simple values, like a list of integers, `{ 1, 2, 3 }`, or they can contain tuples, like a list of encounters.
+One of the most important types of values available in CQL is the _list_, which is a sequence of values of any type. Lists can contain simple values, like a list of integers, `{ 1, 2, 3 }`, or they can contain tuples, like a list of encounters.
 
-CQL includes a full suite of operators and functions to allow expressions to be written that can describe the types of logic and criteria that are found in clinical quality measures. The following sections will discuss how to use this language to author a measure from the ground up.
+CQL includes a full suite of operators and functions to allow expressions to be written that can describe the logic and criteria used to precisely represent clinical quality measures. The following sections will discuss how to use this language to author a measure from the ground up.
 
 ## Measure Type
 
-One of the first considerations when expressing a clinical quality measure in CQL is determining what the measure is counting. Is the measure patient-based, meaning that the measure is expression as some relationship between populations of patients, or is the measure counting some other item such as encounters or procedures?
+One of the first considerations when expressing a clinical quality measure in CQL is determining what the measure is counting. Is the measure patient-based, meaning that the measure is expressed as some relationship between populations of patients, or is the measure counting some other kind of case such as encounters or procedures?
 
 If the measure is patient-based, then the criteria we define will all return `true` or `false` for each specific patient, indicating whether the patient is part of the population being defined by that criteria. A `true` or `false` value is type Boolean in CQL, and many of the built-in operations such as comparison (e.g. `value > 5`) return values of this type.
 
-For example, to express the demographic criteria for a measure, we can define an `In Demographic` expression:
+For example, to express the demographic criteria for a patient-based measure, we can define an `In Demographic` expression:
 
     define "In Demographic":
       AgeInYearsAt(start of "Measurement Period") >= 13
@@ -58,11 +58,13 @@ Since the measure is counting encounters, we can return the list in the initial 
     define "Initial Population":
       "Pharyngitis Encounters With Antibiotics"
 
+## Retrieves
+
 ## Queries
 
-The examples above used one of the central constructs of CQL, the _query_. Queries are a specific type of expression that allow complex relationships between data to be easily and succinctly expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
+The examples above used one of the central constructs of CQL, the _query_. Queries are a specific type of expression that allow relationships between data to be easily and precisely expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
 
-The general structure of CQL query is:
+The general structure of a CQL query is:
 
     <source> <alias>
       <with or without clauses>
@@ -74,12 +76,20 @@ All the clauses are optional, so the simplest query is just a _source_ and an _a
 
     "Inpatient Encounters" Encounter
 
-Here, the reference to `Inpatient Encounters`, which is an expression that returns a list of encounters, is given the alias `Encounter`. This query doesn't have any clauses, so it simply returns the same result as the source.
+Here, the source is just a reference to `Inpatient Encounters`, which is an expression that returns a list of encounters. This source is given the alias `Encounter`. The alias allows the elements of the source to be referenced anywhere within the query. However, this simple query doesn't have any clauses, so it simply returns the same result as the source.
 
-The `where` keyword introduces a where clause, which allows you to filter the results of the source:
+### Relationships (With and Without Clauses)
+
+
+
+### Where Clause
+
+The `where` keyword introduces a _where clause_, which allows you to filter the results of the source:
 
     "Inpatient Encounters" Encounter
       where Encounter.relevantPeriod during "Measurement Period"
+
+This query returns only those encounters from the source whose `relevantPeriod` occurred entirely during the measurement period.
 
 ### Where versus Such That
 
