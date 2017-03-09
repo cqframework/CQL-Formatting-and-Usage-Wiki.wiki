@@ -58,7 +58,35 @@ Since the measure is counting encounters, we can return the list in the initial 
     define "Initial Population":
       "Pharyngitis Encounters With Antibiotics"
 
-## Retrieves
+## Accessing Clinical Information
+
+Once we've identified the type of information the measure will be counting, we need to describe what information needs to be retrieved from the source in order to build the population criteria. QDM allows us to describe clinical information as Data Elements, which identify a Data Type and a Value Set. The Data Type combines a Category of clinical information, such as Encounter, Medication, or Procedure, with a context, such as Performed, Administered, or Ordered. The Data Type then determines the structure of the information. For example, the Medication, Administered Data Type has the following attributes:
+
+* authorDatetime (DateTime)
+* relevantPeriod (Interval<DateTime>)
+* dosage (Quantity)
+* supply (Quantity)
+* frequency (Code)
+* reason (Code)
+* negationRationale (Code)
+
+In addition to the Data Type, a QDM Data Element specifies a Value Set to indicate precisely what kinds of information should be retrieved. For example, the `Inpatient Encounter Codes` Value Set identifies encounters that take place in an in-patient setting. The QDM Data Element is then:
+
+    "Encounter, Performed: Inpatient Encounter Codes"
+
+In CQL, this is expressed using a _retrieve_, which encloses the QDM Data Element information in square brackets (`[]`):
+
+    ["Encounter, Performed": "Inpatient Encounter Codes"]
+
+This retrieve expression results in only the highlighted encounters, because they have codes that match the "Inpatient Encounter Codes" Value Set:
+
+![retrieve-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/retrieve-example.png)
+
+Note that the quotation marks in this expression are important, as they are delineating the names of the constructs involved:
+
+|---|---|
+|`"Encounter, Performed"`|The name of the QDM Data Type|
+|`"Inpatient Encounter Codes"`|The name of the Value Set|
 
 ## Queries
 
