@@ -84,7 +84,6 @@ This retrieve expression results in only the highlighted encounters, because the
 
 Note that the quotation marks in this expression are important, as they are delineating the names of the constructs involved:
 
-|---|---|
 |`"Encounter, Performed"`|The name of the QDM Data Type|
 |`"Inpatient Encounter Codes"`|The name of the Value Set|
 
