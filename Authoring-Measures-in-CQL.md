@@ -89,6 +89,8 @@ Note that the quotation marks in this expression are important, as they are deli
 |`"Encounter, Performed"`|The name of the QDM Data Type|
 |`"Inpatient Encounter Codes"`|The name of the Value Set|
 
+## Defining Expressions
+
 ## Queries
 
 The examples above used one of the central constructs of CQL, the _query_. Queries are a specific type of expression that allow relationships between data to be easily and precisely expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
