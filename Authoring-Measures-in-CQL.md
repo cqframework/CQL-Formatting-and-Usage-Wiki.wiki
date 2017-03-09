@@ -241,54 +241,54 @@ In CQL, a _year_ is defined as the duration of any time interval which starts at
 * The same time of at the same calendar date of the next calendar year, if it exists 
 * The same time of day at the immediately following calendar date of the ending calendar, if the same calendar date of the ending calendar year does not exist. 
 
->*Note:* When in the next calendar year the same calendar date does not exist, the ISO states that the ending calendar day has to be agreed upon. The above convention is used in CQL as a resolution to this issue.
+> **Note:** When in the next calendar year the same calendar date does not exist, the ISO states that the ending calendar day has to be agreed upon. The above convention is used in CQL as a resolution to this issue.
 
 #### Examples
 1. Month (date 2) < month (date 1):
 Duration (years) = year (date 2) - year (date 1) - 1
 
-  *Example 1:*
-  Date 1: 2012-*03*-10 22:05:09
-  Date 2: 2013-*02*-18 19:10:03
-  Duration = year (date 2) - year (date 1) - 1 = 2013 - 2012 - 1 = *0 years*
+  **Example 1:**  
+  Date 1: 2012-**03**-10 22:05:09  
+  Date 2: 2013-**02**-18 19:10:03  
+  Duration = year (date 2) - year (date 1) - 1 = 2013 - 2012 - 1 = **0 years**  
 
-2. Month (date 2) = month (date 1) and day (date 2) >= day (date 1)
+2. Month (date 2) = month (date 1) and day (date 2) >= day (date 1)  
 Duration (years) = year (date 2) - year (date 1)
 
-  *Example 2.a:* day (date 1) = day (date 2)
-  Date 1: 2012-03-*10* 22:05:09
-  Date 2: 2012-03-*10* 22:05:09
-  Duration = year (date 2) - year (date 1) = 2013 - 2012 = *1 year*
+  **Example 2.a:** day (date 1) = day (date 2)  
+  Date 1: 2012-03-**10** 22:05:09  
+  Date 2: 2012-03-**10** 22:05:09  
+  Duration = year (date 2) - year (date 1) = 2013 - 2012 = **1 year**
 
-> *Note:* Time of day is important in this calculation. If the time of day of Date 2 were less than the time of day for Date 1, the duration of the time interval would be 0 years according to the definition.
+> **Note:** Time of day is important in this calculation. If the time of day of Date 2 were less than the time of day for Date 1, the duration of the time interval would be 0 years according to the definition.
 
-  *Example 2.b:* day (date 2) > day (date 1)
-  Date 1: 2012-03-10 22:05:09
-  Date 2: 2013-03-20 04:01:30
-  Duration = year (date 2) - year (date 1) = 2013 - 2012 = *1 year*
+  **Example 2.b:** day (date 2) > day (date 1)  
+  Date 1: 2012-03-10 22:05:09  
+  Date 2: 2013-03-20 04:01:30  
+  Duration = year (date 2) - year (date 1) = 2013 - 2012 = **1 year**  
 
-3. Month (date 2) = month (date 1) and day (date 2) < day (date 1)
+3. Month (date 2) = month (date 1) and day (date 2) < day (date 1)  
 Duration (years) = year (date 2) - year (date 1) - 1
 
-  *Example 3.a:*
-  Date 1: 2012-02-29
-  Date 2: 2014-02-28
-  Duration = year (date 2) - year (date 1) - 1 = 2014 - 2012 - 1 = *1 year*
+  **Example 3.a:**  
+  Date 1: 2012-02-29  
+  Date 2: 2014-02-28  
+  Duration = year (date 2) - year (date 1) - 1 = 2014 - 2012 - 1 = **1 year**
 
-4. Month (date 2) > month (date 1)
+4. Month (date 2) > month (date 1)  
 Duration (years) = year (date 2) - year (date 1)
 
-  *Example 4.a:*
-  Date 1: 2012-*03*-10 11:16:02
-  Date 2: 2013-*08*-15 21:34:16
-  Duration = year (date 2) - year (date 1) = 2013 - 2012 - *1 year*
+  **Example 4.a:**  
+  Date 1: 2012-*03*-10 11:16:02  
+  Date 2: 2013-*08*-15 21:34:16  
+  Duration = year (date 2) - year (date 1) = 2013 - 2012 - **1 year**
 
-  *Example 4.b:*
-  Date 1: 2012-*02*-29 10:18:56
-  Date 2: 2014-*03*-01 19:02:34
-  Duration = year (date 2) - year (date 1) = 2014 - 2012 = *2 years*
+  **Example 4.b:**  
+  Date 1: 2012-*02*-29 10:18:56  
+  Date 2: 2014-*03*-01 19:02:34  
+  Duration = year (date 2) - year (date 1) = 2014 - 2012 = **2 years**
 
-> *Note:* Because there is no February 29 in 2014, the number of years can only change when the date reaches March 1, the first date in 2014 that surpasses the month and day of date 1 (Feburary 29).
+> **Note:** Because there is no February 29 in 2014, the number of years can only change when the date reaches March 1, the first date in 2014 that surpasses the month and day of date 1 (Feburary 29).
 
 ### Calculating Duration in Months
 
@@ -298,33 +298,33 @@ A month in CQL is defines as the duration of any time interval which starts at a
 * The same time of day at the same calendar day of the ending calendar month, if it exists
 * The same time of day at the immediately following calendar date of the ending calendar month, if the same calendar date of the ending month in the ending year does not exist.
 
-> *Notes:* When in the next calendar year the same calendar date does not exist, the ISO states that the ending calendar day has to be agreed upon. The above convention is used in CQL as a resolution to this issue.
+> **Notes:** When in the next calendar year the same calendar date does not exist, the ISO states that the ending calendar day has to be agreed upon. The above convention is used in CQL as a resolution to this issue.
 
 #### Examples
 
-1. Day (date 2) >= day (date 1)
+1. Day (date 2) >= day (date 1)  
 Duration (months) = (year (date 2) - year (date 1)) * 12 + (month (date 2) - month (date 1))
 
-  *Example 1.a:*
-  Date 1: 2012-03-01 14:05:45
-  Date 2: 2012-03-31 23:01:49
-  Duration = (year (date 2) - year (date 1)) * 12 + (month (date 2) - (month (date 1))
-    = (2012 - 2012) * 12 + (3 - 3) = *0 months*
+  **Example 1.a:**  
+  Date 1: 2012-03-01 14:05:45  
+  Date 2: 2012-03-31 23:01:49  
+  Duration = (year (date 2) - year (date 1)) * 12 + (month (date 2) - (month (date 1))  
+    = (2012 - 2012) * 12 + (3 - 3) = **0 months**
 
-  *Example 1.b:*
-  Date 1: 2012-03-10 22:05:09
-  Date 2: 2013-06-30 13:00:23
-  Duration = (year (date 2) - year (date 1)) * 12 + (month (date 2) - (month date 1))
-    = (2013 - 2012) * 12 + (6 - 3) = 12 + 3 = *15 months*
+  **Example 1.b:**  
+  Date 1: 2012-03-10 22:05:09  
+  Date 2: 2013-06-30 13:00:23  
+  Duration = (year (date 2) - year (date 1)) * 12 + (month (date 2) - (month date 1))  
+    = (2013 - 2012) * 12 + (6 - 3) = 12 + 3 = **15 months**
 
-2. Day (day 2) < day (date 1)
+2. Day (day 2) < day (date 1)  
 Duration (months) = (year (date 2) - year (date 1)) * 12 + (month (date 2) - month (date 1)) - 1
 
-  *Example 2:*
-  Date 1: 2012-03-10 22:05:09
-  Date 2: 2013-01-09 07:19:33
-  Duration = (year (date 2) - year (date 1)) * 12 + (month (date 2) - month (date 1)) - 1
-    = (2013 - 2012) * 12 + (1 - 3) - 1 = 12 - 2 - 1 = *9 months*
+  **Example 2:**  
+  Date 1: 2012-03-10 22:05:09  
+  Date 2: 2013-01-09 07:19:33  
+  Duration = (year (date 2) - year (date 1)) * 12 + (month (date 2) - month (date 1)) - 1  
+    = (2013 - 2012) * 12 + (1 - 3) - 1 = 12 - 2 - 1 = **9 months**
 
 ### Calculating Duration in Weeks
 
@@ -333,13 +333,13 @@ In CQL, a week is defined as a duration of any time interval which starts at a c
 
 #### Examples
 
-1. Duration = [date 2 - date 1 (days)] / 7
+Duration = [date 2 - date 1 (days)] / 7
 
-  *Example 1:*
-  Date 1: 2012-03-10 22:05:09
-  Date 2: 2012-03-20 07:19:33
-  Duration = [# days (month (date 1)) - day (date 1) + # days (month (date 1) + 1) + #days (month (date 1) + 2) + ... + # days (month (date 2) - 1) + day (date 2)] / 7
-    = (20 - 10) / 7 = 10 / 7 = *1 week*
+  **Example 1:**  
+  Date 1: 2012-03-10 22:05:09  
+  Date 2: 2012-03-20 07:19:33  
+  Duration = [# days (month (date 1)) - day (date 1) + # days (month (date 1) + 1) + #days (month (date 1) + 2) + ... + # days (month (date 2) - 1) + day (date 2)] / 7  
+    = (20 - 10) / 7 = 10 / 7 = **1 week**
 
 ### Calculating Duration in Days
 
@@ -348,48 +348,48 @@ In CQL, a day is defined as a duration of any time interval which starts at a ce
 
 The duration in days between two dates will generally be given by subtracting the start calendar date from the end calendar date, respecting the time of day between the two dates.
 
-  *Example 1:* time (date 2) < time (date 1)
-  Date 1: 2012-01-31 12:30:00
-  Date 2: 2012-02-01 09:00:00
-  Duration = 02-01 - 01-31 - 1 = *0 days*
+  **Example 1:** time (date 2) < time (date 1)  
+  Date 1: 2012-01-31 12:30:00  
+  Date 2: 2012-02-01 09:00:00  
+  Duration = 02-01 - 01-31 - 1 = **0 days**
 
-  *Example 2:* time (date 2) >= time (date 1)
-  Date 1: 2012-01-31 12:30:00
-  Date 2: 2012-02-01 14:00:00
-  Duration = 02-01 - 01-31 = 1 day
+  **Example 2:** time (date 2) >= time (date 1)  
+  Date 1: 2012-01-31 12:30:00  
+  Date 2: 2012-02-01 14:00:00  
+  Duration = 02-01 - 01-31 = **1 day**
 
 ### Calculating Duration in Hours
 
 #### Definition
 In CQL, an hour is defined as 60 minutes. The duration in hours between two dates is the number of minutes between the two dates, divided by 60. The result is truncated to the unit.
 
-  *Example 1:*
-  Date 1: 2012-03-01 03:10:00
-  Date 2: 2012-03-01 05:09:00
-  Duration = *1 hour*
+  **Example 1:**  
+  Date 1: 2012-03-01 03:10:00  
+  Date 2: 2012-03-01 05:09:00  
+  Duration = **1 hour**
 
-  *Example 2:*
-  Date 1: 2012-02-29 23:10:00
-  Date 2: 2012-03-01 00:10:00
-  Duration = *1 hour*
+  **Example 2:**  
+  Date 1: 2012-02-29 23:10:00  
+  Date 2: 2012-03-01 00:10:00  
+  Duration = **1 hour**
 
-  *Example 3:*
-  Date 1: 2012-03-01 03:10
-  Date 2: 2012-03-01 04:00
-  Duration = *0 hours*
+  **Example 3:**  
+  Date 1: 2012-03-01 03:10  
+  Date 2: 2012-03-01 04:00  
+  Duration = **0 hours**
 
 ### Calculating Duration in Minutes
 
 #### Definition
 In CQL, a minute is defined as 60 seconds. The duration in minutes between two dates is the number of seconds between the two dates, divided by 60. The result is truncated to the unit.
 
-  *Example 1:*
-  Date 1: 2012-03-01 03:10:00
-  Date 2: 2012-03-01 05:20:00
-  Duration = *130 minutes*
+  **Example 1:**  
+  Date 1: 2012-03-01 03:10:00  
+  Date 2: 2012-03-01 05:20:00  
+  Duration = **130 minutes**
 
-  *Example 2:*
-  Date 1: 2012-02-29 23:10:00
-  Date 2: 2012-03-01 00:20:00
-  Duration = *70 minutes*
+  **Example 2:**  
+  Date 1: 2012-02-29 23:10:00  
+  Date 2: 2012-03-01 00:20:00  
+  Duration = **70 minutes**
 
