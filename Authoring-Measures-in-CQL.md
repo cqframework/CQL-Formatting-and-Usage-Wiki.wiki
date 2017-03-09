@@ -266,7 +266,7 @@ Duration (years) = year (date 2) - year (date 1)
   Date 2: 2012-03-**10** 22:05:09  
   Duration = year (date 2) - year (date 1) = 2013 - 2012 = **1 year**
 
-> **Note:** Time of day is important in this calculation. If the time of day of Date 2 were less than the time of day for Date 1, the duration of the time interval would be 0 years according to the definition.
+  > **Note:** Time of day is important in this calculation. If the time of day of Date 2 were less than the time of day for Date 1, the duration of the time interval would be 0 years according to the definition.
 
   **Example 2.b:** day (date 2) > day (date 1)  
   Date 1: 2012-03-10 22:05:09  
@@ -339,7 +339,7 @@ In CQL, a week is defined as a duration of any time interval which starts at a c
 
 #### Examples
 
-Duration = [date 2 - date 1 (days)] / 7
+1. Duration = [date 2 - date 1 (days)] / 7
 
   **Example 1:**  
   Date 1: 2012-03-10 22:05:09  
@@ -354,12 +354,18 @@ In CQL, a day is defined as a duration of any time interval which starts at a ce
 
 The duration in days between two dates will generally be given by subtracting the start calendar date from the end calendar date, respecting the time of day between the two dates.
 
-  **Example 1:** time (date 2) < time (date 1)  
+1. Time (date 2) < time (date 1)  
+Duration = [date 2 - date 1 (days)] - 1
+
+  **Example 1:**  
   Date 1: 2012-01-31 12:30:00  
   Date 2: 2012-02-01 09:00:00  
   Duration = 02-01 - 01-31 - 1 = **0 days**
 
-  **Example 2:** time (date 2) >= time (date 1)  
+2. Time (date 2) >= time (date 1)  
+Duration = date 2 - date 1 (days)
+
+  **Example 2:**  
   Date 1: 2012-01-31 12:30:00  
   Date 2: 2012-02-01 14:00:00  
   Duration = 02-01 - 01-31 = **1 day**
@@ -369,17 +375,17 @@ The duration in days between two dates will generally be given by subtracting th
 #### Definition
 In CQL, an hour is defined as 60 minutes. The duration in hours between two dates is the number of minutes between the two dates, divided by 60. The result is truncated to the unit.
 
-  **Example 1:**  
+1. **Example 1:**  
   Date 1: 2012-03-01 03:10:00  
   Date 2: 2012-03-01 05:09:00  
   Duration = **1 hour**
 
-  **Example 2:**  
+2. **Example 2:**  
   Date 1: 2012-02-29 23:10:00  
   Date 2: 2012-03-01 00:10:00  
   Duration = **1 hour**
 
-  **Example 3:**  
+3. **Example 3:**  
   Date 1: 2012-03-01 03:10  
   Date 2: 2012-03-01 04:00  
   Duration = **0 hours**
@@ -389,12 +395,12 @@ In CQL, an hour is defined as 60 minutes. The duration in hours between two date
 #### Definition
 In CQL, a minute is defined as 60 seconds. The duration in minutes between two dates is the number of seconds between the two dates, divided by 60. The result is truncated to the unit.
 
-  **Example 1:**  
+1. **Example 1:**  
   Date 1: 2012-03-01 03:10:00  
   Date 2: 2012-03-01 05:20:00  
   Duration = **130 minutes**
 
-  **Example 2:**  
+2. **Example 2:**  
   Date 1: 2012-02-29 23:10:00  
   Date 2: 2012-03-01 00:20:00  
   Duration = **70 minutes**
