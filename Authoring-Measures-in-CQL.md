@@ -196,3 +196,39 @@ behavior is additive
 
     define "Encounters Without Screening":
       "Encounters Without Left" union "Encounters Without Right"
+
+## Time Interval Calculations
+
+To determine the length of time between two dates, CQL provides two different approaches. The first approach,
+calculating the _duration_, determines the number of whole periods that occur between the two dates. Conceptually,
+the calculation is performed by considering the two dates on a timeline, and counting the number of whole periods
+that fit on that timeline between the two dates. For example:
+
+    define Date1: @2012-03-10
+    define Date2: @2013-03-10
+    define DurationInYears: years between Date1 and Date2
+
+This expression gives one year, because an entire year has passed between the two dates. Note that time is considered
+for the purposes of calculating the number of years:
+
+    define DateTime1: @2012-03-10T10:20:00
+    define DateTime2: @2013-03-10T09:20:00
+    define DurationInYears: years between DateTime1 and DateTime2
+
+This expression gives zero years, because the year has not passed until 10:20:00 on the day in the following year.
+To calculate the number of years, ignoring the time, extract the date from the date/time value:
+
+    define DateTime1: @2012-03-10T10:20:00
+    define DateTime2: @2013-03-10T09:20:00
+    define DurationInYears: years between (date from DateTime1) and (date from DateTime2)
+
+The second approach, calculating the _difference_, determines the number of boundaries crossed between two dates.
+To illustrate the difference, consider the following example:
+
+    define Date1: @2012-12-31
+    define Date2: @2013-01-01
+    define DurationInYears: years between Date1 and Date2
+    define DifferenceInYears: difference in years between Date1 and Date2
+
+The DurationInYears expression returns zero because a full year has not passed between the two dates. However,
+the second expression returns 1 because a year boundary was crossed between the two dates.
