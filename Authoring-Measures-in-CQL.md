@@ -90,10 +90,16 @@ Note that the quotation marks in this expression are important, as they are deli
 |`"Inpatient Encounter Codes"`|The name of the Value Set|
 
 ## Defining Expressions
+Any expression in CQL can be given a name so that it can be reused by referencing it in other expressions. The define statement is used for this purpose:
+
+    define "Inpatient Encounters":
+      ["Encounter, Performed": "Inpatient Encounter Codes"]
+
+With this statement in a CQL library, the identifier `"Inpatient Encounters"` can now be used in other expressions, and returns the same result as repeating the full expression would.
 
 ## Queries
 
-The examples above used one of the central constructs of CQL, the _query_. Queries are a specific type of expression that allow relationships between data to be easily and precisely expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
+Another central constructs in CQL is the _query_, which is a specific type of expression that allows relationships between data to be easily and precisely expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
 
 The general structure of a CQL query is:
 
@@ -109,10 +115,6 @@ All the clauses are optional, so the simplest query is just a _source_ and an _a
 
 Here, the source is just a reference to `Inpatient Encounters`, which is an expression that returns a list of encounters. This source is given the alias `Encounter`. The alias allows the elements of the source to be referenced anywhere within the query. However, this simple query doesn't have any clauses, so it simply returns the same result as the source.
 
-### Relationships (With and Without Clauses)
-
-
-
 ### Where Clause
 
 The `where` keyword introduces a _where clause_, which allows you to filter the results of the source:
@@ -120,7 +122,11 @@ The `where` keyword introduces a _where clause_, which allows you to filter the 
     "Inpatient Encounters" Encounter
       where Encounter.relevantPeriod during "Measurement Period"
 
-This query returns only those encounters from the source whose `relevantPeriod` occurred entirely during the measurement period.
+This query returns only those encounters from the source whose `relevantPeriod` occurred entirely during the measurement period:
+
+![where-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/where-example.png)
+
+### Relationships (With and Without Clauses)
 
 ### Where versus Such That
 
