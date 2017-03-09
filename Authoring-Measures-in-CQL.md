@@ -232,3 +232,16 @@ To illustrate the difference, consider the following example:
 
 The DurationInYears expression returns zero because a full year has not passed between the two dates. However,
 the second expression returns 1 because a year boundary was crossed between the two dates.
+
+### Calculating Duration in Years
+
+#### Definition
+In CQL, a _year_ is defined as the duration of any time interval which starts at a certain time of day at a certain calendar date of the calendar year and ends at: 
+
+* The same time of at the same calendar date of the next calendar year, if it exists 
+* The same time of day at the immediately following calendar date of the ending calendar, if the same calendar date of the ending calendar year does not exist. 
+
+>*Note:* When in the next calendar year the same calendar date does not exist, the ISO standard states that the ending calendar day has to be agreed upon. The above convention is used in CQL as a resolution to this issue.
+
+#### Examples
+
