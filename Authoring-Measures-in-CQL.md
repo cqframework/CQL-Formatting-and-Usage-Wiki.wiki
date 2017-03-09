@@ -294,7 +294,7 @@ Duration (years) = year (date 2) - year (date 1)
   Date 2: 2014-*03*-01 19:02:34  
   Duration = year (date 2) - year (date 1) = 2014 - 2012 = **2 years**
 
-> **Note:** Because there is no February 29 in 2014, the number of years can only change when the date reaches March 1, the first date in 2014 that surpasses the month and day of date 1 (Feburary 29).
+  > **Note:** Because there is no February 29 in 2014, the number of years can only change when the date reaches March 1, the first date in 2014 that surpasses the month and day of date 1 (Feburary 29).
 
 ### Calculating Duration in Months
 
