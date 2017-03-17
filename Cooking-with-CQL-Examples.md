@@ -35,5 +35,9 @@ This page provides an index to the examples developed as part of the Cooking Wit
 ##Cooking with CQL - Session 11
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/11)
 
-##Cooking with CQL - Session 12 (Planned)
+##Cooking with CQL - Session 12
+In this session, we expressed a complete measure (CMS146) in CQL and the MAT and produced the HQMF artifacts. The measure example was chosen for its use of specific occurrences. The "working" version of the example measure contains walkthrough text describing how the measure development proceeded. The final version of the example measure library is CMS146.cql.
+
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/12)
+
+##Cooking with CQL - Session 13 (Planned)
