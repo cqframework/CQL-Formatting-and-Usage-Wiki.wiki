@@ -39,7 +39,9 @@ This expression returns a list of encounters for the patient that match one of t
       "In Demographic"
         and exists ("Inpatient Encounters")
 
-However, if we are counting encounters in an episode-of-care measure, the population criteria will all need to result in lists of encounters:
+The `exists` operator works on a list of values and returns `true` if the list has any values, and `false` if the list is empty.
+
+By contrast, if we are counting encounters in an episode-of-care measure, the population criteria will all need to result in lists of encounters:
 
     define "Measurement Period Encounters":
       ["Encounter, Performed": "Ambulatory/ED Visit"] Encounter
