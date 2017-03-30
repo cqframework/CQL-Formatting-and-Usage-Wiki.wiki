@@ -4,7 +4,7 @@ This topic will provide a complete discussion of using Clinical Quality Language
 
 ## Introduction
 
-Clinical Quality Language (CQL) is a high-level _query language_, meaning that it can be used to write expressions that determine _what_ data is to be returned, not _how_ it is to be returned. _How_ the data is to be returned is part of the implementation of a quality measure, and may be accomplished in any number of ways, so CQL is intentionally silent on any of those details, allowing the logic expressed by CQL queries to be used in a broad variety of implementation environments to achieve the same result.
+Clinical Quality Language (CQL) is a high-level _query language_, meaning that it can be used to write expressions that determine _what_ data is to be returned, not _how_ it is to be returned. _How_ the data is to be returned is part of the implementation of a quality measure, and may be accomplished in any number of ways (e.g. by queries in a database system, or map-reduce processing on a Hadoop cluster), so CQL is intentionally silent on any of those details, allowing the logic expressed by CQL queries to be used in a broad variety of implementation environments to achieve the same result.
 
 One of the central constructs available in CQL is the _expression_, which is any sequence of CQL that returns a value. Values are the data that CQL operates on, and can be simple values like the integer `5` and the string `John Doe`, or they can be complex structures (or _rows_, also called _tuples_) like a QDM `Encounter, Performed`, which contains _attributes_ such as `admissionSource` and `relevantPeriod` that are themselves values of different types.
 
