@@ -51,7 +51,8 @@ By contrast, if we are counting encounters in an episode-of-care measure, the po
     define "Pharyngitis Encounters With Antibiotics":
       "Measurement Period Encounters" Encounter
         with "Pharyngitis" Pharyngitis
-          such that Common."Includes Or Starts During"(Pharyngitis, Encounter)
+          such that Pharyngitis.relevantPeriod includes Encounter.relevantPeriod
+            or Pharyngitis.relevantPeriod starts during Encounter.relevantPeriod
         with "Antibiotics" Antibiotics
           such that Antibiotics.authorDatetime 3 days or less after start of Encounter.relevantPeriod
 
