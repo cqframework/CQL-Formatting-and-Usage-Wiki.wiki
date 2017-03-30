@@ -65,44 +65,46 @@ Since the measure is counting encounters, we can return the list in the initial 
 
 Once we've identified the type of information the measure will be counting, we need to describe what information needs to be retrieved from the source in order to build the population criteria. QDM allows us to describe clinical information as Data Elements, which identify a Data Type and a Value Set. The Data Type combines a Category of clinical information, such as Encounter, Medication, or Procedure, with a context, such as Performed, Administered, or Ordered. The Data Type then determines the structure of the information. For example, the Medication, Administered Data Type has the following attributes:
 
-* authorDatetime (DateTime)
-* relevantPeriod (Interval<DateTime>)
-* dosage (Quantity)
-* supply (Quantity)
-* frequency (Code)
-* reason (Code)
-* negationRationale (Code)
+* authorDatetime
+* relevantPeriod
+* dosage
+* supply
+* frequency
+* reason
+* negationRationale
 
-In addition to the Data Type, a QDM Data Element specifies a Value Set to indicate precisely what kinds of information should be retrieved. For example, the `Inpatient Encounter Codes` Value Set identifies encounters that take place in an in-patient setting. The QDM Data Element is then:
+In addition to the Data Type, a QDM Data Element specifies a Value Set to indicate precisely what kinds of information should be retrieved. For example, the `Outpatient Encounter Codes` Value Set identifies encounters that take place in an outpatient setting. The QDM Data Element is then:
 
-    "Encounter, Performed: Inpatient Encounter Codes"
+    "Encounter, Performed: Outpatient Encounter Codes"
 
 In CQL, this is expressed using a _retrieve_, which encloses the QDM Data Element information in square brackets (`[]`):
 
-    ["Encounter, Performed": "Inpatient Encounter Codes"]
+    ["Encounter, Performed": "Outpatient Encounter Codes"]
 
-This retrieve expression results in only the highlighted encounters, because they have codes that match the "Inpatient Encounter Codes" Value Set:
+This retrieve expression results in only the highlighted encounters, because they have codes that match the "Outpatient Encounter Codes" Value Set:
 
 ![retrieve-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/retrieve-example.png)
+
+This table depicts the instances (or rows) of encounters that might be present in an EHR for a particular patient. It only shows the `id`, `code`, and the `relevantPeriod` attributes for each instance. Note that every QDM Data Element has an implicit `id` and `code` that identifies the instance and the specific code for that instance.
 
 Note that the quotation marks in this expression are important, as they are delineating the names of the constructs involved:
 
 |Identifier|Description|
 |----|----|
 |`"Encounter, Performed"`|The name of the QDM Data Type|
-|`"Inpatient Encounter Codes"`|The name of the Value Set|
+|`"Outpatient Encounter Codes"`|The name of the Value Set|
 
 ## Defining Expressions
 Any expression in CQL can be given a name so that it can be reused by referencing it in other expressions. The define statement is used for this purpose:
 
-    define "Inpatient Encounters":
-      ["Encounter, Performed": "Inpatient Encounter Codes"]
+    define "Outpatient Encounters":
+      ["Encounter, Performed": "Outpatient Encounter Codes"]
 
-With this statement in a CQL library, the identifier `"Inpatient Encounters"` can now be used in other expressions, and returns the same result as repeating the full expression would.
+With this statement in a CQL library, the identifier `"Outpatient Encounters"` can now be used in other expressions, and returns the same result as repeating the full expression would.
 
 ## Queries
 
-Another central constructs in CQL is the _query_, which is a specific type of expression that allows relationships between data to be easily and precisely expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
+Another central construct in CQL is the _query_, which is a specific type of expression that allows relationships between data to be easily and precisely expressed. Queries in CQL are _clause-based_ meaning that they have different types of clauses that can be used depending on what operations need to be performed on the data. Each clause in a query is introduced with a different keyword, and must appear in a particular location within the query in order to be valid CQL.
 
 The general structure of a CQL query is:
 
@@ -114,15 +116,15 @@ The general structure of a CQL query is:
 
 All the clauses are optional, so the simplest query is just a _source_ and an _alias_:
 
-    "Inpatient Encounters" Encounter
+    "Outpatient Encounters" Encounter
 
-Here, the source is just a reference to `Inpatient Encounters`, which is an expression that returns a list of encounters. This source is given the alias `Encounter`. The alias allows the elements of the source to be referenced anywhere within the query. However, this simple query doesn't have any clauses, so it simply returns the same result as the source.
+Here, the source is just a reference to `Outpatient Encounters`, which is an expression that returns a list of encounters. This source is given the alias `Encounter`. The alias allows the elements of the source to be referenced anywhere within the query. However, this simple query doesn't have any clauses, so it simply returns the same result as the source.
 
 ### Where Clause
 
 The `where` keyword introduces a _where clause_, which allows you to filter the results of the source:
 
-    "Inpatient Encounters" Encounter
+    "Outpatient Encounters" Encounter
       where Encounter.relevantPeriod during "Measurement Period"
 
 This query returns only those encounters from the source whose `relevantPeriod` occurred entirely during the measurement period:
