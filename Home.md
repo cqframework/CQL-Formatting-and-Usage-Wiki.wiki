@@ -8,7 +8,7 @@ Please feel free to submit edits, comments, and concerns to the [ONC CQL JIRA](h
 
 The Clinical Quality Framework Team
 
-##Contents
+## Contents
 
 * [Formatting and Usage Topics](Formatting-and-Usage-Topics)
 * [Cooking with CQL Examples](Cooking-with-CQL-Examples)
