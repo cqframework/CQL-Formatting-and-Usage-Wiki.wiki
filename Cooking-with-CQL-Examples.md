@@ -41,3 +41,5 @@ In this session, we expressed a complete measure (CMS146) in CQL and the MAT and
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/12)
 
 ## Cooking with CQL - Session 13 (Planned)
+
+* [Examples](http://github.com/esacing/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/13)
