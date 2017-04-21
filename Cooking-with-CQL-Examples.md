@@ -40,6 +40,12 @@ In this session, we expressed a complete measure (CMS146) in CQL and the MAT and
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/12)
 
-## Cooking with CQL - Session 13 (Planned)
+## Cooking with CQL - Session 13
+In this session, we focused on continuous variable measures, as well as demonstrated the use of common functions between measures that could potentially be added to a common library. Specifically, we worked CMS32, CMS55, and CMS111.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/13)
+
+## Cooking with CQL - Session 14 (Planned)
+In this session we will be focusing on the use of specific occurrences in a complex stroke measure, CMS72v5.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/14)
