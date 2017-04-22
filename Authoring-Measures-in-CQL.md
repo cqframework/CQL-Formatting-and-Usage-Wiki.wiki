@@ -415,10 +415,23 @@ Difference calculations are performed by truncating the date/time values at the 
 1. **Example 1:**
   Date 1: 2012-03-01 03:10:00
   Date 2: 2012-12-31 10:10:00
-  Difference = **0 years**
+  Difference (years) = Duration (years) between 2012-01-01 00:00:00 and 2012-01-01 00:00:00
+  Difference (years) = **0**
 
 2. **Example 2:**
   Date 1: 2012-12-31 03:10:00
   Date 2: 2013-01-01 10:10:00
-  Difference = **1 year**
+  Difference (years) = Duration (years) between 2012-01-01 00:00:00 and 2013-01-01 00:00:00
+  Difference (years) = **1**
 
+3. **Example 3:**
+  Date 1: 2016-10-10 09:00:00
+  Date 2: 2016-10-11 11:59:00
+  Difference (days) = Duration (days) between 2016-10-10 00:00:00 and 2016-10-11 00:00:00
+  Difference (days) = **1**
+
+4. **Example 4:**
+  Date 1: 2016-10-10 09:00:00
+  Date 2: 2016-10-12 00:00:00
+  Difference (days) = Duration (days) between 2016-10-10 00:00:00 and 2016-10-12 00:00:00
+  Difference (days) = **2**
