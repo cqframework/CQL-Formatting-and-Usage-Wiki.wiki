@@ -374,30 +374,30 @@ To determine the length of time between two dates, CQL provides two different ap
 
 The first approach, calculating the _duration_, determines the number of whole periods that occur between the two dates. Conceptually, the calculation is performed by considering the two dates on a timeline, and counting the number of whole periods that fit on that timeline between the two dates. For example:
 
-  Date 1: 2012-03-10
-  Date 2: 2013-03-10
-  Duration In Years: `years between Date1 and Date2`
+  Date 1: 2012-03-10  
+  Date 2: 2013-03-10  
+  Duration In Years: `years between Date1 and Date2`  
 
 The Duration In Years expression gives one year, because an entire year has passed between the two dates. Note that time is considered for the purposes of calculating the number of years:
 
-  DateTime 1: 2012-03-10 10:20:00
-  DateTime 2: 2013-03-10 09:20:00
-  Duration in Years: `years between DateTime1 and DateTime2`
+  DateTime 1: 2012-03-10 10:20:00  
+  DateTime 2: 2013-03-10 09:20:00  
+  Duration in Years: `years between DateTime1 and DateTime2`  
 
 This expression gives zero years, because the year has not passed until 10:20:00 on the day in the following year.
 To calculate the number of years, ignoring the time, extract the date from the date/time value:
 
-  DateTime 1: 2012-03-10 10:20:00
-  DateTime 2: 2013-03-10 09:20:00
-  Duration In Years: `years between (date from DateTime1) and (date from DateTime2)`
+  DateTime 1: 2012-03-10 10:20:00  
+  DateTime 2: 2013-03-10 09:20:00  
+  Duration In Years: `years between (date from DateTime1) and (date from DateTime2)`  
 
 The second approach, calculating the _difference_, determines the number of boundaries crossed between two dates.
 To illustrate the difference, consider the following example:
 
-  Date 1: 2012-12-31
-  Date 2: 2013-01-01
-  Duration In Years: `years between Date1 and Date2`
-  Difference In Years: `difference in years between Date1 and Date2`
+  Date 1: 2012-12-31  
+  Date 2: 2013-01-01  
+  Duration In Years: `years between Date1 and Date2`  
+  Difference In Years: `difference in years between Date1 and Date2`  
 
 The Duration In Years expression returns zero because a full year has not passed between the two dates. However,
 the Difference In Years expression returns 1 because one year boundary was crossed between the two dates.
@@ -586,29 +586,29 @@ Difference calculations are performed by truncating the date/time values at the 
 
 ### Examples
 
-1. **Example 1:**
-  Date 1: 2012-03-01 03:10:00
-  Date 2: 2012-12-31 10:10:00
-  Difference (years) = Duration (years) between 2012-01-01 00:00:00 and 2012-01-01 00:00:00
-  Difference (years) = **0**
+1. **Example 1:**  
+  Date 1: 2012-03-01 03:10:00  
+  Date 2: 2012-12-31 10:10:00  
+  Difference (years) = Duration (years) between 2012-01-01 00:00:00 and 2012-01-01 00:00:00  
+  Difference (years) = **0**  
 
-2. **Example 2:**
-  Date 1: 2012-12-31 03:10:00
-  Date 2: 2013-01-01 10:10:00
-  Difference (years) = Duration (years) between 2012-01-01 00:00:00 and 2013-01-01 00:00:00
-  Difference (years) = **1**
+2. **Example 2:**  
+  Date 1: 2012-12-31 03:10:00  
+  Date 2: 2013-01-01 10:10:00  
+  Difference (years) = Duration (years) between 2012-01-01 00:00:00 and 2013-01-01 00:00:00  
+  Difference (years) = **1**  
 
-3. **Example 3:**
-  Date 1: 2016-10-10 09:00:00
-  Date 2: 2016-10-11 11:59:00
-  Difference (days) = Duration (days) between 2016-10-10 00:00:00 and 2016-10-11 00:00:00
-  Difference (days) = **1**
+3. **Example 3:**  
+  Date 1: 2016-10-10 09:00:00  
+  Date 2: 2016-10-11 11:59:00  
+  Difference (days) = Duration (days) between 2016-10-10 00:00:00 and 2016-10-11 00:00:00  
+  Difference (days) = **1**  
 
-4. **Example 4:**
-  Date 1: 2016-10-10 09:00:00
-  Date 2: 2016-10-12 00:00:00
-  Difference (days) = Duration (days) between 2016-10-10 00:00:00 and 2016-10-12 00:00:00
-  Difference (days) = **2**
+4. **Example 4:**  
+  Date 1: 2016-10-10 09:00:00  
+  Date 2: 2016-10-12 00:00:00  
+  Difference (days) = Duration (days) between 2016-10-10 00:00:00 and 2016-10-12 00:00:00  
+  Difference (days) = **2**  
 
 # Intervals
 
