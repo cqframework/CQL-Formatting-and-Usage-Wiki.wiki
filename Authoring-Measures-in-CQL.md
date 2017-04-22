@@ -194,6 +194,180 @@ Also, any element of the result can be the target of the sort, but the values of
 
 This query is invalid because relevantPeriod is an interval, and intervals cannot be unambiguously compared with `>`.
 
+# Values and Calculation
+
+## Strings
+
+Strings in CQL are sequences of characters that appear within single-quotes (`'`).
+
+    'John Doe'
+    'John O\'Mally'
+    'John Doe' = 'john doe' // false
+    'Deer' < 'Doe' // true
+
+If a string contains a single-quote, the back-slash character (`\`) is used to _escape_ the string. Standard escape characters can also be used to include special characters like tabs, carriage returns, and line feeds.
+
+CQL supports string comparison for all the comparison operators (`=`, `!=`, `<=`, `>=`, `<`, and `>`).
+
+String comparison is _case-sensitive_, and based on the Unicode value of each character.
+
+## Numbers
+
+CQL supports _Integers_ (whole numbers) and _Decimals_.
+
+    5
+    5.0
+
+In calculations and comparisons, integers are implicitly converted to decimals when necessary.
+
+    5 + 5.0   // returns 10.0
+
+Comparison of decimals ignores precision.
+
+    5.0 = 5.00   // returns true
+
+CQL uses standard mathematical operator precedence.
+
+    2 + 5 * 10   // returns 52
+
+Parentheses can be used to force precedence.
+
+    (2 + 5) * 10   // returns 70
+
+Division in CQL always returns a decimal, use `div` to perform integer division.
+
+    10 / 2     // returns 5.0
+    10 div 2   // returns 5
+
+The `mod` operator returns the remainder of an integer division.
+
+    10 mod 2   // returns 0
+
+## Rounding and Exponents
+
+CQL supports standard rounding, 0.5 and above rounds up, 0.4 and below rounds down. The second argument to the `Round()` operator, if supplied, specifies the desired precision of the result.
+
+    Round(5.5)       // returns 6.0
+    Round(5.55, 1)   // returns 5.6
+
+`Truncate()` returns the integer component of a decimal.
+
+    Truncate(5.5)    // returns 5
+    Truncate(-5.5)   // returns -5
+
+`Floor()` returns the greatest integer less than a decimal.
+
+    Floor(5.5)    // returns 5
+    Floor(-5.5)   // returns -6
+
+`Ceiling()` returns the least integer greater than a decimal.
+
+    Ceiling(5.5)     // returns 6
+    Ceiling(-5.5)    // returns -5
+
+CQL supports exponents and roots with `^`.
+
+    5 ^ 2      // returns 25
+    25 ^ 0.5   // returns 5.0
+
+Logarithms to a given base use `Log()`.
+
+    Log(25, 5)    // returns 2.0
+    Log(5, 25)    // returns 0.5
+
+Natural logarithms use `Ln()` and `Exp()`.
+
+    Ln(10)                  // returns 2.30258209288405
+    Exp(2.30258209288405)   // returns 10.0
+
+## Quantities
+
+Quantities in CQL are a number followed by a UCUM unit, enclosed in single-quotes:
+
+    25 'mg'
+    100 'cm2'
+
+CQL supports arithmetic and comparison operators for quantities. Implementations are required to respect units, but not necessarily conversions between units. Arithmetic operators in particular must return quantities with appropriate units, but not necessarily converted.
+
+    1 'm' = 100 'cm'    // returns true
+    10 'cm' * 10 'cm'   // returns 100 'cm2'
+
+> NOTE: An implementation may raise an error for an unsupported unit conversion operation.
+
+## Dates and Times
+
+CQL supports DateTime, a point-in-time on the Western calendar, specified with integers for year, month, day, hour, minute, second, and millisecond, plus a timezone.
+
+    @2014-01-25
+    @2014-01-25T14:30:14.5
+
+CQL also supports Time, a point-in-time in a 24-hour period, specified with integers for hour, minute, second, and millisecond, plus a timezone.
+
+    @T12:00:00.0Z
+    @T14:30:14.5-07:00
+
+Both DateTime and Time support partial values, but only for trailing precisions (i.e., if you specify a day, you must also specify a year and month).
+
+    @2014
+    @2014-01
+    @T14
+    @T14:30
+
+If not supplied, timezone is assumed based on the evaluation context.
+
+CQL also supports construction of DateTime and Time values as expressions. This is useful for building DateTime and Time values from the results of other calculations or elements of data items.
+
+    DateTime(2014, 7, 5)
+    Time(14, 30)
+
+You can use `date from` to extract the date (with no time components) from a DateTime value.
+
+    date from @2014-01-25T14:30:14    // returns 2014-01-25
+
+You can use `time from` to extract the time from a DateTime value:
+
+    time from @2014-01-25T14:30:14    // returns T14:30:14
+
+You can use the name of a component to extract it from a DateTime or Time value:
+
+    year from @2014-01-25             // returns 2014
+
+`Now()`, `Today()` and `TimeOfDay()` return the DateTime, Date, and Time, respectively, of the evaluation context.
+
+### Date and Time Comparisons
+
+DateTime and Time values can be compared using the standard comparison operators (`=`, `!=`, `<=`, `>=`, `<`, `>`).
+
+    @2014-01-15 = @2014-02-15          // returns false
+    @2014-01-15 < @2014-02-15          // returns true
+    @2014-01-15 <= @2014-02-15         // returns true
+
+Precision-based comparison can also be performed using `same as`, `before/after of` and `same or before/after`
+
+    @2014-01-15 same year as @2014-02-15         // returns true
+    @2012-01-15 same year or before @2014-02-15  // returns true
+    @2012-01-15 before year of @2014-02-15       // returns true
+
+### Date and Time Arithmetic
+
+CQL supports time-valued quantities with the name (singular or plural) of the precision as the unit:
+
+    1 day
+    2 years
+    30 minutes
+
+The UCUM units can also be used (with single-quotes):
+
+    1 'd'
+    2 'a'
+    30 'min'
+
+Time-valued quantities (or durations) can then be added to or subtracted from DateTime and Time values, with the expected semantics for durations with variable days such as years and months:
+
+    Today() - 1 year
+    @2014-02-01T14:30 + 30 minutes      // 2014-02-01T15:00
+    @2014 + 24 months                   // 2016
+
 # Time Interval Calculations
 
 To determine the length of time between two dates, CQL provides two different approaches, _duration_ the number of whole periods between two dates, and _difference_, the number of period boundaries crossed between two dates. 
@@ -435,3 +609,117 @@ Difference calculations are performed by truncating the date/time values at the 
   Date 2: 2016-10-12 00:00:00
   Difference (days) = Duration (days) between 2016-10-10 00:00:00 and 2016-10-12 00:00:00
   Difference (days) = **2**
+
+# Intervals
+
+CQL supports intervals of numbers and date and time values.
+
+    Interval[3, 5)            // 3, 4
+    Interval[3.0, 5.0)        // >= 3.0, < 5.0
+    Interval[@2014-01-01T00:00:00.0, @2015-01-01T00:00:00.0)
+
+Intervals use standard mathematical notation to indicate open and closed (i.e. whether the endpoint is included in (closed) or excluded from (open) the interval).
+
+You can test for membership with `contains` and `in`, and you can determine the boundaries of an interval using `start of` and `end of`:
+
+    Interval[3, 5) contains 4         // returns true
+    4 in Interval[3, 5)               // returns true
+
+    start of Interval[3, 5)           // returns 3
+    end of Interval[3, 5)             // returns 4
+
+You can determine the width of an interval using `width of`
+
+    width of Interval[3, 5)          // returns 2
+
+## Comparing Intervals
+
+CQL provides a complete set of interval comparison operators:
+
+![comparing-intervals](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/comparing-intervals.png)
+
+## Timing Phrases
+
+CQL also supports timing phrases that make it easier to express precise relationships between intervals using natural language. The `before` and `after operators can have a prefix of `starts` or `ends`, and a suffix of `start` or `end`. For example:
+
+    IntervalX starts before start IntervalY
+
+![timing-phrases-starts](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/timing-phrases-starts.png)
+
+The `before` and `after` operators can also take an offset that indicates how far away a given relationship should be. The offset can be absolute, indicating that the boundary of the interval must be on the offset, or it can be relative, indicating that the boundary must be at least on the offset:
+
+    IntervalX starts 3 days before start IntervalY
+    IntervalX starts 3 days or more before start IntervalY
+
+![timing-phrases-starts-with-offset](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/timing-phrases-starts-with-offset.png)
+
+You can also specify a range for the boundary relationship using the `within..of` operator:
+
+    IntervalX starts within 3 days of start IntervalY
+
+![timing-phrases-starts-within](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/timing-phrases-starts-within.png)
+
+# Lists
+
+CQL supports lists of values of any type:
+
+    { 'a', 'b', 'c' }
+    { 1, 2, 3 }
+
+More importantly, the results of queries and retrieves are represented as lists in CQL.
+
+## Picking Items in a List
+
+Because the results of queries and retrieves are lists, you can pick items based on order using `First()` and `Last()`:
+
+    First("Sorted Encounters")
+
+![first-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/first-example.png)
+
+    Last("Sorted Encounters")
+
+![last-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/last-example.png)
+
+Because `"Sorted Encounters"` is ordered by the start of the relevantPeriod, `First()` returns the oldest encounter, while `Last()` returns the most recent.
+
+You can also use the _indexer_ (`[ ]`) to pick out any item by its index in the list.
+
+Indexes in CQL are 0-based, so the first item is index 0, the second item is index 1, and so on.
+
+    "Sorted Encounters"[0]
+
+![index-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/index-example.png)
+
+    "Sorted Encounters"[1]
+
+![index-example-1](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/index-example-1.png)
+
+Note that whenever you're performing operations that rely on the order of elements in the list, be sure to use a _sort clause_ to get the appropriate ordering. Otherwise, the result may be different than you expect.
+
+## List Comparison and Membership
+
+You can test for membership of items in a list using the `contains` and `in` operators. You can also compare lists using equality (`=`), and the `includes` and `included in` operators:
+
+    X contains 3                // returns true
+    3 in X                      // returns true
+    X includes Y                // returns true
+    Y included in X             // returns true
+
+![list-comparison](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/list-comparison.png)
+
+## List Operations
+
+To combine two lists, eliminating duplicates, use the union operator:
+
+![list-union](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/list-union.png)
+
+The `intersect` operator results in a list containing only the elements that appear in both lists:
+
+![list-intersect](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/list-intersect.png)
+
+The `except` operator results in a list containing only the elements of the first list that are not present in the second list:
+
+![list-except](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/list-except.png)
+
+
+
