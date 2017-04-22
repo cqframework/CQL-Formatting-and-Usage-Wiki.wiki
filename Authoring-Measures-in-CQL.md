@@ -94,13 +94,14 @@ Note that the quotation marks in this expression are important, as they are deli
 |`"Encounter, Performed"`|The name of the QDM Data Type|
 |`"Outpatient Encounter Codes"`|The name of the Value Set|
 
-## Defining Expressions
+## Defining Variables
+
 Any expression in CQL can be given a name so that it can be reused by referencing it in other expressions. The define statement is used for this purpose:
 
     define "Outpatient Encounters":
       ["Encounter, Performed": "Outpatient Encounter Codes"]
 
-With this statement in a CQL library, the identifier `"Outpatient Encounters"` can now be used in other expressions, and returns the same result as repeating the full expression would.
+With this statement in a CQL library, the identifier `"Outpatient Encounters"` can now be used as a variable in other expressions.
 
 ## Queries
 
@@ -131,82 +132,69 @@ This query returns only those encounters from the source whose `relevantPeriod` 
 
 ![where-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/where-example.png)
 
+The where clause allows you to specify any condition in terms of the aliases introduced in the query, `Encounter` in this case. The condition in the where clause is evaluated for every encounter in the `"Outpatient Encounters"` query source, and the result then includes only those encounters for which the condition evaluated to `true`.
+
 ### Relationships (With and Without Clauses)
 
-### Where versus Such That
+Describing relationships between data is so common in quality measurement that CQL provides special constructs to make expressing these relationships as simple as possible, the `with` and `without` keywords.
 
-For where versus such that, a where clause is only used as a direct clause in a query,
-and a such that is only used in a with or without clause. That's actually why CQL uses a
-different keyword, so that it would always be clear when you were providing a where clause,
-or when you were defining the conditions for a with or without clause.
+The `with` keyword can be used to describe cases that should only be considered if a related data item is present:
 
-If you're familiar with SQL, you can think of a with as a subquery with an exists, for example:
+    ["Encounter, Performed": "Outpatient"] Encounter
+      with ["Laboratory Test, Performed": "Streptococcus Test"] Test
+        such that Test.resultDatetime during Encounter.relevantPeriod
 
-    Encounters E with Medications M such that E.relevantPeriod includes M.relevantPeriod
+![with-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/with-example.png)
 
-is equivalent to
+This query limits the outpatient encounters returned to only those that had a streptococcus test performed during the encounter. The `such that` clause describes the condition of the relationship, which is expressed in terms of the aliases `Encounter` (for the main source of the query) and `Test`, which is only available in the such that clause.
 
-    select *
-      from Encounters E
-      where exists (select * from Medications M where E.relevantPeriod includes M.relevantPeriod)
+In addition, the _without_ keyword can be used to describe cases that should only be considered if a particular data item is _not_ present:
 
-(Assuming SQL had the same temporal operators as CQL).
+    ["Encounter, Performed": "Outpatient"] Encounter
+      without ["Laboratory Test, Performed": "Streptococcus Test"] Test
+        such that Test.resultDatetime during Encounter.relevantPeriod
 
-Similarly, a without is like a subquery with a not exists:
+![without-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/without-example.png)
 
-    Encounters E without Medications M such that E.relevantPeriod includes M.relevantPeriod
+This query limits the outpatient encounters returned to only those that did _not_ have a streptococcus test performed during the encounter. Just like the with clause, the without clauses uses `such that` to describe the condition of the relationship.
 
-is equivalent to
+#### Where versus Such That
 
-    select *
-      from Encounters E
-        where not exists (select * from Medications M where E.relevantPeriod includes M.relevantPeriod)
+Note that the `where` and `such that` phrases serve very similar purposes in that they are both used to describe a condition that must hold. The difference is that `such that` is only valid as part of a `with` or `without` clause, and is the only place where the aliases introduced in those clauses can be referenced. For example, consider the following query:
 
-### Combining With/without
+    ["Encounter, Performed": "Outpatient"] Encounter
+      without ["Laboratory Test, Performed": "Streptococcus Test"] Test
+        such that Test.resultDatetime during Encounter.relevantPeriod
+      where Test.result is not null
 
-Because with and without apply to the whole query, you can't combine them optionally in
-the same query. To do that, you can either:
+This query is invalid because the alias `Test` is only available within the `without` clause that introduced it.
 
-1) Use a union to combine the results:
+#### Combining With/Without Clauses
 
-    EncountersWithComfortMeasures union EncountersWithASpecificDischarge
+The with and without clauses apply to the whole query; every additional with or without clause further restricts the cases that will be returned. This means that these clauses can't be used directly to express presence of one item _or_ another. Combining with and without clauses optionally can be accomplished using a `union` operator:
 
-2) Combine the logic within a single query using or:
+    "Encounters With Comfort Measures"
+      union "Encounters With Expected Discharge Status"
 
-    Encounters E
-      where exists (ComfortMeasures C where C.relevantPeriod during E.relevantPeriod)
-        or E.dischargeStatus in ExpectedDischargeStatuses
+### Ordering Results with Sort
 
-    ["Encounter, Performed": "Encounter Inpatient" ] Encounter
-        where "Encounter.dischargeDisposition" in "Patient Expired"
-          and (
-            not "Newborn Hearing Screening Left"
-              or not "Newborn Hearing Screening Right"
-          )
+The order in which the items are returned from a query can be described using a _sort_ clause:
 
-    ["Encounter, Performed": "Encounter Inpatient" ] Encounter
-        where ("Encounter.dischargeDisposition" in "Patient Expired"
-          and not "Newborn Hearing Screening Left")
-              or not "Newborn Hearing Screening Right"
+    ["Encounter, Performed": "Outpatient"] Encounter
+      sort by start of relevantPeriod
 
+This query returns the results sorted by the start of the relevantPeriod element, ascending:
 
-behavior is additive
+![sort-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/sort-example.png)
 
-    ["Encounter, Performed": "Encounter Inpatient" ] Encounter
-      without "Newborn Hearing Screening Left" Left such that Left.relevantPeriod during Encounter.relevantPeriod
-      without "Newborn Hearing Screening Right" Right such that Right.relevantPeriod during Encounter.relevantPeriod
-      where Encounter.dischargeDisposition in "Patient Expired"
+Note that the alias `Encounter` is _not_ used in the sort clause. This is because the sort applies to the _output_ of the query, so only elements that are present in the result can be referenced and there is no need to identify the source alias.
 
-    define "Encounters Without Left":
-      ["Encounter, Performed": "Encounter Inpatient" ] Encounter
-        without "Newborn Hearing Screening Left" Left such that Left.relevantPeriod during Encounter.relevantPeriod
+Also, any element of the result can be the target of the sort, but the values of the element must be comparable (i.e. must be able to be compared using `<`, `>` and `=`). Consider the following invalid query:
 
-    define "Encounters Without Right":
-      ["Encounter, Performed": "Encounter Inpatient" ] Encounter
-        without "Newborn Hearing Screening Right" Right such that Right.relevantPeriod during Encounter.relevantPeriod
+    ["Encounter, Performed": "Outpatient"] Encounter
+      sort by relevantPeriod
 
-    define "Encounters Without Screening":
-      "Encounters Without Left" union "Encounters Without Right"
+This query is invalid because relevantPeriod is an interval, and intervals cannot be unambiguously compared with `>`.
 
 ## Time Interval Calculations
 
