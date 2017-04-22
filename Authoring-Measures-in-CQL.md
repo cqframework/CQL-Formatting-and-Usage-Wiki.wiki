@@ -198,47 +198,45 @@ This query is invalid because relevantPeriod is an interval, and intervals canno
 
 ## Time Interval Calculations
 
-To determine the length of time between two dates, CQL provides two different approaches. The first approach,
-calculating the _duration_, determines the number of whole periods that occur between the two dates. Conceptually,
-the calculation is performed by considering the two dates on a timeline, and counting the number of whole periods
-that fit on that timeline between the two dates. For example:
+To determine the length of time between two dates, CQL provides two different approaches, _duration_ the number of whole periods between two dates, and _difference_, the number of period boundaries crossed between two dates. 
 
-    define Date1: @2012-03-10
-    define Date2: @2013-03-10
-    define DurationInYears: years between Date1 and Date2
+The first approach, calculating the _duration_, determines the number of whole periods that occur between the two dates. Conceptually, the calculation is performed by considering the two dates on a timeline, and counting the number of whole periods that fit on that timeline between the two dates. For example:
 
-This expression gives one year, because an entire year has passed between the two dates. Note that time is considered
-for the purposes of calculating the number of years:
+  Date 1: 2012-03-10
+  Date 2: 2013-03-10
+  Duration In Years: `years between Date1 and Date2`
 
-    define DateTime1: @2012-03-10T10:20:00
-    define DateTime2: @2013-03-10T09:20:00
-    define DurationInYears: years between DateTime1 and DateTime2
+The Duration In Years expression gives one year, because an entire year has passed between the two dates. Note that time is considered for the purposes of calculating the number of years:
+
+  DateTime 1: 2012-03-10 10:20:00
+  DateTime 2: 2013-03-10 09:20:00
+  Duration in Years: `years between DateTime1 and DateTime2`
 
 This expression gives zero years, because the year has not passed until 10:20:00 on the day in the following year.
 To calculate the number of years, ignoring the time, extract the date from the date/time value:
 
-    define DateTime1: @2012-03-10T10:20:00
-    define DateTime2: @2013-03-10T09:20:00
-    define DurationInYears: years between (date from DateTime1) and (date from DateTime2)
+  DateTime 1: 2012-03-10 10:20:00
+  DateTime 2: 2013-03-10 09:20:00
+  Duration In Years: `years between (date from DateTime1) and (date from DateTime2)`
 
 The second approach, calculating the _difference_, determines the number of boundaries crossed between two dates.
 To illustrate the difference, consider the following example:
 
-    define Date1: @2012-12-31
-    define Date2: @2013-01-01
-    define DurationInYears: years between Date1 and Date2
-    define DifferenceInYears: difference in years between Date1 and Date2
+  Date 1: 2012-12-31
+  Date 2: 2013-01-01
+  Duration In Years: `years between Date1 and Date2`
+  Difference In Years: `difference in years between Date1 and Date2`
 
-The DurationInYears expression returns zero because a full year has not passed between the two dates. However,
-the second expression returns 1 because a year boundary was crossed between the two dates.
+The Duration In Years expression returns zero because a full year has not passed between the two dates. However,
+the Difference In Years expression returns 1 because one year boundary was crossed between the two dates.
 
 ### Calculating Duration in Years
 
 #### Definition
 In CQL, a _year_ is defined as the duration of any time interval which starts at a certain time of day at a certain calendar date of the calendar year and ends at: 
 
-* The same time of at the same calendar date of the next calendar year, if it exists 
-* The same time of day at the immediately following calendar date of the ending calendar, if the same calendar date of the ending calendar year does not exist. 
+* The same time of day on the same calendar date of the next calendar year, if it exists 
+* The same time of day on the immediately following calendar date of the next calendar year, if the same calendar date of the next calendar year does not exist. 
 
 > **Note:** When in the next calendar year the same calendar date does not exist, the ISO states that the ending calendar day has to be agreed upon. The above convention is used in CQL as a resolution to this issue.
 
@@ -256,7 +254,7 @@ Duration (years) = year (date 2) - year (date 1)
 
   **Example 2.a:** day (date 1) = day (date 2)  
   Date 1: 2012-03-**10** 22:05:09  
-  Date 2: 2012-03-**10** 22:05:09  
+  Date 2: 2013-03-**10** 22:05:09  
   Duration = year (date 2) - year (date 1) = 2013 - 2012 = **1 year**
 
   > **Note:** Time of day is important in this calculation. If the time of day of Date 2 were less than the time of day for Date 1, the duration of the time interval would be 0 years according to the definition.
