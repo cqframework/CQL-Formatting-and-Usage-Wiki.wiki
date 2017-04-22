@@ -406,3 +406,19 @@ In CQL, a minute is defined as 60 seconds. The duration in minutes between two d
   Date 2: 2012-03-01 00:20:00  
   Duration = **70 minutes**
 
+## Difference Calculations
+
+Difference calculations are performed by truncating the date/time values at the next precision, and then performing the corresponding duration calculation on the truncated values.
+
+### Examples
+
+1. **Example 1:**
+  Date 1: 2012-03-01 03:10:00
+  Date 2: 2012-12-31 10:10:00
+  Difference = **0 years**
+
+2. **Example 2:**
+  Date 1: 2012-12-31 03:10:00
+  Date 2: 2013-01-01 10:10:00
+  Difference = **1 year**
+
