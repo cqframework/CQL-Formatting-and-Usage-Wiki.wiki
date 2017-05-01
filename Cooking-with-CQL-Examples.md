@@ -17,7 +17,7 @@ This page provides an index to the examples developed as part of the Cooking Wit
 ## Cooking with CQL - Session 05 - 2016-07-21
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/05)
 
-## Cooking with CQL - Session 08 - 2016-08-18
+## Cooking with CQL - Session 06 - 2016-08-18
 * This session covered changes to QDM 5.0, there are no examples associated
 
 ## Cooking with CQL - Session 07 - 2016-09-15
