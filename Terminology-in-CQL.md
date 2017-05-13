@@ -1,6 +1,6 @@
 # Terminology in CQL
 
-Clinical Quality Language is designed to support a broad range of terminology use cases. In particular, the language defines first class constructs for the definition of code systems, value sets, concepts, and codes. However, CQL does not define the actual contents of these constructs, relying instead on external terminology systems to provide terminological content. Instead, each of these constructs provides a mechanism for defining a logical versioned identifier, and then allows CQL logic to reference these constructs by their local names.
+Clinical Quality Language is designed to support a broad range of terminology use cases. In particular, the language defines first class constructs for the definition of code systems, value sets, concepts, and codes. However, CQL does not define the actual contents of these constructs. Instead, each of these constructs provides a mechanism for defining a logical versioned identifier. CQL logic then references terminologies using the locally defined names.
 
 The following guidance is proposed for the use of these terminology constructs in CQL libraries referenced by CQL-Based HQMF measures. In general, the guidance recommends the use of URIs as the representation format for all the logical identifiers (including versions) used for terminology constructs.
 
@@ -22,7 +22,7 @@ When value sets are referenced within CQL, the OID of the value set should be sp
 
     valueset "Face-to-Face Interaction": 'urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048' 
 
-Note that the because the Value Set Authority Center (VSAC) supports different approaches to retrieving the expansion of a valueset through its [Sharing Value Sets (SVS) API](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacsvsapiv2.html). For the purposes of this guidance, two approaches are described: 1) by version, and 2) by profile.
+Note that because the Value Set Authority Center (VSAC) supports different approaches to retrieving the expansion of a valueset through its [Sharing Value Sets (SVS) API](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacsvsapiv2.html), there are multiple possible approaches to specifying expansion parameters for a value set. For the purposes of this guidance, two approaches are described: 1) by version, and 2) by profile.
 
 ### By Version
 
@@ -41,6 +41,16 @@ When retrieving expansions by profile, the version identifier attribute should b
         version 'urn:hl7:profile:MU2%20Update%202016-04-01'
 
 Here, the `profile` namespace is used to indicate that the identifier is a profile.
+
+### Code System Versions
+
+In addition to the version or profile of a value set, CQL supports specifying the intended code system version to be used when performing the expansion of a value set for any code systems referenced in the definition of that value set:
+
+    valueset "Face-to-Face Interaction": 'urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048'
+        version 'urn:hl7:version:2016-04-01'
+        codesystems { "SNOMED-CT:March 2016" }
+
+The code system to be used is referenced within the `codesystems` clause of the `valueset` declaration, `"SNOMED-CT:March 2016"` in this case, a reference to the previously declared code system. If the value set is defined using codes from multiple code systems, additional code system references can be provided in the `codesystems` clause.
 
 ### Representation in HQMF
 
