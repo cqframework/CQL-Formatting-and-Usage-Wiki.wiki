@@ -52,7 +52,168 @@ In addition to the version or profile of a value set, CQL supports specifying th
 
 The code system to be used is referenced within the `codesystems` clause of the `valueset` declaration, `"SNOMED-CT:March 2016"` in this case, a reference to the previously declared code system. If the value set is defined using codes from multiple code systems, additional code system references can be provided in the `codesystems` clause.
 
-### Representation in HQMF
+## Codes
+
+When single codes are represented within CQL, the logical identifier is not recommended to be a URN. Instead, the logical identifier is the `code` from the code system:
+
+    code "Assessment of breastfeeding": '709261005' from "SNOMED-CT:March 2016" display 'Assessment of breastfeeding'
+
+Note that for single code usage, the local identifier "Assessment of breastfeeding" must be the same as the description of the code within the terminology in order to avoid conflicting with any usage or license agreements with the referenced terminologies.
+
+## Concepts
+
+In addition to codes, CQL supports a concept construct, which is defined as a set of codes that are all semantically equivalent. There is no direct counterpart within HQMF currently, and it is not clear how or when this construct would be used within measure development. As such concepts are not recommended for use and should be avoided in favor of the other terminological constructs.
+       
+# Representation in HQMF
+
+To support the use of code systems, value sets, and direct-reference codes within CQL-Based HQMF measure documents, we recommend the creation of a new Terminology Section in the CQL-Based HQMF HTML (Human Readable), as well as several extensions to the HQMF schema.
+
+## Representation in the HQMF XML
+
+Within the HQMF XML measure document, the `definition` section allows value sets used by the measure to be declared. The section also supports inline expansion of value sets. However, current QDM-Based HQMF documents do not make use of this section, relying instead on the value set elements of codes specified within the HQMF QDM templates in the data criteria section. We recommend that this section be used in CQL-Based HQMF documents to provide a complete declaration of the terminology used by the measure.
+
+To support this, the definition section is extended with two new elements, a `code` to support direct-reference codes, and a `codeSystem` to support specifying intended code system versions for value set expansion.
+
+### Direct-Reference Codes
+
+When single codes are used within CQL-Based HQMF measures, there are two general categories of usage that need to be accounted for:
+
+1. Directly referenced codes in a CQL Retrieve
+2. Directly referenced codes in an expression (such as a membership or equality test) outside of a retrieve
+
+Both of these cases will result in the appearance of a `code` element in the definition section of the HQMF XML. For example:
+
+    code "Venous foot pump, device (physical object)": '442023007' from "SNOMED-CT:March 2016" 
+      display 'Venous foot pump, device (physical object)'
+
+This direct-reference code would appear in the definition section as:
+
+    <definition>
+      <cql-ext:code 
+          code="442023007" 
+          codeSystem="2.16.840.1.113883.6.96" 
+          codeSystemName="SNOMED-CT" 
+          codeSystemVersion="201609">
+        <!-- This is the identifier of the Code from the CQL library -->
+        <displayName value="Venous foot pump, device (physical object)"/>
+      </cql-ext:code>
+    </definition>
+
+When the code is used directly in a CQL retrieve, the code is provided as part of the Data Criteria in the same way that value sets are provided now. This provides some backwards compatibility for existing HQMF processing systems:
+
+    define "Venous Foot Pumps Applied":
+      ["Device, Applied": "Venous foot pump, device (physical object)"]
+
+In addition to the definition of the direct-reference code above, this retrieve would result in the following Data Criteria entry:
+
+    <entry typeCode="DRIV">
+      <localVariableName value="Venousfootpumps(VFP)_DeviceApplied_sqAaY"/>
+      <procedureCriteria classCode="PROC" moodCode="EVN">
+      <templateId>
+        <item extension="2015-09-30" root="2.16.840.1.113883.10.20.28.3.13"/>
+      </templateId>
+      <id extension="Venousfootpumps(VFP)_DeviceApplied" root="40280381-3d27-5493-013d-4bd0bae45a5b"/>
+      <!-- NOTE: This code is defined by the HQMF QDM Templates, not the measure itself -->
+      <code code="360030002" codeSystem="2.16.840.1.113883.6.96">
+        <displayName value="Application of Device"/>
+      </code>
+      <title value="Device, Applied"/>
+      <statusCode code="COMPLETED"/>
+      <participation typeCode="DEV">
+        <role classCode="MANU">
+        <playingDevice classCode="DEV" determinerCode="KIND">
+          <!-- Use the full code information directly (no need to reference the definition above) -->
+          <code code="442023007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT" codeSystemVersion="201609">
+          <!-- This is the identifier of the Code from the CQL library -->
+          <displayName value="Venous foot pump, device (physical object)"/>
+          </code>
+        </playingDevice>
+        </role>
+      </participation>
+      </procedureCriteria>
+    </entry>
+
+If the direct-reference code is not used within a CQL retrieve, it will only appear in the definition section, not in any data criteria.
+
+### Value Sets
+
+When value sets are referenced in CQL, the same two categories of reference must be accounted for:
+
+1. Value sets referenced in a CQL Retrieve
+2. Value sets referenced in an expression (such as a membership or equality test) outside of a retrieve
+
+Both of these cases will result in the appearance of a `valueSet` element in the definition section of the HQMF XML. For example:
+
+    valueset "Encounter Inpatient SNOMEDCT Value Set":
+      'urn:oid:2.16.840.1.113883.3.666.7.307' 
+      version 'urn:hl7:version:20160929'
+      codesystems { "SNOMED-CT" }
+
+As with direct reference codes, this declaration will result in an entry in the `definition` section of the HQMF XML:
+
+    <definition>
+      <valueSet classCode="OBS" moodCode="DEF">
+        <!-- This is the id of the value set from the CQL library with the URI prefixes removed -->
+        <id root="2.16.840.1.113883.3.666.5.307"/>
+        <!-- This is the identifier of the ValueSet from the CQL library -->
+        <title value="Encounter Inpatient SNOMEDCT Value Set"/>
+        <!-- Version attribute from the CQL value set declaration, without URI prefixes -->
+        <cql-ext:version value="20160929"/>
+        <!-- System attribute(s) from the CQL value set declaration. This example only uses one code system because the value set is specifically a SNOMED-CT value set. However, if the value set is defined with multiple code systems, multiple system elements may be provided here to identify the intended version of each code system to be used to obtain the expansion of the value set. -->
+        <cql-ext:system value="SNOMED-CT"/>
+      </valueSet>
+    </definition>
+
+And when the value set is used in a retrieve, it will appear in a data criteria in the same way that it does in the current QDM-Based HQMF measure document:
+
+    define "Inpatient Encounter":
+      ["Encounter, Performed": "Encounter Inpatient SNOMEDCT Value Set"]
+
+This retrieve will result in the following data criteria entry:
+
+    <entry typeCode="DRIV">
+      <localVariableName value="EncounterInpatient_EncounterPerformed_Gyjcg"/>
+      <encounterCriteria classCode="ENC" moodCode="EVN">
+        <templateId>
+          <item extension="2015-09-30" root="2.16.840.1.113883.10.20.28.3.5"/>
+        </templateId>
+        <id extension="EncounterInpatient_EncounterPerformed" root="ea6be543-6718-4a29-a928-c4acc1b20fca"/>
+        <!-- Valueset is still referenced by OID from data criteria -->
+        <!-- ValuesetVersion is specified -->
+        <!-- Do Not use displayName for the name of the value set, refer to the definition.title element -->
+        <!-- Do Not use URIs, for consistency with HQMF and V3 in general, use the OIDs -->
+        <code valueSet="2.16.840.1.113883.3.666.5.307" valueSetVersion="20160929"/>
+        <title value="Encounter, Performed"/>
+        <statusCode code="COMPLETED"/>
+      </encounterCriteria>
+    </entry>
+
+If the value set is not used within a CQL retrieve, it will only appear in the definition section, not in any data criteria.
+
+### Code Systems
+
+Code system declarations are used in CQL as part of Code and Value Set declarations. When they are used in Code declarations, because the code system information can be specified as part of the `code` element already, there is no need to reference the code system declaration.
+
+For value sets, however, code systems are used to specify the intended code system version to be used to expand the value set, and as such, need to be present in the terminology section of the HQMF.
+
+When a code system declaration appears in the CQL for a measure:
+
+    codesystem "SNOMED-CT": 'urn:oid:2.16.840.1.113883.6.96'
+      version 'urn:hl7:version:201609'
+
+It will result in a `codeSystem` entry in the definition section:
+
+    <definition>
+      <!-- This definition correspondes to the Code System declaration from the CQL library. The id is the id of the code system declaration with URI prefixes removed. The name is the identifier of the Code System in CQL, 'SNOMED-CT' in this case. This is the target of the system element in the valueSet definition, referenced by the name element. -->
+      <cql-ext:codeSystem id="2.16.840.1.113883.6.96" name="SNOMED-CT" version="201609"/>
+    </definition>
+
+This definition is then referenced by name from the `system` element of the `valueSet` definition as described in the Value Sets section above.
+
+
+
+
+
 
 Within the CQL-Based HQMF HTML (Human Readable), value set information would be displayed in the same way as it is now (the OID without the version information). In the underlying HQMF XML, the value set information would be specified using the `valueSet` and `valueSetVersion` attributes of the `code` element within criteria. The value of these attributes would be the full contents of the logical identifiers in the CQL:
 
@@ -66,20 +227,7 @@ Or using a profile:
 
 Note that in the HQMF, the valueset attribute is an OID, and so the urn:oid: prefix is not required (or allowed). This restriction means that for CQL developed for use with HQMF, valueset identifiers must always be OIDs URNs, not URLs in general.
 
-## Codes
-
-When single codes are represented within CQL, the logical identifier is not recommended to be a URN. Instead, the logical identifier is the `code` from the code system:
-
-    code "Assessment of breastfeeding": '709261005' from "SNOMED-CT:March 2016" display 'Assessment of breastfeeding'
-
-Note that for single code usage, the local identifier "Assessment of breastfeeding" must be the same as the description of the code within the terminology in order to avoid conflicting with any usage or license agreements with the referenced terminologies.
-
 ### Representation in HQMF
-
-When single codes are used within CQL-Based HQMF measures, there are two general categories of usage that need to be accounted for:
-
-1. Directly referenced codes in a CQL Retrieve
-2. Directly referenced codes in an expression (such as a membership or equality test) outside of a retrieve
 
 For the second case, directly referenced codes could be exposed in the HQMF XML and HTML in the same way that value sets are, namely as part of the Data Criteria section. In the HTML (Human-readable), this would be:
 
@@ -177,7 +325,3 @@ and for directly referenced codes:
 
 The Data Criteria section would then be the same (except that it no longer contains attribute references), providing the Data Criteria definitions in terms of the terminology declarations already provided.
 
-## Concepts
-
-In addition to codes, CQL supports a concept construct, which is defined as a set of codes that are all semantically equivalent. There is no direct counterpart within HQMF currently, and it is not clear how or when this construct would be used within measure development. As such concepts are not recommended for use and should be avoided in favor of the other terminological constructs.
-       
