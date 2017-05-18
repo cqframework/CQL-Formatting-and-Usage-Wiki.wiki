@@ -45,7 +45,13 @@ In this session, we focused on continuous variable measures, as well as demonstr
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/13)
 
-## Cooking with CQL - Session 14 (Planned)
-In this session we will be focusing on the use of specific occurrences in a complex stroke measure, CMS72v5.
+## Cooking with CQL - Session 14 - 2017-05-18
+In this session we reviewed creation of libraries in the MAT, and then focused on the use of specific occurrences in a complex stroke measure, CMS72v5. We then used the Hospitalization function to demonstrate how to significantly simplify the logic of CMS72v5, avoiding the need to express the difference between inpatient encounters with and without prior emergency department visits in each criterion.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/14)
+
+## Cooking with CQL - Session 15 - (Planned)
+Topics to be determined
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/15)
+
