@@ -224,8 +224,8 @@ The Terminology section in the Human Readable HTML would contain:
     valueset "Face-to-Face Interaction" using "2.16.840.1.113883.3.464.1003.101.12.1048, SNOMED-CT version March 2016"
     code "Assessment of breastfeeding" using "SNOMED-CT version March 2016 Code (709261005)" 
 
-For data criteria that reference value sets and code systems, the human readable would only contain the name of value set as declared in the terminology section:
+For data criteria that reference value sets and codes, the human readable would only contain name of the value set or code as declared in the terminology section, a value set version, if applicable, and the versions of any code systems used, if applicable:
 
-    "Encounter, Performed: Face-to-Face Interaction" using "Face-to-Face Interaction"
-    "Assessment, Performed: Assessment of breastfeeding" using "Assessment of breastfeeding"
+    "Encounter, Performed: Face-to-Face Interaction" using "Face-to-Face Interaction (2.16.840.1.113883.3.464.1003.101.12.1048, SNOMED-CT version March 2016)"
+    "Assessment, Performed: Assessment of breastfeeding" using "Assessment of breastfeeding (SNOMED-CT version March 2016 Code 709261005)"
 
