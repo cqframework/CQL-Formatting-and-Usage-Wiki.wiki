@@ -78,12 +78,16 @@ When continuing an argument list, do not attempt to right-align indented content
 
 Literals in CQL allow for the expression of values of each of the system-defined types.
 
+### Quantities
+
 For Quantities, always put a space between the numerical value and the unit:
 
     45 'mg'
     28 'mm[Hg]'
 
 TODO: Add discussion about case-sensitivity of the UCUM string. CQL allows both, need to determine the impact and whether we should make a specific recommendation.
+
+### Intervals
 
 Intervals can be expressed based on any type that supports ordered comparison (Integer, Decimal, DateTime, Time, Quantity).
 
