@@ -16,9 +16,9 @@ CQL is a case-sensitive language, meaning that the grammar uses the case of lett
 This discussion defines the following terms to describe different approaches to casing:
 
 * lowercase - All letters are lowercase
-* camelCase - First letters of words are capitalized, except the first word
-* PascalCase - First letters of words are capitalized, including words not capitalized in Title Case like "and" and "of"
-* Title Case - Standard title casing
+* camelCase - First letters of words are capitalized, except the first word, with no whitespace characters allowed
+* PascalCase - First letters of words are capitalized, including words not capitalized in Title Case like "and" and "of", with no whitespace characters allowed
+* Title Case - Standard title casing including spaces and tabs, but no other whitespace characters allowed
 
 ### CQL-Defined Casing
 
