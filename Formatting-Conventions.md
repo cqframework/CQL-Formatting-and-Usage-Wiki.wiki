@@ -114,7 +114,7 @@ Tuples in CQL contain named elements of any type.
 
 Always separate the contents of the tuple with a space:
 
-    { name: 'Patrick', birthdate: @2014-01-01 }
+    { name: 'Patrick', birthDate: @2014-01-01 }
 
 Do not put a space between the tuple element name and the value specifier (`:`), but always put a space between the value specifier and the value.
 
