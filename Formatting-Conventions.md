@@ -78,56 +78,12 @@ When continuing an argument list, do not attempt to right-align indented content
 
 Literals in CQL allow for the expression of values of each of the system-defined types.
 
-### Boolean
-
-Boolean literals use the `true` and `false` keywords.
-
-### Numbers
-
-There are two types of number literals:
-
-* Integers - `45, 0, -20`
-* Decimals - `98.6, 25.0`
-
-### Quantities
-
-Quantities in CQL are a number (integer or decimal) followed by a string indicating the units:
+For Quantities, always put a space between the numerical value and the unit:
 
     45 'mg'
     28 'mm[Hg]'
 
-The string is required to be a valid [UCUM](http://unitsofmeasure.org/ucum.html) unit.
-
 TODO: Add discussion about case-sensitivity of the UCUM string. CQL allows both, need to determine the impact and whether we should make a specific recommendation.
-
-### DateTime
-
-DateTime literals in CQL use the `@` symbol followed by a simplified [ISO-8601](http://www.iso.org/iso/home/standards/iso8601.htm) date/time value:
-
-    @2014
-    @2014-01
-    @2014-01-25
-    @2014-01-25T12
-    @2014-01-25T12:30
-    @2014-01-25T12:30:30.0Z // specifies UTC timezone
-    @2014-01-25T12:30:30.0+00:30 // specifies timezone as an offset
-
-### Time
-
-Time literals in CQL use `@T` followed by a simplified [ISO-8601](http://www.iso.org/iso/home/standards/iso8601.htm) time value:
-
-    @T12:30:30.0Z
-
-The Time literal uses the same format as the time portion of the DateTime literal.
-
-### String
-
-String literals in CQL use single quotes:
-
-    'String literal'
-    'To include a single quote in a string, use a backslash (\')'
-
-### Intervals
 
 Intervals can be expressed based on any type that supports ordered comparison (Integer, Decimal, DateTime, Time, Quantity).
 
@@ -155,6 +111,8 @@ Tuples in CQL contain named elements of any type.
 Always separate the contents of the tuple with a space:
 
     { name: 'Patrick', birthdate: @2014-01-01 }
+
+Do not put a space between the tuple element name and the value specifier (`:`), but always put a space between the value specifier and the value.
 
 The Tuple keyword is optional, but this means that the empty tuple has a special construct:
 
