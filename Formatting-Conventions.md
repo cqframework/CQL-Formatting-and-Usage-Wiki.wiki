@@ -42,6 +42,8 @@ Always use a space after a comma. This helps to visually separate items in a lis
 
 Never use a space before or after a period. The period in CQL is a qualifier, and adding whitespace disconnects the content visually, implying a separation that is not present.
 
+To ensure readability of CQL, lines should fit reasonably within standard view screens. Around 100 characters per line is a good rule of thumb.
+
 ## Identifiers
 
 There are two types of identifiers within CQL, simple identifiers, and quoted identifiers:
