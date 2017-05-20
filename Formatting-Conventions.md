@@ -64,7 +64,9 @@ When defining a function, always use a PascalCase identifier.
 
 Functions always use parentheses, even if the function has no arguments.
 
-Never put a space between the function name and the argument list.
+If the function has no arguments, do not put a space between the opening and closing parentheses.
+
+Never put a space between the function name and the argument list, or between the opening and closing parentheses and the arguments.
 
 Always use spaces after commas to separate arguments.
 
