@@ -44,28 +44,6 @@ Never use a space before or after a period. The period in CQL is a qualifier, an
 
 To help maintain readability of CQL, lines should fit reasonably within standard view screens. Around 100 characters per line is a good rule of thumb.
 
-## Identifiers
-
-There are two types of identifiers within CQL, simple identifiers, and quoted identifiers:
-
-* Simple Identifiers - Any alphabetic character or underscore, followed by any number of alpha-numeric characters or underscores.
-
-For example:
-    SimpleIdentifier
-    _SimpleIdentifier
-    SimpleIdentifier24
-
-* Quoted Identifiers - Any sequence of characters enclosed in double-quotes
-
-For example:
-
-    "QuotedIdentifier"
-    "Quoted Identifier"
-    "Quoted Identifiers Use Double-Quotes"
-    "To include a double-quote in a quoted identifier, use a backslash (\")"
-
-Note that the actual identifier does not include the delimiting quote marks.
-
 ## Operators and Functions
 
 CQL distinguishes between _operators_, which use symbols such as `+`, `*`, and `and`, and _functions_, which use identifiers followed by parentheses to provide the arguments to the function.
@@ -81,8 +59,6 @@ Unary operators (operators with one argument) are always prefix.
 Always use a space before and after operators.
 
 ### Functions
-
-Functions are never keywords, and always PascalCase.
 
 When defining a function, always use a PascalCase identifier.
 
