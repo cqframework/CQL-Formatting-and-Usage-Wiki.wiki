@@ -63,7 +63,23 @@ In CQL, again, this is expressed with a query:
 
 ## Specific Occurrences in OR Clauses and Negations
 
-When a specific occurrence is used in criteria that are combined with an OR clause, it means that the criteria is satisfied is there an event in at least one of the branches of the OR.
+When a specific occurrence is used in criteria that are combined with an OR clause, it means that the criteria is satisfied is there an event in at least one of the branches of the OR:
+
+    OR: Intersection of:
+      Occurrence A of $EncounterInpatientNonElective
+      "Encounter, Performed: Non-Elective Inpatient Encounter (principal diagnosis: Ischemic Stroke)"
+    OR: Intersection of:
+      Occurrence A of $EncounterInpatientNonElective
+      "Encounter, Performed: Non-Elective Inpatient Encounter (principal diagnosis: Hemorrhagic Stroke)"
+
+In this case, the specific occurrence is an encounter that has a principal diagnosis of either Ischemic Stroke or Hemorrhagic Stroke.
+
+In CQL, this is expressed with an `or` in a where clause:
+
+    define "Valid Encounter":
+      "Encounter Inpatient Non Elective" E
+        where E.principalDiagnosis in "Ischemic Stroke"
+          or E.principalDiagnosis in "Hemorrhagic Stroke"
 
 ## Specific Occurrences Between Populations
 
