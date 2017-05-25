@@ -65,7 +65,9 @@ The result of this union will now be a list of "Intervention, Order" structures.
 
 Using this approach it would not be possible to tell after the elements had been combined which ones were orders and which were actually performed interventions.
 
-An alternative approach enabled is to use the more flexible union, but it will result in a list with different elements:
+## Choice Unions
+
+An alternative approach is to use the more flexible choice union, but it will result in a list with different elements:
 
     define "Intervention Comfort Measures":
       ["Intervention, Order": "Comfort Measures"]
@@ -76,7 +78,7 @@ This result will include both orders and performed interventions. It is possible
     "Intervention Comfort Measures" I
       where I is "Intervention, Order"
 
-However, because the structures are different accessing properties of the elements will return null if attribute does not exist for the instance:
+However, because the structures are different, accessing attributes of the elements will return `null` if the attribute does not exist for the instance:
 
     "Intervention Comfort Measures" I
       where I.relevantPeriod starts during "Measurement Period"
