@@ -81,8 +81,64 @@ In CQL, this is expressed with an `or` in a where clause:
         where E.principalDiagnosis in "Ischemic Stroke"
           or E.principalDiagnosis in "Hemorrhagic Stroke"
 
+When a specific occurrence appears in a negation clause (e.g. AND NOT), the criteria must evaluate to false for the specific occurrence, or the event must not exist:
+
+    AND NOT: "Occurrence A of Procedure, Performed: PCI" starts after start of 
+      ("Medication, Administered: Fibrinolytic Therapy" starts after start of 
+        "Occurrence A of Encounter, Performed: Emergency Department Visit" ) 
+
+For the case where the event should not exist:
+
+    define "No PCI":
+      not exists (
+        ["Procedure, Performed": "PCI"] P
+          with (
+            ["Medication, Administered": "Fibrinolytic Therapy"] M
+              with "ED Visit" E such that M.relevantPeriod starts after start of E.relevantPeriod
+          ) M such that P.relevantPeriod starts after start of M.relevantPeriod
+      )
+
+And for the case that evaluates to false for the procedure:
+
+    define "PCI Without Medication":
+      ["Procedure, Performed": "PCI"] P
+        without (
+          ["Medication, Administered": "Fibrinolytic Therapy"] M
+            with "ED Visit" E such that M.relevantPeriod starts after start of E.relevantPeriod
+        ) M such that P.relevantPeriod starts after start of M.relevantPeriod
+
 ## Specific Occurrences Between Populations
 
+When conditions are applied to specific occurrences in different populations, the conditions carry forward to the next population in the calculation order for the measure.
 
+In CQL, this means that the expressions that define the conditions for the specific occurrence must be used in subsequent populations in order for the criteria to be applied. For example, consider this initial population:
 
-One of the 
+    define "Initial Population":
+      ["Encounter, Performed": "BH Outpatient encounter"] E
+        where E.relevantPeriod starts 42 days or less before end of "Measurement Period"
+          and E.relevantPeriod starts after start of "Measurement Period"
+
+If subsequent populations start with the direct reference to the QDM Element:
+
+    define "Denominator":
+      ["Encounter, Performed": "BH Outpatient encounter"] E
+        with ["Medication, Order": "Anti-depressant medications"] M
+          such that M.authorDatetime occurs after end of E.relevantPeriod
+
+Then they do not have the same criteria described for the specific occurrence. Instead, defining a separate expression and reusing it carries the criteria forward:
+
+    define "Valid Encounters":
+      ["Encounter, Performed": "BH Outpatient encounter"] E
+        where E.relevantPeriod starts 42 days or less before end of "Measurement Period"
+          and E.relevantPeriod starts after start of "Measurement Period"
+
+    define "Initial Population":
+      "Valid Encounters"
+
+    define "Denominator":
+      "Valid Encounters" E
+        with ["Medication, Order": "Anti-depressant medications"] M
+          such that M.authorDatetime occurs after end of E.relevantPeriod
+
+Of course, in this simple case the criteria would have carried forward because the denominator is defined to be a subset of the initial population, but the example illustrates how specific occurrence criteria can be "carried forward" through the use of named expressions.
+
