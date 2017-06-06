@@ -11,14 +11,15 @@ Example 2 looked at the measure “Depression Remission or Response for Adolesce
 
 ## Cooking with CQL - Session 02 - 2016-05-19
 The Cooking with CQL sessions provides guidance on how to use CQL to express measures. In this session, we focused on how to calculate age in CQL by describing various criteria using examples from the following measures:
-CMS132 – Initial Population;
-CMS104 - Initial Population, $EncounterInpatientNonElective;
-CMS122 - Initial Population;
-CMS113 - Initial Population, $EncounterInpatient;
-CMS2 - Initial Population;
-CMS124 - Initial Population;
-CMS153 - Initial Population, Stratification 1, Stratification 2;
-CMS82 - Initial Population, Numerator.
+
+* CMS132 – Initial Population;
+* CMS104 - Initial Population, $EncounterInpatientNonElective;
+* CMS122 - Initial Population;
+* CMS113 - Initial Population, $EncounterInpatient;
+* CMS2 - Initial Population;
+* CMS124 - Initial Population;
+* CMS153 - Initial Population, Stratification 1, Stratification 2;
+* CMS82 - Initial Population, Numerator.
 
 * [Examples](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/02/Working.cql)
 
