@@ -30,21 +30,21 @@ We also focused on describing initial populations as seen in the “Clean Versio
 Patient-based Proportion Measure
 * CMS117 – Age and encounter;
 * CMS125- Age, sex, and encounter;
-CMS129 – Diagnosis overlaps MP and sex;
-CMS138 – Count of encounters;
-CMS135 - Count of encounters with diagnosis;
-CMS136 – Cumulative medication;
-CMS140 – First occurrence;
-CMS154 – Satisfies any with satisfies all;
-CMS159 – Timing, diagnosis, satisfies;
+* CMS129 – Diagnosis overlaps MP and sex;
+* CMS138 – Count of encounters;
+* CMS135 - Count of encounters with diagnosis;
+* CMS136 – Cumulative medication;
+* CMS140 – First occurrence;
+* CMS154 – Satisfies any with satisfies all;
+* CMS159 – Timing, diagnosis, satisfies;
 Episode of Care Proportion Measure;
-CMS53 – Diagnosis overlaps encounter;
-CMS113 – Procedure during encounter;
+* CMS53 – Diagnosis overlaps encounter;
+* CMS113 – Procedure during encounter;
 Episode of Care Continuous Variable Measure;
-CMS55 – Encounter relative to another encounter;
-CMS111 – Encounter relative to another encounter
+* CMS55 – Encounter relative to another encounter;
+* CMS111 – Encounter relative to another encounter
 Procedure-based Proportion Measure;
-CMS133 – Procedure relative to MP end.
+* CMS133 – Procedure relative to MP end.
 
 The "working" version of the example measure contains walkthrough text describing how the measure development proceeded.
 
@@ -78,11 +78,11 @@ In this session, we discussed JIRA ticket CQM-1608 about VTE prophylaxis DuringO
 
 ## Cooking with CQL - Session 09 - 2016-11-17
 In this session, we focused on valuesets expressed in the following measures:
-CMS129 - Variable definition with Most Recent and attributes;
-CMS104 -Denominator Exclusion with multiple discharge statuses;
-CMS154 - Denominator Exclusion with timing relative to a Diagnosis;
-CMS72 - Denominator Exception;
-CMS105 – Discharged on Statin medication.
+* CMS129 - Variable definition with Most Recent and attributes;
+* CMS104 -Denominator Exclusion with multiple discharge statuses;
+* CMS154 - Denominator Exclusion with timing relative to a Diagnosis;
+* CMS72 - Denominator Exception;
+* CMS105 – Discharged on Statin medication.
 The "working" version of the example measure contains walkthrough text describing how the measure development proceeded.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/09)
