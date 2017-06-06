@@ -28,23 +28,23 @@ In this session, we shared a new resource that will help explain all things CQL 
 
 We also focused on describing initial populations as seen in the “Clean Version” using examples from the following measures:
 Patient-based Proportion Measure
-*CMS117 – Age and encounter;
-*CMS125- Age, sex, and encounter;
-*CMS129 – Diagnosis overlaps MP and sex;
-*CMS138 – Count of encounters;
-*CMS135 - Count of encounters with diagnosis;
-*CMS136 – Cumulative medication;
-*CMS140 – First occurrence;
-*CMS154 – Satisfies any with satisfies all;
-*CMS159 – Timing, diagnosis, satisfies;
+* CMS117 – Age and encounter;
+* CMS125- Age, sex, and encounter;
+CMS129 – Diagnosis overlaps MP and sex;
+CMS138 – Count of encounters;
+CMS135 - Count of encounters with diagnosis;
+CMS136 – Cumulative medication;
+CMS140 – First occurrence;
+CMS154 – Satisfies any with satisfies all;
+CMS159 – Timing, diagnosis, satisfies;
 Episode of Care Proportion Measure;
-*CMS53 – Diagnosis overlaps encounter;
-*CMS113 – Procedure during encounter;
+CMS53 – Diagnosis overlaps encounter;
+CMS113 – Procedure during encounter;
 Episode of Care Continuous Variable Measure;
-*CMS55 – Encounter relative to another encounter;
-*CMS111 – Encounter relative to another encounter
+CMS55 – Encounter relative to another encounter;
+CMS111 – Encounter relative to another encounter
 Procedure-based Proportion Measure;
-*CMS133 – Procedure relative to MP end.
+CMS133 – Procedure relative to MP end.
 
 The "working" version of the example measure contains walkthrough text describing how the measure development proceeded.
 
