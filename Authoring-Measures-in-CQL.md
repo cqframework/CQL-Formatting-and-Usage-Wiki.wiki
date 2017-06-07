@@ -650,6 +650,8 @@ The `before` and `after` operators can also take an offset that indicates how fa
 
     IntervalX starts 3 days before start IntervalY
     IntervalX starts 3 days or more before start IntervalY
+    IntervalX starts more than 3 days before start IntervalY
+    IntervalX starts 3 days or less on or before start IntervalY
 
 ![timing-phrases-starts-with-offset](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/timing-phrases-starts-with-offset.png)
 
