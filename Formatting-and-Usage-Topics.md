@@ -16,4 +16,6 @@ In addition, several of the topics in this guide discuss issues related to the u
 1. [Supplemental Data Elements](Supplemental-Data-Elements)
 1. [Composite Measure Development](Composite-Measure-Development)
 1. [Library Versioning](Library-Versioning)
-
+1. [Authoring Measures in CQL](Authoring-Measures-in-CQL)
+1. [Representing QDM Specific Occurrences](Specific-Occurrences)
+1. [Unions in CQL](Unions-in-CQL)
