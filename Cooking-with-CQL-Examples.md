@@ -112,8 +112,15 @@ In this session we reviewed creation of libraries in the MAT, and then focused o
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/14)
 
-## Cooking with CQL - Session 15 - (Planned)
-Topics to be determined
+## Cooking with CQL - Session 15 - 2017-06-15
+In this session we reviewed QDM 5.3, then discussed how result types are used and determined by expressions within CQL. We then reviewed issues with an expression of AMI8 and CMS31.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/15)
+
+## Cooking with CQL - Session 16 (planned)
+Topics TBD
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/16)
+
+
 
