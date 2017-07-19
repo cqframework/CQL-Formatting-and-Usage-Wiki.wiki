@@ -94,7 +94,6 @@ In this session, we focused on valuesets expressed in measure CMS22. We also ide
 ## Cooking with CQL - Session 11 - 2017-02-16
 In this session, we focused on valuesets expressed in measure CMS53. We also identified valuesets MultipleWithClauses. The "working" version of the example measure contains walkthrough text describing how the measure development proceeded.
 
-
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/11)
 
 ## Cooking with CQL - Session 12 - 2017-03-16
@@ -117,10 +116,24 @@ In this session we reviewed QDM 5.3, then discussed how result types are used an
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/15)
 
-## Cooking with CQL - Session 16 (planned)
-Topics TBD
+## Cooking with CQL - Session 16 - 2017-07-20
+This session covers the following topics:
+
+1. Expressing consecutive heart rate readings
+1. Use of terminology operations and references in measures
+1. Review of test measure 68: Medications documented
+1. Using exists with a singleton
+1. Using "choice" unions
+1. Review of test measure 111: continuous variable measures
+1. Combining "and" and "not"
+1. QDM vs CQL timing calculations
+1. Length Of Stay calculations
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/16)
 
+## Cooking with CQL - Session 17 (planned)
+Topics TBD
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/17)
 
 
