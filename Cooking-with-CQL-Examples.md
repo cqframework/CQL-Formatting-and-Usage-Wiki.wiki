@@ -117,10 +117,8 @@ In this session we reviewed QDM 5.3, then discussed how result types are used an
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/15)
 
 ## Cooking with CQL - Session 16 - 2017-07-20
-This session covers the following topics:
+This session covered the following topics:
 
-1. Expressing consecutive heart rate readings
-1. Use of terminology operations and references in measures
 1. Review of test measure 68: Medications documented
 1. Using exists with a singleton
 1. Using "choice" unions
@@ -132,7 +130,10 @@ This session covers the following topics:
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/16)
 
 ## Cooking with CQL - Session 17 (planned)
-Topics TBD
+This session will cover:
+
+1. Expressing consecutive heart rate readings
+1. Use of terminology operations and references in measures
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/17)
 
