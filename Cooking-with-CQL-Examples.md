@@ -129,12 +129,22 @@ This session covered the following topics:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/16)
 
-## Cooking with CQL - Session 17 (planned)
-This session will cover:
+## Cooking with CQL - Session 17 - 2017-08-17
+This session covered the following topics:
 
-1. Expressing consecutive heart rate readings
 1. Use of terminology operations and references in measures
+1. Use of multi-source queries
+1. QDM-CQL side-by-side review of CMS 68 and CMS 22
+1. Review of the common library functions available in the MAT
+1. Use of plural attributes in the upcoming QDM 5.3 release
+1. Use of the relatedTo attribute to implement `fulfills` in the upcoming QDM 5.3 release
+1. Preliminary review of calculations with quantities
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/17)
 
+## Cooking with CQL - Session 18 (planned)
+This session will cover:
 
+1. Expressing consecutive heart rate readings
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/18)
