@@ -22,7 +22,14 @@ When value sets are referenced within CQL, the OID of the value set should be sp
 
     valueset "Face-to-Face Interaction": 'urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048' 
 
-Note that because the Value Set Authority Center (VSAC) supports different approaches to retrieving the expansion of a valueset through its [Sharing Value Sets (SVS) API](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacsvsapiv2.html), there are multiple possible approaches to specifying expansion parameters for a value set. For the purposes of this guidance, two approaches are described: 1) by version, and 2) by profile.
+The local identifier for the value set within CQL should be the same as the name of the value set in the Value Set Authority Center (VSAC). However, because the name of the value set is not guaranteed to be unique, it is possible to reference multiple value sets with the same name, but different identifiers. When this happens in a CQL library, the local identifier should be the name of the value set with a qualifying suffix to preserve the value set name as a human-readable artifact, but still allow unique reference within the CQL library.
+
+For example:
+
+    valueset "Face-to-Face Interaction (1)": 'urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048.1' 
+    valueset "Face-to-Face Interaction (2)": 'urn:oid:2.16.840.1.113883.3.464.1003.101.12.1048.2' 
+
+Note that because the VSAC supports different approaches to retrieving the expansion of a valueset through its [Sharing Value Sets (SVS) API](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacsvsapiv2.html), there are multiple possible approaches to specifying expansion parameters for a value set. For the purposes of this guidance, two approaches are described: 1) by version, and 2) by profile.
 
 ### By Version
 
@@ -58,7 +65,7 @@ When single codes are represented within CQL, the logical identifier is not reco
 
     code "Assessment of breastfeeding": '709261005' from "SNOMED-CT:March 2016" display 'Assessment of breastfeeding'
 
-Note that for single code usage, the local identifier "Assessment of breastfeeding" must be the same as the description of the code within the terminology in order to avoid conflicting with any usage or license agreements with the referenced terminologies.
+Note that for single code usage, the local identifier "Assessment of breastfeeding" should be the same as the description of the code within the terminology in order to avoid conflicting with any usage or license agreements with the referenced terminologies, but can be different to allow for potential naming conflicts, as well as simplification of longer names when appropriate.
 
 ## Concepts
 
