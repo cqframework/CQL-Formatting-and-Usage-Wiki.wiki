@@ -1,4 +1,4 @@
-# CQL Frequently Asked Questions
+# Frequently Asked Questions
 
 * [[Gestational Age Relative to Delivery Assessment|FAQ:-Gestational-Age-Relative-to-Delivery-Assessment]]
 
