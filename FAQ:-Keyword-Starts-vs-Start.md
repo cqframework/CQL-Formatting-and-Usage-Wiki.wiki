@@ -1,3 +1,7 @@
+[[Frequently Asked Questions|Frequently-Asked-Questions]]
+
+---
+
 # FAQ - Keyword Starts vs Start
 
 ## Question
