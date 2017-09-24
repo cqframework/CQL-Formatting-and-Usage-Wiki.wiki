@@ -2,7 +2,7 @@
 
 ---
 
-# FAQ - Using First and Exists
+# FAQ - Returning a List Versus a First Element
 
 ## Question
 
@@ -13,7 +13,7 @@ Please see the following CQL logic:
     First (
       ["Encounter, Performed": "ICU Admission or Transfer"] ICU
         with "Initial Population" E
-          such that exists (ICU.relevantPeriod during E.relevantPeriod)
+          such that ICU.relevantPeriod during E.relevantPeriod
         sort by start of relevantPeriod
     )
 
@@ -35,25 +35,6 @@ It seems that the way First() is applied to the "Denominator" definition
 causes an error when it is called by the "Procedures" definition.
 When I tried not using First() in "Denominator", then "Procedures" can be saved successfully.
 I assume that there is something wrong in the "Denominator" definition.
-
-## Answer
-
-The problem is the use of "exists" in the such that clause:
-
-```
-  such that exists (ICU.relevantPeriod during E.relevantPeriod)
-```
-
-There's no need for the "exists" here, it should read:
-
-```
-  such that ICU.relevantPeriod during E.relevantPeriod
-```
-
-## Question
-
-I do not think "exists" is the issue. It still shows "Internal translator
-error" in the "Procedures" definition even after "exists" being removed.
 
 A solution I tried for the issue was adding { } as:
 
@@ -110,6 +91,8 @@ Now we get back to the original question I have, does "First ICU" need {} or not
 Apparently without {}, "First ICU" will cause "internal translator error"
 when it is called by other definition.
 
+I believe it should work without {}, but it does not work as expected.
+
 ```
   define "First ICU": 
     {First (
@@ -126,12 +109,6 @@ No, the braces are not required in the definition, but it means that the
 result of First ICU is a single encounter, not a list of encounters.
 I translated the attached and don't see any errors, is there somewhere that
 is still causing an issue for you?
-
-## Question
-
-It causes me headache too. I believe it should work without {}, but it does not work as expected.
-
-## Answer
 
 For subsequent use, we don't want the first ICU for any encounter during the
 measurement period, we want the first ICU for each encounter, so we can use
