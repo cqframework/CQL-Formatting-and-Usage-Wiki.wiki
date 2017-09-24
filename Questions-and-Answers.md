@@ -1,0 +1,9 @@
+# Questions and Answers
+
+* [[Gestational Age Relative to Delivery Assessment|Q&A:-Gestational-Age-Relative-to-Delivery-Assessment]]
+
+* [[Keyword Starts vs Start|Q&A:-Keyword-Starts-vs-Start]]
+
+* [[Returning a List Versus a First Element|Q&A:-Returning-a-List-Versus-a-First-Element]]
+
+* [[First and Intersect|Q&A:-First-and-Intersect]]
