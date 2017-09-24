@@ -1,8 +1,8 @@
-[[Frequently Asked Questions|Frequently-Asked-Questions]]
+[[Questions and Answers|Questions-and-Answers]]
 
 ---
 
-# FAQ - Keyword Starts vs Start
+# Q&A - Keyword Starts vs Start
 
 ## Question
 
