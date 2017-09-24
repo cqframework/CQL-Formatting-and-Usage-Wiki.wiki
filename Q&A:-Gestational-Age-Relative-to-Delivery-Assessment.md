@@ -1,8 +1,8 @@
-[[Frequently Asked Questions|Frequently-Asked-Questions]]
+[[Questions and Answers|Questions-and-Answers]]
 
 ---
 
-# FAQ - Gestational Age Relative to Delivery Assessment
+# Q&A - Gestational Age Relative to Delivery Assessment
 
 ## Question
 
