@@ -1,8 +1,8 @@
-[[Frequently Asked Questions|Frequently-Asked-Questions]]
+[[Questions and Answers|Questions-and-Answers]]
 
 ---
 
-# FAQ - Returning a List Versus a First Element
+# Q&A - Returning a List Versus a First Element
 
 ## Question
 
