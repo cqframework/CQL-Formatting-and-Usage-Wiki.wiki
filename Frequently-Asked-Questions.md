@@ -4,6 +4,6 @@
 
 * [[Keyword Starts vs Start|FAQ:-Keyword-Starts-vs-Start]]
 
-* [[Using First and Exists|FAQ:-Using-First-and-Exists]]
+* [[Returning a List Versus a First Element|FAQ:-Returning-a-List-Versus-a-First-Element]]
 
 * [[First and Intersect|FAQ:-First-and-Intersect]]
