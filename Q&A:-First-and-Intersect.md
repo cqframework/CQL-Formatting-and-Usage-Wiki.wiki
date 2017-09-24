@@ -1,8 +1,8 @@
-[[Frequently Asked Questions|Frequently-Asked-Questions]]
+[[Questions and Answers|Questions-and-Answers]]
 
 ---
 
-# FAQ - First and Intersect
+# Q&A - First and Intersect
 
 ## Question
 
