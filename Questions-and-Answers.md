@@ -7,3 +7,5 @@
 * [[Returning a List Versus a First Element|Q&A:-Returning-a-List-Versus-a-First-Element]]
 
 * [[First and Intersect|Q&A:-First-and-Intersect]]
+
+* [[Aliases Not Allowed in Sort-By|Q&A:-Aliases-Not-Allowed-in-Sort-By]]
