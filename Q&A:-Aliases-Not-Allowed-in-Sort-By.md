@@ -29,7 +29,7 @@ If I remove "sort by Adultscreen.authorDatetime" the definition saves without er
 
 ## Answer
 
-It is incorrect because the sort clause is evaluated on the result of the
+Your sort clause is incorrect because it is evaluated on the result of the
 query. Aliases are used in the calculation of the results. Consider a query
 with a return clause, or a multi-source query, the aliases no longer have
 meaning once the results are produced.
