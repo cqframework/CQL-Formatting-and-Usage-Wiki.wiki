@@ -9,3 +9,5 @@
 * [[First and Intersect|Q&A:-First-and-Intersect]]
 
 * [[Aliases Not Allowed in Sort-By|Q&A:-Aliases-Not-Allowed-in-Sort-By]]
+
+* [[Specifying Type For Sort-By|Q&A:-Specifying-Type-For-Sort-By]]
