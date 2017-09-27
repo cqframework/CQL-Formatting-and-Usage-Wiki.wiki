@@ -2,7 +2,7 @@
 
 ---
 
-# Q&A - Aliases Not Allowed in Sort-By
+# Q&A - Validation Error Due to Aliases in Sort-By
 
 ## Question
 
