@@ -13,3 +13,7 @@
 * [[Specifying Type For Sort-By|Q&A:-Specifying-Type-For-Sort-By]]
 
 * [[Matching Diagnoses on an Encounter, Performed|Q&A:-Matching-Diagnoses-on-an-Encounter,-Performed]]
+
+* [[Diagnoses is a List on an Encounter, Performed|Q&A:-Diagnoses-is-a-List-on-an-Encounter,-Performed]]
+
+* [[Multiple Diagnoses and Multiple Value Sets|Q&A:-Multiple-Diagnoses-and-Multiple-Value-Sets]]
