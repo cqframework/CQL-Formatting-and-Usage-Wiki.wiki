@@ -2,7 +2,7 @@
 
 ---
 
-# Q&A - Searching Encounter.diagnoses While Avoiding Concept Type
+# Q&A - Matching Diagnoses on an Encounter, Performed
 
 ## Question
 
