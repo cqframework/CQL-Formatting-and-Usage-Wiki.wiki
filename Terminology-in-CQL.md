@@ -227,9 +227,9 @@ Within the human readable, a new Terminology section will provide a complete des
 
 The Terminology section in the Human Readable HTML would contain:
 
-    codesystem "SNOMED-CT:March 2016" using "2.16.840.1.113883.6.96 version March 2016"
-    valueset "Face-to-Face Interaction" using "2.16.840.1.113883.3.464.1003.101.12.1048, SNOMED-CT version March 2016"
-    code "Assessment of breastfeeding" using "SNOMED-CT version March 2016 Code (709261005)" 
+    codesystem "SNOMED-CT:March 2016" (2.16.840.1.113883.6.96 version March 2016)
+    valueset "Face-to-Face Interaction" (2.16.840.1.113883.3.464.1003.101.12.1048, SNOMED-CT version March 2016)
+    code "Assessment of breastfeeding" ("SNOMED-CT version March 2016 Code (709261005)")
 
 For data criteria that reference value sets and codes, the human readable would only contain name of the value set or code as declared in the terminology section, a value set version, if applicable, and the versions of any code systems used, if applicable:
 
