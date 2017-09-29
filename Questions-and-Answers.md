@@ -11,3 +11,5 @@
 * [[Validation Error Due to Aliases in Sort-By|Q&A:-Validation-Error-Due-to-Aliases-in-Sort-By]]
 
 * [[Specifying Type For Sort-By|Q&A:-Specifying-Type-For-Sort-By]]
+
+* [[Q&A - Searching Encounter.diagnoses While Avoiding Concept Type|Q&A:-Searching-Encounter.diagnoses-While-Avoiding-Concept-Type]]
