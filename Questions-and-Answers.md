@@ -12,4 +12,4 @@
 
 * [[Specifying Type For Sort-By|Q&A:-Specifying-Type-For-Sort-By]]
 
-* [[Q&A - Searching Encounter.diagnoses While Avoiding Concept Type|Q&A:-Searching-Encounter.diagnoses-While-Avoiding-Concept-Type]]
+* [[Searching Encounter.diagnoses While Avoiding Concept Type|Q&A:-Searching-Encounter.diagnoses-While-Avoiding-Concept-Type]]
