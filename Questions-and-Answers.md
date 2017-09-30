@@ -25,3 +25,5 @@
 * [[Trying to Union Different Types|Q&A:-Trying-to-Union-Different-Types]]
 
 * [[Using a Period Where a Date is Expected|Q&A:-Using-a-Period-Where-a-Date-is-Expected]]
+
+* [[Give Two Results For One Exam Using Components|Q&A:-Give-Two-Results-For-One-Exam-Using-Components]
