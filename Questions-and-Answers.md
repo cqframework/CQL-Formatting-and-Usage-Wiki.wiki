@@ -23,3 +23,5 @@
 * [[Exists Returns True For Lists With False or Null|Q&A:-Exists-Returns-True-For-Lists-With-False-or-Null]]
 
 * [[Trying to Union Different Types|Q&A:-Trying-to-Union-Different-Types]]
+
+* [[Using a Period Where a Date is Expected|Q&A:-Using-a-Period-Where-a-Date-is-Expected]]
