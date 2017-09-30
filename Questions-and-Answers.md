@@ -17,3 +17,7 @@
 * [[Diagnoses is a List on an Encounter, Performed|Q&A:-Diagnoses-is-a-List-on-an-Encounter,-Performed]]
 
 * [[Multiple Diagnoses and Multiple Value Sets|Q&A:-Multiple-Diagnoses-and-Multiple-Value-Sets]]
+
+* [[Matching Typed Assessment Results With Value Sets|Q&A:-Matching-Typed-Assessment-Results-With-Value-Sets]]
+
+* [[Exists Returns True For Lists With False or Null|Q&A:-Exists-Returns-True-For-Lists-With-False-or-Null]]
