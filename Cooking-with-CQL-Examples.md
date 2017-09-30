@@ -142,9 +142,16 @@ This session covered the following topics:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/17)
 
-## Cooking with CQL - Session 18 (planned)
-This session will cover:
+## Cooking with CQL - Session 18 - 2017-09-21
+This session covered the following topics:
 
-1. Expressing consecutive heart rate readings
+1. Matching Multiple Encounter Diagnoses
+1. Determining Arrival and Departure Time from Multiple Facility Locations
+1. Addressing Multiple Components of a Diagnostic Study
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/18)
+
+## Cooking with CQL - Session 19 (TBD)
+Topics TBD
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/19)
