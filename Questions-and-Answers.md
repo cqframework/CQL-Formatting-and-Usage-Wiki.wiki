@@ -21,3 +21,5 @@
 * [[Matching Typed Assessment Results With Value Sets|Q&A:-Matching-Typed-Assessment-Results-With-Value-Sets]]
 
 * [[Exists Returns True For Lists With False or Null|Q&A:-Exists-Returns-True-For-Lists-With-False-or-Null]]
+
+* [[Trying to Union Different Types|Q&A:-Trying-to-Union-Different-Types]]
