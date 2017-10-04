@@ -27,3 +27,5 @@
 * [[Using a Period Where a Date is Expected|Q&A:-Using-a-Period-Where-a-Date-is-Expected]]
 
 * [[Give Two Results For One Exam Using Components|Q&A:-Give-Two-Results-For-One-Exam-Using-Components]]
+
+* [[Multi-Source Query Uses Cartesian Products|Q&A:-Multi-Source-Query-Uses-Cartesian-Products]]
