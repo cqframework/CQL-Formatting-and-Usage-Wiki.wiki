@@ -25,13 +25,13 @@ mechanisms used now for the QDM-Based measures.
 
 The base specifications, including CQL, HQMF, and the CQL-Based HQMF IG all
 support the definition of composite measures using scoring methods of
-“Opportunity”, “Linear”, “Weighted”, and “All-or-none”. However, there is
+"Opportunity", "Linear", "Weighted", and "All-or-none". However, there is
 additional work to be done to determine exactly how each of those scoring
 methods can be used with component measures. Specifically, guidance needs
 to be established around whether and how measures with different scoring
 methods (e.g. proportion vs ratio vs continuous variable) can be used in a
 composite measure. In addition, a new composite scoring method of
-‘patient-based linear’ is being considered by Mathematica and NCQA.
+'patient-based linear' is being considered by Mathematica and NCQA.
 
 The current plan to address this is to work with measure developers and the
 MAT team to provide this guidance as quickly as possible for potential
@@ -58,7 +58,7 @@ the production release. The current plan is to add UCUM validation to at
 least the CQL-to-ELM translator as part of a post-production release.
 Guidance for using appropriate UCUM units is currently provided as part of
 the MAT and Bonnie tooling, but additional UCUM validation would improve
-measure developers’ ability to use new UCUM units within measure
+measure developers' ability to use new UCUM units within measure
 definitions.
 
 ### Tooling Improvements and Optimizations
