@@ -29,3 +29,5 @@
 * [[Give Two Results For One Exam Using Components|Q&A:-Give-Two-Results-For-One-Exam-Using-Components]]
 
 * [[Multi-Source Query Uses Cartesian Products|Q&A:-Multi-Source-Query-Uses-Cartesian-Products]]
+
+* [[Differences Between QDM Timing and CQL Timing|Q&A:-Differences-Between-QDM-Timing-and-CQL-Timing]]
