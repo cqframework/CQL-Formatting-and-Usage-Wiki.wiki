@@ -67,6 +67,12 @@ When single codes are represented within CQL, the logical identifier is not reco
 
 Note that for single code usage, the local identifier "Assessment of breastfeeding" should be the same as the description of the code within the terminology in order to avoid conflicting with any usage or license agreements with the referenced terminologies, but can be different to allow for potential naming conflicts, as well as simplification of longer names when appropriate.
 
+### Comparing Codes
+
+For terminology comparisons, CQL defines both _equality_ (using the `=` operator) and _equivalence_ (using the `~` operator). For equality comparisons, two codes are only equal if all their components are equal (i.e. the two codes have the same code, code system, code system version, and display values). For equivalence comparisons, two codes are considered equivalent so long as they have the same code and code system values. Version and display are ignored for the purposes of determining equivalence.
+
+For most use cases involving terminology comparisons, equivalence should be used. Note that value set membership testing in CQL is defined based on equivalence, not equality.
+
 ## Concepts
 
 In addition to codes, CQL supports a concept construct, which is defined as a set of codes that are all semantically equivalent. There is no direct counterpart within HQMF currently, and it is not clear how or when this construct would be used within measure development. As such concepts are not recommended for use and should be avoided in favor of the other terminological constructs.
