@@ -32,4 +32,4 @@
 
 * [[Differences Between QDM Timing and CQL Timing|Q&A:-Differences-Between-QDM-Timing-and-CQL-Timing]]
 
-* [[Using Just the Date of a DateTime|Q&A:-Using-Just-the-Date-of-a-DateTime]]]
+* [[Using Just the Date of a DateTime|Q&A:-Using-Just-the-Date-of-a-DateTime]]
