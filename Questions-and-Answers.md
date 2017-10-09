@@ -31,3 +31,5 @@
 * [[Multi-Source Query Uses Cartesian Products|Q&A:-Multi-Source-Query-Uses-Cartesian-Products]]
 
 * [[Differences Between QDM Timing and CQL Timing|Q&A:-Differences-Between-QDM-Timing-and-CQL-Timing]]
+
+* [[Using Just the Date of a DateTime|Q&A:-Using-Just-the-Date-of-a-DateTime]]]
