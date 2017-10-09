@@ -146,6 +146,22 @@ If a query, or a clause of a query, needs more than one line, continue the claus
 
 When a query needs multiple lines, each clause should start on a new line indented one level.
 
+## Multi-line Formatting
+
+When expressions are longer than will fit on a single, they should be broken up into multiple lines. For continuity, multi-line expressions should be indented below the start of the expression. For example, a multi-line conditional test would be formatted as
+
+    ["Encounter, Performed": "Inpatient Encounter"] Encounter
+      where Encounter.principalDiagnosis in "Ischemic Stroke"
+        and Encounter.relevantPeriod during "Measurement Period"
+
+When parentheses or other grouping delimiters (`()`, `{}`, `[]`) are involved, the beginning parenthesis should start the expression, and the ending parenthesis should be on a new line, indented to the same level as the start of the expression:
+
+      "Inpatient-Encounter" Encounter
+        where exists ( Encounter.diagnoses Diagnosis 
+            where Diagnosis in "Single Live Birth"
+              or Diagnosis in "Single Live Born Newborn Born in Hospital"
+        )
+       
 ## Syntax Highlighting
 
 Syntax highlighting is an important aspect of readability. In order to enable different environments to provide consistent highlighting, the following syntactic categories are defined for CQL:
