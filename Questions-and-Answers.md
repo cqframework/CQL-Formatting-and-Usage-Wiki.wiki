@@ -1,6 +1,7 @@
 # Questions and Answers
 
-* [[Gestational Age Relative to Delivery Assessment|Q&amp;A:-Gestational-Age-Relative-to-Delivery-Assessment]]
+
+* [[Gestational Age Relative to Delivery Assessment|Q&A:-Gestational-Age-Relative-to-Delivery-Assessment]]
 
 * [[Keyword Starts vs Start|Q&A:-Keyword-Starts-vs-Start]]
 
