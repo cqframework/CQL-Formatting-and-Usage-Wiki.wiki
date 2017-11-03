@@ -156,12 +156,7 @@ This session covered the following topics:
 
 1. Hepatitis B Vaccination in an adolescent vaccine measure
 1. Turning a specific age during the measurement period
-1. Review of portions of:
-1.1. CMS128
-1.1. CMS159
-1.1. CMS160
-1.1. CMS161
-1.1. CMS169
+1. Review of portions of CMS program measure drafts of 128, 159, 160, 161, and 169
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/19)
 
