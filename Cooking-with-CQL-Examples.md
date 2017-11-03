@@ -151,7 +151,23 @@ This session covered the following topics:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/18)
 
-## Cooking with CQL - Session 19 (TBD)
-Topics TBD
+## Cooking with CQL - Session 19 - 2017-10-26
+This session covered the following topics:
+
+1. Hepatitis B Vaccination in an adolescent vaccine measure
+1. Turning a specific age during the measurement period
+1. Review of portions of:
+1.1. CMS128
+1.1. CMS159
+1.1. CMS160
+1.1. CMS161
+1.1. CMS169
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/19)
+
+## Cooking with CQL - Session 20 - TBD
+In this session we currently plan to provide a basic introduction and refresher overview of CQL, in anticipation of first-time attendees.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/20)
+
+
