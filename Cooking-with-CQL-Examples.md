@@ -160,9 +160,19 @@ This session covered the following topics:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/19)
 
-## Cooking with CQL - Session 20 - TBD
-In this session we currently plan to provide a basic introduction and refresher overview of CQL, in anticipation of first-time attendees.
+## Cooking with CQL - Session 20 - 2017-11-30
+In this session we provided an introduction to and overview of CQL using a measure tour of the Public Comment review draft version of CMS 117 - Infant Vaccination.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/20)
+
+## Cooking with CQL - Session 21 - TBD
+Topics to be determined
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/21)
+
+
+
+
+
 
 
