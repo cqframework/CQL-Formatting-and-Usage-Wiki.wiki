@@ -165,11 +165,18 @@ In this session we provided an introduction to and overview of CQL using a measu
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/20)
 
-## Cooking with CQL - Session 21 - TBD
-Topics to be determined
+## Cooking with CQL - Session 21 - 2018-01-18
+In this session we reviewed the following:
+1. 2nd Tylenol Administration During an Encounter
+1. Vaccination Example from NCQA
+1. Opioid Overuse Potential Quality Measure Utilizing Decision Support Logic for MME Calculation
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/21)
 
+## Cooking with CQL - Session 22 - TBD
+Examples have not yet been finalized for this session.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/22)
 
 
 
