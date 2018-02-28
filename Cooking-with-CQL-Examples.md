@@ -173,10 +173,20 @@ In this session we reviewed the following:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/21)
 
-## Cooking with CQL - Session 22 - TBD
-Examples have not yet been finalized for this session.
+## Cooking with CQL - Session 22 - 2018-02-22
+In this session we reviewed the following:
+1. Encounter diagnoses
+1. ED Encounters
+1. Consecutive Heart Rates
+1. Allergy to Eggs
+1. Smoking Cessation
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/22)
+
+## Cooking with CQL - Session 23 - TBD
+Example for this session have not been determined
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/23)
 
 
 
