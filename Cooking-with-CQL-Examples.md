@@ -167,6 +167,7 @@ In this session we provided an introduction to and overview of CQL using a measu
 
 ## Cooking with CQL - Session 21 - 2018-01-18
 In this session we reviewed the following:
+
 1. 2nd Tylenol Administration During an Encounter
 1. Vaccination Example from NCQA
 1. Opioid Overuse Potential Quality Measure Utilizing Decision Support Logic for MME Calculation
@@ -175,6 +176,7 @@ In this session we reviewed the following:
 
 ## Cooking with CQL - Session 22 - 2018-02-22
 In this session we reviewed the following:
+
 1. Encounter diagnoses
 1. ED Encounters
 1. Consecutive Heart Rates
@@ -183,10 +185,20 @@ In this session we reviewed the following:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/22)
 
-## Cooking with CQL - Session 23 - TBD
-Example for this session have not been determined
+## Cooking with CQL - Session 23 - 2018-03-29
+
+In this session we reviewed the following:
+
+1. Representation of QDM specific occurrences in CQL
+1. Walkthrough of CQL representation of CMS 105
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/23)
+
+## Cooking with CQL - Session 24 - TBD
+
+Examples for this session have not been determined
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/24)
 
 
 
