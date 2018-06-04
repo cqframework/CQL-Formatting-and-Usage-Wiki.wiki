@@ -1,8 +1,18 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 25 - TBD
+## Cooking with CQL - Session 26 - TBD
 
 Examples for this session have not yet been determined.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/26)
+
+## Cooking with CQL - Session 25 - 2018-05-31
+
+In this session we reviewed the following:
+
+1. Calculation Differences between QDM Logic and CQL
+1. Negation Redux
+1. QDM 5.4 Upcoming Changes Review
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/25)
 
