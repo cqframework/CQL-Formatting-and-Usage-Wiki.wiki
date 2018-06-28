@@ -1,5 +1,3 @@
-# CQL Error Messages
-
 As with any language, it is possible to construct statements in CQL that contain errors. The process of validating CQL finds these errors, and authoring environments return errors from this validation process to users to help build correct statements.
 
 It's helpful to think of these messages in the same context as forming a correct sentence in any language. We can do this by considering the kinds of errors that are possible:
@@ -16,9 +14,7 @@ Typographical errors are things like misplaced punctuation, misspellings of key 
 
 In human communication, these types of errors obscure meaning, but humans can generally get through them. For a machine, however, this is a significant barrier. These types of errors (often called "lexical" errors) are handled by the first phase of validation, which ensures that all the pieces of a statement are well understood.
 
-
 ## Grammatical Errors
-
 
 Grammatical errors occur when sentences misuse categories of words like nouns and verbs, or place words in incorrect order. For example:
 
@@ -26,9 +22,7 @@ Grammatical errors occur when sentences misuse categories of words like nouns an
 
 The sentence is typographically correct, there are no misspellings or misuse of punctuation, but grammatically, the construction is invalid. In this simple example, the meaning probably still comes through for humans, but as with typographical errors, for a machine this represents a significant barrier. These types of errors (often called "syntax" errors) are handled by the second phase of validation, which ensures that statements are well formed according to the rules of CQL grammar.
 
-
 ## Errors of Meaning
-
 
 The third category of errors occur when sentences are typographically and grammatically correct, but construct sentences that have nonsensical meanings. For example:
 
@@ -40,7 +34,7 @@ The sentence is grammatically correct, it follows all the rules of the English l
 
 This is typographically and grammatically valid (often called "syntactically" valid) expression of CQL, but semantically, you cannot add numbers and strings together, because the `+` operator is not defined for the combination of numbers and strings.
 
-# CQL Validation Messages
+# CQL Error Messages
 
 When validating, CQL uses these categories of errors to help inform the author about things that have gone wrong during the process. These categories are referred to as:
 
@@ -105,7 +99,7 @@ And providing a value set declaration with the name `XYZ` solves this problem:
 
     valueset "XYZ": 'urn:oid:1.2.3.4'
 
-## Error Catalog
+# Error Catalog
 
 This catalog lists the semantic errors that may be encountered when validating CQL. Note that throughout these descriptions, error messages are provided with tokens (`%s`) that will be replaced with the appropriate value from the input CQL to help identify the error. For example, in the message:
 
@@ -117,23 +111,23 @@ The token `%s` will be replaced with the identifier that cannot be found, so tha
 
 The catalog is organized into groups of related errors in the sections that follow.
 
-### Values
+## Values
 
-#### Literal Required
+### Literal Required
 
 Attempting to use an expression where a _literal_ is required:
 
     Expressions in this context must be able to be evaluated at compile-time.
 
-#### Invalid UCUM Unit
+### Invalid UCUM Unit
 
 Attempting to use an invalid UCUM unit:
 
     Unknown UCUM unit
 
-### Identifiers
+## Identifiers
 
-#### Unknown Identifier
+### Unknown Identifier
 
 Attempting to use an identifier that is not defined:
 
@@ -145,31 +139,31 @@ Attempting to use an identifier that is not defined:
 
     Could not resolve type name %s in model %s.
 
-#### Duplicate Identifier
+### Duplicate Identifier
 
 Attempting to use the same identifier for different definitions in the same library:
 
     Identifier %s is already in use in this library.
 
-#### Access Error
+### Access Error
 
 Attempting to reference a _private_ component of a library:
 
     Object %s in library %s is marked private and cannot be referenced from another library.
 
-#### Definition Contains Errors
+### Definition Contains Errors
 
 Referencing an expression or other definition that contains unresolved errors:
 
     Could not validate reference to (expression | parameter | valueset | codesystem | code) %s because its definition contains errors.
 
-#### Circular Reference
+### Circular Reference
 
 Attempting to use a definition to define itself (i.e. recursively, or circular reference):
 
     Cannot resolve reference to expression or function %s because it results in a circular reference.
 
-#### Unknown Element
+### Unknown Element
 
 Using an unknown property name on an interval:
 
@@ -179,15 +173,15 @@ Using an unknown property name on an object or tuple:
 
     Member %s not found for type %s.
 
-### Types
+## Types
 
-#### Invalid Cast
+### Invalid Cast
 
 Attempting to _cast_ something to a type that doesn't apply:
 
     Expression of type '%s' cannot be cast as a value of type '%s'.
 
-#### Unexpected Type
+### Unexpected Type
 
 Attempting to use a library as an expression:
 
@@ -205,15 +199,15 @@ Using `point from`, `starts` or `ends` on an expression that isn't an interval:
 
     Interval type expected.
 
-#### Invalid Conversion
+### Invalid Conversion
 
 Using `convert` to convert between types that cannot be converted (for example a number to a datetime):
 
     Could not resolve conversion from type %s to type %s.
 
-### Operators
+## Operators
 
-#### Invalid Invocation
+### Invalid Invocation
 
     Could not resolve call to operator %s with signature %s.
 
@@ -223,43 +217,43 @@ Attempting to sort the results of a singular query:
 
     Sort clause cannot be used in a singular query.
 
-### Retrieves
+## Retrieves
 
-#### Unknown Retrieve Type
+### Unknown Retrieve Type
 
 Attempting to retrieve from an identifier that is not a type:
 
     Could not resolve type name %s.
 
-#### Invalid Retrieve Type
+### Invalid Retrieve Type
 
 Attempting to retrieve from a type that does not support retrieval:
 
     Specified data type %s does not support retrieval.
 
-#### No Code Path
+### No Code Path
 
     Retrieve has a terminology target but does not specify a code path and the type of the retrieve does not have a primary code path defined.
 
-#### Invalid Code Path
+### Invalid Code Path
 
     Could not resolve code path %s for the type of the retrieve %s.
 
-#### Unexpected Membership Operator
+### Unexpected Membership Operator
 
     Unexpected membership operator %s in retrieve
 
-#### Invalid Membership Operator
+### Invalid Membership Operator
 
     Could not resolve membership operator for terminology target of the retrieve.
 
-### Functions
+## Functions
 
-#### Invalid Return Type
+### Invalid Return Type
 
     Function %s has declared return type %s but the function body returns incompatible type %s.
 
-#### Invalid External Function
+### Invalid External Function
 
     Function %s is marked external but does not declare a return type.
 
