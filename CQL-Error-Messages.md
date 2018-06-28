@@ -83,7 +83,7 @@ This expression is typographically correct, but it is missing a key syntactic el
 
     Syntax error at where
 
-### Errors of Meaning (Semantic) Errors
+## Errors of Meaning (Semantic) Errors
 
 One of the key syntactic elements in CQL is the _identifier_. Identifiers are used throughout the language to refer to things like data types, value sets, code systems, functions, query sources (via aliases) and expression definitions. If the validator cannot determine what an identifier is referring to, it will return an error indicating what identifier cannot be resolved, and what kind of thing was expected. For example:
 
@@ -104,4 +104,115 @@ The validator then knows what type of data is being returned, and next validates
 And providing a value set declaration with the name `XYZ` solves this problem:
 
     valueset "XYZ": 'urn:oid:1.2.3.4'
+
+### Error Catalog
+
+This catalog lists the semantic errors that may be encountered when validating CQL. Note that throughout these descriptions, error messages are provided with tokens (`%s`) that will be replaced with the appropriate value from the input CQL to help identify the error. For example, in the message:
+
+    Could not resolve identifier %s in the current library.
+
+The token `%s` will be replaced with the identifier that cannot be found, so that the message you'll actually received from the validator is:
+
+    Could not resolve identifier XYZ in the current library.
+
+
+The catalog is organized into groups of related errors in the sections that follow.
+
+#### Values
+
+Attempting to use an expression where a _literal_ is required:
+
+    Expressions in this context must be able to be evaluated at compile-time.
+
+Attempting to use an invalid UCUM unit:
+
+    Unknown UCUM unit
+
+#### Identifiers
+
+Attempting to use an identifier that is not defined:
+
+    Could not resolve identifier %s in the current library.
+
+    Could not resolve reference to code %s.
+
+    Could not resolve reference to code system %s.
+
+    Could not resolve type name %s in model %s.
+
+Attempting to use the same identifier for different definitions in the same library:
+
+    Identifier %s is already in use in this library.
+
+Attempting to reference a _private_ component of a library:
+
+    Object %s in library %s is marked private and cannot be referenced from another library.
+
+Referencing an expression or other definition that contains unresolved errors:
+
+    Could not validate reference to (expression | parameter | valueset | codesystem | code) %s because its definition contains errors.
+
+Attempting to use a library as an expression:
+
+    Identifier %s is a library and cannot be used as an expression.
+
+Attempting to use a definition to define itself (i.e. recursively, or circular reference):
+
+    Cannot resolve reference to expression or function %s because it results in a circular reference.
+
+Using an unknown property name on an interval:
+
+    Invalid interval property name %s.
+
+Using an unknown property name on an object or tuple:
+
+    Member %s not found for type %s.
+
+#### Types
+
+Attempting to _cast_ something to a type that doesn't apply:
+
+    Expression of type '%s' cannot be cast as a value of type '%s'.
+
+Attempting to use an expression in a context where it doesn't make sense:
+
+    Expected an expression of type '%s', but found an expression of type '%s'.
+
+Using `convert` to convert between types that cannot be converted (for example a number to a datetime):
+
+    Could not resolve conversion from type %s to type %s.
+
+Using `singleton from` on an expression that isn't a list:
+
+    List type expected.
+
+Using `point from`, `starts` or `ends` on an expression that isn't an interval:
+
+    Interval type expected.
+
+#### Operators
+
+    Could not resolve call to operator %s with signature %s.
+
+    Call to operator %s is ambiguous among: %s, %s, …%s
+
+Attempting to sort the results of a singular query:
+
+    Sort clause cannot be used in a singular query.
+
+#### Retrieves
+
+Attempting to retrieve from an identifier that is not a type:
+
+    Could not resolve type name %s.
+
+Attempting to retrieve from a type that does not support retrieval:
+
+    Specified data type %s does not support retrieval.
+
+#### Functions
+
+    Function %s has declared return type %s but the function body returns incompatible type %s.
+
+    Function %s is marked external but does not declare a return type.
 
