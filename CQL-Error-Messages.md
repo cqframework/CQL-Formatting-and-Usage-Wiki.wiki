@@ -155,7 +155,15 @@ Attempting to reference a _private_ component of a library:
 
 Referencing an expression or other definition that contains unresolved errors:
 
-    Could not validate reference to (expression | parameter | valueset | codesystem | code) %s because its definition contains errors.
+    Could not validate reference to expression %s because its definition contains errors.
+
+    Could not validate reference to parameter %s because its definition contains errors.
+
+    Could not validate reference to codesystem %s because its definition contains errors.
+
+    Could not validate reference to valueset %s because its definition contains errors.
+
+    Could not validate reference to code %s because its definition contains errors.
 
 ### Circular Reference
 
