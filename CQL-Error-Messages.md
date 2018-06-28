@@ -217,9 +217,54 @@ Using `convert` to convert between types that cannot be converted (for example a
 
 ### Invalid Invocation
 
+Attempting to use an operator or function with arguments that don't apply:
+
     Could not resolve call to operator %s with signature %s.
 
+For example, attempting to add the number `5` and the string `'John'`:
+
+    5 + 'John'
+
+Results in the error:
+
+     Could not resolve call to operator Add with signature (System.Integer,System.String)
+
+This means that the `Add` operator does not have a definition that supports the types `Integer` and `String`.
+
+### Ambiguous Invocation
+
+Attempting to use an operator or function that could be applied in multiple ways:
+
     Call to operator %s is ambiguous among: %s, %s, …%s
+
+For example, attempting to compare two laboratory test results in QDM:
+
+    define "Laboratory Tests": ["Laboratory Test, Performed": "XYZ"]
+
+    define "First Laboratory Test": First ( "Laboratory Tests" L sort by resultDatetime )
+
+    define "Last Laboratory Test": Last ( "Laboratory Tests" L sort by resultDatetime desc )
+
+    define "Compare Laboratory Tests":
+      "First Laboratory Test" F
+        with "Last Laboratory Test" L
+          such that F.result > L.result
+
+This results in the error:
+
+Call to operator Greater(choice<System.Integer,System.Decimal,System.Code,System.Quantity,QDM.Ratio>,choice<System.Integer,System.Decimal,System.Code,System.Quantity,QDM.Ratio>) is ambiguous with: 
+  - Greater(System.Decimal,System.Decimal)
+  - Greater(System.Integer,System.Integer)
+  - Greater(System.Quantity,System.Quantity)
+
+This happens because in QDM, the result element for a Laboratory Test, Performed supports communicating results as integers, decimals, codes, quantities, and ratios, and since the Greater Than (`>`) operator is defined for integers, decimals, and quantities, the invocation is ambiguous between the three. To correct this, tell the translator which type to use by treating (or _casting_) the element as a particular type using the `as` operator:
+
+    define "Compare Laboratory Tests":
+      "First Laboratory Test" F
+        with "Last Laboratory Test" L
+          such that (F.result as Quantity) > (L.result as Quantity)
+
+### Invalid Sort
 
 Attempting to sort the results of a singular query:
 
