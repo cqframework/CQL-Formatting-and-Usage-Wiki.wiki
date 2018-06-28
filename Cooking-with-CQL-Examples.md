@@ -1,8 +1,13 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 26 - TBD
+## Cooking with CQL - Session 26 - 2018-06-28
 
-Examples for this session have not yet been determined.
+In this session we will review:
+
+* Stratification
+* Supplemental Data
+* Risk Adjustment Variables
+* Common Error Messages
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/26)
 
