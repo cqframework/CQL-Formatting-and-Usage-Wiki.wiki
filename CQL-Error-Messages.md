@@ -252,10 +252,10 @@ For example, attempting to compare two laboratory test results in QDM:
 
 This results in the error:
 
-Call to operator Greater(choice<System.Integer,System.Decimal,System.Code,System.Quantity,QDM.Ratio>,choice<System.Integer,System.Decimal,System.Code,System.Quantity,QDM.Ratio>) is ambiguous with: 
-  - Greater(System.Decimal,System.Decimal)
-  - Greater(System.Integer,System.Integer)
-  - Greater(System.Quantity,System.Quantity)
+    Call to operator Greater(choice<System.Integer,System.Decimal,System.Code,System.Quantity,QDM.Ratio>,choice<System.Integer,System.Decimal,System.Code,System.Quantity,QDM.Ratio>) is ambiguous with: 
+      - Greater(System.Decimal,System.Decimal)
+      - Greater(System.Integer,System.Integer)
+      - Greater(System.Quantity,System.Quantity)
 
 This happens because in QDM, the result element for a Laboratory Test, Performed supports communicating results as integers, decimals, codes, quantities, and ratios, and since the Greater Than (`>`) operator is defined for integers, decimals, and quantities, the invocation is ambiguous between the three. To correct this, tell the translator which type to use by treating (or _casting_) the element as a particular type using the `as` operator:
 
