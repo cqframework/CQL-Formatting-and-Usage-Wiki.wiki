@@ -257,7 +257,7 @@ This results in the error:
       - Greater(System.Integer,System.Integer)
       - Greater(System.Quantity,System.Quantity)
 
-This happens because in QDM, the result element for a Laboratory Test, Performed supports communicating results as integers, decimals, codes, quantities, and ratios, and since the Greater Than (`>`) operator is defined for integers, decimals, and quantities, the invocation is ambiguous between the three. To correct this, tell the translator which type to use by treating (or _casting_) the element as a particular type using the `as` operator:
+This happens because in QDM, the `result` element for a `Laboratory Test, Performed` supports communicating results as integers, decimals, codes, quantities, and ratios. Since the `Greater` (`>`) operator is defined for integers, decimals, and quantities, the invocation is ambiguous between the three. To correct this, indicate which type to use by treating (or _casting_) the element as a particular type using the `as` operator:
 
     define "Compare Laboratory Tests":
       "First Laboratory Test" F
