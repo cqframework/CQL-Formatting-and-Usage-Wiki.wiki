@@ -105,7 +105,7 @@ And providing a value set declaration with the name `XYZ` solves this problem:
 
     valueset "XYZ": 'urn:oid:1.2.3.4'
 
-### Error Catalog
+## Error Catalog
 
 This catalog lists the semantic errors that may be encountered when validating CQL. Note that throughout these descriptions, error messages are provided with tokens (`%s`) that will be replaced with the appropriate value from the input CQL to help identify the error. For example, in the message:
 
@@ -115,20 +115,25 @@ The token `%s` will be replaced with the identifier that cannot be found, so tha
 
     Could not resolve identifier XYZ in the current library.
 
-
 The catalog is organized into groups of related errors in the sections that follow.
 
-#### Values
+### Values
+
+#### Literal Required
 
 Attempting to use an expression where a _literal_ is required:
 
     Expressions in this context must be able to be evaluated at compile-time.
 
+#### Invalid UCUM Unit
+
 Attempting to use an invalid UCUM unit:
 
     Unknown UCUM unit
 
-#### Identifiers
+### Identifiers
+
+#### Unknown Identifier
 
 Attempting to use an identifier that is not defined:
 
@@ -140,25 +145,31 @@ Attempting to use an identifier that is not defined:
 
     Could not resolve type name %s in model %s.
 
+#### Duplicate Identifier
+
 Attempting to use the same identifier for different definitions in the same library:
 
     Identifier %s is already in use in this library.
+
+#### Access Error
 
 Attempting to reference a _private_ component of a library:
 
     Object %s in library %s is marked private and cannot be referenced from another library.
 
+#### Definition Contains Errors
+
 Referencing an expression or other definition that contains unresolved errors:
 
     Could not validate reference to (expression | parameter | valueset | codesystem | code) %s because its definition contains errors.
 
-Attempting to use a library as an expression:
-
-    Identifier %s is a library and cannot be used as an expression.
+#### Circular Reference
 
 Attempting to use a definition to define itself (i.e. recursively, or circular reference):
 
     Cannot resolve reference to expression or function %s because it results in a circular reference.
+
+#### Unknown Element
 
 Using an unknown property name on an interval:
 
@@ -168,19 +179,23 @@ Using an unknown property name on an object or tuple:
 
     Member %s not found for type %s.
 
-#### Types
+### Types
+
+#### Invalid Cast
 
 Attempting to _cast_ something to a type that doesn't apply:
 
     Expression of type '%s' cannot be cast as a value of type '%s'.
 
+#### Unexpected Type
+
+Attempting to use a library as an expression:
+
+    Identifier %s is a library and cannot be used as an expression.
+
 Attempting to use an expression in a context where it doesn't make sense:
 
     Expected an expression of type '%s', but found an expression of type '%s'.
-
-Using `convert` to convert between types that cannot be converted (for example a number to a datetime):
-
-    Could not resolve conversion from type %s to type %s.
 
 Using `singleton from` on an expression that isn't a list:
 
@@ -190,7 +205,15 @@ Using `point from`, `starts` or `ends` on an expression that isn't an interval:
 
     Interval type expected.
 
-#### Operators
+#### Invalid Conversion
+
+Using `convert` to convert between types that cannot be converted (for example a number to a datetime):
+
+    Could not resolve conversion from type %s to type %s.
+
+### Operators
+
+#### Invalid Invocation
 
     Could not resolve call to operator %s with signature %s.
 
@@ -200,19 +223,43 @@ Attempting to sort the results of a singular query:
 
     Sort clause cannot be used in a singular query.
 
-#### Retrieves
+### Retrieves
+
+#### Unknown Retrieve Type
 
 Attempting to retrieve from an identifier that is not a type:
 
     Could not resolve type name %s.
 
+#### Invalid Retrieve Type
+
 Attempting to retrieve from a type that does not support retrieval:
 
     Specified data type %s does not support retrieval.
 
-#### Functions
+#### No Code Path
+
+    Retrieve has a terminology target but does not specify a code path and the type of the retrieve does not have a primary code path defined.
+
+#### Invalid Code Path
+
+    Could not resolve code path %s for the type of the retrieve %s.
+
+#### Unexpected Membership Operator
+
+    Unexpected membership operator %s in retrieve
+
+#### Invalid Membership Operator
+
+    Could not resolve membership operator for terminology target of the retrieve.
+
+### Functions
+
+#### Invalid Return Type
 
     Function %s has declared return type %s but the function body returns incompatible type %s.
+
+#### Invalid External Function
 
     Function %s is marked external but does not declare a return type.
 
