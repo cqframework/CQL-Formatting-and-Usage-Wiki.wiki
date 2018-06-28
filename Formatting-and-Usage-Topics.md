@@ -19,3 +19,4 @@ In addition, several of the topics in this guide discuss issues related to the u
 1. [Authoring Measures in CQL](Authoring-Measures-in-CQL)
 1. [Representing QDM Specific Occurrences](Specific-Occurrences)
 1. [Unions in CQL](Unions-in-CQL)
+1. [CQL Error Messages](CQL-Error-Messages)
