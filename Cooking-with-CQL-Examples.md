@@ -1,13 +1,25 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 27 - 2018-07-26
+
+TBD - Examples for this session have not been determined yet.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/27)
+
 ## Cooking with CQL - Session 26 - 2018-06-28
 
-In this session we will review:
+In this session we reviewed:
 
 * Stratification
 * Supplemental Data
 * Risk Adjustment Variables
 * Common Error Messages
+
+For Stratifiers, Supplemental Data Elements, and Risk Adjustment Variables, we used a draft contraceptive measure to illustrate building these components. The draft measure is included in the examples for this session [here](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/tree/master/Source/Cooking%20With%20CQL/26/ExampleContraceptiveMeasureW_v5_5_Artifacts).
+
+For CQL Validation Messages, we've developed a new topic on the CQL Formatting and Usage wiki that provides CQL authors with an overview of how validation is performed on CQL, the kinds of messages that it will produce, and a catalog of validation messages that may be encountered when authoring CQL in tools like the Measure Authoring tool.
+
+The new page is available in the [CQL Error Messages](CQL-Error-Messages) topic.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/26)
 
