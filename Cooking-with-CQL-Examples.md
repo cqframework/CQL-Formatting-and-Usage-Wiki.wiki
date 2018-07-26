@@ -1,8 +1,16 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+NOTE: There is no session planned for August due to summer schedules. We will resume the sessions in September.
+
+## Cooking with CQL - Session 28 - TBD
+
+Tentatively, we will look at different methods for calculating doses per day from QDM and FHIR medication representations.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/28)
+
 ## Cooking with CQL - Session 27 - 2018-07-26
 
-TBD - Examples for this session have not been determined yet.
+In this session we reviewed the concept of "Observation Status" and its impact on the definition of an Episode-of-Care. We then looked at how that would impact the existing `Hospitalization` functions and proposed new `Hospitalization with Observation` and `Hospitalization with Outpatient` functions to allow observation to be considered as part of an episode-of-care within a measure.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/27)
 
