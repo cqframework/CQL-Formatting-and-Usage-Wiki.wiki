@@ -1,10 +1,22 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-NOTE: There is no session planned for August due to summer schedules. We will resume the sessions in September.
+## Cooking with CQL - Session 29 - TBD
 
-## Cooking with CQL - Session 28 - TBD
+Examples for this session have not yet been determined.
 
-Tentatively, we will look at different methods for calculating doses per day from QDM and FHIR medication representations.
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/29)
+
+## Cooking with CQL - Session 28 - 2018-09-27
+
+In this session we reviewed:
+
+1. A Continuous Variable Ratio Measure (Hypoglycemia)
+2. First occurrence of a blood transfusion
+3. Blood pressure readings as an average
+4. Calculating conception date using gestational age assessments
+5. Reviewed user-defined functions in CQL
+6. Indicators of adverse events following a blood transfusion
+7. Calculation methods for determining doses per day using QDM medication elements
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/28)
 
