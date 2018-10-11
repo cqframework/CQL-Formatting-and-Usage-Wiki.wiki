@@ -2,6 +2,19 @@
 
 This document provides a listing of known issues relative to CQL-Based eCQM
 support.
+* [Measure Authoring Issues](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#measure-authoring-issues)
+  - [Terminology Versioning](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#terminology-versioning)
+  - [Composite Measures](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#composite-measures)
+  - [All or Nothing Scoring](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#all-or-nothing-scoring)
+  - [Opportunity Scoring](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#opportunity-scoring)
+  - [Patient-Level Linear Combination Scoring](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#patient-level-linear-combination-scoring)
+  - [Additional Composite Measure Support](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#additional-composite-measure-support)
+  - [Risk Adjustment Models](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#risk-adjustment-models)
+* [Tooling Issues](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#tooling-issues)
+  - [UCUM Validation](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#ucum-validation)
+  - [Tooling Improvements and Optimizations](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#tooling-improvements-and-optimizations)
+* [Standards Issues](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#standards-issues)
+  - [CQL Clarifications and Enhancements](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/eCQM-Known-Issues/_edit#cql-clarifications-and-enhancements)
 
 ## Measure Authoring Issues
 
