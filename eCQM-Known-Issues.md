@@ -115,6 +115,10 @@ in addition to measure definitions.
 Measure authors expressed a need for validation of UCUM units used within
 measures. UCUM Validation has been incorporated into the CQL-to-ELM translator as of the CQL 1.3 release. However, the validation allows any unit that is a valid UCUM unit, which includes any annotations (such as `{drinks}/day`). The MAT environment supports configuring units that can be entered via selection, but users may still manually enter any valid UCUM unit and these annotated units are not allowed by the translator. Support for defining a list of allowed UCUM annotations is slated to be added to the CQL-to-ELM translator as part of a post-production release.
 
+### `ConvertsTo()` Operators
+
+The 1.3.10 release of the CQL-to-ELM translator has an issue that results in incorrect translation errors when attempting to use any of the `ConvertsTo()` operators. Since the issue is minor, does not impact any of the annual update measures, and was identified late in the UAT cycle, there was not time to incorporate a release with this fix into the production tool chain. The issue will be addressed in a followup release of the CQL-to-ELM translator, but has not yet been scheduled for inclusion in the production tool chain.
+
 ### Tooling Improvements and Optimizations
 
 Many tooling issues identified during the 2018 AU cycle were addressed (including all critical issues), but there are still some non-critical issues outstanding. These items continue to be logged as issues in the CQL tooling repository and they are being addressed as part of the tooling maintenance process.
@@ -123,5 +127,4 @@ Many tooling issues identified during the 2018 AU cycle were addressed (includin
 
 ### CQL Clarifications and Enhancements
 
-All critical items found during the 2018 AU cycle, as well as other comments that were submitted as part of the CQL STU were incorporated in an updated CQL specification that was balloted in May 2018. This ballot resulted in an updated CQL specification, version 1.3 (Release 1 STU 3) that is now published. Additional comments will be logged as STU comments during the STU period, which is currently through August 2019. These items will be discussed and resolved as part of the normal process of comment resolution for an HL7 standard within the stewarding work group (Clinical Decision Support). The current plan is to incorporate
-these changes into a Normative ballot of CQL in May of 2019. Should the need arise, an STU update process can be applied to address any critical items prior to that Normative ballot.
+All critical items found during the 2018 AU cycle, as well as other comments that were submitted as part of the CQL STU were incorporated in an updated CQL specification that was balloted in May 2018. This ballot resulted in an updated CQL specification, version 1.3 (Release 1 STU 3) that is now published. Additional comments will be logged as STU comments during the STU period, which is currently through August 2019. These items will be discussed and resolved as part of the normal process of comment resolution for an HL7 standard within the stewarding work group (Clinical Decision Support). The current plan is to incorporate these changes into a Normative ballot of CQL in May of 2019. Should the need arise, an STU update process can be applied to address any critical items prior to that Normative ballot.
