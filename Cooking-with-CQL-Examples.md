@@ -1,8 +1,20 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 29 - TBD
+## Cooking with CQL - Session 30 - TBD
 
-Examples for this session have not yet been determined.
+The agenda for this session has not yet been determined.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/30)
+
+## Cooking with CQL - Session 29 - 2018-10-25
+
+In this session we reviewed:
+
+1. Measure Terminology Usage and the Value Set Authority Center
+2. Hospitalization Admission Source [CQLIT-136](https://oncprojectracking.healthit.gov/support/browse/CQLIT-136)
+3. Calculate Age Discussion
+4. Calendar Age for Immunization Question
+5. Naming conventions for Boolean-valued expressions
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/29)
 
