@@ -17,6 +17,8 @@ support.
   - [CQL Clarifications and Enhancements](#cql-clarifications-and-enhancements)
 * [QDM Known Issues](#QDM-known-issues)
   - [QDM Immunization, Administered timing attribute advisory](#qdm-immunization-administered-timing-attribute-advisory)
+  - [QDM Procedure, Performed completion time](#qdm-procedure-performed-copmletion-time)
+  - 
 ## Measure Authoring Issues
 
 ### Terminology Versioning
