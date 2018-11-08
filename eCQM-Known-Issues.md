@@ -16,7 +16,7 @@ support.
 * [Standards Issues](#standards-issues)
   - [CQL Clarifications and Enhancements](#cql-clarifications-and-enhancements)
 * [QDM Known Issues](#QDM-known-issues)
-
+  - [QDM Immunization, Administered timing attribute advisory](#qdm-immunization-administered-timing-attribute-advisory)
 ## Measure Authoring Issues
 
 ### Terminology Versioning
