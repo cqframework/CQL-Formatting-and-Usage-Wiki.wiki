@@ -15,6 +15,7 @@ support.
   - [Tooling Improvements and Optimizations](#tooling-improvements-and-optimizations)
 * [Standards Issues](#standards-issues)
   - [CQL Clarifications and Enhancements](#cql-clarifications-and-enhancements)
+* [QDM Known Issues](#QDM-known-issues)
 
 ## Measure Authoring Issues
 
