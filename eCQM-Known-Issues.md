@@ -159,8 +159,8 @@ Specifically for Immunization, Administered, author dateTime is defined as “ti
 
 Considerations:
 Reviewing the options, the QDM User Group evaluated existing representations of time administered using the HL7 Fast Healthcare Interoperabilty Resources (FHIR) Standard for Trial Use (STU) 3.0:
-* The HL7 FHIR Immunization resource includes only one time element, date. [http://hl7.org/fhir/stu3/immunization.html]
-* The HL7 FHIR MedicationAdministration resource includes both an effectiveDateTime or an effectivePeriod, the former for use with administration at a single point in time, the latter for administration occurring over a period of time (e.g., an intravenous infusion). [http://hl7.org/fhir/stu3/medicationadministration.html] 
+* The HL7 FHIR Immunization resource includes only one time element, date. [http://hl7.org/fhir/stu3/immunization.html](http://hl7.org/fhir/stu3/immunization.html)
+* The HL7 FHIR MedicationAdministration resource includes both an effectiveDateTime or an effectivePeriod, the former for use with administration at a single point in time, the latter for administration occurring over a period of time (e.g., an intravenous infusion). [http://hl7.org/fhir/stu3/medicationadministration.html](http://hl7.org/fhir/stu3/medicationadministration.html) 
 There is only one current immunization that might be administered over a period of time, the oral typhoid (Ty21a) vaccine, self-administered orally by patients as three capsules, each taken 48 hours apart. Review with the HL7 Public Health Workgroup in January 2018 indicates that this vaccine is documented once and no workflow exists for patients to document each dose as a separate administration.
 
 There is no clear use case for an Immunization Administration effectivePeriod and the HL7 Immunization resource will not be updated to include an effectivePeriod. Therefore, the QDM User Group agreed to reference a single Immunization administered dateTime.
@@ -176,14 +176,14 @@ QDM does not provide a method to determine a procedure was adequately performed 
 Description of the Issue:
 Procedure, Performed template QRDA reporting template fixes the statusCode as “completed.” Thus all procedures are reported as completed with an end time (i.e., the end of the relevant period as defined in the Quality Data Model). However, although ended with a “completed” status, the procedure may not have been adequate to meet its objective. For example, a colonoscopy procedure may be terminated early due to patient, preparation or anesthetic factors but the procedure has an end time. A claim for such a procedure may include a CPT modifier to indicate the reason it was terminated, but the CPT modifiers are not included in the eCQM value sets.
 Using the current QDM 5.4, a measure developer can choose to specify that an incomplete procedure should be excluded. Using the existing QDM conceptual model, the eCQM expression would need to specifically exclude respective procedures with a QDM status attribute of “incomplete.” Without such exclusion, the measure report includes any procedure that is completed, whether successful or not. As such, completed but unsuccessful procedures include patients in numerators. 
-Examples of existing CPT modifiers used to indicate terminated procedures in claims submitted (https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/clm104c14.pdf), e.g.,:
+Examples of existing CPT modifiers used to indicate terminated procedures in claims submitted [https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/clm104c14.pdf](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/clm104c14.pdf), e.g.,:
 * Modifier 73: "surgical procedure is terminated due to the onset of medical complications after the patient has been prepared for surgery and taken to the operating room but before anesthesia has been induced or the procedure initiated"
 * Modifier 74: "a medical complication arises which causes the procedure to be terminated after anesthesia has been induced or the procedure initiated"
 * Modifier 52: "discontinued radiology procedures and other procedures that do not require anesthesia"
 By default, patients for whom claims include CPT modifiers are included as meeting numerator criteria in eCQM reports. 
 Considerations:
 Feedback from vendors indicates that there is no clear, consistent manner in which EHRs or EHR implementers handle procedures that are inadequate to reach a conclusion regarding the reason for the procedure. Measure developers have not been able to find consistent ways to determine successful / adequate procedures.
-The HL7 Fast Healthcare Interoperability Resources (FHIR) Standard for Trial Use (STU) 3.0 Procedure resource includes two elements for consideration [http://hl7.org/fhir/stu3/procedure.html]:
+The HL7 Fast Healthcare Interoperability Resources (FHIR) Standard for Trial Use (STU) 3.0 Procedure resource includes two elements for consideration [http://hl7.org/fhir/stu3/procedure.html](http://hl7.org/fhir/stu3/procedure.html):
 * Status - completed/not completed 
 * Outcome - successful/unsuccessful/partially successful
 The status attribute is workflow related, i.e., the event has ended or it is still in progress. The outcome, however, is ambiguous; the definition of success depends on the instance of the procedure.
