@@ -167,10 +167,10 @@ There is no clear use case for an Immunization Administration effectivePeriod an
 
 Summary:
 The next version of QDM is anticipated in Spring/Summer 2019 and will include the change from author dateTime to administered dateTime for Immunization, Administered. Until that new version of QDM is published, users should interpret the author dateTime for Immunization, Administered as administered dateTime. The meaning of author dateTime for all other QDM datatypes remains unchanged.
-This Known Issue is also addressed in the QDM Issues Tracker ([QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)).
+This Known Issue is also addressed in the QDM Issues Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211).
 
 ### QDM Procedure, Performed completion time
-Reference: QDM Issue Tracker ([QDM-210]https://oncprojectracking.healthit.gov/support/browse/QDM-210)
+Reference: QDM Issue Tracker [QDM-210](https://oncprojectracking.healthit.gov/support/browse/QDM-210)
 
 QDM does not provide a method to determine a procedure was adequately performed and not terminated without meeting its objective.
 Description of the Issue:
@@ -191,10 +191,10 @@ The QDM User Group agreed that the issue significantly impacts routine clinical 
 Consideration regarding Procedure attributes is under review in the HL7 Patient Care Workgroup which manages the procedure resource. 
 A new metadata element, “objective,” might more clearly allow the “outcome” to reference the objective to more explicitly determine if the outcome is successful, unsuccessful, or partially successful.  
 This issue is also more pervasive than affecting procedures; it affects any activity including, but not limited to laboratory tests, diagnostic studies, physical exams, assessments. A corollary issue includes how to identify that an immunization administered from a manufacturer's lot that is subsequently recalled is identified so that the patient is recalled and receives a new dose of that vaccine.
-Please provide comments in the QDM Issue Tracker (([QDM-210]https://oncprojectracking.healthit.gov/support/browse/QDM-210)) to help determine a potential resolution to this issue.
+Please provide comments in the QDM Issue Tracker [QDM-210](https://oncprojectracking.healthit.gov/support/browse/QDM-210) to help determine a potential resolution to this issue.
 
 ### Differentiating Elective Vs Emergent or Urgent Encounters or Procedures
-Reference: QDM Issue Tracker ([QDM-212]https://oncprojectracking.healthit.gov/support/browse/QDM-212)
+Reference: QDM Issue Tracker [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212)
 QDM datatypes Procedure, Performed and Encounter, Performed allow specification of a procedure or an encounter that has occurred, but neither allows differentiation of elective procedures or encounters from emergent or urgent ones As QDM is currently structured a measure developer must use a workaround by either excluding procedures with ICD-10 or CPT codes indicating emergent procedures or encounters, or by creating expressions to help define the intent. However, these workarounds are challenging with respect to capturing all the appropriate data. Current attributes for the Procedure, Performed and Encounter Performed QDM datatypes do not include any ability to reference urgency or priority.
 The Joint Commission (TJC) Technical Advisory Panel provided hospital feedback regarding availability of elective designation in existing systems. EHRs use “priority” to categorize surgeries or encounters. The challenge is that within the EHRs this concept is not a required element and it is rarely codified. The priority menu selection often includes elective, emergent, urgent, and emergent salvage. Some organizations are looking to code some of these concepts. SNOMED CT includes a qualifier concept for elective (SNOMED code: 103390000).  
 HL7 FHIR includes a resource for priority.
@@ -212,6 +212,6 @@ The QDM User Group met on October 17, 2018 and was generally supportive of addin
 The QDM User Group further suggested adding guidance language for measure developers:
 1. Caution should be used to constrain priority to surgical procedures or encounters (i.e., not to education or telephone calls), and 
 2. Feasibility testing will be needed particularly when looking for documentation of a procedure or an encounter as elective versus non-elective. 
-The issue requires further review before acceptance in the next version of QDM which is expected at the end of second quarter 2019. Please provide comments in the QDM Issue Tracker  (([QDM-212]https://oncprojectracking.healthit.gov/support/browse/QDM-212)) to help with QDM User Group discussions for this issue.
+The issue requires further review before acceptance in the next version of QDM which is expected at the end of second quarter 2019. Please provide comments in the QDM Issue Tracker  [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212) to help with QDM User Group discussions for this issue.
 
 
