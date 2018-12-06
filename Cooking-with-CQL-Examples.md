@@ -1,8 +1,14 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 30 - TBD
+## Cooking with CQL - Session 30 - 2018-12-06
 
-The agenda for this session has not yet been determined.
+In this session, we will review:
+
+1. Characterization of Hypoglycemia Risk
+2. Appropriate use of anti-MRSA Antibiotics
+3. Positive Depression Screening
+4. ACO38 - "Risk Standardized Readmission Rates" - Part I (Diagnosis Counts)
+5. ACO38 - "Risk Standardized Readmission Rates" - Part II (Risk Adjustment Variables)
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/30)
 
