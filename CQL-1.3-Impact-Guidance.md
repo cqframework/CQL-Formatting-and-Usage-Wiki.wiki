@@ -17,7 +17,7 @@ In CQL, the grammar was updated to allow difference and duration to be applied t
     difference in days of IntervalX
     duration in days between DateTimeX and DateTimeY
 
-**_Impact_** _Consider using these new keywords to simplify expressions. For example `difference in days between start of IntervalX and end of IntervalX` can now be simplified to `different in days of IntervalX`._
+**_Impact_** _Consider using these new keywords to simplify expressions. For example `difference in days between start of IntervalX and end of IntervalX` can now be simplified to `difference in days of IntervalX`._
 
 ### Relaxed quantity semantics
 In CQL 1.2, invalid quantity arithmetic and comparison operations were defined to return an error at runtime (i.e. when the expression is evaluated):
