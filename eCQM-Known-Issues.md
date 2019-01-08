@@ -19,6 +19,7 @@ support.
   - [QDM Immunization, Administered timing attribute advisory](#qdm-immunization-administered-timing-attribute-advisory)
   - [QDM Procedure, Performed completion time](#qdm-procedure-performed-completion-time)
   - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
+  - [QDM Negation Rationale Timing] (#Negation-Rationale-Timing)
 ## Measure Authoring Issues
 
 ### Terminology Versioning
