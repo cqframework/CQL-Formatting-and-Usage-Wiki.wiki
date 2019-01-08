@@ -216,7 +216,7 @@ The QDM User Group further suggested adding guidance language for measure develo
 The issue requires further review before acceptance in the next version of QDM which is expected at the end of second quarter 2019. Please provide comments in the QDM Issue Tracker  [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212) to help with QDM User Group discussions for this issue.
 
 ### Negation Rationale Timing
-JIRA Ticket [QDM-219] indicated confusion about the language regarding timing of Negation Ratonale. (https://oncprojectracking.healthit.gov/support/browse/QDM-219)
+JIRA Ticket [QDM-219](https://oncprojectracking.healthit.gov/support/browse/QDM-219) indicated confusion about the language regarding timing of Negation Rationale. 
 Answer: Relevant Period is the time interval between a start and stop time of an activity.  Negation Rationale indicates a one-time documentation of a reason an activity is not performed. Hence, only author dateTime applies to Negation Rationale.
 Hence, Negation of QDM datatype-related actions for a reason always use the author dateTime attribute to reference timing. RelevantPeriod does not apply to negated QDM datatype-related actions.
 The next version of QDM (5.5) will incorporate the updated language.
