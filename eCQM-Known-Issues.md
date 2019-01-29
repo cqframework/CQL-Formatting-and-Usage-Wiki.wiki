@@ -131,7 +131,7 @@ Many tooling issues identified during the 2018 AU cycle were addressed (includin
 
 ### CQL Clarifications and Enhancements
 
-All critical items found during the 2018 AU cycle, as well as other comments that were submitted as part of the CQL STU were incorporated in an updated CQL specification that was balloted in May 2018. This ballot resulted in an updated CQL specification, version 1.3 (Release 1 STU 3) that is now published. Additional comments will be logged as STU comments during the STU period, which is currently through August 2019. These items will be discussed and resolved as part of the normal process of comment resolution for an HL7 standard within the stewarding work group (Clinical Decision Support). The current plan is to incorporate these changes into a Normative ballot of CQL in May of 2019. Should the need arise, an STU update process can be applied to address any critical items prior to that Normative ballot.
+All critical items found during the 2018 AU cycle, as well as other comments that were submitted as part of the CQL STU were incorporated in an updated CQL specification that was balloted in May 2018. This ballot resulted in an updated CQL specification, version 1.3 (Release 1 STU 3) that is now published. Additional comments will be logged as STU comments during the STU period, which is currently through August 2019. These items will be discussed and resolved as part of the normal process of comment resolution for an HL7 standard within the stewarding work group (Clinical Decision Support). The current plan is to incorporate these changes into another STU ballot of CQL in May of 2019, with a Normative ballot the following year.
 
 ## QDM Known Issues
 ### QDM Immunization, Administered timing attribute advisory
