@@ -1,8 +1,20 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 31 - 2019-01-31
+## Cooking with CQL - Session 32 - TBD
 
 Examples for this session have not yet been finalized.
+
+## Cooking with CQL - Session 31 - 2019-01-31
+
+In this session, we reviewed and discussed:
+
+1. Singleton Results
+2. Lowest Most Recent Blood Pressure
+3. Same Or After Semantics
+4. Default Temporal Precision
+5. Blood Pressure Exam Without Inpatient Stay
+6. Coalesce Semantics
+7. Glucocorticoid Dosage
 
 ## Cooking with CQL - Session 30 - 2018-12-06
 
