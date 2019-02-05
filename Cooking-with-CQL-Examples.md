@@ -16,6 +16,8 @@ In this session, we reviewed and discussed:
 6. Coalesce Semantics
 7. Glucocorticoid Dosage
 
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/31)
+
 ## Cooking with CQL - Session 30 - 2018-12-06
 
 In this session, we reviewed and discussed:
