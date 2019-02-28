@@ -14,7 +14,7 @@ In this session we will review common patterns from across all the measures:
 8. Maximum Value
 9. Determining Coverage
 
-Examples for this session have not yet been finalized.
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/32)
 
 ## Cooking with CQL - Session 31 - 2019-01-31
 
