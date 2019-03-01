@@ -1,5 +1,9 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 33 - TBD
+
+Example for this session have not yet been determined.
+
 ## Cooking with CQL - Session 32 - 2019-02-28
 
 In this session we will review common patterns from across all the measures:
