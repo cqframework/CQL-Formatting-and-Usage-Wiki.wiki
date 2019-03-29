@@ -232,4 +232,5 @@ Note that QDM 5.5 (intended for 2021 eCQM reporting) redefines the Encounter, Pe
 * Diagnosis (code)
 * PresentOnAdmissionIndicator (code)
 * Rank (positive integer) [to indicate a principal diagnosis by a Rank = 1]
+
 In QDM 5.5, to reference an encounter diagnosis, the expression must include the diagnosis code component. The PresentOnAdmissionIndicator and Rank are optional components. The other components are optional. The expression should only include the presentOnAdmissionIndicator code and, or the rank if it is necessary to reference present on admission or principal diagnosis. 
