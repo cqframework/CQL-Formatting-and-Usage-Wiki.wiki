@@ -229,7 +229,7 @@ QDM assumes that any information expected will be in a clinical record. The situ
 The Encounter, Performed diagnosis attribute is intended to capture ALL diagnoses, including the principal diagnosis, i.e., all diagnoses addressed during the encounter regardless of onset time and represented by the diagnosis (code) used in the expression. There is no dependency on the timing of the diagnosis in relation to the encounter.
 
 Note that QDM 5.5 (intended for 2021 eCQM reporting) redefines the Encounter, Performed "diagnosis" attribute such that it now includes three components
-–	Diagnosis (code)
-–	PresentOnAdmissionIndicator (code)
-–	Rank (positive integer) [to indicate a principal diagnosis by a Rank = 1]
+* Diagnosis (code)
+* PresentOnAdmissionIndicator (code)
+* Rank (positive integer) [to indicate a principal diagnosis by a Rank = 1]
 In QDM 5.5, to reference an encounter diagnosis, the expression must include the diagnosis code component. The PresentOnAdmissionIndicator and Rank are optional components. The other components are optional. The expression should only include the presentOnAdmissionIndicator code and, or the rank if it is necessary to reference present on admission or principal diagnosis. 
