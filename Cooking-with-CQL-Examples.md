@@ -13,6 +13,8 @@ In this session we reviewed the following:
 * Negation Rationale Examples
 * Related Context Retrieves
 
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/33)
+
 ## Cooking with CQL - Session 32 - 2019-02-28
 
 In this session we will review common patterns from across all the measures:
