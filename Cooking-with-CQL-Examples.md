@@ -1,8 +1,14 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 34 - TBD
+## Cooking with CQL - Session 35 - TBD
 
 Examples for this session have not yet been determined.
+
+## Cooking with CQL - Session 34 - 2019-04-25
+
+In this session we reviewed examples from questions and issues that have been submitted through the CQL Issues tracker:
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/34)
 
 ## Cooking with CQL - Session 33 - 2019-03-28
 
