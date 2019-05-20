@@ -21,7 +21,7 @@ support.
   - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
   - [QDM Negation Rationale Timing](#Negation-Rationale-Timing)
   - [QDM Encounter, Performed diagnosis attribute timing](#QDM-Encounter-performed-diagnosis-attribute-timing)
-  - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#QDM-Assessment-performed-timing-QDM-5.3-and-5.4)
+  - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
 ## Measure Authoring Issues
 
 ### Terminology Versioning
