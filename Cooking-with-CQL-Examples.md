@@ -1,8 +1,13 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 35 - TBD
+## Cooking with CQL - Session 35 - 2019-05-23
 
-Examples for this session have not yet been determined.
+In this session we will review:
+
+1. Multi-source Query Examples
+2. Timing Considerations given new QDM 5.5 timing attributes
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/35)
 
 ## Cooking with CQL - Session 34 - 2019-04-25
 
