@@ -4,23 +4,23 @@ This topic will serve as an introduction to software developers on the basics of
 
 Atom is a simple text editor that includes a CQL highlighter. It is the recommended text editor for working with CQL, and can be dowloaded here: https://atom.io/
 
-A CQL package can be installed to Atom by searching for `language-cal` in the install tab. 
+A CQL package can be installed to Atom by searching for `language-cql` in the install tab. 
 
 
 # Introduction
 
 Clinical Quality Language (CQL) is a high-level query language. Its focus on what data is to be returned, rather than how it will be returned, allows the logic expressed by CQL queries to be used in a broad variety of implementation environments to achieve the same result. See the following link for examples on data retrieval in CQL: http://cql-runner.dataphoria.org
 
-Expressions in CQL refer to any sequence that returns a value. Values can by simple (integers, strings, etc), or they can be complex structures (or *rows*, also called *tuples*) like a QDM `Encounter, Performed`, which contains attributes such as `admissionSource` and `relevantPeriod` that are themselves values of different types. 
+Expressions in CQL refer to any sequence that returns a value. Values can be simple (integers, strings, etc), or they can be complex structures (or *rows*, also called *tuples*) like a QDM `Encounter, Performed`, which contains attributes such as `admissionSource` and `relevantPeriod` that are themselves values of different types. 
 
-# Defining Variables 
+# Named Expressions  
 
-In CQL, variables are defined by using the *define* statement:
+In CQL, named expressions are defined by using the *define* statement:
 
      define "Outpatient Encounters":
       ["Encounter, Performed": "Outpatient Encounter Codes"]
 
-The identifier `”Outpatient Encounters”` can now be used as a variable in other expressions.
+The identifier `"Outpatient Encounters"` can now be used as a named expression in other expressions.
 
 # Queries 
 
