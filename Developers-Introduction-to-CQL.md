@@ -29,11 +29,12 @@ Because CQL is a high-level query language, the *query* is a central construct t
 The general structure of a CQL query is:
 
      <source> <alias>
+      <let clause>
       <with or without clauses>
       <where clause>
       <return clause>
       <sort clause>
-      <let clause>
+      
 
 All the clauses are optional, so the simplest query is just a _source_ and an _alias_:
 
@@ -41,7 +42,7 @@ All the clauses are optional, so the simplest query is just a _source_ and an _a
 
 Here, the source is just a reference to *Outpatient Encounters*, which is an expression that returns a list of encounters. This source is given the alias Encounter. The alias allows the elements of the source to be referenced anywhere within the query. However, this simple query doesn't have any clauses, so it simply returns the same result as the source.
 
-For more information about how queries are used in CQL, see the following link: https://cql.hl7.org/03-developersguide.html#introducing-context-in-queries
+For more information about how queries are used in CQL, see the following link: https://cql.hl7.org/02-authorsguide.html#queries
 
 ## Where Clause
 
