@@ -160,6 +160,8 @@ In SQL, *joins* are used to combine data from multiple tables. Although the focu
       where Test.resultDatetime during Encounter.relevantPeriod
       return { Encounter: Encounter, Test: Test }
 
+For more information about how the *from* keyword is used in multi-source queries, see the following link: https://cql.hl7.org/03-developersguide.html#multi-source-queries
+
 The following is a collection of join examples using various clauses:
 
 A join using the *with* clause:
@@ -175,6 +177,8 @@ A join using the *without* clause:
       ["Encounter, Performed": "Outpatient"] Encounter
        without ["Laboratory Test, Performed": "Streptococcus Test"] Test
          such that Test.resultDatetime during Encounter.relevantPeriod
+
+For more information about how to use the *with* and *without* clauses in joins, see the following link: https://cql.hl7.org/02-authorsguide.html#relationships
 
 A join using the *where* clause and a return statement:
  
