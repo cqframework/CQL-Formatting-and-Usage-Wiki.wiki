@@ -129,6 +129,90 @@ This query is invalid because relevantPeriod is an interval, and intervals canno
 
 For more information on queries and specific clauses, see the following link: https://cql.hl7.org/02-authorsguide.html#queries
 
+## Let Clause
+
+The *let* clause allows any number of definitions to be provided for a query. Each definition has access to all the available context of the query scope, as well as the overall library scope. This feature is extremely useful for simplifying query logic by allowing complex expressions to be defined and then reused within the context of a single query:
+
+     define "Consecutive Heart Rates Less Than 50 Inpatient":
+	from
+		["Physical Exam, Performed": "Heart rate"] HeartRate,
+		"Heart Failure Inpatient Encounter with Moderate or Severe LVSD" ModerateOrSevereLVSDHFInpatientEncounter
+		let PriorHeartRate: Last(["Physical Exam, Performed": "Heart rate"] MostRecentPriorHeartRate
+				where MostRecentPriorHeartRate.relevantPeriod during ModerateOrSevereLVSDHFInpatientEncounter.relevantPeriod
+					and MostRecentPriorHeartRate.relevantPeriod starts before start of HeartRate.relevantPeriod
+				sort by start of relevantPeriod
+		)
+		where HeartRate.relevantPeriod during ModerateOrSevereLVSDHFInpatientEncounter.relevantPeriod
+			and HeartRate.result < 50 '{Beats}/min'
+			and PriorHeartRate.result < 50 '{Beats}/min'
+    return HeartRate
+
+For more information about the let clause, see the following link: https://cql.hl7.org/03-developersguide.html#introducing-context-in-queries
+
+# Joins
+
+In SQL, *joins* are used to combine data from multiple tables. Although the focus in CQL is on the simplest possible expression of single-source queries, multi-source queries are possible through the use of *joins*: 
+
+     define "Join Example":
+      from
+       ["Encounter, Performed": "Outpatient"] Encounter,
+       ["Laboratory Test, Performed": "Streptococcus Test"] Test
+      where Test.resultDatetime during Encounter.relevantPeriod
+      return { Encounter: Encounter, Test: Test }
+
+The following is a collection of join examples using various clauses:
+
+A join using the *with* clause:
+
+     define "Semi-join Example":
+      ["Encounter, Performed": "Outpatient"] Encounter
+       with ["Laboratory Test, Performed": "Streptococcus Test"] Test
+         such that Test.resultDatetime during Encounter.relevantPeriod
+
+A join using the *without* clause:
+    
+     define "Semi-minus Example":
+      ["Encounter, Performed": "Outpatient"] Encounter
+       without ["Laboratory Test, Performed": "Streptococcus Test"] Test
+         such that Test.resultDatetime during Encounter.relevantPeriod
+
+A join using the *where* clause and a return statement:
+ 
+     define "Join Example with Select":
+      from
+       ["Encounter, Performed": "Outpatient"] Encounter,
+       ["Laboratory Test, Performed": "Streptococcus Test"] Test
+      where Test.resultDatetime during Encounter.relevantPeriod
+      return { 
+        encounterId: Encounter.id, 
+        encounterCode: Encounter.code, 
+        encounterRelevantPeriod: Encounter.relevantPeriod,
+        testId: Test.id,
+        testCode: Test.code,
+        testResultDatetime: Test.resultDatetime,
+        testResult: Test.result
+      }
+ 
+A join using the *let* clause:
+
+     define "Left-outer-join Example":
+       ["Encounter, Performed": "Outpatient"] Encounter
+         let Test: singleton from (["Laboratory Test, Performed": "Streptococcus Test"])
+         return { Encounter: Encounter, Test: Test }
+
+A Cartesian product example:
+
+     define "Cartesian-product Example":
+      from
+       ["Encounter, Performed": "Outpatient"] Encounter,
+       ["Laboratory Test, Performed": "Streptococcus Test"] Test
+
+The default result from a multi-source query is a tuple with an element for each query source. The following is an example of a possible multi-source query result:
+
+     { Encounter: "Encounter, Performed", Test: "Laboratory Test, Performed" }
+
+
+
 # References 
 
 ### Lists
