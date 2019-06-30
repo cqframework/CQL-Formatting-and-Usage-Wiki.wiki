@@ -1,12 +1,28 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 37 - TBD
+
+In this session we are currently planning to review:
+
+1. Medications present on admission
+2. Representing SQL joins in CQL
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/37)
+
 ## Cooking with CQL - Session 36 - 2019-06-27
 
-Examples for this session have not yet been determined. Feel free to submit examples to cql-esac@esacinc.com
+In this session we reviewed:
+
+1. Criteria with nested definitions
+2. Hospitalization with observation function
+3. QDM versus CQL timing phrases and interpretation
+4. Pressure Injury Measure
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/36)
 
 ## Cooking with CQL - Session 35 - 2019-05-23
 
-In this session we will review:
+In this session we reviewed:
 
 1. Multi-source Query Examples
 2. Timing Considerations given new QDM 5.5 timing attributes
