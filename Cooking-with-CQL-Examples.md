@@ -1,10 +1,12 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 38 - TBD (targeting September, we will skip the August call this year)
+## Cooking with CQL - Session 39 - TBD
 
-In this session, we will plan to present a FHIR 101 for specifying quality measures.
+Examples for this session have not been established yet.
 
-* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/38)
+## Cooking with CQL - Session 38 - 2019-09-26
+
+In this session, we reviewed the use of FHIR to specify eCQMs.
 
 ## Cooking with CQL - Session 37 - 2019-07-25
 
