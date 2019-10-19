@@ -1,6 +1,6 @@
 # Negation in QDM
 
-In QDM 4.2, negation is specified using a "not done" qualifier within the QDM Data Element. In effect, this means that every QDM Data Element is specifying 4 critical peices of information:
+In QDM 4.2, negation is specified using a "not done" qualifier within the QDM Data Element. In effect, this means that every QDM Data Element is specifying 4 critical pieces of information:
 
 * Category - Medication, Encounter, etc.
 * Data Type - Administered, Performed, etc.
@@ -31,7 +31,7 @@ The equivalent negative expression is then:
 
 This approach is problematic because of the required filter on every access to any QDM data element.
 
-Given that each element needs to specify the 4 peices of information (Category, DataType, ValueSet, Negation), there are a number of potential approaches to address this problem. Each approach differs in the amount of information that is specified in the _name_ of the CQL Data Type.
+Given that each element needs to specify the 4 pieces of information (Category, DataType, ValueSet, Negation), there are a number of potential approaches to address this problem. Each approach differs in the amount of information that is specified in the _name_ of the CQL Data Type.
 
 ## Single Negation Type
 
@@ -47,7 +47,7 @@ No filter is required because negative statements are no longer included in the 
             where NotDone.actionCode in "Antithrombotic Therapy"
                 and NotDone.negationRationale in "Medical Reason"
 
-However, this approach is still problematic because it only specifies 3 of the 4 critical peices of information within the retrieve (Category, Data Type, and Negation in this case).
+However, this approach is still problematic because it only specifies 3 of the 4 critical pieces of information within the retrieve (Category, Data Type, and Negation in this case).
 
 ## Negation Type Per Data Type
 
@@ -58,7 +58,7 @@ Another approach involves defining a negation type for each QDM "data type" (e.g
             where NotAdministered.medicationCode in "Antithrombotic Therapy"
                 and NotAdministered.negationRationale in "Medical Reason"
 
-As with the Single Negation Type, this approach is still problematic because it only allows 3 of the 4 required peices of information (Category, Data Type, and Negation).
+As with the Single Negation Type, this approach is still problematic because it only allows 3 of the 4 required pieces of information (Category, Data Type, and Negation).
 
 ## Negation Type Per Category and Data Type
 
