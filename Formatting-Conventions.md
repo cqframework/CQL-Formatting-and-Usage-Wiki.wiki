@@ -92,6 +92,8 @@ TODO: Add discussion about case-sensitivity of the UCUM string. CQL allows both,
 Intervals can be expressed based on any type that supports ordered comparison (Integer, Decimal, DateTime, Time, Quantity).
 
 Intervals use standard mathematical notation to indicate whether the boundaries are open or closed:
+OPEN boundaries do not include the endpoint and are represented by ( ).  
+CLOSED boundaries include the endpoint and are represented by [ ].
 
     Interval[1, 5]
     Interval(1, 9)
