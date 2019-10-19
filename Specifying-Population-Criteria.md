@@ -169,7 +169,7 @@ The above snippet is taken from this [example](https://github.com/esacinc/CQL-Fo
 
 For the Initial Population, for each patient, if the patient meets the Initial Population criteria, the patient is a member of the Initial Population.
 
-For the Denominator Population, for each patient, if the patient meets the Initial Population criteria, and the patient does not meet the Denominator criteria, then the patient is a member of the Denominator Population.
+For the Denominator Population, for each patient, if the patient meets the Initial Population criteria, and the patient meets the Denominator criteria, and the patient does not meet the Denominator Exclusion criteria, then the patient is a member of the Denominator Population.
 
 For the Numerator Population, for each patient, if the patient meets the Initial Population criteria, and the patient meets the Numerator criteria, and the patient does not meet the Numerator Exclusion criteria, then the patient is a member of the Numerator Population.
 
