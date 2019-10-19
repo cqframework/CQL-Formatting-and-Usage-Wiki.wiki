@@ -105,7 +105,7 @@ Always put a space after the comma.
 
 Lists in CQL can contain elements of any type.
 
-Always separate the contents of the list with a space to help visually distinguish the braces from parentheses:
+Always separate the contents of the list with a space to help visually distinguish braces {} from parentheses ():
 
     { 1, 2, 3 }
     Sum({ 1, 2, 3 })
