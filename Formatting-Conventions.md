@@ -103,14 +103,14 @@ Always put a space after the comma.
 
 ### Lists and Tuples
 
-Lists in CQL can contain elements of any type.
+Lists in CQL can contain elements of any type. Lists are similar to column elements in a spreadsheet or database.
 
 Always separate the contents of the list with a space to help visually distinguish braces {} from parentheses ():
 
     { 1, 2, 3 }
     Sum({ 1, 2, 3 })
 
-Tuples in CQL contain named elements of any type.
+Tuples in CQL contain named elements of any type. Tuples are similar to row elements in a spreadsheet or database.
 
 Always separate the contents of the tuple with a space:
 
