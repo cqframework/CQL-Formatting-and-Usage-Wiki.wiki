@@ -3,6 +3,7 @@
 The measures in this section are all written with CQL version 1.1, based on QDM 5.0+, and conform to the latest formatting and usage conventions. In addition, they have all been syntactically and semantically validated using the latest CQL-to-ELM translator.
 
 >Note that these examples are still a work in progress and should not be considered a final specification or recommendation for guidance. These examples will help guide and direct the process of finding conventions and usage patterns that meet the needs of the various stakeholders in the measure development community.
+
 >See CQL in current measures on the eCQI Resource Center at https://ecqi.healthit.gov/ecqms
 
 ### Patient-based Proportion Measures
