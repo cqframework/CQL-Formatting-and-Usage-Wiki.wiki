@@ -26,7 +26,7 @@ define "Antithrombotic Not Administered":
 >  ["Medication, Not Administered": "Antithrombotic Therapy"] NotAdministered
     where NotAdministered.negationRationale in “Medical Reason”
       or NotAdministered.negationRationale in "Patient Refusal"
-In this example for negation rationale, the logic looks for a member of the value set “Medical Reason” as the rationale for not administering the medication. However, underlying systems might not represent the negated action with a code from the “Antithrombotic Therapy” value set. When justifying the reason for not administering a class of medications, clinicians do not generally specify one of the medications in the class, they most often indicate avoidance of the entire class. In these cases, the value set may be used as a placeholder to indicate the medication class was not administered. Implementations processing data reported in this way should take into account that the reported data may not be returned with a single code, but rather a value set identifier, and should consider data with the appropriate value set identifier as satisfying the criteria for value set membership.
+### In this example for negation rationale, the logic looks for a member of the value set “Medical Reason” as the rationale for not administering the medication. However, underlying systems might not represent the negated action with a code from the “Antithrombotic Therapy” value set. When justifying the reason for not administering a class of medications, clinicians do not generally specify one of the medications in the class, they most often indicate avoidance of the entire class. In these cases, the value set may be used as a placeholder to indicate the medication class was not administered. Implementations processing data reported in this way should take into account that the reported data may not be returned with a single code, but rather a value set identifier, and should consider data with the appropriate value set identifier as satisfying the criteria for value set membership.
 Similarly, “Procedure, Not Performed”: “Cardiac Surgery” should not require specification of which cardiac surgery in a value set was not performed, but only reference any member of the class of procedures defined by the value set. The same process works for any application of negation rationale.
 ## **Negation Rationale Expressions in QDM**
 QDM Datatype	Negation Rationale Expression
@@ -69,18 +69,18 @@ QDM Datatype	Negation Rationale Expression
 
 QDM datatype used - QI-Core Resource mapping for considering FHIR conversion
 
-Assessment, Not Performed - Observation
-Communication, Not Performed - Communication
-Device, Not Applied - Procedure
-Device, Not Ordered - ServiceRequest
-Diagnostic Study, Not Ordered - ServiceRequest
-Diagnostic Study, Not Performed - Observation
-Immunization, Not Administered - Immunization
-Intervention, Not Ordered - MedicationRequest
-Intervention, Not Performed - Procedure
-Laboratory Test, Not Ordered - ServiceRequest
-Medication, Not Administered - MedicationAdministration
-Medication, Not Discharged - MedicationRequest
-Medication, Not Ordered - MedicationRequest
-Physical Exam, Not Performed - Observation
-Procedure, Not Performed - Procedure
+* Assessment, Not Performed - Observation
+* Communication, Not Performed - Communication
+* Device, Not Applied - Procedure
+* Device, Not Ordered - ServiceRequest
+* Diagnostic Study, Not Ordered - ServiceRequest
+* Diagnostic Study, Not Performed - Observation
+* Immunization, Not Administered - Immunization
+* Intervention, Not Ordered - MedicationRequest
+* Intervention, Not Performed - Procedure
+* Laboratory Test, Not Ordered - ServiceRequest
+* Medication, Not Administered - MedicationAdministration
+* Medication, Not Discharged - MedicationRequest
+* Medication, Not Ordered - MedicationRequest
+* Physical Exam, Not Performed - Observation
+* Procedure, Not Performed - Procedure
