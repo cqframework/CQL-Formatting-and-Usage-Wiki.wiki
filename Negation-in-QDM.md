@@ -85,7 +85,7 @@ QDM datatype used - QI-Core Resource mapping for considering FHIR conversion
 * Medication, Not Ordered - MedicationRequest
 * Physical Exam, Not Performed - Observation
 * Procedure, Not Performed - Procedure
-QI-Core resources for which specific profiles will be created in the R4 version (and the number of QDM dataypes that references them in parentheses):
+### QI-Core resources for which specific profiles will be created in the R4 version (and the number of QDM dataypes that references them in parentheses):
 * Observation (3)
 * Communication (1)
 * Procedure (3)
