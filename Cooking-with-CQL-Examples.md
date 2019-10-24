@@ -2,7 +2,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 ## Cooking with CQL - Session 39 - 2019-10-24
 
-Examples for this session have not been established yet.
+In this session, we are planning to cover:
+
+1. CMS130 - Colorectal Cancer Screening, QDM and FHIR Walkthrough
+2. EXM9 - FHIR Draft of Exclusive Breast Milk Feeding
+3. CMS826 - Pressure Injury Redux
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/39)
 
 ## Cooking with CQL - Session 38 - 2019-09-26
 
