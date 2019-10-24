@@ -1,78 +1,86 @@
 # Negation in QDM
 
-In QDM 4.2, negation is specified using a "not done" qualifier within the QDM Data Element. In effect, this means that every QDM Data Element is specifying 4 critical pieces of information:
+Two commonly used patterns for negation in quality measurement are:
+* Absence of evidence for a particular event
+* Documentation of an event not occurring, together with a reason
 
-* Category - Medication, Encounter, etc.
-* Data Type - Administered, Performed, etc.
-* Value Set - Antithrombotic, Inpatient, etc.
-* Negation - Whether the element is being asserted positively or negatively
+For the purposes of quality measurement, when looking for documentation that a particular event did not occur, it must be documented with a reason in order to meet the intent. If a reason is not part of the intent, then the absence of evidence pattern should be used, rather than documentation of an event not occurring.
+To address the reason an action did not occur (the QDM attribute negation rationale), the eCQM must define the event it expects to occur using appropriate terminology to identify the kind of event (using a value set or direct reference code), and then use additional criteria to indicate that the event did not occur, as well as identifying a reason.
+The following examples differentiate methods to indicate (a) presence of evidence of an action, (b) absence of evidence of an action, and (c) negation rationale for not performing an action. In each case, the “action” is an administration of medication included within a value set for “Antithrombotic Therapy”.
+**Presence**
+Evidence that “Antithrombotic Therapy” (defined by a medication-specific value set) was administered:
+define "Antithrombotic Administered":
+  ["Medication, Administered": "Antithrombotic Therapy"] AntithromboticTherapy
+    where AntithromboticTherapy.code in “Antithrombotic Therapy”
+**Absence**
+No evidence that “Antithrombotic Therapy” medication was administered:
+define "No Antithrombotic Administration":
+  not exists (
+    ["Medication, Administered": "Antithrombotic Therapy"] AntithromboticTherapy
+      where AntithromboticTherapy.code in “Antithrombotic Therapy”
+  )
+**Negation Rationale**
 
-If the "not done" qualifier is not provided, the data element is being asserted positively. For example:
+Evidence that “Antithrombotic Therapy” medication administration did not occur for an acceptable medical reason as defined by a value set referenced by the eCQM (i.e., negation rationale):
+define "Antithrombotic Not Administered":
+  ["Medication, Not Administered": "Antithrombotic Therapy"] NotAdministered
+    where NotAdministered.negationRationale in “Medical Reason”
+      or NotAdministered.negationRationale in "Patient Refusal"
+In this example for negation rationale, the logic looks for a member of the value set “Medical Reason” as the rationale for not administering the medication. However, underlying systems might not represent the negated action with a code from the “Antithrombotic Therapy” value set. When justifying the reason for not administering a class of medications, clinicians do not generally specify one of the medications in the class, they most often indicate avoidance of the entire class. In these cases, the value set may be used as a placeholder to indicate the medication class was not administered. Implementations processing data reported in this way should take into account that the reported data may not be returned with a single code, but rather a value set identifier, and should consider data with the appropriate value set identifier as satisfying the criteria for value set membership.
+Similarly, “Procedure, Not Performed”: “Cardiac Surgery” should not require specification of which cardiac surgery in a value set was not performed, but only reference any member of the class of procedures defined by the value set. The same process works for any application of negation rationale.
+**Negation Rationale Expressions in QDM**
+QDM Datatype	Negation Rationale Expression
+* Assessment, Order - Assessment, Not Order
+* Assessment, Performed	- Assessment, Not Performed
+* Assessment, Recommended - Assessment, Not Recommended
+* Communication, Performed - Communication, Not Performed
+* Device, Applied - Device, Not Applied
+* Device, Order - Device, Not Order
+* Device, Recommended - Device, Not Recommended
+* Diagnostic Study, Order - Diagnostic Study, Not Order
+* Diagnostic Study, Performed - Diagnostic Study, Not Performed
+* Diagnostic Study, Recommended - Diagnostic Study, Not Recommended
+* Encounter, Order - Encounter, Not Order
+* Encounter, Performed - Encounter, Not Performed
+* Encounter Recommended - Encounter Not Recommended
+* Immunization, Administered - Immunization, Not Administered
+* Immunization, Order - Immunization, Not Order
+* Intervention, Order - Intervention, Not Order
+* Intervention, Performed - Intervention, Not Performed
+* Intervention, Recommended - Intervention, Not Recommended
+* Laboratory Test, Order - Laboratory Test, Not Order
+* Laboratory Test, Performed - Laboratory Test, Not Performed
+* Laboratory Test, Recommended - Laboratory Test, Not Recommended
+* Medication, Administered - Medication, Not Administered
+* Medication, Discharge - Medication, Not Discharge
+* Medication, Dispensed - Medication, Not Dispensed
+* Medication, Order - Medication, Not Order
+* Physical Exam, Order - Physical Exam, Not Order
+* Physical Exam, Performed - Physical Exam, Not Performed
+* Physical Exam, Recommended - Physical Exam, Not Recommended
+* Procedure, Order - Procedure, Not Order
+* Procedure, Performed - Procedure, Not Performed
+* Procedure, Recommended - Procedure, Not Recommended
+* Substance, Administered - Substance, Not Administered
+* Substance, Order - Substance, Not Ordered
+* Substance, Recommended - Substance, Not Recommended
 
-    "Medication, Administered" using "Antithrombotic Therapy"
+**Existing uses of negation rationale in the 2019 Annual Update (AU) publication in May 2019:** 
 
-And the negative element:
+QDM datatype used - QI-Core Resource mapping for considering FHIR conversion
 
-    "Medication, Administered not done: Medical Reason" for "Antithrombotic Therapy"
-
-Using QDM 4.2 directly in CQL, the equivalent expressions are
-
-    define "Antithrombotic Administered":
-        ["Medication, Administered": "Antithrombotic Therapy"] Medication
-            where Medication.negationRationale is null
-
-The filter on negationRationale is required because the unqualified retrieval returns all "Medication, Administered" for the value set "Antithrombotic Therapy" whether they were negated or not. To limit to only those that were not negated requires filtering to only those records where the negationRationale is not present.
-
-The equivalent negative expression is then:
-
-    define "Antithrombotic Not Administered":
-        ["Medication, Administered": "Antithrombotic Therapy"] Medication
-            where Medication.negationRationale in "Medical Reason"
-
-This approach is problematic because of the required filter on every access to any QDM data element.
-
-Given that each element needs to specify the 4 pieces of information (Category, DataType, ValueSet, Negation), there are a number of potential approaches to address this problem. Each approach differs in the amount of information that is specified in the _name_ of the CQL Data Type.
-
-## Single Negation Type
-
-The first approach involves defining a single negation type called "Not Done" which would enable the negation of all QDM types with a single Data Type. The equivalent positive assertion using this approach is then:
-
-    define "Antithrombotic Administered":
-      ["Medication, Administered": "Antithrombotic Therapy"]
-
-No filter is required because negative statements are no longer included in the results, they must be explicitly asked for using the "Not Done" type:
-
-    define "Antithrombotic Not Administered":
-        ["Not Done": "Medication, Administered"] NotDone
-            where NotDone.actionCode in "Antithrombotic Therapy"
-                and NotDone.negationRationale in "Medical Reason"
-
-However, this approach is still problematic because it only specifies 3 of the 4 critical pieces of information within the retrieve (Category, Data Type, and Negation in this case).
-
-## Negation Type Per Data Type
-
-Another approach involves defining a negation type for each QDM "data type" (e.g. "Not Administered", "Not Performed", etc.). This would enable negation to be expressed in a similar way, but with potentially more applicable attribute names. The positive assertion is the same, but the negative assertion becomes:
-
-    define "Antithrombotic Not Administered":
-        ["Not Administered": "Medication"] NotAdministered
-            where NotAdministered.medicationCode in "Antithrombotic Therapy"
-                and NotAdministered.negationRationale in "Medical Reason"
-
-As with the Single Negation Type, this approach is still problematic because it only allows 3 of the 4 required pieces of information (Category, Data Type, and Negation).
-
-## Negation Type Per Category and Data Type
-
-Another approach involves defining a negation type for each appropriately negatable combination of QDM Categories and Data Types (e.g. "Medication, Not Administered", "Encounter, Not Performed"). This would enable negation to be expressed without the need for an additional filter (because it allows all 4 required pieces of information to be expressed within the retrieve). The positive assertion is the same, but the negative assertion becomes:
-
-    define "Antithrombotic Not Administered":
-        ["Medication, Not Administered": "Antithrombotic Therapy"] NotAdministered
-            where NotAdministered.negationRationale in "Medical Reason"
-
-This approach is the closest to what QDM 4.2 with HQMF currently does, and has the added advantage of being the only approach that enables tooling to ensure that all 4 required pieces of information can be specified within the retrieve.
-
-Note also that although this approach does involve a separately identifiable type in CQL for each negatable combination of category and data type, it does not necessarily need to be described that way in QDM. It could be described generically, the way the "not done" negation pattern is currently described in QDM.
-
-In addition, with some modifications to the CQL-to-ELM translator (not to CQL itself), we could expand the model info to enable the description of these "negation" types without actually defining any new types within the underlying QDM. This could be accomplished by the use of the "profileId" in the model info, and exanding the model info to allow the specification of a filter for each profile.
-
-With some additional modification to the underlying ELM, this aspect could also be made an explicit part of the Retrieve definition, further facilitating implementation (and aligning with a FHIR implementation as well).
-
+Assessment, Not Performed - Observation
+Communication, Not Performed - Communication
+Device, Not Applied - Procedure
+Device, Not Ordered - ServiceRequest
+Diagnostic Study, Not Ordered - ServiceRequest
+Diagnostic Study, Not Performed - Observation
+Immunization, Not Administered - Immunization
+Intervention, Not Ordered - MedicationRequest
+Intervention, Not Performed - Procedure
+Laboratory Test, Not Ordered - ServiceRequest
+Medication, Not Administered - MedicationAdministration
+Medication, Not Discharged - MedicationRequest
+Medication, Not Ordered - MedicationRequest
+Physical Exam, Not Performed - Observation
+Procedure, Not Performed - Procedure
