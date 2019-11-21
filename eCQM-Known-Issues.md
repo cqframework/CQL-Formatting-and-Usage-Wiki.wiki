@@ -246,3 +246,23 @@ In QDM 5.5, to reference an encounter diagnosis, the expression must include the
 
 ### QDM Assessment, Performed Timing QDM 5.3 and 5.4
 The QDM 5.5 version updates timing attribute options for Assessment, Performed to include Relevant dateTime, Relevant Period and author dateTime. The change allows eCQM expressions to reference the actual performance time (effective time) for an observation using the QDM Assessment, Performed datatype. QDM version 5.3 (used for eCQMs to be reported in calendar year 2019) and QDM version 5.4 (use for eCQMs to be reported in calendar year 2020) reference only author dateTime. The QDM User Group agreed in the April 2019 and May 2019 meetings that implementers can reference the actual performance time when retrieving data to meet measure expression criteria for Assessment, Performed. That capability may improve performance for eCQMs referencing observations (assessments) recorded after the end of an encounter but that actually occurred during the required time period. For those implementing measures using QDM 5.3 or 5.4 (2019 or 2020 reporting periods), the actual dateTime the assessment was performed may be substituted for the author dateTime.         
+
+### Medication, Active Relevant Period QDM 5.4 and 5.5 Clarification
+The QDM datatype Medication, Active includes several time-related attributes:
+* Relevant dateTime – the time the medication is active on the medication record if it was given or taken at a single point in time.
+* Relevant Period – the start and stop time for an active medication on the medication record that is given or taken over a time interval
+** startTime – when the medication is first known to be used (generally the time of entry on the medication list)
+** stopTime – when the medication is discontinued (generally, the time discontinuation is recorded on the medication list)
+QDM Jira Ticket QDM-242 noted that the Relevant Period definition seems to require that a provider specifically discontinue a medication from the medication list, or that the EHR might automatically discontinue a medication when the time or number of doses allowed by the prescription should be completed.
+
+The QDM User Group discussed this concern on October 16, 2019 noting several scenarios that suggest modification of the current Relevant Period end time definition should be considered:
+* The medication may have lapsed based on medication dispensing events but the patient may be taking it at a reduced frequency; thus, the patient remains on the medication even though it has lapsed.
+* Some EHRs automatically remove medications from a medication list based on a locally determined time after it has lapsed.
+* Without clearly matching orders from dispensing events, the actual number of remaining doses cannot be determined.
+* Physicians do not necessarily discontinue medications; they remove them from the active medication list during medication reconciliation.
+Based on these considerations the User Group concluded that only way to address the end of the Medication, Active Relevant Period is to indicate “When the medication is no longer active.” 
+#### Resolution:
+* Update the definition for Relevant Period stopTime to: “when the medication is no longer active.”
+* Implementers can use this updated definition for evaluating eCQMs using QDM 5.3 (2019 reporting), QDM 5.4 (2020 reporting) and QDM 5.5 (2021 reporting).
+* Subsequent versions QDM will include this updated definition.
+
