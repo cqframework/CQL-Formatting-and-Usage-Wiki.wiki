@@ -253,7 +253,7 @@ The QDM datatype Medication, Active includes several time-related attributes:
 * Relevant Period – the start and stop time for an active medication on the medication record that is given or taken over a time interval
 ** startTime – when the medication is first known to be used (generally the time of entry on the medication list)
 ** stopTime – when the medication is discontinued (generally, the time discontinuation is recorded on the medication list)
-QDM Jira Ticket QDM-242 noted that the Relevant Period definition seems to require that a provider specifically discontinue a medication from the medication list, or that the EHR might automatically discontinue a medication when the time or number of doses allowed by the prescription should be completed.
+QDM Jira Ticket [QDM-242](https://oncprojectracking.healthit.gov/support/browse/QDM-242) noted that the Relevant Period definition seems to require that a provider specifically discontinue a medication from the medication list, or that the EHR might automatically discontinue a medication when the time or number of doses allowed by the prescription should be completed.
 
 The QDM User Group discussed this concern on October 16, 2019 noting several scenarios that suggest modification of the current Relevant Period end time definition should be considered:
 * The medication may have lapsed based on medication dispensing events but the patient may be taking it at a reduced frequency; thus, the patient remains on the medication even though it has lapsed.
