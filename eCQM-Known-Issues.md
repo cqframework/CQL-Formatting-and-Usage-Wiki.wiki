@@ -142,7 +142,8 @@ All critical items found during the 2018 AU cycle, as well as other comments tha
   - [QDM Negation Rationale Timing](#Negation-Rationale-Timing)
   - [QDM Encounter, Performed diagnosis attribute timing](#QDM-Encounter-performed-diagnosis-attribute-timing)
   - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
-
+  - [QDM Medication, Active Relevant Period QDM 5.4 and 5.5 Clarification] (#qdm-medication-active-relevant-period-qdm-54-and-55-clarification)
+  - [QDM Laboratory Test, Performed result dateTime QDM 5.4 and 5.5 Clarification] (#qdm-laboratory-test-performed-result-datetime-qdm-54-55-clarification)
 ## Measure Authoring Issues
 ### QDM Immunization, Administered timing attribute advisory
 Reference: QDM Issue Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)
@@ -247,7 +248,7 @@ In QDM 5.5, to reference an encounter diagnosis, the expression must include the
 ### QDM Assessment, Performed Timing QDM 5.3 and 5.4
 The QDM 5.5 version updates timing attribute options for Assessment, Performed to include Relevant dateTime, Relevant Period and author dateTime. The change allows eCQM expressions to reference the actual performance time (effective time) for an observation using the QDM Assessment, Performed datatype. QDM version 5.3 (used for eCQMs to be reported in calendar year 2019) and QDM version 5.4 (use for eCQMs to be reported in calendar year 2020) reference only author dateTime. The QDM User Group agreed in the April 2019 and May 2019 meetings that implementers can reference the actual performance time when retrieving data to meet measure expression criteria for Assessment, Performed. That capability may improve performance for eCQMs referencing observations (assessments) recorded after the end of an encounter but that actually occurred during the required time period. For those implementing measures using QDM 5.3 or 5.4 (2019 or 2020 reporting periods), the actual dateTime the assessment was performed may be substituted for the author dateTime.         
 
-### Medication, Active Relevant Period QDM 5.4 and 5.5 Clarification
+### QDM Medication, Active Relevant Period QDM 5.4 and 5.5 Clarification
 The QDM datatype Medication, Active includes several time-related attributes:
 * Relevant dateTime – the time the medication is active on the medication record if it was given or taken at a single point in time.
 * Relevant Period – the start and stop time for an active medication on the medication record that is given or taken over a time interval
@@ -266,15 +267,15 @@ Based on these considerations the User Group concluded that only way to address 
 * Implementers can use this updated definition for evaluating eCQMs using QDM 5.3 (2019 reporting), QDM 5.4 (2020 reporting) and QDM 5.5 (2021 reporting).
 * Subsequent versions QDM will include this updated definition.
 
-### Laboratory Test, Performed result dateTime clarification
+### QDM Laboratory Test, Performed result dateTime QDM 5.4 and 5.5 Clarification
 The QDM datatype Laboratory Test, Performed includes several time-related attributes:
 * Relevant dateTime – the time the laboratory test is performed when the laboratory test occurs at a single point in time.
  - Example – venipuncture to collect a blood specimen for fasting blood glucose.  
 * Relevant Period – the start and stop time for a laboratory test that occurs over a time interval
- - startTime – the time the laboratory test begins
- - stopTime – the time the laboratory test ends
- - Example – a 24-hour urine collection to measure creatinine clearance (initiation of collection until it is completed.
- -  Relevant dateTime and Relevant Period represent the clinically relevant time or time period for the test, sometimes called the physiologically relevant time.
+  - startTime – the time the laboratory test begins
+  - stopTime – the time the laboratory test ends
+  - Example – a 24-hour urine collection to measure creatinine clearance (initiation of collection until it is completed.
+  - Relevant dateTime and Relevant Period represent the clinically relevant time or time period for the test, sometimes called the physiologically relevant time.
 
 * Result dateTime – The time the result report is generated and saved in the database.
 * Author dateTime – one-time documentation of a reason the laboratory test is not performed. 
@@ -288,9 +289,9 @@ Rationale for this change:
 * Implementers can use this updated definition for evaluating eCQMs using QDM 5.3 (2019 reporting), QDM 5.4 (2020 reporting) and QDM 5.5 (2021 reporting).
 * Subsequent versions QDM will include this updated definition.
 * Example scenario:
- - A laboratory technician obtains a blood specimen for a serum glucose test at 0600
- - The laboratory receives the specimen at 0700 and begins the testing
- - The laboratory finalizes the result at 0800 and issues that result
- - The result dateTime is 0800.
+  - A laboratory technician obtains a blood specimen for a serum glucose test at 0600
+  - The laboratory receives the specimen at 0700 and begins the testing
+  - The laboratory finalizes the result at 0800 and issues that result
+  - The result dateTime is 0800.
 * Laboratory Test, Performed author dateTime should only be used to reference the time for negation rationale, i.e., the time a physician enters a reason acceptable to the eCQM logic for not performing the laboratory test.
 
