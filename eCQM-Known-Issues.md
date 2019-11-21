@@ -22,8 +22,8 @@ support.
   - [QDM Negation Rationale Timing](#Negation-Rationale-Timing)
   - [QDM Encounter, Performed diagnosis attribute timing](#QDM-Encounter-performed-diagnosis-attribute-timing)
   - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
-  - [QDM QDM Medication Active Timing QDM 5.4 and 5.5] (#qdm-medication-active-timing-qdm-54-and-55)
-  - [QDM Laboratory Test Performed Timing QDM 5.4 and 5.5] (#qdm-laboratory-test-performed-timing-qdm-54-and-55)
+  - [QDM QDM Medication Active Timing QDM 5.4 and 5.5](#qdm-medication-active-timing-qdm-54-and-55)
+  - [QDM Laboratory Test Performed Timing QDM 5.4 and 5.5](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
 ## Measure Authoring Issues
 
 ### Terminology Versioning
