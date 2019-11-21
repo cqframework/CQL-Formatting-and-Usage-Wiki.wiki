@@ -22,6 +22,8 @@ support.
   - [QDM Negation Rationale Timing](#Negation-Rationale-Timing)
   - [QDM Encounter, Performed diagnosis attribute timing](#QDM-Encounter-performed-diagnosis-attribute-timing)
   - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
+  - [QDM Medication, Active Relevant Period QDM 5.4 and 5.5 Clarification] (#qdm-medication-active-relevant-period-qdm-54-and-55-clarification)
+  - [QDM Laboratory Test, Performed result dateTime QDM 5.4 and 5.5 Clarification] (#qdm-laboratory-test-performed-result-datetime-qdm-54-55-clarification)
 ## Measure Authoring Issues
 
 ### Terminology Versioning
@@ -144,7 +146,7 @@ All critical items found during the 2018 AU cycle, as well as other comments tha
   - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM Medication, Active Relevant Period QDM 5.4 and 5.5 Clarification] (#qdm-medication-active-relevant-period-qdm-54-and-55-clarification)
   - [QDM Laboratory Test, Performed result dateTime QDM 5.4 and 5.5 Clarification] (#qdm-laboratory-test-performed-result-datetime-qdm-54-55-clarification)
-## Measure Authoring Issues
+
 ### QDM Immunization, Administered timing attribute advisory
 Reference: QDM Issue Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)
 
@@ -224,7 +226,9 @@ The QDM User Group met on October 17, 2018 and was generally supportive of addin
 The QDM User Group further suggested adding guidance language for measure developers:
 1. Caution should be used to constrain priority to surgical procedures or encounters (i.e., not to education or telephone calls), and 
 2. Feasibility testing will be needed particularly when looking for documentation of a procedure or an encounter as elective versus non-elective. 
-The issue requires further review before acceptance in the next version of QDM which is expected at the end of second quarter 2019. Please provide comments in the QDM Issue Tracker  [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212) to help with QDM User Group discussions for this issue.
+#### Update November 21, 2019
+The issue received further review as documented in QDM Issue Tracker  [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212). Based on discussions with the HL7 Patient Care Workgroup and others, the FHIR (and QI-Core) Procedure resource will not contain a priority element (attribute). Rather, the FHIR (and QI-Core) reference will allow expression of Procedure.basedOn and reference the ServiceRequest that led to that procedure with ServiceRequest.priority = elective.
+Since QDM 5.5 does not include a option to express Procedure, Performed relatedTo (an attribute available in other QDM datatypes), until a future version of QDM, measure developers will need to consider how to address elective procedures. Note that Procedure, Order does include a priority attribute (consistent with the FHIR ServiceRequest.priority element), and that Encounter, Performed also include a priority attribute (consistent with the FHIR Encounter.priority element).
 
 ### Negation Rationale Timing
 JIRA Ticket [QDM-219](https://oncprojectracking.healthit.gov/support/browse/QDM-219) indicated confusion about the language regarding timing of Negation Rationale. 
@@ -279,7 +283,7 @@ The QDM datatype Laboratory Test, Performed includes several time-related attrib
 
 * Result dateTime – The time the result report is generated and saved in the database.
 * Author dateTime – one-time documentation of a reason the laboratory test is not performed. 
-QDM Jira ticket [QDM-240](https://oncprojectracking.healthit.gov/support/browse/QDM-240) addresses the definition of the result dateTime attribute. Referencing HL7 FHIR R4 version, the concept most closely matches the Observation.issued, “the date and time this version of the observation was made available to providers, typically after the results have been reviewed and verified.” 
+QDM Jira ticket [QDM-240](https://oncprojectracking.healthit.gov/support/browse/QDM-240) addresses the definition of the result dateTime attribute. Referencing HL7 FHIR R4 version, the concept most closely matches the [Observation.issued](http://hl7.org/fhir/r4/observation-definitions.html), “the date and time this version of the observation was made available to providers, typically after the results have been reviewed and verified.” 
 * The QDM User Group reviewed the existing QDM 5.3, 5.4 and 5.5 definition and agreed to clarifying the definition for result dateTime.
 Rationale for this change:
 * Feedback from an implementation site and three vendors indicates that most systems reference two times for a laboratory test: the collection time of the sample and the result time that most closely aligns with ‘issued’ or made available.
