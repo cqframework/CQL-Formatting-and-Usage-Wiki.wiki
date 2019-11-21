@@ -266,3 +266,31 @@ Based on these considerations the User Group concluded that only way to address 
 * Implementers can use this updated definition for evaluating eCQMs using QDM 5.3 (2019 reporting), QDM 5.4 (2020 reporting) and QDM 5.5 (2021 reporting).
 * Subsequent versions QDM will include this updated definition.
 
+### Laboratory Test, Performed result dateTime clarification
+The QDM datatype Laboratory Test, Performed includes several time-related attributes:
+* Relevant dateTime – the time the laboratory test is performed when the laboratory test occurs at a single point in time.
+** Example – venipuncture to collect a blood specimen for fasting blood glucose.  
+* Relevant Period – the start and stop time for a laboratory test that occurs over a time interval
+** startTime – the time the laboratory test begins
+** stopTime – the time the laboratory test ends
+*** Example – a 24-hour urine collection to measure creatinine clearance (initiation of collection until it is completed.
+** Relevant dateTime and Relevant Period represent the clinically relevant time or time period for the test, sometimes called the physiologically relevant time.
+
+* Result dateTime – The time the result report is generated and saved in the database.
+* Author dateTime – one-time documentation of a reason the laboratory test is not performed. 
+QDM Jira ticket QDM-240 addresses the definition of the result dateTime attribute. Referencing HL7 FHIR R4 version, the concept most closely matches the Observation.issued, “the date and time this version of the observation was made available to providers, typically after the results have been reviewed and verified.” 
+* The QDM User Group reviewed the existing QDM 5.3, 5.4 and 5.5 definition and agreed to clarifying the definition for result dateTime.
+Rationale for this change:
+* Feedback from an implementation site and three vendors indicates that most systems reference two times for a laboratory test: the collection time of the sample and the result time that most closely aligns with ‘issued’ or made available.
+* There are cases where a health information exchange (HIE) receives the result before making it available to the clinical site, thus potentially delaying availability. However, such differences in availability result from local implementation issues. 
+#### Resolution:
+* Update the definition for result dateTime consistent with FHIR R4 Observation.issued: The date and time this version of the observation was made available to providers, typically after the results have been reviewed and verified.
+* Implementers can use this updated definition for evaluating eCQMs using QDM 5.3 (2019 reporting), QDM 5.4 (2020 reporting) and QDM 5.5 (2021 reporting).
+* Subsequent versions QDM will include this updated definition.
+* Example scenario:
+** A laboratory technician obtains a blood specimen for a serum glucose test at 0600
+** The laboratory receives the specimen at 0700 and begins the testing
+** The laboratory finalizes the result at 0800 and issues that result
+** The result dateTime is 0800.
+* Laboratory Test, Performed author dateTime should only be used to reference the time for negation rationale, i.e., the time a physician enters a reason acceptable to the eCQM logic for not performing the laboratory test.
+
