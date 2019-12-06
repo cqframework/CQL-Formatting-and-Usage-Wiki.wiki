@@ -1,10 +1,19 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 40 - TBD
+## Cooking with CQL - Session 41 - TBD
 
-In this session we plan to cover:
+Examples for this session have not yet been determined.
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/41)
+
+## Cooking with CQL - Session 40 - 2019-12-06
+
+In this session we covered:
 
 1. CMS826 - Pressure Injury Redux
+1. CQLIT-206 - Bladder Cancer Measure
+1. CQLIT-207 - Measure Observation Calculation Issue
+1. Is vs As for Entity Examples
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/40)
 
