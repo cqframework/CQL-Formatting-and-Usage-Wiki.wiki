@@ -1,8 +1,17 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 41 - TBD
+## Cooking with CQL - Session 41 - 2020-01-16
 
-Examples for this session have not yet been determined.
+In this session we plan to review:
+
+1. Before and after assessments
+2. Continued discussion of EXM105
+3. A pattern for Medications Not Documented in FHIR3/4
+4. A pattern for Timing with Choice Elements (dateTime|Period)
+5. Expanding the pattern for Observation timing (dateTime|Period|Timing|instant)
+6. Expanding the pattern for Procedure performance timing (dateTime|Period|string|Age|Range)
+7. A pattern for Condition onset/abatement/prevalence period
+8. Blood pressure components
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/41)
 
