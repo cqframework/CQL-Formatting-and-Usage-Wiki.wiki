@@ -1,11 +1,18 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 42 - 2020-02-27
+## Cooking with CQL - Session 43 - TBD
 
 In this session we will review:
 
+1. "Whiteboard" Pattern
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/43)
+
+## Cooking with CQL - Session 42 - 2020-02-27
+
+In this session we reviewed:
+
 1. QI Core Usage Patterns
-2. "Whiteboard" Pattern
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/42)
 
