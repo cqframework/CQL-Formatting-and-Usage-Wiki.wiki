@@ -16,7 +16,7 @@ support.
 * [Standards Issues](#standards-issues)
   - [CQL Clarifications and Enhancements](#cql-clarifications-and-enhancements)
 * [QDM Known Issues](#QDM-known-issues)
-  - [QDM Immunization, Administered timing attribute advisory](#qdm-immunization-administered-timing-attribute-advisory)
+  - [QDM Immunization, Administered timing attribute advisory (QDM 5.4)](#qdm-immunization-administered-timing-attribute-advisory-(QDM-5.4))
   - [QDM Procedure, Performed completion time](#qdm-procedure-performed-completion-time)
   - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
   - [QDM Negation Rationale Timing](#Negation-Rationale-Timing)
