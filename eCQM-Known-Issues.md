@@ -147,7 +147,7 @@ All critical items found during the 2018 AU cycle, as well as other comments tha
   - [QDM QDM Medication Active Timing QDM 5.4 and 5.5](#qdm-medication-active-timing-qdm-54-and-55)
   - [QDM Laboratory Test Performed Timing QDM 5.4 and 5.5](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
 
-### QDM Immunization, Administered timing attribute advisory
+### QDM Immunization, Administered timing attribute advisory (QDM 5.4)
 Reference: QDM Issue Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)
 
 eCQM implementers should interpret the author dateTime for Immunization, Administered as administered dateTime. The meaning of author dateTime for all other QDM datatypes remains unchanged. The next version of QDM will include this change (anticipated May or June 2019).
@@ -172,15 +172,17 @@ The identifier of a specific instance of any QDM data element. CQL logic uses th
 Specifically for Immunization, Administered, author dateTime is defined as “time of administration or time authored.” This ambiguity causes duplicate and confusing mapping for vendors implementing the related eCQMs. Vendors have to write special code to overwrite a true author dateTime with administered dateTime for one QDM datatype.
 
 Considerations:
-Reviewing the options, the QDM User Group evaluated existing representations of time administered using the HL7 Fast Healthcare Interoperabilty Resources (FHIR) Standard for Trial Use (STU) 3.0:
+Reviewing the options, the QDM User Group evaluated existing representations of time administered using the HL7 Fast Healthcare Interoperabilty Resources (FHIR) Standard for Trial Use (STU) 3.0 and FHIR R4:
 * The HL7 FHIR Immunization resource includes only one time element, date. [http://hl7.org/fhir/stu3/immunization.html](http://hl7.org/fhir/stu3/immunization.html)
+* HL7 FHIR R4 allows Immunization.occurrence [https://hl7.org/fhir/R4/immunization-definitions.html#Immunization.occurrence_x_] and Immunization.recorded [https://hl7.org/fhir/R4/immunization-definitions.html#Immunization.recorded]
 * The HL7 FHIR MedicationAdministration resource includes both an effectiveDateTime or an effectivePeriod, the former for use with administration at a single point in time, the latter for administration occurring over a period of time (e.g., an intravenous infusion). [http://hl7.org/fhir/stu3/medicationadministration.html](http://hl7.org/fhir/stu3/medicationadministration.html) 
 There is only one current immunization that might be administered over a period of time, the oral typhoid (Ty21a) vaccine, self-administered orally by patients as three capsules, each taken 48 hours apart. Review with the HL7 Public Health Workgroup in January 2018 indicates that this vaccine is documented once and no workflow exists for patients to document each dose as a separate administration.
 
-There is no clear use case for an Immunization Administration effectivePeriod and the HL7 Immunization resource will not be updated to include an effectivePeriod. Therefore, the QDM User Group agreed to reference a single Immunization administered dateTime.
+Feedback regarding current documentation suggests that for Immunization Administration always references a single point in time. Therefore, the QDM User Group agreed to reference a single Immunization administered dateTime.
 
 Summary:
-The next version of QDM is anticipated in Spring/Summer 2019 and will include the change from author dateTime to administered dateTime for Immunization, Administered. Until that new version of QDM is published, users should interpret the author dateTime for Immunization, Administered as administered dateTime. The meaning of author dateTime for all other QDM datatypes remains unchanged.
+QDM 5.5 added Relevant dateTime to allow reference to the time the immunization was administered. For version 5.5, author dateTime should be used only to address negation rationale (i.e., immunizations intentionally not administered for a reason). 
+In QDM version 5.4, author dateTime should address the actual dateTime the immunization was administered or the author time of the negation rationale. The meaning of author dateTime for all other QDM datatypes remains unchanged.
 This Known Issue is also addressed in the QDM Issues Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211).
 
 ### QDM Procedure, Performed completion time
