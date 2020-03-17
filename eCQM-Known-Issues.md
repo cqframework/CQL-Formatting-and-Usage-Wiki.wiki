@@ -140,7 +140,7 @@ All critical items found during the 2018 AU cycle, as well as other comments tha
 ## QDM Known Issues
  - [QDM Immunization, Administered timing attribute advisory (QDM 5.4)](#qdm-immunization-administered-timing-attribute-advisory-qdm-54)
   - [QDM Procedure, Performed completion time (All QDM versions)](#qdm-procedure-performed-completion-time-all-qdm-versions)
-  - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
+  - [Differentiating Elective Vs Emergent or Urgent Procedures (QDM 5.5)](#differentiating-elective-vs-emergent-or-urgent-procedures-qdm-55)
   - [QDM Negation Rationale Timing (QDM 5.4 and 5.5)](#Negation-Rationale-Timing-qdm-54-and-55)
   - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4 and 5.5)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-and-55)
   - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
@@ -204,28 +204,16 @@ Feedback from vendors indicates that there is no clear, consistent manner in whi
 
 A QDM Procedure, Performed maps directly to a FHIR Procedure with .status = completed. However, the FHIR Procedure.outcome element, may not be sufficient since there is no standard definition of success. The QDM User Group agreed that addressing procedure adequacy in an eCQM requires careful review of data feasibility, reliability and validity based on actual clinical documentation. Multiple discussions in HL7 Workgroups suggest that the most effective way to identify an effective procedure is to look for an observation that indicates a desired result. Using the colonoscopy example, a successful result can be expressed as (a) no cancer/suspicious lesions, (b) polyps/suspicious lesions identified, etc. To address procedure adequacy, measure developers should review what represents success with subject matter experts in the field addressed by the measure.
 
-### Differentiating Elective Vs Emergent or Urgent Encounters or Procedures
+### Differentiating Elective Vs Emergent or Urgent Procedures (QDM 5.5)
 Reference: QDM Issue Tracker [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212)
-QDM datatypes Procedure, Performed and Encounter, Performed allow specification of a procedure or an encounter that has occurred, but neither allows differentiation of elective procedures or encounters from emergent or urgent ones As QDM is currently structured a measure developer must use a workaround by either excluding procedures with ICD-10 or CPT codes indicating emergent procedures or encounters, or by creating expressions to help define the intent. However, these workarounds are challenging with respect to capturing all the appropriate data. Current attributes for the Procedure, Performed and Encounter Performed QDM datatypes do not include any ability to reference urgency or priority.
-The Joint Commission (TJC) Technical Advisory Panel provided hospital feedback regarding availability of elective designation in existing systems. EHRs use “priority” to categorize surgeries or encounters. The challenge is that within the EHRs this concept is not a required element and it is rarely codified. The priority menu selection often includes elective, emergent, urgent, and emergent salvage. Some organizations are looking to code some of these concepts. SNOMED CT includes a qualifier concept for elective (SNOMED code: 103390000).  
-HL7 FHIR includes a resource for priority.
-* Resource: Encounter
-** Encounter.priority
-*** Code system: ActPriority (16 concepts, including elective, emergency, pre-op)
-* Resource: Procedure
-** ProcedureRequest
-*** Status of Procedure.Request.priority identities level of importance
-The QDM User Group met on October 17, 2018 and was generally supportive of adding the priority attribute to:
-* Encounter, Performed
-* Encounter, Order
-* Procedure, Performed
-* Procedure, Order
-The QDM User Group further suggested adding guidance language for measure developers:
-1. Caution should be used to constrain priority to surgical procedures or encounters (i.e., not to education or telephone calls), and 
-2. Feasibility testing will be needed particularly when looking for documentation of a procedure or an encounter as elective versus non-elective. 
-#### Update November 21, 2019
-The issue received further review as documented in QDM Issue Tracker  [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212). Based on discussions with the HL7 Patient Care Workgroup and others, the FHIR (and QI-Core) Procedure resource will not contain a priority element (attribute). Rather, the FHIR (and QI-Core) reference will allow expression of Procedure.basedOn and reference the ServiceRequest that led to that procedure with ServiceRequest.priority = elective.
-Since QDM 5.5 does not include a option to express Procedure, Performed relatedTo (an attribute available in other QDM datatypes), until a future version of QDM, measure developers will need to consider how to address elective procedures. Note that Procedure, Order does include a priority attribute (consistent with the FHIR ServiceRequest.priority element), and that Encounter, Performed also include a priority attribute (consistent with the FHIR Encounter.priority element).
+QDM 5.5 includes a new Procedure, Performed attribute, "priority".  However, feedback from clinical sites and EHR vendors suggests that this attribute does not map to any consistent element in the EHR. The priority attribute also has no comparable element HL7’s QI-Core / FHIR. ServiceRequest (order) includes a priority element, but Procedure does not. Recommendations from HL7 Workgroups managing the Procedure resource suggest using Procedure.basedOn, allowing direct reference to the order (ServiceRequest.priority) to specify the elective or urgent nature of a procedure.
+QDM 5.5 does not include a relatedTo attribute for Procedure, Performed; hence, a QDM solution to the QI-Core solution does not exist.
+
+Guidance: Options to address this issue with QDM 5.5 include:
+* Interpret the QDM Procedure, Performed priority attribute to indicate the procedure is related to a Procedure, Order that includes the expected priority,
+* Create a CQL expression to indicate a timing relationship between Procedure, Order with priority to a Procedure, Performed, OR
+* Use the Encounter priority attribute for the encounter in which the procedure occurs to reference the elective or urgent nature of the procedure.
+
 
 ### Negation Rationale Timing (QDM 5.4 and 5.5)
 JIRA Ticket [QDM-219](https://oncprojectracking.healthit.gov/support/browse/QDM-219) indicated confusion about the language regarding timing of Negation Rationale. 
