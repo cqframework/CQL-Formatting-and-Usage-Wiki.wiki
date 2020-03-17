@@ -138,11 +138,11 @@ Many tooling issues identified during the 2018 AU cycle were addressed (includin
 All critical items found during the 2018 AU cycle, as well as other comments that were submitted as part of the CQL STU were incorporated in an updated CQL specification that was balloted in May 2018. This ballot resulted in an updated CQL specification, version 1.3 (Release 1 STU 3) that is now published. Additional comments will be logged as STU comments during the STU period, which is currently through August 2019. These items will be discussed and resolved as part of the normal process of comment resolution for an HL7 standard within the stewarding work group (Clinical Decision Support). The current plan is to incorporate these changes into another STU ballot of CQL in May of 2019, with a Normative ballot the following year.
 
 ## QDM Known Issues
- - [QDM Immunization, Administered timing attribute advisory](#qdm-immunization-administered-timing-attribute-advisory)
-  - [QDM Procedure, Performed completion time](#qdm-procedure-performed-completion-time)
+ - [QDM Immunization, Administered timing attribute advisory (QDM 5.4)](#qdm-immunization-administered-timing-attribute-advisory-qdm-54)
+  - [QDM Procedure, Performed completion time (All QDM versions)](#qdm-procedure-performed-completion-time-all-qdm-versions)
   - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
-  - [QDM Negation Rationale Timing](#Negation-Rationale-Timing)
-  - [QDM Encounter, Performed diagnosis attribute timing](#QDM-Encounter-performed-diagnosis-attribute-timing)
+  - [QDM Negation Rationale Timing (QDM 5.4 and 5.5)](#Negation-Rationale-Timing-qdm-54-and-55)
+  - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4 and 5.5)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-and-55)
   - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM QDM Medication Active Timing QDM 5.4 and 5.5](#qdm-medication-active-timing-qdm-54-and-55)
   - [QDM Laboratory Test Performed Timing QDM 5.4 and 5.5](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
