@@ -143,9 +143,9 @@ All critical items found during the 2018 AU cycle, as well as other comments tha
   - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
   - [QDM Negation Rationale Timing (QDM 5.4 and 5.5)](#Negation-Rationale-Timing-qdm-54-and-55)
   - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4 and 5.5)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-and-55)
-  - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
-  - [QDM QDM Medication Active Timing QDM 5.4 and 5.5](#qdm-medication-active-timing-qdm-54-and-55)
-  - [QDM Laboratory Test Performed Timing QDM 5.4 and 5.5](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
+  - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
+  - [QDM QDM Medication Active Timing (QDM 5.4 and 5.5)](#qdm-medication-active-timing-qdm-54-and-55)
+  - [QDM Laboratory Test Performed Timing (QDM 5.4 and 5.5)](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
 
 ### QDM Immunization, Administered timing attribute advisory (QDM 5.4)
 Reference: QDM Issue Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)
