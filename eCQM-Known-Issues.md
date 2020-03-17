@@ -20,10 +20,10 @@ support.
   - [QDM Procedure, Performed completion time (All QDM versions)](#qdm-procedure-performed-completion-time-all-qdm-versions)
   - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
   - [QDM Negation Rationale Timing (QDM 5.4 and 5.5)](#Negation-Rationale-Timing-qdm-54-and-55)
-  - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4 and 5.5](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-and-55)
-  - [QDM Assessment, Performed Timing QDM 5.3 and 5.4](#qdm-assessment-performed-timing-qdm-53-and-54)
-  - [QDM QDM Medication Active Timing QDM 5.4 and 5.5](#qdm-medication-active-timing-qdm-54-and-55)
-  - [QDM Laboratory Test Performed Timing QDM 5.4 and 5.5](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
+  - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4 and 5.5)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-and-55)
+  - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
+  - [QDM QDM Medication Active Timing (QDM 5.4 and 5.5)](#qdm-medication-active-timing-qdm-54-and-55)
+  - [QDM Laboratory Test Performed Timing (QDM 5.4 and 5.5)](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
 ## Measure Authoring Issues
 
 ### Terminology Versioning
@@ -248,10 +248,10 @@ Note that QDM 5.5 (intended for 2021 eCQM reporting) redefines the Encounter, Pe
 
 In QDM 5.5, to reference an encounter diagnosis, the expression must include the diagnosis code component. The PresentOnAdmissionIndicator and Rank are optional components. The other components are optional. The expression should only include the presentOnAdmissionIndicator code and, or the rank if it is necessary to reference present on admission or principal diagnosis. 
 
-### QDM Assessment, Performed Timing QDM 5.3 and 5.4
+### QDM Assessment, Performed Timing (QDM 5.3 and 5.4)
 The QDM 5.5 version updates timing attribute options for Assessment, Performed to include Relevant dateTime, Relevant Period and author dateTime. The change allows eCQM expressions to reference the actual performance time (effective time) for an observation using the QDM Assessment, Performed datatype. QDM version 5.3 (used for eCQMs to be reported in calendar year 2019) and QDM version 5.4 (use for eCQMs to be reported in calendar year 2020) reference only author dateTime. The QDM User Group agreed in the April 2019 and May 2019 meetings that implementers can reference the actual performance time when retrieving data to meet measure expression criteria for Assessment, Performed. That capability may improve performance for eCQMs referencing observations (assessments) recorded after the end of an encounter but that actually occurred during the required time period. For those implementing measures using QDM 5.3 or 5.4 (2019 or 2020 reporting periods), the actual dateTime the assessment was performed may be substituted for the author dateTime.         
 
-### QDM Medication Active Timing QDM 5.4 and 5.5
+### QDM Medication Active Timing (QDM 5.4 and 5.5)
 The QDM datatype Medication, Active includes several time-related attributes:
 * Relevant dateTime – the time the medication is active on the medication record if it was given or taken at a single point in time.
 * Relevant Period – the start and stop time for an active medication on the medication record that is given or taken over a time interval
@@ -270,7 +270,7 @@ Based on these considerations the User Group concluded that only way to address 
 * Implementers can use this updated definition for evaluating eCQMs using QDM 5.3 (2019 reporting), QDM 5.4 (2020 reporting) and QDM 5.5 (2021 reporting).
 * Subsequent versions QDM will include this updated definition.
 
-### QDM Laboratory Test Performed Timing QDM 5.4 and 5.5
+### QDM Laboratory Test Performed Timing (QDM 5.4 and 5.5)
 The QDM datatype Laboratory Test, Performed includes several time-related attributes:
 * Relevant dateTime – the time the laboratory test is performed when the laboratory test occurs at a single point in time.
  - Example – venipuncture to collect a blood specimen for fasting blood glucose.  
