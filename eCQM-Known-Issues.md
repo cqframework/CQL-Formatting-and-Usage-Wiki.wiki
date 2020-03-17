@@ -17,7 +17,7 @@ support.
   - [CQL Clarifications and Enhancements](#cql-clarifications-and-enhancements)
 * [QDM Known Issues](#QDM-known-issues)
   - [QDM Immunization, Administered timing attribute advisory (QDM 5.4)](#qdm-immunization-administered-timing-attribute-advisory-qdm-54)
-  - [QDM Procedure, Performed completion time](#qdm-procedure-performed-completion-time)
+  - [QDM Procedure, Performed completion time (All QDM versions)](#qdm-procedure-performed-completion-time-all-qdm-versions)
   - [Differentiating Elective Vs Emergent or Urgent Encounters or Procedures](#differentiating-elective-vs-emergent-or-urgent-encounters-or-procedures)
   - [QDM Negation Rationale Timing](#Negation-Rationale-Timing)
   - [QDM Encounter, Performed diagnosis attribute timing](#QDM-Encounter-performed-diagnosis-attribute-timing)
@@ -201,6 +201,7 @@ Using the current QDM 5.4 or QDM 5.5, a measure developer can choose to specify 
 Feedback from vendors indicates that there is no clear, consistent manner in which EHRs or EHR implementers handle procedures that are inadequate to reach a conclusion regarding the reason for the procedure. Measure developers have not been able to find consistent ways to determine successful / adequate procedures. The HL7 FHIR Procedure resource includes two elements that may be helpful (STU 3.0 - http://hl7.org/fhir/stu3/procedure.html, R4 version: https://hl7.org/fhir/R4/procedure.html):
 * Status - completed/not completed
 * Outcome - successful/unsuccessful/partially successful 
+
 A QDM Procedure, Performed maps directly to a FHIR Procedure with .status = completed. However, the FHIR Procedure.outcome element, may not be sufficient since there is no standard definition of success. The QDM User Group agreed that addressing procedure adequacy in an eCQM requires careful review of data feasibility, reliability and validity based on actual clinical documentation. Multiple discussions in HL7 Workgroups suggest that the most effective way to identify an effective procedure is to look for an observation that indicates a desired result. Using the colonoscopy example, a successful result can be expressed as (a) no cancer/suspicious lesions, (b) polyps/suspicious lesions identified, etc. To address procedure adequacy, measure developers should review what represents success with subject matter experts in the field addressed by the measure.
 
 ### Differentiating Elective Vs Emergent or Urgent Encounters or Procedures
