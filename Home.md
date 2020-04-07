@@ -11,7 +11,7 @@ The Clinical Quality Framework Team
 ## Contents
 
 * [Formatting and Usage Topics](Formatting-and-Usage-Topics)
-* [eCQM Known Issues](eCQM-Known-Issues)
+* [QDM Known Issues](QDM-Known-Issues)
 * [Example Measures](Example-Measures)
 * [Questions and Answers](Questions-and-Answers)
 * [Cooking with CQL Examples](Cooking-with-CQL-Examples)
