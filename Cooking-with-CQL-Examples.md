@@ -30,7 +30,7 @@ In this session we reviewed:
 8. Blood pressure components
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/41)
-* Cooking with CQL Q&A 
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2041%202020-01-16%20Cooking%20with%20CQL%20Q%26A.docx)
  
 
 ## Cooking with CQL - Session 40 - 2019-12-06
