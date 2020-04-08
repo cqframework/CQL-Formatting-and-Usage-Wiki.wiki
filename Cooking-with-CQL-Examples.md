@@ -44,6 +44,7 @@ In this session we covered:
 1. Is vs As for Entity Examples
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/40)
+* [Cooking with CQL Q&A] (https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2040%202019-12-05%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 39 - 2019-10-24
 
