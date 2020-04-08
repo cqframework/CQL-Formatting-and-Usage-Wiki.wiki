@@ -66,6 +66,8 @@ In this session we covered:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/39)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2039%202019-10-24%20Cooking%20with%20CQL%20Q%26A.docx)
+   * CMS 130 Measure walkthrough – QDM and FHIR 
+   * EXM9 – Exclusive Breast Milk Feeding
 
 ## Cooking with CQL - Session 38 - 2019-09-26
 
@@ -82,6 +84,14 @@ In this session we reviewed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/37)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2037%202019-07-25%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Medications Present on Admission 
+   * SQL Joins in CQL 
+   * CQLIT-171 Randomly pick an element from a list 
+   * QDM to FHIR side by side: 
+      * Diagnosis in CMS72v8 
+      * Encounter, Performed using the example from MATGlobalCommonFunctions 
+      * Medication, Order using the example from VTE-1 
+      * Procedure, Performed using the example from VTE-1
 
 ## Cooking with CQL - Session 36 - 2019-06-27
 
@@ -94,6 +104,7 @@ In this session we reviewed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/36)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2036%202019-06-27%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Pressure Injury Measure
 
 ## Cooking with CQL - Session 35 - 2019-05-23
 
@@ -104,6 +115,8 @@ In this session we reviewed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/35)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2035%202019-05-23%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Multi-source Query Examples 
+   * Timing Examples – Considerations for the new QDM 5.5 timing options
 
 ## Cooking with CQL - Session 34 - 2019-04-25
 
@@ -111,6 +124,11 @@ In this session we reviewed examples from questions and issues that have been su
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/34)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2034%202019-04-25%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Multi-source Queries (CQLIT-158) 
+   * Equal vs Equivalent (CQLIT-157) 
+   * Duration in Days (CQM-3552) 
+   * Duration with Partials (QDM-229) 
+   * Multiple Encounters (CQLIT-165)
 
 ## Cooking with CQL - Session 33 - 2019-03-28
 
@@ -123,6 +141,9 @@ In this session we reviewed the following:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/33)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2033%202019-03-28%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Related Persons QDM datatype 
+   * Mother-Baby related context queries 
+   * Pregnancy due date definition
 
 ## Cooking with CQL - Session 32 - 2019-02-28
 
@@ -140,6 +161,12 @@ In this session we will review common patterns from across all the measures:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/32)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2032%202019-02-28%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Multi-source Query vs Single-source Query – use of from vs with 
+   * Hospital Arrival Time definition 
+   * Dosages and number of dosages per day 
+   * Use of not equivalent comparison 
+   * Age Based Risk Factors 
+   * Determining Coverage
 
 ## Cooking with CQL - Session 31 - 2019-01-31
 
@@ -155,6 +182,9 @@ In this session, we reviewed and discussed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/31)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2031%202019-01-31%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Coalesce Semantics 
+   * Glucocorticoid Dosage – Date vs DateTime 
+   * Using QDM - Dispensed to Ordered
 
 ## Cooking with CQL - Session 30 - 2018-12-06
 
@@ -168,6 +198,8 @@ In this session, we reviewed and discussed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/30)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2030%202018-12-06%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Positive Depression Screening 
+   * "Risk Standardized Readmission Rates" - Part II (Risk Adjustment Variables)
 
 ## Cooking with CQL - Session 29 - 2018-10-25
 
@@ -181,6 +213,8 @@ In this session we reviewed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/29)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2029%202018-10-25%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Calculate Age Discussion 
+   * MATGlobalCommunFunctions - patient.birthdatetime
 
 ## Cooking with CQL - Session 28 - 2018-09-27
 
@@ -196,6 +230,8 @@ In this session we reviewed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/28)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2028%202018-09-27%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Blood pressure readings as an average instead of most recent 
+   * Calculation methods for determining doses per day using QDM medication elements
 
 ## Cooking with CQL - Session 27 - 2018-07-26
 
@@ -203,6 +239,10 @@ In this session we reviewed the concept of "Observation Status" and its impact o
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/27)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2027%202018-07-26%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Impact of incorporating Observation status into the Hospitalization functions  
+      * ED encounter observation expression 
+      * outpatient to inpatient logic expression 
+      * ‘define function’ pattern
 
 ## Cooking with CQL - Session 26 - 2018-06-28
 
@@ -221,7 +261,7 @@ The new page is available in the [CQL Error Messages](CQL-Error-Messages) topic.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/26)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2026%202018-06-28%20Cooking%20with%20CQL%20Q%26A.docx)
-
+   * Contraceptive Measure - Stratifiers, Supplemental Data Elements, and Risk Adjustment Variables
 ## Cooking with CQL - Session 25 - 2018-05-31
 
 In this session we reviewed the following:
@@ -232,6 +272,8 @@ In this session we reviewed the following:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/25)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2025%202018-05-31%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Using CQL against a database to generate results? 
+   * Attribute result vs component (see session 18 for another example)
 
 ## Cooking with CQL - Session 24 - 2018-04-26
 
@@ -245,6 +287,9 @@ In this session we reviewed the following:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/24)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2024%202018-04-26%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Boundary – open vs closed  
+   * RegionalAnesthesia - “where” clause in let procedure statement 
+   * Denominator statement clarification
 
 ## Cooking with CQL - Session 23 - 2018-03-29
 
@@ -254,6 +299,10 @@ In this session we reviewed the following:
 1. Walkthrough of CQL representation of CMS 105
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/23)
+* [Cooking with CQL Q&A]()
+   * Computation of measures 
+   * Using specific codes from an existing value set 
+   * Creating a new value set
 
 ## Cooking with CQL - Session 22 - 2018-02-22
 
@@ -267,6 +316,8 @@ In this session we reviewed the following:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/22)
 * [Cooking with CQL Q&A]()
+   * Hepatitis B immunizations procedure - value set or definition 
+   * authorDatetime and relevantPeriod; 
 
 ## Cooking with CQL - Session 21 - 2018-01-18
 
@@ -277,7 +328,6 @@ In this session we reviewed the following:
 1. Opioid Overuse Potential Quality Measure Utilizing Decision Support Logic for MME Calculation
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/21)
-* [Cooking with CQL Q&A]()
 
 ## Cooking with CQL - Session 20 - 2017-11-30
 
