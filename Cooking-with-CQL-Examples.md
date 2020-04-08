@@ -36,6 +36,9 @@ In this session we reviewed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/41)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2041%202020-01-16%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Normalize Interval function in EXM 130
+   * Timing, instance, and string in EXM 130
+   * Condition Onset Abatement Prevalence Period in EXM 135
  
 
 ## Cooking with CQL - Session 40 - 2019-12-06
@@ -49,6 +52,10 @@ In this session we covered:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/40)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2040%202019-12-05%20Cooking%20with%20CQL%20Q%26A.docx)
+   * CMS 826v0 Pressure Injury Redux
+   * CQLIT-206 Bladder Cancer Measure (CMS646)
+   * CQLIT-207 Measure Observation Calculation Issue - Median Admit Decision Time to ED Departure Time for Admitted Patients in CMS 111
+   *  Is vs As for Entity Examples  
 
 ## Cooking with CQL - Session 39 - 2019-10-24
 
