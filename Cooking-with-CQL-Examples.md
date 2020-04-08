@@ -16,6 +16,10 @@ In this session we reviewed:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/42)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2042%202020-02-27%20Cooking%20with%20CQL%20Q%26A.docx)
+   * Resources for CQL in FHIR
+   * Allergy Intolerance
+   * Use of DeviceRequest
+   * QI-Core Patterns
 
 ## Cooking with CQL - Session 41 - 2020-01-16
 
