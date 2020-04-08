@@ -15,7 +15,7 @@ In this session we reviewed:
 1. QI Core Usage Patterns
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/42)
-* [Cooking with CQL Q&A]
+* [Cooking with CQL Q&A]()
 
 ## Cooking with CQL - Session 41 - 2020-01-16
 
