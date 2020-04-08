@@ -299,7 +299,7 @@ In this session we reviewed the following:
 1. Walkthrough of CQL representation of CMS 105
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/23)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/e02c483f0692d53c543e6326bbb88703b51dec19/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2023%202018-03-29%20Cooking%20with%20CQL%20Q%26A.docx)
    * Computation of measures 
    * Using specific codes from an existing value set 
    * Creating a new value set
@@ -315,7 +315,7 @@ In this session we reviewed the following:
 1. Smoking Cessation
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/22)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/e02c483f0692d53c543e6326bbb88703b51dec19/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2022%202018-02-22%20Cooking%20with%20CQL%20Q%26A.docx)
    * Hepatitis B immunizations procedure - value set or definition 
    * authorDatetime and relevantPeriod; 
 
