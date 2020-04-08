@@ -54,7 +54,7 @@ In this session we covered:
 2. EXM9 - FHIR Draft of Exclusive Breast Milk Feeding
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/39)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2039%202019-10-24%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 38 - 2019-09-26
 
@@ -70,7 +70,7 @@ In this session we reviewed:
 4. QDM-to-FHIR Side-by-Side
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/37)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2037%202019-07-25%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 36 - 2019-06-27
 
@@ -82,7 +82,7 @@ In this session we reviewed:
 4. Pressure Injury Measure
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/36)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2036%202019-06-27%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 35 - 2019-05-23
 
@@ -92,14 +92,14 @@ In this session we reviewed:
 2. Timing Considerations given new QDM 5.5 timing attributes
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/35)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2035%202019-05-23%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 34 - 2019-04-25
 
 In this session we reviewed examples from questions and issues that have been submitted through the CQL Issues tracker:
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/34)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2034%202019-04-25%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 33 - 2019-03-28
 
@@ -111,7 +111,7 @@ In this session we reviewed the following:
 * Related Context Retrieves
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/33)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2033%202019-03-28%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 32 - 2019-02-28
 
@@ -128,7 +128,7 @@ In this session we will review common patterns from across all the measures:
 9. Determining Coverage
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/32)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2032%202019-02-28%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 31 - 2019-01-31
 
@@ -143,7 +143,7 @@ In this session, we reviewed and discussed:
 7. Glucocorticoid Dosage
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/31)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2031%202019-01-31%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 30 - 2018-12-06
 
@@ -156,7 +156,7 @@ In this session, we reviewed and discussed:
 5. ACO38 - "Risk Standardized Readmission Rates" - Part II (Risk Adjustment Variables)
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/30)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2030%202018-12-06%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 29 - 2018-10-25
 
@@ -169,7 +169,7 @@ In this session we reviewed:
 5. Naming conventions for Boolean-valued expressions
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/29)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2029%202018-10-25%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 28 - 2018-09-27
 
@@ -184,14 +184,14 @@ In this session we reviewed:
 7. Calculation methods for determining doses per day using QDM medication elements
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/28)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2028%202018-09-27%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 27 - 2018-07-26
 
 In this session we reviewed the concept of "Observation Status" and its impact on the definition of an Episode-of-Care. We then looked at how that would impact the existing `Hospitalization` functions and proposed new `Hospitalization with Observation` and `Hospitalization with Outpatient` functions to allow observation to be considered as part of an episode-of-care within a measure.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/27)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2027%202018-07-26%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 26 - 2018-06-28
 
@@ -209,7 +209,7 @@ For CQL Validation Messages, we've developed a new topic on the CQL Formatting a
 The new page is available in the [CQL Error Messages](CQL-Error-Messages) topic.
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/26)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2026%202018-06-28%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 25 - 2018-05-31
 
@@ -220,7 +220,7 @@ In this session we reviewed the following:
 1. QDM 5.4 Upcoming Changes Review
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/25)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2025%202018-05-31%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 24 - 2018-04-26
 
@@ -233,7 +233,7 @@ In this session we reviewed the following:
 1. Radiology Report Measure Discussion
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/24)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2024%202018-04-26%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 23 - 2018-03-29
 
@@ -243,7 +243,6 @@ In this session we reviewed the following:
 1. Walkthrough of CQL representation of CMS 105
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/23)
-* [Cooking with CQL Q&A]()
 
 ## Cooking with CQL - Session 22 - 2018-02-22
 
@@ -256,7 +255,7 @@ In this session we reviewed the following:
 1. Smoking Cessation
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/22)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2022%202018-03-29%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 21 - 2018-01-18
 
@@ -267,7 +266,7 @@ In this session we reviewed the following:
 1. Opioid Overuse Potential Quality Measure Utilizing Decision Support Logic for MME Calculation
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/21)
-* [Cooking with CQL Q&A]()
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2021%202018-02-22%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 20 - 2017-11-30
 
