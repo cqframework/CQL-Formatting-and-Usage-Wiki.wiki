@@ -1,10 +1,19 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 43 - 2020-04-23
+## Cooking with CQL - Session 44 - TBD
 
-In this session we will review:
+Tentative topics:
 
 1. "Whiteboard" Pattern
+
+* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/44)
+
+## Cooking with CQL - Session 43 - 2020-04-23
+
+In this session we reviewed:
+
+1. EncountersPerDay - Returning a single encounter per day during a given time period
+2. FHIR, CQL, and QICore
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/43)
 
