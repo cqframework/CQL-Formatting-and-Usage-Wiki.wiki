@@ -53,9 +53,7 @@
 | Measure Representation | In the ED encounter observation expression, can the union be used with both option 1 (use of an Encounter code to model observation) and option 2 (use of an Encounter facility location to model observation)? | 27 - 7.26.18 |
 | Measure Representation | Does the logic shown cover a scenario where the patient goes from outpatient status directly to inpatient? | 27 - 7.26.18 |
 | Measure Representation | Can the "define function" pattern be used to customize measures where an outpatient visit is not to be considered as an episode of care? | 27 - 7.26.18 |
-| Measure Representation | "Most or Moderately Effective Contraception Provided" Contraception
- Return Contraception.code
- This will return different types of contraceptives including counseling. Do they need to be listed independently or can a definition be used in the supplemental element? | 26 - 6.28.18 |
+| Measure Representation | "Most or Moderately Effective Contraception Provided" Contraception<br>Return Contraception.code<br>This will return different types of contraceptives including counseling. Do they need to be listed independently or can a definition be used in the supplemental element? | 26 - 6.28.18 |
 | Measure Representation | I see there is an attribute result. How does this differ from the attribute component? | 25 - 5.31.18 |
 | Measure Representation | In the specifications, is it necessary to specify that the boundary is closed or open? | 24 - 4.26.18 |
 | Measure Representation | When the "where" clause is used in the example; does it mean that the "let…" statement can only be assigned one line of code? | 24 - 4.26.18 |
