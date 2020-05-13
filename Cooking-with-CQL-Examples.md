@@ -9,7 +9,7 @@ Tentative topics:
 3. Using Collapse and Expand
 4. Quality Reporting in FHIR w/ Measure and MeasureReport
 
-* [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/44)
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/44)
 
 ## Cooking with CQL - Session 43 - 2020-04-23
 
@@ -19,6 +19,7 @@ In this session we reviewed:
 2. FHIR, CQL, and QICore
 
 * [Examples](http://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/43)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 42 - 2020-02-27
 
