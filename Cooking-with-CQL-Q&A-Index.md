@@ -83,6 +83,7 @@
 | Measure Representation | When using "with" in the "such that" expression, do you have to put it before all the such that"s or is there a significance to the order? | 10 - 1.26.17 |
 | Measure Representation | Does union return a unique code for both diagnosis of asthma and other illness? | 9 - 11.17.16 |
 | Measure Representation | Is measure 72, which defines exceptions for antithrombotic therapy, an example that could be simplified in logic to reference an episode of care? | 9 - 11.17.16 |
+| Quality Data Model | In the Quality Data Model (QDM) 5.5, what does the expand operator do? Can it be used to make a list of each day in the measurement period? | 43 - 4/23/20|
 | Quality Data Model | With the new changes to the QDM, is the attribute now "Diagnoses" instead of "Diagnosis"? | 17 - 8.17.17 |
 | Quality Data Model | Which are the other uses for "id" in QDM v5.3? | 17 - 8.17.17 |
 | Queries in CQL | When setting up relationships between multiple sources of data at the same time, what should you expect to see as the return with multi-source queries without specifying a return statement? For example, in CMS144v7: Consecutive Heart Rates less than 50 Inpatients, what would you expect to see as the return if not using a return statement? | 35 - 5.23.19 |
