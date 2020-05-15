@@ -1,30 +1,30 @@
 # Index By Category
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
-| Date and Time Calculation | CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? | 34 - 4.25.19 |
-| Date and Time Calculation | In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, if the second date is prior to the first date, does that always get to negative? Does this uncertainty play into that calculation? | 34 - 4.25.19 |
-| Date and Time Calculation | In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, what if the first date is only at the day level but the second level precision is at the time level, do you still end up with an indecision? | 34 - 4.25.19 |
-| Date and Time Calculation | For the interval function of the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, is it required that the first parameter has to be less than or equal to the second parameter? | 34 - 4.25.19 |
-| Date and Time Calculation | Using the DifferenceInDays example below: is this the same as calendar days? Would the DurationInDays give you the uncertainty result or would it be different in this situation? | 34 - 4.25.19 |
-| Date and Time Calculation | Regarding estimated due date definition – how can we be sure it"s the last physical exam we"re interested in. Mothers can have multiple babies over a period of time so how do we know which baby it is associated with on the mother"s record? For example, if a mother has 3 pregnancies but we want to reference the 2nd pregnancy, how do we link this last due date in the second pregnancy to the mother"s record? | 33 - 3.28.19|
-| Date and Time Calculation | In the Coalesce expression, if the patient record has an order performed date of 12/12 but the performed author DateTime is 12/07 what is the result? | 31 - 1.31.19|
-| Date and Time Calculation | For Coalesce, each argument is considered in order, and the first one with a value is returned. The use of "first" in this description is referring to the list of arguments to the Coalesce function. So in the example of a performed date of 12/12 and an author date of 12/07, since the performed date (start of relevantPeriod) is first in the list of arguments and has a value, that will be returned as the result. | 31 - 1.31.19|
-| Date and Time Calculation | For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime? | 31 - 1.31.19|
-| eCQM Specifications and CQL | For the follow-up HIV visit logic, explain why the not equivalent comparison is not needed and when it could be needed. | 32 - 2.28.19|
-| eCQM Specifications and CQL | Can the age-based risk factors example be plugged into the Measure Authoring Tool or tested with Bonnie? The way CQL is structured, the "defines" are listed programmatically. | 32 - 2.28.19|
-| eCQM Specifications and CQL | Is flattening part of CQL? | 32 - 2.28.19 |
-| Functions in CQL | Does Clinical Quality Language (CQL) support a mechanism for randomly picking an item from a list? | 37 - 7.25.19|
+| Date and Time Calculation | CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? | 34 - 4/25/19 |
+| Date and Time Calculation | In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, if the second date is prior to the first date, does that always get to negative? Does this uncertainty play into that calculation? | 34 - 4/25/19 |
+| Date and Time Calculation | In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, what if the first date is only at the day level but the second level precision is at the time level, do you still end up with an indecision? | 34 - 4/25/19 |
+| Date and Time Calculation | For the interval function of the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, is it required that the first parameter has to be less than or equal to the second parameter? | 34 - 4/25/19 |
+| Date and Time Calculation | Using the DifferenceInDays example below: is this the same as calendar days? Would the DurationInDays give you the uncertainty result or would it be different in this situation? | 34 - 4/25/19 |
+| Date and Time Calculation | Regarding estimated due date definition – how can we be sure it"s the last physical exam we"re interested in. Mothers can have multiple babies over a period of time so how do we know which baby it is associated with on the mother"s record? For example, if a mother has 3 pregnancies but we want to reference the 2nd pregnancy, how do we link this last due date in the second pregnancy to the mother"s record? | 33 - 3/28/19|
+| Date and Time Calculation | In the Coalesce expression, if the patient record has an order performed date of 12/12 but the performed author DateTime is 12/07 what is the result? | 31 - 1/31/19|
+| Date and Time Calculation | For Coalesce, each argument is considered in order, and the first one with a value is returned. The use of "first" in this description is referring to the list of arguments to the Coalesce function. So in the example of a performed date of 12/12 and an author date of 12/07, since the performed date (start of relevantPeriod) is first in the list of arguments and has a value, that will be returned as the result. | 31 - 1/31/19|
+| Date and Time Calculation | For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime? | 31 - 1/31/19|
+| eCQM Specifications and CQL | For the follow-up HIV visit logic, explain why the not equivalent comparison is not needed and when it could be needed. | 32 - 2/28/19|
+| eCQM Specifications and CQL | Can the age-based risk factors example be plugged into the Measure Authoring Tool or tested with Bonnie? The way CQL is structured, the "defines" are listed programmatically. | 32 - 2/28/19|
+| eCQM Specifications and CQL | Is flattening part of CQL? | 32 - 2/28/19 |
+| Functions in CQL | Does Clinical Quality Language (CQL) support a mechanism for randomly picking an item from a list? | 37 - 7/25/19|
 | Functions in CQL | Encounters do not end in the Electronic Health Record (EHR) until closed. Completion of documentation could occur 3 days after the patient has left even though they were only there for 20 minutes. Most implementers figure out how to say the encounter has ended. They either say Departure Time and apply that to the ended encounter or they automatically end all encounters for the measure calculation at the end of the day. While Fast Healthcare Interoperability Resource (FHIR) or Quality Data Model (QDM) allows you say the end, that is not really where the EHR sees it as an end. The implementer has to figure that out and it can get a little complicated. Would it be reasonable to say the beginning of the encounter starts on that day, if you are talking ambulatory, because you’re looking for the number that started that day? Is that significantly different? I am asking that question to decrease implementer variability. | 43 - 4/23/20 |
-| Functions in CQL | How is hospital arrival time defined? | 32 - 2.28.19 |
-| Functions in CQL | There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? | 32 - 2.28.19 |
-| General CQL | How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? | 25 - 5.31.18|
-| General CQL | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11.30.17 |
-| General CQL | Where is the encounter defined in the Hospitalization function?| 14 - 5.18.17|
-| General CQL | For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3.16.17|
-| General CQL | To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3.16.17|
-| General CQL | Will comments be included for reference when Bryn posts updated measure examples to the WIKI?| 9 - 11.17.16|
-| General CQL | How does CQL simplify more than other traditional query languages?| 3 - 6.8.16|
-| General CQL | How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? | 3 - 6.8.16|
+| Functions in CQL | How is hospital arrival time defined? | 32 - 2/28/19 |
+| Functions in CQL | There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? | 32 - 2/28/19 |
+| General CQL | How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? | 25 - 5/31/18|
+| General CQL | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
+| General CQL | Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
+| General CQL | For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
+| General CQL | To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3/16/17|
+| General CQL | Will comments be included for reference when Bryn posts updated measure examples to the WIKI?| 9 - 11/17/16|
+| General CQL | How does CQL simplify more than other traditional query languages?| 3 - 6/8/16|
+| General CQL | How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? | 3 - 6/8/16|
 | General CQL | What is a library? Does it import something from another measure?| 3 - 6.8.16|
 | General CQL | What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools? | 3 - 6.8.16|
 | General CQL | In the multi-source example shown below, what is the result type? The query in question is: define "Emergency Department Encounters": | 3 - 6.8.16|
