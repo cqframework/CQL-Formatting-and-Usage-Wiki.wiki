@@ -37,7 +37,8 @@
 | Getting Started | How can I learn about setting up the data access layer? | 7 - 9.15.16 |
 | Getting Started | Are there any in-person CQL classes available? | 7 - 9.15.16 |
 | Hospitalization | Where can I find the hospitalization library? | 31 - 1.31.19 |
-| Measure Logic in CQL | In the example below, N (line 8) is the alias of Ambulatory Numerator. Does that definition return a list of the dates? | 43 - 4/22/20
+| Measure Logic in CQL | In the example below, N (line 8) is the alias of Ambulatory Numerator. Does that definition return a list of the dates? | 43 - 4/22/20 |
+| Measure Logic in CQL | When using the Quality Data Model (QDM) 5.5 as shown in the example, does this return a date? | 43 - 4/22/20 |
 | Measure Logic in CQL | CMS826v0 - Hospital Harm - Pressure Injury – How would you express an encounter with a new harmful pressure injury? | 40 - 12.5.19|
 | Measure Logic in CQL | For the measure CMS646, Bladder Cancer (https://oncprojectracking.healthit.gov/support/browse/CQLIT-206), how do you express specific references for bladder cancer and combine several definitions into one? | 40 - 12.5.19|
 | Measure Logic in CQL | For measure CMS111, Median Admit Decision Time to ED Departure Time for Admitted Patients (https://oncprojectracking.healthit.gov/support/browse/CQLIT-207), we are having a measure observation calculation issue, where some duration calculation results are based on the ending interval (end time of encounter). If the emergency department (ED) encounter does not include the facility location, it should not calculate a "Visit" encounter for the measure observation time. If the ED facility location departure time is missing, a measure observation time should not be calculated, but in Bonnie this does occur. Is this due to the logic below? Should we add a null clause in the Initial Population to indicate if there is no ED facility location departure time the encounter will not be included? | 40 - 12.5.19|
