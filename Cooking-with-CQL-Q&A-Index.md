@@ -61,7 +61,7 @@
 | Measure Representation | In the specifications, is it necessary to specify that the boundary is closed or open? | 24 - 4.26.18 |
 | Measure Representation | When the "where" clause is used in the example; does it mean that the "let…" statement can only be assigned one line of code? | 24 - 4.26.18 |
 | Measure Representation | Is the statement, "The denominator is always a subset of the initial population, so the criteria entered to define "Initial Population" does not have to be duplicated for define "Denominator"" only true for patient-based measures? | 24 - 4.26.18 |
-| Measure Representation | Is the Hepatitis B immunizations procedure a value set or definition? | 23 - 2.22.18 |
+| Measure Representation | Is the Hepatitis B immunizations procedure a value set or definition? | <a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples#cooking-with-cql---session-23---2018-02-22" target="_blank" rel="noopener noreferrer"> Session 34 </a>|
 | Measure Representation | Did you have to use Coalesce since you are using two different data types or are the attributes the same? | 23 - 2.22.18 |
 | Measure Representation | Is there a preferred pattern to use if not using Coalesce? | 23 - 2.22.18 |
 | Measure Representation | Are occurrences still a concept that will be used? | 20 - 11.30.17 |
