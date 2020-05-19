@@ -341,6 +341,7 @@ In this session we reviewed the following:
 1. Opioid Overuse Potential Quality Measure Utilizing Decision Support Logic for MME Calculation
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/21)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2021%202018-02-22%20Cooking%20with%20CQL%20Q%26A.pdf)
 
 ## Cooking with CQL - Session 20 - 2017-11-30
 
