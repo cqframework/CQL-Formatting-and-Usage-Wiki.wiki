@@ -1,20 +1,20 @@
 # Index By Category
     
-*[Date and Time Calculation]
-*[eCQM Specifications and CQL]
-*[Functions in CQL]
-*[General CQL]
-*[Getting Started]
-*[Hospitalization]
-*[Measure Logic in CQL]
-*[Measure Representation]
-*[Quality Data Model]
-*[Queries in CQL]
-*[Time Calculations]
-*[Tooling and Implementation]
-*[Using Fast Healthcare Interoperability Resources (FHIR)]
-*[Using Quality Data Model]
-*[Value Sets and CQL]
+* Date and Time Calculation
+* eCQM Specifications and CQL
+* Functions in CQL
+* General CQL
+* Getting Started
+* Hospitalization
+* Measure Logic in CQL
+* Measure Representation
+* Quality Data Model
+* Queries in CQL
+* Time Calculations
+* Tooling and Implementation
+* Using Fast Healthcare Interoperability Resources (FHIR)
+* Using Quality Data Model
+* Value Sets and CQL
 
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
