@@ -1,6 +1,21 @@
 # Index By Category
-     *Date and Time|
-*
+    
+*Date and Time Calculation
+*eCQM Specifications and CQL
+*Functions in CQL
+*General CQL
+*Getting Started
+*Hospitalization
+*Measure Logic in CQL
+*Measure Representation
+*Quality Data Model
+*Queries in CQL
+*Time Calculations
+*Tooling and Implementation
+*Using Fast Healthcare Interoperability Resources (FHIR)
+*Using Quality Data Model
+*Value Sets and CQL
+
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 | Date and Time Calculation | CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? | <a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples#cooking-with-cql---session-34---2019-04-25" target="_blank" rel="noopener noreferrer"> Session 34 </a>|
