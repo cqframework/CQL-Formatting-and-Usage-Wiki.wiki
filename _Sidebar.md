@@ -45,4 +45,8 @@
 
 [CQL 1.3 Impact Guidance](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQL-1.3-Impact-Guidance)
 
+[CQL Error Messages](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQL-Error-Messages)
+
+[Developers Introduction to CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Developers-Introduction-to-CQL)
+
 
