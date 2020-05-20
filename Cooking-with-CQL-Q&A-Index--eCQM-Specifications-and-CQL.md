@@ -1,4 +1,4 @@
-* eCQM Specifications and CQL
+* eCQM Specifications and CQL Questions from Cooking with CQL sessions
 
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
