@@ -1,4 +1,6 @@
 # Index By Category
+*Date and Time
+*
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 | Date and Time Calculation | CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? | <a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples#cooking-with-cql---session-34---2019-04-25" target="_blank" rel="noopener noreferrer"> Session 34 </a>|
