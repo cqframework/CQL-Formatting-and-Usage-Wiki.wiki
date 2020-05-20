@@ -49,4 +49,17 @@
 
 [Developers Introduction to CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Developers-Introduction-to-CQL)
 
+[Discussion Items](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Discussion-Items)
+
+[Example Measures](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Example-Measures)
+
+[Formatting and Usage Topics](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Formatting-and-Usage-Topics)
+
+[Formatting Conventions](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Formatting-Conventions)
+
+[Library Versioning](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Library-Versioning)
+
+[Negation in QDM] (https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Negation-in-QDM)
+
+[QA Diagnoses is a List on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Diagnoses-is-a-List-on-an-Encounter,-Performed)
 
