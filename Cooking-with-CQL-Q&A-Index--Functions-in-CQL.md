@@ -1,4 +1,5 @@
 * Functions in CQL Questions from Cooking with CQL Sessions
+
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 | Functions in CQL | Does Clinical Quality Language (CQL) support a mechanism for randomly picking an item from a list? | 37 - 7/25/19|
