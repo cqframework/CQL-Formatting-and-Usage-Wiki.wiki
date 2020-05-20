@@ -1,4 +1,5 @@
 * Queries in CQL Questions in Cooking with CQL Sessions
+
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 | Queries in CQL | When setting up relationships between multiple sources of data at the same time, what should you expect to see as the return with multi-source queries without specifying a return statement? For example, in CMS144v7: Consecutive Heart Rates less than 50 Inpatients, what would you expect to see as the return if not using a return statement? | 35 - 5.23.19 |
