@@ -1,4 +1,5 @@
 # Wiki Index
+[Cooking with CQL Examples](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)
 <details>
   <summary>Q&A All Categories</summary>
 
