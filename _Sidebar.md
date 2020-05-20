@@ -63,3 +63,6 @@
 
 [QA Diagnoses is a List on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Diagnoses-is-a-List-on-an-Encounter,-Performed)
 
+[QA Differences Between QDM Timing and CQL Timing](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Differences-Between-QDM-Timing-and-CQL-Timing)
+
+[QA Exists Returns True For Lists with False or Null](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Exists-Returns-True-For-Lists-With-False-or-Null)
