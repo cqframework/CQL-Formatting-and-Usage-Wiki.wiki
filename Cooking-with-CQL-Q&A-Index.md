@@ -1,5 +1,5 @@
 # Index By Category
-*Date and Time
+     *Date and Time|
 *
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
