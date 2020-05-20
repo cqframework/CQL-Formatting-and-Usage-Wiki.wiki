@@ -59,7 +59,7 @@
 
 [Library Versioning](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Library-Versioning)
 
-[Negation in QDM] (https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Negation-in-QDM)
+[Negation in QDM](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Negation-in-QDM)
 
 [QA Diagnoses is a List on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Diagnoses-is-a-List-on-an-Encounter,-Performed)
 
