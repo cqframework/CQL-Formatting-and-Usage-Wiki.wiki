@@ -61,41 +61,46 @@
 
 [Negation in QDM](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Negation-in-QDM)
 
-[QA Diagnoses is a List on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Diagnoses-is-a-List-on-an-Encounter,-Performed)
+<details>
+  <summary>QA Examples</summary>
 
-[QA Differences Between QDM Timing and CQL Timing](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Differences-Between-QDM-Timing-and-CQL-Timing)
+  * [QA Diagnoses is a List on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Diagnoses-is-a-List-on-an-Encounter,-Performed)
 
-[QA Exists Returns True For Lists with False or Null](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Exists-Returns-True-For-Lists-With-False-or-Null)
+  * [QA Differences Between QDM Timing and CQL Timing](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Differences-Between-QDM-Timing-and-CQL-Timing)
 
-[QA First and Intersect](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-First-and-Intersect)
+  * [QA Exists Returns True For Lists with False or Null](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Exists-Returns-True-For-Lists-With-False-or-Null)
 
-[QA Gestational Age Relative to Delivery Assessment](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Gestational-Age-Relative-to-Delivery-Assessment)
+  * [QA First and Intersect](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-First-and-Intersect)
 
-[QA Give Two Results For One Exam Using Components](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Give-Two-Results-For-One-Exam-Using-Components)
+  * [QA Gestational Age Relative to Delivery Assessment](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Gestational-Age-Relative-to-Delivery-Assessment)
 
-[QA Keyword Starts vs Start](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Keyword-Starts-vs-Start)
+  * [QA Give Two Results For One Exam Using Components](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Give-Two-Results-For-One-Exam-Using-Components)
 
-[QA Matching Diagnoses on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Matching-Diagnoses-on-an-Encounter,-Performed)
+  * [QA Keyword Starts vs Start](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Keyword-Starts-vs-Start)
 
-[QA Matching Typed Assessment Results With Value Sets](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Matching-Typed-Assessment-Results-With-Value-Sets)
+  * [QA Matching Diagnoses on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Matching-Diagnoses-on-an-Encounter,-Performed)
 
-[QA Much Ado About Nothing](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Much-Ado-About-Nothing)
+  * [QA Matching Typed Assessment Results With Value Sets](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Matching-Typed-Assessment-Results-With-Value-Sets)
 
-[QA Multi Source Query Uses Cartesian Products](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Multi-Source-Query-Uses-Cartesian-Products)
+  * [QA Much Ado About Nothing](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Much-Ado-About-Nothing)
 
-[QA Multiple Diagnoses and Multiple Value Sets](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Multiple-Diagnoses-and-Multiple-Value-Sets)
+  * [QA Multi Source Query Uses Cartesian Products](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Multi-Source-Query-Uses-Cartesian-Products)
 
-[QA Returning a List Versus a First Element](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Returning-a-List-Versus-a-First-Element)
+  * [QA Multiple Diagnoses and Multiple Value Sets](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Multiple-Diagnoses-and-Multiple-Value-Sets)
 
-[QA Specifying Type For Sort By](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Specifying-Type-For-Sort-By)
+  * [QA Returning a List Versus a First Element](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Returning-a-List-Versus-a-First-Element)
 
-[QA Trying to Union Different Types](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Trying-to-Union-Different-Types)
+  * [QA Specifying Type For Sort By](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Specifying-Type-For-Sort-By)
 
-[QA Using a Period Where a Date is Expected](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Using-a-Period-Where-a-Date-is-Expected)
+  * [QA Trying to Union Different Types](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Trying-to-Union-Different-Types)
 
-[Using Just the Date of a DateTime](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Using-Just-the-Date-of-a-DateTime)
+  * [QA Using a Period Where a Date is Expected](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Using-a-Period-Where-a-Date-is-Expected)
 
-[QA Validation Error Due to Aliases in Sort By](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Validation-Error-Due-to-Aliases-in-Sort-By)
+  * [Using Just the Date of a DateTime](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Using-Just-the-Date-of-a-DateTime)
+
+  * [QA Validation Error Due to Aliases in Sort By](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Validation-Error-Due-to-Aliases-in-Sort-By)
+
+</details>
 
 [QDM Known Issues](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QDM-Known-Issues)
 
