@@ -41,5 +41,6 @@
 
   * [Value Sets and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Value-Sets-and-CQL-Category)
 
+[CQL 1.3 Impact Guidance](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQL-1.3-Impact-Guidance)
 
 </details>
