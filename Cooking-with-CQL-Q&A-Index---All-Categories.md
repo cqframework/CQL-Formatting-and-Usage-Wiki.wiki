@@ -1,6 +1,6 @@
 # Index By Category
     
-* Date and Time Calculation
+* Date and Time Calculation <a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Date-and-Time-Calculations"target="_blank" rel="noopener noreferrer"> Cooking with CQL Q&A Index Date ad Time Calculations </a>
 * eCQM Specifications and CQL
 * Functions in CQL
 * General CQL
