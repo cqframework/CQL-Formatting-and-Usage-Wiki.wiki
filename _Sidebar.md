@@ -3,6 +3,8 @@
 
 [Authoring Measures in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL)
 
+[Composite Measure Development](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Composite-Measure-Development)
+
 [Cooking with CQL Examples](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)
 <details>
   <summary>Cooking with CQL Q&A All Categories</summary>
