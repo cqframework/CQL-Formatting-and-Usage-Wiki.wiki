@@ -2,20 +2,33 @@
     
 * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Date-and-Time-Calculations)
 
-* eCQM Specifications and CQL
-* Functions in CQL
-* General CQL
-* Getting Started
-* Hospitalization
-* Measure Logic in CQL
-* Measure Representation
-* Quality Data Model
-* Queries in CQL
-* Time Calculations
-* Tooling and Implementation
-* Using Fast Healthcare Interoperability Resources (FHIR)
-* Using Quality Data Model
-* Value Sets and CQL
+* [eCQM Specifications and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--eCQM-Specifications-and-CQL-Category)
+
+* [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Functions-in-CQL-Category)
+
+* [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--General-CQL-Category)
+
+* [Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Getting-Started-Category)
+
+* [Hospitalization](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Hospitalization-Category)
+
+* [Measure Logic in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Measure-Logic-in-CQL-Category)
+
+* [Measure Representation](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Measure-Representation-Category)
+
+* [Quality Data Model](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Quality-Data-Model-Category)
+
+* [Queries in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Queries-in-CQL-Category)
+
+* [Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Time-Calculations-Category)
+
+* [Tooling and Implementation](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Tooling-and-Implementation-Category)
+
+* [Using Fast Healthcare Interoperability Resources (FHIR)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Using-Fast-Healthcare-Interoperability-Resources-(FHIR)-Category)
+
+* [Using Quality Data Model](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Using-Quality-Data-Model-Category)
+
+* [Value Sets and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Value-Sets-and-CQL-Category)
 
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
