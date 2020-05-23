@@ -1,4 +1,4 @@
-* Date and Time Calculations Questions from Cooking with CQL Sessions
+* Date and Time Calculations Questions from Cooking with CQL Sessions. Click on hyperlinked question to be routed to the Q&A document.
 
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
