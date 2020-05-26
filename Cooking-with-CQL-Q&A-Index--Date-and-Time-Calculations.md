@@ -54,7 +54,10 @@
 
 <details>
   <summary>In the Coalesce expression, if the patient record has an order performed date of 12/12 but the performed author DateTime is 12/07 what is the result? 
-`Coalesce(start of ComfortMeasures.relevantPeriod, ComfortMeasures.authorDatetime)` (Session 31 - 1/31/2019)</summary>
+
+`Coalesce(start of ComfortMeasures.relevantPeriod, ComfortMeasures.authorDatetime)` 
+
+(Session 31 - 1/31/2019)</summary>
 
 * For Coalesce, each argument is considered in order, and the first one with a value is returned. The use of “first” in this description is referring to the list of arguments to the Coalesce function. So in the example of a performed date of 12/12 and an author date of 12/07, since the performed date (start of relevantPeriod) is first in the list of arguments and has a value, that will be returned as the result.
 
@@ -62,11 +65,17 @@
 
 <details>
   <summary>For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime?
+
 `define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {`
+
   `code Code,`
+
   `daysInPeriod List<DateTime>,`
+
   `dailyDosage Quantity`
+
 `}>):`
+
 (Session 31 - 1/31/2019)</summary>
 
 * Yes, in version 1.3 of CQL, the Date type can be used for the daysInPeriod argument (i.e. List<Date> instead of List<DateTime>).
