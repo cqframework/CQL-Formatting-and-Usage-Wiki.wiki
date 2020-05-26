@@ -64,7 +64,7 @@
 </details>
 
 <details>
-  <summary>For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime?
+  <summary>For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime? (Session 31 - 1/31/2019)
 
 ```
 define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
@@ -74,7 +74,7 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
 }>):
 
 ``` 
-(Session 31 - 1/31/2019)</summary>
+</summary>
 
 * Yes, in version 1.3 of CQL, the Date type can be used for the daysInPeriod argument (i.e. List<Date> instead of List<DateTime>).
 
