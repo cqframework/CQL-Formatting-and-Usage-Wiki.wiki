@@ -28,6 +28,9 @@
 
 * Yes, that is true of intervals. In the example below, that would be an error because it’s not a valid interval.
 
+</details>
+
+
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 
