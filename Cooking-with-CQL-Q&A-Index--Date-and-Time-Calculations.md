@@ -31,12 +31,15 @@
 </details>
 
 
-|Category|Question|Session # and Date|
-|--------|--------|------------------|
+<details>
+  <summary>Using the DifferenceInDays example below: is this the same as calendar days? Would the DurationInDays give you the uncertainty result or would it be different in this situation? (Session 34 - 4/24/2019)</summary>
+
+* The distinction between Difference and Duration is that Difference is counting the boundaries. You can still get uncertainty in Difference calculations but note that Difference is counting the number of boundaries crossed. In this example, DifferenceInDays is 1 because midnight was crossed once but DurationInDays is 0 because 24 hours have not passed. Note that both Difference and Duration calculations can give you uncertainty but Difference is less sensitive to the time than Duration.
+
+</details>
 
 
-| Date and Time Calculation | [For the interval function of the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, is it required that the first parameter has to be less than or equal to the second parameter?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2034%202019-04-25%20Cooking%20with%20CQL%20Q%26A.pdf)| 34 - 4/25/19 |
-| Date and Time Calculation | [Using the DifferenceInDays example below: is this the same as calendar days? Would the DurationInDays give you the uncertainty result or would it be different in this situation?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2034%202019-04-25%20Cooking%20with%20CQL%20Q%26A.pdf)| 34 - 4/25/19 |
+
 | Date and Time Calculation | [Regarding estimated due date definition – how can we be sure it"s the last physical exam we"re interested in. Mothers can have multiple babies over a period of time so how do we know which baby it is associated with on the mother"s record? For example, if a mother has 3 pregnancies but we want to reference the 2nd pregnancy, how do we link this last due date in the second pregnancy to the mother"s record?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2033%202019-03-28%20Cooking%20with%20CQL%20Q%26A.pdf) | 33 - 3/28/19|
 | Date and Time Calculation | [In the Coalesce expression, if the patient record has an order performed date of 12/12 but the performed author DateTime is 12/07 what is the result?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2031%202019-01-31%20Cooking%20with%20CQL%20Q%26A.pdf) | 31 - 1/31/19|
 | Date and Time Calculation | [For Coalesce, each argument is considered in order, and the first one with a value is returned. The use of "first" in this description is referring to the list of arguments to the Coalesce function. So in the example of a performed date of 12/12 and an author date of 12/07, since the performed date (start of relevantPeriod) is first in the list of arguments and has a value, that will be returned as the result.](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2031%202019-01-31%20Cooking%20with%20CQL%20Q%26A.pdf) | 31 - 1/31/19|
