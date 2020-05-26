@@ -16,6 +16,13 @@
 
 </details>
 
+<details>
+  <summary>In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, what if the first date is only at the day level but the second level precision is at the time level, do you still end up with an indecision? (Session 34 4/24/2019)</summary>
+
+* The engines do all the calculations so the lowest value of the less precise to the highest possible value of the less precise and they do the duration calculation between those and that gives them the result as an interval. In the example below, it would calculate from the earliest possible time, midnight, and the latest possible time, 11:59 PM, on the first date, giving you the same result. In general, it is okay for the format to be different between the 2 days. The actual result will be an uncertainty.
+
+</details>
+
 
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
