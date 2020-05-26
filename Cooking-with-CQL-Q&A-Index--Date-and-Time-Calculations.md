@@ -9,6 +9,14 @@
 </details>
 
 
+<details>
+  <summary>In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, if the second date is prior to the first date, does that always get to negative? Does this uncertainty play into that calculation?</summary>
+
+* Yes, if the second date is before the first date then you will get a negative number out of it. You will still get the same number, it would just be in the other direction.
+
+</details>
+
+
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 | Date and Time Calculation | [CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2034%202019-04-25%20Cooking%20with%20CQL%20Q%26A.pdf) | 34 - 4/25/19 |
