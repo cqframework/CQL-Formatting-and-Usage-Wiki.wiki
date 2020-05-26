@@ -10,7 +10,7 @@
 
 
 <details>
-  <summary>In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, if the second date is prior to the first date, does that always get to negative? Does this uncertainty play into that calculation?</summary>
+  <summary>In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, if the second date is prior to the first date, does that always get to negative? Does this uncertainty play into that calculation? (Session 34 4/24/2019)</summary>
 
 * Yes, if the second date is before the first date then you will get a negative number out of it. You will still get the same number, it would just be in the other direction.
 
