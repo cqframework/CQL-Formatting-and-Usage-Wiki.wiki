@@ -71,8 +71,8 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
   code Code,
   daysInPeriod List<DateTime>,
   dailyDosage Quantity
-}>):
-``` (Session 31 - 1/31/2019)</summary>
+}>):``` 
+(Session 31 - 1/31/2019)</summary>
 
 * Yes, in version 1.3 of CQL, the Date type can be used for the daysInPeriod argument (i.e. List<Date> instead of List<DateTime>).
 
