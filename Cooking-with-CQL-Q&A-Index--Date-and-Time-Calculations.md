@@ -27,6 +27,7 @@
   <summary>For the interval function of the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, is it required that the first parameter has to be less than or equal to the second parameter? (Session 34 - 4/24/2019)</summary>
 
 * Yes, that is true of intervals. In the example below, that would be an error because it’s not a valid interval.
+`Interval [@2018-02-01, @2018-01-01]`
 
 </details>
 
