@@ -4,7 +4,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 Tentative topics:
 
-1. CQL Basics
+1. CQL Basics and Resources Review
 2. Query Return Types
 3. Using Collapse and Expand
 4. Quality Reporting in FHIR w/ Measure and MeasureReport
