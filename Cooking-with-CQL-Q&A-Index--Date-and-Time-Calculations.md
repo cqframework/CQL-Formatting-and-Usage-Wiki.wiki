@@ -66,11 +66,11 @@
 <details>
   <summary>For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime?
 
-`define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {`
-  `code Code,`
-  `daysInPeriod List<DateTime>,`
-  `dailyDosage Quantity`
-`}>):`
+```define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
+  code Code,
+  daysInPeriod List<DateTime>,
+  dailyDosage Quantity
+}>):```
 
 (Session 31 - 1/31/2019)</summary>
 
