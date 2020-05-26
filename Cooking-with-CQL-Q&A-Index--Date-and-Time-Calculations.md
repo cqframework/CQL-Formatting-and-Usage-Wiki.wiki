@@ -1,5 +1,14 @@
 * Date and Time Calculations Questions from Cooking with CQL Sessions. Click on hyperlinked question to be routed to the Q&A document.
 
+
+<details>
+  <summary>CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months?</summary>
+
+* No, because months are still by calendar year too. If you had gone through February in 2012, you would have gotten 29 days. In order to avoid the issue with leap years, you should not combine moths and days and only use days to avoid this variability.
+
+</details>
+
+
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 | Date and Time Calculation | [CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2034%202019-04-25%20Cooking%20with%20CQL%20Q%26A.pdf) | 34 - 4/25/19 |
