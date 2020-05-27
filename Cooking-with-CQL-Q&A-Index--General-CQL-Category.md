@@ -1,11 +1,15 @@
 # General CQL Q&A from Cooking with CQL Sessions
 
+### Session 25- 5/31/18
+
 <details>
   <summary><strong>Databases in CQL</strong>: How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? (Session 25 - 5/31/18)</summary>
 
 * CQL is designed to enable the description and distribution of eCQMs, but it also can be a basis for evaluation. There are at least two open source engine implementations of CQL that will actually evaluate the measures and supporting logic. 
 
 </details>
+
+### Session 20 - 11/30/17
 
 <details>
   <summary><strong>Drools</strong>: Is there any sample available for CQL to DRL (drools) conversion? (Session 20 - 11/30/17)</summary>
@@ -14,12 +18,16 @@
 
 </details>
 
+### Session 14 - 5/18/17
+
 <details>
   <summary><strong>Encounter</strong>: Where is the encounter defined in the Hospitalization function? (Session 14 - 5/18/17)</summary>
 
 * The encounter is passed as an argument to the function, so the logic operates on whatever encounter is passed in.
 
 </details>
+
+### Session 12 - 3/16/17
 
 <details>
   <summary><strong>authorDatetime</strong>: For medication order, is authorDatetime a timestamp or is it a period? (Session 12 - 3/16/17)</summary>
@@ -35,12 +43,16 @@
 
 </details>
 
+### Session 9 - 11/17/16
+
 <details>
   <summary><strong>Comments</strong>: Will comments be included for reference when Bryn posts updated measure examples to the WIKI? (Session 9 - 11/17/16)</summary>
 
 * Yes, the comments will be included in the updated examples.
 
 </details>
+
+### Session 3 - 6/8/16
 
 <details>
   <summary><strong>Benefits of CQL</strong>: What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools?] (Session 3 - 6/8/16)</summary>
