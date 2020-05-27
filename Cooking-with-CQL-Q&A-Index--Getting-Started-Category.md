@@ -1,3 +1,7 @@
+# Getting Started Q&A from Cooking with CQL Sessions
+
+
+
 * Getting Started Questions from Cooking with CQL Sessions
 
 |Category|Question|Session # and Date|
