@@ -1,6 +1,28 @@
 # General CQL Q&A from Cooking with CQL Sessions
 
+<details>
+  <summary><strong>authorDatetime</strong>: For medication order, is authorDatetime a timestamp or is it a period? (Session 12 - 3/16/17)</summary>
 
+* authorDatetime is a single timestamp, the time when the record was authored.
+
+</details>
+
+<details>
+  <summary><strong>Benefits of CQL</strong>: What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools?] (Session 3 - 6/8/16)</summary>
+
+* CQL implementation is designed to address many of the issues encountered with previous eCQL specifications (using QDM-logic). It allows for increased precision (reduced ambiguities) and improved specificity, provides the ability to share between decision support rule and quality measures, and improves the ease of building language processing applications. CQL-based eCQMs are intended to provide as much opportunity for automated interpretation as possible. QDM-based logic measures have often been manually translated for implementation, which results in ongoing costs as measure specifications are updated annually. While programmatic implementation and interpretation of CQL-based eCQMs has an initial cost, that cost is then significantly reduced for ongoing maintenance, as systems will only have to ingest any updated specifications. 
+
+Learn more about the Benefits of CQL here (https://ecqi.healthit.gov/system/files/Benefits_of_CQL_Updated_1.15.2018_508.pdf)
+
+</details>
+
+
+<details>
+  <summary><strong>Comments</strong>: Will comments be included for reference when Bryn posts updated measure examples to the WIKI? (Session 9 - 11/17/16)</summary>
+
+* Yes, the comments will be included in the updated examples.
+
+</details>
 
 <details>
   <summary><strong>Databases in CQL</strong>: How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? (Session 25 - 5/31/18)</summary>
@@ -29,12 +51,7 @@
 
 
 
-<details>
-  <summary><strong>authorDatetime</strong>: For medication order, is authorDatetime a timestamp or is it a period? (Session 12 - 3/16/17)</summary>
 
-* authorDatetime is a single timestamp, the time when the record was authored.
-
-</details>
 
 <details>
   <summary><strong>relevant Period</strong>: To compare a timestamp and relevant Period, is the comparison based on the start or end of the period? (Session 12 - 3/16/17)</summary>
@@ -45,23 +62,10 @@
 
 
 
-<details>
-  <summary><strong>Comments</strong>: Will comments be included for reference when Bryn posts updated measure examples to the WIKI? (Session 9 - 11/17/16)</summary>
-
-* Yes, the comments will be included in the updated examples.
-
-</details>
 
 
 
-<details>
-  <summary><strong>Benefits of CQL</strong>: What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools?] (Session 3 - 6/8/16)</summary>
 
-* CQL implementation is designed to address many of the issues encountered with previous eCQL specifications (using QDM-logic). It allows for increased precision (reduced ambiguities) and improved specificity, provides the ability to share between decision support rule and quality measures, and improves the ease of building language processing applications. CQL-based eCQMs are intended to provide as much opportunity for automated interpretation as possible. QDM-based logic measures have often been manually translated for implementation, which results in ongoing costs as measure specifications are updated annually. While programmatic implementation and interpretation of CQL-based eCQMs has an initial cost, that cost is then significantly reduced for ongoing maintenance, as systems will only have to ingest any updated specifications. 
-
-Learn more about the Benefits of CQL here (https://ecqi.healthit.gov/system/files/Benefits_of_CQL_Updated_1.15.2018_508.pdf)
-
-</details>
 
 <details>
   <summary><strong>CQL Author's Guide</strong>: Is the CQL Author's guide part of the HL7 documentation? Or where can this be accessed? (Session 3 - 6/8/16)</summary>
