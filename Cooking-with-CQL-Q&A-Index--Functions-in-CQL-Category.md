@@ -18,15 +18,17 @@
 </details>
 
 <details>
+  <summary><strong>Dosages and Number of Doses Per Day</strong>: There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? (Session 32 - 2/28/19)</summary>
+
+* Not yet. The global library is based on what measure developers identify as being used in enough measures to warrant including in the library.
+
+</details>
+
+<details>
   <summary><strong>Hospital Arrival Time</strong>: How is hospital arrival time defined? (Session 32 - 2/28/19)</summary>
 
 * The definition is included in the MAT Global Common Functions, it’s the start of the first location period for the locations in the encounter, or the immediately prior emergency department encounter if one exists.
 
 </details>
 
-<details>
-  <summary><strong>Dosages and Number of Doses Per Day</strong>: There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? (Session 32 - 2/28/19)</summary>
 
-* Not yet. The global library is based on what measure developers identify as being used in enough measures to warrant including in the library.
-
-</details>
