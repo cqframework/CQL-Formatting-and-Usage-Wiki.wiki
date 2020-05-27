@@ -98,7 +98,8 @@ Link: http://www.hl7.org/implement/standards/product_brief.cfm?product_id=400
 The query in question is:
 
 ```
-define "Emergency Department Encounters":["Encounter, Performed": "Emergency Department Visit"] ED                                 with "Inpatient Encounters" E such that ED.dischargeDateTime 1 hour or less before E.admissionDateTime
+define "Emergency Department Encounters":["Encounter, Performed": "Emergency Department Visit"] ED
+with "Inpatient Encounters" E such that ED.dischargeDateTime 1 hour or less before E.admissionDateTime
 ```
 (Session 3 - 6/8/16)</summary>
 
