@@ -17,6 +17,13 @@ Learn more about the Benefits of CQL here (https://ecqi.healthit.gov/system/file
 </details>
 
 <details>
+  <summary><strong>Comments</strong>: Will comments be included for reference when Bryn posts updated measure examples to the WIKI? (Session 9 - 11/17/16)</summary>
+
+* Yes, the comments will be included in the updated examples.
+
+</details>
+
+<details>
   <summary><strong>CQL Author's Guide</strong>: Is the CQL Author's guide part of the HL7 documentation? Or where can this be accessed? (Session 3 - 6/8/16)</summary>
 
 * Yes, it's part of the CQL specification available on the HL7 site 
@@ -30,17 +37,11 @@ Link: http://www.hl7.org/implement/standards/product_brief.cfm?product_id=400
 * It depends on the degree to which vendor’s existing code evaluates logic. In QDM, the data elements and the logic to write queries with them are specified together, making a clean separation between those two functions difficult, and preventing them from evolving at different rates. A primary design goal of CQL is to enable that separation at the specification level, and the reason for the approach taken of moving only the logic portion to CQL while retaining the QDM data model representation was to allow vendors to pivot their architectures as well. If a given architecture already drew a line between the data access layer and the logic evaluation, that architecture will be less impacted by this change than one that implemented the logic and retrieval together.
 
 </details>
+
 <details>
   <summary><strong>CQL vs Other Query Languages</strong>: How does CQL simplify more than other traditional query languages? (Session 3 - 6/8/16)</summary>
 
 * CQL has dedicated constructs for the clinical domain, native support for intervals, and high-level phrasing around temporal relationships. This allows for as close to natural language expressions as possible without ambiguity.
-
-</details>
-
-<details>
-  <summary><strong>Comments</strong>: Will comments be included for reference when Bryn posts updated measure examples to the WIKI? (Session 9 - 11/17/16)</summary>
-
-* Yes, the comments will be included in the updated examples.
 
 </details>
 
@@ -58,13 +59,6 @@ Link: http://www.hl7.org/implement/standards/product_brief.cfm?product_id=400
 
 </details>
 
-<details>
-  <summary><strong>Drools</strong>: How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? (Session 3 - 6/8/16)</summary>
-
-* DROOLS is a production rule language, whereas CQL is a functional language designed for expressing queries. Translators have been written to translate CQL to DROOLS, but they are not open source. Tooling exists to aid the translation of CQL to any target format in both the Java and .NET platforms. There are no publicly available examples. However, a pilot in the Clinical Quality Framework initiative built a translator from CQL to Drools.
-
-</details>
-
 
 <details>
   <summary><strong>Drools</strong>: Is there any sample available for CQL to DRL (drools) conversion? (Session 20 - 11/30/17)</summary>
@@ -73,7 +67,12 @@ Link: http://www.hl7.org/implement/standards/product_brief.cfm?product_id=400
 
 </details>
 
+<details>
+  <summary><strong>Drools</strong>: How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? (Session 3 - 6/8/16)</summary>
 
+* DROOLS is a production rule language, whereas CQL is a functional language designed for expressing queries. Translators have been written to translate CQL to DROOLS, but they are not open source. Tooling exists to aid the translation of CQL to any target format in both the Java and .NET platforms. There are no publicly available examples. However, a pilot in the Clinical Quality Framework initiative built a translator from CQL to Drools.
+
+</details>
 
 <details>
   <summary><strong>Encounter</strong>: Where is the encounter defined in the Hospitalization function? (Session 14 - 5/18/17)</summary>
@@ -104,17 +103,6 @@ with "Inpatient Encounters" E such that ED.dischargeDateTime 1 hour or less befo
 
 </details>
 
-
-<details>
-  <summary><strong>relevant Period</strong>: To compare a timestamp and relevant Period, is the comparison based on the start or end of the period? (Session 12 - 3/16/17)</summary>
-
-* It depends whether you are asking for a before or after relationship. If you say, “timestamp before period”, then it’s based on the start of the period, but if you say, “timestamp after period”, then it’s based on the end of the period.
-
-</details>
-
-
-
-
 <details>
   <summary><strong>Purpose of Library</strong>: What's the purpose of the library here? Is this something you're creating for reuse in other measures? (Session 3 - 6/8/16)</summary>
 
@@ -129,6 +117,13 @@ https://github.com/cqframework/cql-execution
 
 Java Open Source Engine:
 https://github.com/dbcg/cql_engine
+
+</details>
+
+<details>
+  <summary><strong>relevant Period</strong>: To compare a timestamp and relevant Period, is the comparison based on the start or end of the period? (Session 12 - 3/16/17)</summary>
+
+* It depends whether you are asking for a before or after relationship. If you say, “timestamp before period”, then it’s based on the start of the period, but if you say, “timestamp after period”, then it’s based on the end of the period.
 
 </details>
 
