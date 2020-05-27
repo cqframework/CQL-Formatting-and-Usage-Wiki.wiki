@@ -18,7 +18,7 @@
 
 </details>
 
-* Session 14 - 5/18/17
+### Session 14 - 5/18/17
 
 <details>
   <summary><strong>Encounter</strong>: Where is the encounter defined in the Hospitalization function? (Session 14 - 5/18/17)</summary>
@@ -27,7 +27,7 @@
 
 </details>
 
-* Session 12 - 3/16/17
+### Session 12 - 3/16/17
 
 <details>
   <summary><strong>authorDatetime</strong>: For medication order, is authorDatetime a timestamp or is it a period? (Session 12 - 3/16/17)</summary>
