@@ -8,6 +8,13 @@
 </details>
 
 <details>
+  <summary><strong>EHR and QDM Attributes</strong>: QDMs are not really used for interoperability like FHIR is, it defines the type of metadata that we call attributes. Is it true that EHRs have been implemented to be able to export the full QDM set of attributes every time you ask for something? That’s the ideal. (Session 35 - 5/23/19)</summary>
+
+* In typical implementation, that’s the structure seen. A typical scenario is a database with columns that match to attributes in QDM so the overall structure will look like that but not all of the columns will necessarily be filled. From an architectural perspective, this would be a straightforward and reasonable way to do the implementation.
+
+</details>
+
+<details>
   <summary><strong>Expand Operator</strong>: In the Quality Data Model (QDM) 5.5, what does the expand operator do? Can it be used to make a list of each day in the measurement period? (Session 43 - 4/23/20)</summary>
 
 * Yes. QDM 5.5 does not have an expand operator, QDM is the data model. The CQL expand operator is an operator that takes a list of intervals and returns the unit intervals in that input. As shown in Example 1, if you expand the interval from 1 to 10, the result would be a list of the intervals from 1 to 1, 2 to 2, and so on. 
@@ -36,6 +43,30 @@ Measurement Period is a calendar calculation. If you are using Measurement Perio
 </details>
 
 <details>
+  <summary><strong>Glucocorticoid Dosage Expression</strong>: For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime? (Session 31 - 1/31/19)</summary>
+
+https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/31/87_GlucocorticoidDosage.cql#L128
+
+```
+
+define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
+
+  code Code,
+
+  daysInPeriod List<DateTime>,
+
+  dailyDosage Quantity
+
+}>):
+
+```
+
+
+* Yes, in version 1.3 of CQL, the Date type can be used for the daysInPeriod argument (i.e. List<Date> instead of List<DateTime>).
+
+</details>
+
+<details>
   <summary><strong>“id” uses in QDM v5.3</strong>: Which are the other uses for “id” in QDM v5.3? (Session 17 - 8/17/17)</summary>
 
 * 
@@ -45,12 +76,56 @@ Measurement Period is a calendar calculation. If you are using Measurement Perio
 
 </details>
 
-* Using Quality Data Model Questions from Cooking with CQL Sessions
+<details>
+  <summary><strong>“is” vs ”as” operator in Bonnie uses in QDM v5.3</strong>: In QDM 5.5, we have reduced ability to talk about entity types and these are attributes that are patients, persons, or practitioners. In the examples we’ve used to illustrate these is using the ‘is’ operator in CQL by saying participant is an organization. However, there is an issue with Bonnie that it doesn’t support the ‘is’ operator, but it does support the ‘as’ operator. How do we work around this issue? (Session 40 - 12/5/19)</summary>
 
-|Category|Question|Session # and Date|
-|--------|--------|------------------|
-| Using Quality Data Model (QDM) | [In QDM 5.5, we have reduced ability to talk about entity types and these are attributes that are patients, persons, or practitioners. In the examples we"ve used to illustrate these is using the "is" operator in CQL by saying participant is an organization. However, there is an issue with Bonnie that it doesn"t support the "is" operator, but it does support the "as" operator. How do we work around this issue?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2040%202019-12-05%20Cooking%20with%20CQL%20Q%26A.pdf) | 40 - 12/5/19 |
-| Using Quality Data Model (QDM) | [QDMs are not really used for interoperability like FHIR is, it defines the type of metadata that we call attributes. Is it true that EHRs have been implemented to be able to export the full QDM set of attributes every time you ask for something? That"s the ideal.](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2035%202019-05-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 35 - 5/23/19 |
-| Using Quality Data Model (QDM) | [Does the new Related Person QDM datatype allow an eCQM specification to reference information about a related person that is already present in the patient"s record? As an example, instead of a direct context query, maternal information may be shared in a C-CDA and incorporated into an infant"s record.](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2033%202019-03-28%20Cooking%20with%20CQL%20Q%26A.pdf) | 33 - 3/28/19 |
-| Using Quality Data Model (QDM) | [Is the type of coverage, e.g., commercial, Medicare, Medicaid considered in the QDM participation logic?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2032%202019-02-28%20Cooking%20with%20CQL%20Q%26A.pdf) | 32 - 2/28/19 |
-| Using Quality Data Model (QDM) | [Is it accurate that if the glucocorticoid dosage expression was used for dispensed to ordered, results would be different because all the attributes are not available?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2031%202019-01-31%20Cooking%20with%20CQL%20Q%26A.pdf) | 31 - 1/31/19 |
+* In the example below, it is using the ‘as’ operator to get to the same place by turning that into Org and saying it’s not null. Here we’re saying participant ‘as’ an organization. If the participant is not an organization, then the result of that is null so by saying that if Org1 is not null and Org2 is not null, then you can do the comparison between them.
+
+```
+
+define "My Qualifying Encounters":
+
+	   ( distinct ( flatten ( from
+
+	           "Dementia Encounter" Enc1,
+
+	           "Dementia Encounter" Enc2
+
+	           let Org1: ( Enc1.participant as "Organization" ),
+
+	           Org2: ( Enc2.participant as "Organization" )
+
+	           where Org1 is not null
+
+	             and Org2 is not null
+
+	             and start of Enc2.relevantPeriod 1 day or more after start
+
+	of Enc1.relevantPeriod
+
+	             and Org1.identifier ~ Org2.identifier
+
+	           return all { Enc1, Enc2 }
+
+	       )
+
+	     )
+
+	   )
+
+```
+</details>
+
+<details>
+  <summary><strong>Medical Coverage in QDM</strong>: Is the type of coverage, e.g., commercial, Medicare, Medicaid considered in the QDM participation logic? (Session 32 - 2/28/19)</summary>
+
+* The participation logic determines coverage in a QDM measure using the QDM participation type. The logic starts with whether the patient is enrolled and it is particular to each product line, commercial, Medicare or Medicaid. However, in calculating the participation period and the enrollment periods, coverage type is usually ignored.
+
+</details>
+
+<details>
+  <summary><strong>Related Person QDM datatype</strong>: Does the new Related Person QDM datatype allow an eCQM specification to reference information about a related person that is already present in the patient’s record? As an example, instead of a direct context query, maternal information may be shared in a C-CDA and incorporated into an infant’s record. (Session 33 - 3/28/19)</summary>
+
+* Yes, the new QDM datatype Related Person will allow reference to information that is already present in the patient’s record yet represents information about the related person.
+
+</details>
