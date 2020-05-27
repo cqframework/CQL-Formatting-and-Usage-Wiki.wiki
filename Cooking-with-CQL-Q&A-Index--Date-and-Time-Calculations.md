@@ -1,5 +1,19 @@
 # Date and Time Calculations Q&A from Cooking with CQL Sessions
 
+<details>
+  <summary><strong>Relevant Period</strong>: Referring to CMS52v7, does the laboratory test always have a relevant period? (Session 35 - 5/23/19)</summary>
+
+* It does. It also has a resultDatetime, the time the result was actually reported. The authorDatetime is used to provide the negation time when representing a laboratory test not performed, but resultDatetime is used to indicate when it became available or posted and the relevantDatetime is used for the physiologic time, when it was drawn. There are some specimens that are obtained over a period of time. 
+
+</details>
+
+
+<details>
+  <summary><strong>authorDatetime</strong>: With regard to authorDatetime, if that’s the time it’s entered into the clinical software then what happens when someone goes back to edit it? Is it the last modified time or the original creation time and do we have a way of handling that? (Session 35 - 5/23/19)</summary>
+
+* We’re not sure as that has not come up before. There’s an amended time, which would still be the recorded time, so it may depend on your use case. The relevantDatetime would still be the dispense time. QDM doesn’t say how to handle it, but we may want to specify if it was the original time or amended time – we’d likely have to define it.
+
+</details>
 
 <details>
   <summary><strong>Leap Year</strong>: CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? (Session 34 - 4/24/2019)</summary>
@@ -7,7 +21,6 @@
 * No, because months are still by calendar year too. If you had gone through February in 2012, you would have gotten 29 days. In order to avoid the issue with leap years, you should not combine moths and days and only use days to avoid this variability.
 
 </details>
-
 
 <details>
   <summary><strong>Cumulative Medication Duration</strong>: In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, if the second date is prior to the first date, does that always get to negative? Does this uncertainty play into that calculation? (Session 34 - 4/24/2019)</summary>
