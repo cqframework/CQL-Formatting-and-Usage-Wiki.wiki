@@ -1,6 +1,6 @@
 # General CQL Q&A from Cooking with CQL Sessions
 
-{blue}Session 25- 5/31/18{blue}
+Session 25- 5/31/18
 
 <details>
   <summary><strong>Databases in CQL</strong>: How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? (Session 25 - 5/31/18)</summary>
@@ -9,7 +9,7 @@
 
 </details>
 
-{blue}Session 20 - 11/30/17{blue}
+Session 20 - 11/30/17
 
 <details>
   <summary><strong>Drools</strong>: Is there any sample available for CQL to DRL (drools) conversion? (Session 20 - 11/30/17)</summary>
