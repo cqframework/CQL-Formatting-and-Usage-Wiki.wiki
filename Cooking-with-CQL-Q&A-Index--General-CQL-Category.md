@@ -16,57 +16,6 @@ Learn more about the Benefits of CQL here (https://ecqi.healthit.gov/system/file
 
 </details>
 
-
-<details>
-  <summary><strong>Comments</strong>: Will comments be included for reference when Bryn posts updated measure examples to the WIKI? (Session 9 - 11/17/16)</summary>
-
-* Yes, the comments will be included in the updated examples.
-
-</details>
-
-<details>
-  <summary><strong>Databases in CQL</strong>: How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? (Session 25 - 5/31/18)</summary>
-
-* CQL is designed to enable the description and distribution of eCQMs, but it also can be a basis for evaluation. There are at least two open source engine implementations of CQL that will actually evaluate the measures and supporting logic. 
-
-</details>
-
-
-
-<details>
-  <summary><strong>Drools</strong>: Is there any sample available for CQL to DRL (drools) conversion? (Session 20 - 11/30/17)</summary>
-
-* There are no publicly available examples. However, a pilot in the Clinical Quality Framework initiative built a translator from CQL to Drools.
-
-</details>
-
-
-
-<details>
-  <summary><strong>Encounter</strong>: Where is the encounter defined in the Hospitalization function? (Session 14 - 5/18/17)</summary>
-
-* The encounter is passed as an argument to the function, so the logic operates on whatever encounter is passed in.
-
-</details>
-
-
-
-
-
-<details>
-  <summary><strong>relevant Period</strong>: To compare a timestamp and relevant Period, is the comparison based on the start or end of the period? (Session 12 - 3/16/17)</summary>
-
-* It depends whether you are asking for a before or after relationship. If you say, “timestamp before period”, then it’s based on the start of the period, but if you say, “timestamp after period”, then it’s based on the end of the period.
-
-</details>
-
-
-
-
-
-
-
-
 <details>
   <summary><strong>CQL Author's Guide</strong>: Is the CQL Author's guide part of the HL7 documentation? Or where can this be accessed? (Session 3 - 6/8/16)</summary>
 
@@ -89,6 +38,20 @@ Link: http://www.hl7.org/implement/standards/product_brief.cfm?product_id=400
 </details>
 
 <details>
+  <summary><strong>Comments</strong>: Will comments be included for reference when Bryn posts updated measure examples to the WIKI? (Session 9 - 11/17/16)</summary>
+
+* Yes, the comments will be included in the updated examples.
+
+</details>
+
+<details>
+  <summary><strong>Databases in CQL</strong>: How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? (Session 25 - 5/31/18)</summary>
+
+* CQL is designed to enable the description and distribution of eCQMs, but it also can be a basis for evaluation. There are at least two open source engine implementations of CQL that will actually evaluate the measures and supporting logic. 
+
+</details>
+
+<details>
   <summary><strong>Definition of Library</strong>: What is a library? Does it import something from another measure? (Session 3 - 6/8/16)</summary>
 
 * A CQL library is text document (.cql, .xml, and .json) that contains CQL expressions, definitions, functions and other declarations that can be used across measures. Each eCQM contains a primary library that defines the criteria used by the populations of the measure. The HQMF document references this library and defines the populations by identifying which expressions in the CQL library define each population (e.g., Inpatient Encounter, terminologies, etc.). Measures may include references to a shared library, which can be either referenced throughout a single measure or across different measures (and even clinical decision support rules) to share definitions and functions like "Hospitalization". This library sharing minimizes efforts both with measure implementation and development.
@@ -101,6 +64,24 @@ Link: http://www.hl7.org/implement/standards/product_brief.cfm?product_id=400
 * DROOLS is a production rule language, whereas CQL is a functional language designed for expressing queries. Translators have been written to translate CQL to DROOLS, but they are not open source. Tooling exists to aid the translation of CQL to any target format in both the Java and .NET platforms. There are no publicly available examples. However, a pilot in the Clinical Quality Framework initiative built a translator from CQL to Drools.
 
 </details>
+
+
+<details>
+  <summary><strong>Drools</strong>: Is there any sample available for CQL to DRL (drools) conversion? (Session 20 - 11/30/17)</summary>
+
+* There are no publicly available examples. However, a pilot in the Clinical Quality Framework initiative built a translator from CQL to Drools.
+
+</details>
+
+
+
+<details>
+  <summary><strong>Encounter</strong>: Where is the encounter defined in the Hospitalization function? (Session 14 - 5/18/17)</summary>
+
+* The encounter is passed as an argument to the function, so the logic operates on whatever encounter is passed in.
+
+</details>
+
 
 <details>
   <summary><strong>Goal of CQL</strong>: Was the goal of CQL to encourage modularity for re-usability? (Session 3 - 6/8/16)</summary>
@@ -122,6 +103,17 @@ with "Inpatient Encounters" E such that ED.dischargeDateTime 1 hour or less befo
 * The “with” and “without” operations in CQL do not change the result type of the query, so it remains "Encounter, Performed". These operators only filter the results based on the presence or absence of a related record (using the “such that” criteria to determine existence). They are equivalent to “semijoin” and “semiminus” in a relational query language.
 
 </details>
+
+
+<details>
+  <summary><strong>relevant Period</strong>: To compare a timestamp and relevant Period, is the comparison based on the start or end of the period? (Session 12 - 3/16/17)</summary>
+
+* It depends whether you are asking for a before or after relationship. If you say, “timestamp before period”, then it’s based on the start of the period, but if you say, “timestamp after period”, then it’s based on the end of the period.
+
+</details>
+
+
+
 
 <details>
   <summary><strong>Purpose of Library</strong>: What's the purpose of the library here? Is this something you're creating for reuse in other measures? (Session 3 - 6/8/16)</summary>
