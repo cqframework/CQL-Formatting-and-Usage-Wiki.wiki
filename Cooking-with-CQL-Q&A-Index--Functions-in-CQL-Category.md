@@ -8,16 +8,6 @@
 </details>
 
 <details>
-  <summary><strong>Random</strong>: Does Clinical Quality Language (CQL) support a mechanism for randomly picking an item from a list? (Session 37 - 7/25/19)</summary>
-
-* The short answer is no. Clinical Quality Language (CQL) is purposely a deterministic language, so we don't have functions like Random(). This was a design decision in the very earliest phases of language development to ensure that systems could reliably cache intermediate results. Even functions like Today() and Now() are defined deterministically so that they return the same value within any given evaluation session. However, CQL 1.3 introduced the ability to define external libraries. From the perspective of the translator, external definitions are just function signatures; it's up to the engine to resolve external definitions and provide the run-time implementation for them. For engines, this would be fairly straightforward to support, but
-
-     * It would tie the CQL that uses the external definitions to engines that understood those externals (reducing portability)
-     * The Java-based open source engine does support external libraries, but it's not a feature that has been well-tested.
-
-</details>
-
-<details>
   <summary><strong>Dosages and Number of Doses Per Day</strong>: There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? (Session 32 - 2/28/19)</summary>
 
 * Not yet. The global library is based on what measure developers identify as being used in enough measures to warrant including in the library.
@@ -31,4 +21,13 @@
 
 </details>
 
+<details>
+  <summary><strong>Random</strong>: Does Clinical Quality Language (CQL) support a mechanism for randomly picking an item from a list? (Session 37 - 7/25/19)</summary>
+
+* The short answer is no. Clinical Quality Language (CQL) is purposely a deterministic language, so we don't have functions like Random(). This was a design decision in the very earliest phases of language development to ensure that systems could reliably cache intermediate results. Even functions like Today() and Now() are defined deterministically so that they return the same value within any given evaluation session. However, CQL 1.3 introduced the ability to define external libraries. From the perspective of the translator, external definitions are just function signatures; it's up to the engine to resolve external definitions and provide the run-time implementation for them. For engines, this would be fairly straightforward to support, but
+
+     * It would tie the CQL that uses the external definitions to engines that understood those externals (reducing portability)
+     * The Java-based open source engine does support external libraries, but it's not a feature that has been well-tested.
+
+</details>
 
