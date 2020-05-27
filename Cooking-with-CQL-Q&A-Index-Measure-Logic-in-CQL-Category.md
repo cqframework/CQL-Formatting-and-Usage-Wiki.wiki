@@ -1,4 +1,40 @@
-* Measure Logic in CQL Questions from Cooking with CQL Sessions
+# Measure Logic in CQL Q&A from Cooking with CQL Sessions
+
+<details>
+  <summary><strong>Ambulatory Numerator</strong>: In the example below, N (line 8) is the alias of Ambulatory Numerator. Does that definition return a list of the dates? 
+```
+define "Ambulatory Numerator Days":
+
+  "Ambulatory Numerator" N
+
+    return date from start of N.relevantPeriod
+
+define OneEncounterPerDay:
+
+
+	  "Ambulatory Numerator Days" D
+
+	    return Last(
+
+	      "Ambulatory Numerator" N
+
+	        where N.relevantPeriod starts same day as D
+
+	        sort by end of relevantPeriod
+
+	    )
+
+
+```
+(Session 43 - 4/23/20)</summary>
+
+* Ambulatory Numerator is an alias in the CQL using list of elements, each described by a QDM “Encounter, Performed”. In the first line of the example, the Ambulatory Numerator Days definition is used to range over the days that had an encounter that ended. Since we are dealing with ambulatory, it’s unlikely that the encounter will be more than one day, but it is a possibility. 
+
+</details>
+
+
+
+
 
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
