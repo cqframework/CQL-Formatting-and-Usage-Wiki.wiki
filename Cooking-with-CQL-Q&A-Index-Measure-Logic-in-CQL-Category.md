@@ -143,6 +143,34 @@ Solutions:
 </details>
 
 <details>
+  <summary><strong>Diagnosis Appears in Both the Encounter Diagnosis and in the Present on Admission Indicator and a Diagnosis Record</strong>: In the example measure on Pressure Injury, how would the code for diagnosis display the information if the diagnosis appears in both the Encounter diagnosis and in the Present on Admission indicator and a diagnosis record? It seems that you would say there is a diagnosis record and it has the same code as the diagnosis code in the encounter diagnosis. (Session 36 - 6/27/19)</summary>
+
+* When you’re talking about a pressure ulcer like this, the location is not necessarily in a pre-coordinated SNOMED term, it’s just pressure ulcer, but there are some ICD-10 codes that have a location attached. The Encounter diagnosis attribute includes some components, but it doesn’t specify anatomical location as a component.  However, the CQL expression could reference a diagnosis with anatomical location = right (or left) and that diagnosis.id could be used to reference the Encounter diagnosis. Thus, the CQL can allow further definition of the Encounter diagnosis to address laterality, as needed, for this measure. Alternatively, you could use the pre-coordinated code (i.e., ICD-10 with location attached). 
+
+You can incorporate a definition for Pressure Injury Diagnosis and would name the anatomical location site with Pressure Injury Diagnosis as part of the New Pressure Injury measure.
+
+```
+
+[“Diagnosis”: “Pressure Injury”]
+
+
+“Denominator” EncounterWithQualityingAge
+
+	with “Pressure Injury Diagnosis” PressureInjury
+
+		such that PressureInjury.prevalencePeriod during EncounterWithQualifyingAge.relevantPeriod
+
+			and exists (“Pressure Injury Diagnosis” SeparateInjury
+
+				where separateInjury.prevelancePeriod during EncounterWithQualifyingAge.relevancePeriod and
+
+ PressureInjury.anatomicalSiteLocation !~ SeparateInjury.anatomicalSiteLocation
+
+```
+
+</details>
+
+<details>
   <summary><strong>Encounter with Pressure Injury</strong>: CMS826v0 - Hospital Harm - Pressure Injury – How would you express an encounter with a new harmful pressure injury?(Session 40 - 12/5/19)</summary>
 
 * Paraphrased description of the measure: This measure assesses the proportion of inpatient encounters of patients 18 years of age or older at admission, who have a pressure ulcer present on admission (POA) and suffer the harm of developing a new pressure injury (stage 2, stage 3, stage 4, deep tissue pressure injury, or nonstageable pressure injury) subsequent to admission. The measure does not consider the number of new pressure injuries per encounter, it is only concerned about a new pressure injury in patients admitted with an existing pressure injury. Thus, the measure must identify a pressure injury that is POA and a new pressure injury in a different anatomical location identified at least 24 hours after arrival. This new harmful pressure injury’s prevalence period overlaps, but starts after an existing pressure ulcer.
@@ -272,13 +300,317 @@ Regardless of whether the expression uses ‘let’ or ‘with’, the following
 
 </details>
 
-|Category|Question|Session # and Date|
-|--------|--------|------------------|
+<details>
+  <summary><strong>Median Admit Decision Time to ED Departure Time for Admitted Patients</strong>:  or measure CMS111, Median Admit Decision Time to ED Departure Time for Admitted Patients (https://oncprojectracking.healthit.gov/support/browse/CQLIT-207), we are having a measure observation calculation issue, where some duration calculation results are based on the ending interval (end time of encounter). If the emergency department (ED) encounter does not include the facility location, it should not calculate a "Visit" encounter for the measure observation time. If the ED facility location departure time is missing, a measure observation time should not be calculated, but in Bonnie this does occur. Is this due to the logic below? Should we add a null clause in the Initial Population to indicate if there is no ED facility location departure time the encounter will not be included?(Session 40 - 12/5/19)</summary>
+
+```
+Global.HospitalizationLocations (Encounter "Encounter, Performed") Encounter Visit
+
+    let EDVisit: Last(["Encounter, Performed": "Emergency Department Visit"] LastED
+
+        where LastED.relevantPeriod ends 1 hour or less on or before start of
+
+          Visit.relevantPeriod
+
+        sort by end of relevantPeriod)
+
+        return if EDVisit is null then Visit.facilityLocations
+
+            else flatten
+
+            { EDVisit.facilityLocations, Visit.facilityLocations }
+
+```
+
+* The measure intent is to capture the median time interval from when the admit decision is made (represented by an AssessmentPerformed.relevantDatetime or by an AdmitOrder.authorDatetime) to when the patient leaves the ED (represented by the end of HospitalLocation.locationPeriod).
+
+```
+
+define function "AdmitDecisionUsingAssessment"(Encounter "Encounter, Performed" ):
+
+	Last(["Assessment, Performed": "ED Evaluation"] EDEvaluation
+
+	      where EDEvaluation.relevantDatetime during "RelatedEDVisit"(Encounter).relevantPeriod
+
+	        and EDEvaluation.result in "Admit Inpatient"
+
+	      sort by relevantDatetime
+
+	  )
+
+```
 
 
+The “EDDepartureTime”(“RelatedEDVisit”(Encounter)) is represented by the end of HospitalLocations.locationPeriod. However, if HospitalLocations.code is present (ED Department), but the end of the locationPeriod is missing (null), then the time interval calculation would continue to infinity. If the ED Location EndTime was not noted, the measure performs the calculation until infinity, or the end of time, instead of to zero. To address this calculation issue, the initial encounter is expressed so that it includes an EDEncounter code and could not be null for the EDDepartureTime. In this case, the only ones passing through the measure would have an observation measure time. 
 
-| Measure Logic in CQL | [For measure CMS111, Median Admit Decision Time to ED Departure Time for Admitted Patients (https://oncprojectracking.healthit.gov/support/browse/CQLIT-207), we are having a measure observation calculation issue, where some duration calculation results are based on the ending interval (end time of encounter). If the emergency department (ED) encounter does not include the facility location, it should not calculate a "Visit" encounter for the measure observation time. If the ED facility location departure time is missing, a measure observation time should not be calculated, but in Bonnie this does occur. Is this due to the logic below? Should we add a null clause in the Initial Population to indicate if there is no ED facility location departure time the encounter will not be included?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2040%202019-12-05%20Cooking%20with%20CQL%20Q%26A.pdf) | 40 - 12/5/19|
-| Measure Logic in CQL | [What is the best way to specify in Clinical Quality Language (CQL) that a medication was present on admission for an inpatient encounter? There have been conversations recently about a "presentOnAdmissionIndicator" for diagnoses in Quality Data Model (QDM) 5.5, but not something equivalent for medications.](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2037%202019-07-25%20Cooking%20with%20CQL%20Q%26A.pdf) | 37 - 7/25/19|
-| Measure Logic in CQL | [How do you represent Structured Query Language (SQL) joins in Clinical Quality Language (CQL)?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2037%202019-07-25%20Cooking%20with%20CQL%20Q%26A.pdf) | 37 - 7/25/19|
-| Measure Logic in CQL | [In discussing CLONE Hospital Harm – Pressure Injury Draft 0.00, the measure assesses the proportion of inpatient encounters for patients 18 years and older upon admission and the presence of stage 2, 3, or 4 deep tissue pressure injury or unstageable deep tissue pressure injury. This measure documents deep tissue pressure injury upon arrival or 24 hours after admission. (May be a need to create value sets for anatomical sites to support this measure.)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2036%202019-06-27%20Cooking%20with%20CQL%20Q%26A.pdf) | 36 - 6/27/19|
-| Measure Logic in CQL | [In the example measure on Pressure Injury, how would the code for diagnosis display the information if the diagnosis appears in both the Encounter diagnosis and in the Present on Admission indicator and a diagnosis record? It seems that you would say there is a diagnosis record and it has the same code as the diagnosis code in the encounter diagnosis.](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2036%202019-06-27%20Cooking%20with%20CQL%20Q%26A.pdf) | 36 - 6/27/19|
+```
+
+define “Initial Population”:
+
+    Global."Inpatient Encounter" EncounterInpatient
+
+        with "ED Encounter with Decision to Admit" EDAdmit
+
+            such that EDAdmit.relevantPeriod 1 hour or less before or on start of   EncounterInpatient.relevantPeriod
+
+```
+
+```
+
+define “ED Encounter with Decision to Admit”:
+
+  ( ( Global."ED Encounter" EDVisit where          "AdmitDecisionUsingAssessmentDuringRelatedEDBeforeDeparture"
+
+(EDVisit).relevantDatetime
+
+        during EDVisit.relevantPeriod)
+
+    union ( Global."ED Encounter" EDVisit where "AdmitDecisionUsingEncounterOrderDuringRelatedEDandBeforeDeparture"
+
+(EDVisit).authorDatetime
+
+        during EDVisit.relevantPeriod
+
+  ) ) EDVisitAdmit
+
+  where EDVisitAdmit.facilityLocations.locationPeriod is not null
+
+```
+
+If an ED visit is followed by an inpatient encounter, it’s safe to assume there’s missing data that wasn’t reported so you could assert that the end of the location period where it isn’t specified is the start of the inpatient encounter that wasn’t specified. Another thing you could do is to introduce a stratification that would detect the cases where EDFacilityLocation doesn’t have an ending date. This is a way to get the measure to indicate how many we’re getting that don’t have an end date documented. The measure observation would still be calculated but the AdmitTime would take place of the EDDepatureTime. 
+
+</details>
+
+<details>
+  <summary><strong>Medication Present on Admission</strong>: What is the best way to specify in Clinical Quality Language (CQL) that a medication was present on admission for an inpatient encounter? There have been conversations recently about a "presentOnAdmissionIndicator" for diagnoses in Quality Data Model (QDM) 5.5, but not something equivalent for medications. (Session 37 - 7/25/19)</summary>
+
+* This will be documented as “Medication Active at Admission”.
+
+```
+
+define "Medications Active at Admission":
+
+["Medication, Active"] M
+
+with ["Encounter, Performed"] E
+
+such that M.relevantPeriod contains start of E.relevantPeriod
+
+```
+
+The Medication, Active must have a relevant period that includes the start date of the encounter. Note also that this is only addressing the simplest case of an inpatient admission. It may need to be expanded to account for an immediately preceding emergency department visit, depending on measure intent. Also note that the Quality Data Model (QDM) specifies relevant period start for a Medication, Active as the time when the patient is first known to have been taking the medication. Whether this is captured by the electronic health records is a question for investigation.
+
+</details>
+
+<details>
+  <summary><strong>Present Upon Arrival with an Active Diagnosis Record</strong>:In discussing CLONE Hospital Harm – Pressure Injury Draft 0.00, the measure assesses the proportion of inpatient encounters for patients 18 years and older upon admission and the presence of stage 2, 3, or 4 deep tissue pressure injury or unstageable deep tissue pressure injury. This measure documents deep tissue pressure injury upon arrival or 24 hours after admission. (May be a need to create value sets for anatomical sites to support this measure.)
+The measure code will be written (continued in the answer). (Session 36 - 6/27/19)</summary>
+
+* The measure code will be written:
+
+```
+
+“Denominator” EncounterwithQualifyingAge
+
+with [“Diagnosis”: “Pressure Ulcer Stage”] PressureInjuryStage
+
+such that (PressureInjuryStage.code ~ Pressure Ulcer Stage 2 (disorder)”
+
+or PressureInjuryStage.code ~ Pressure Ulcer Stage 3 (disorder)”
+
+or PressureInjuryStage.code ~ Pressure Ulcer Stage 4 (disorder)”
+
+or PressureInjuryStage.code ~ Nonstageable Pressure Ulcer(disorder)”
+
+or PressureInjuryStage.code ~ Pressure Injury of Deep Tissue (disorder)”
+
+and PressureInjuryStage.prevelancePeriod starts more than 24 hours after start of “Hospitalization, Potentially Starting in 
+
+Emergency Department and or with Observation” (EncounterwithQualifyingAge)
+
+and PressureInjuryStage.prevelancePeriod during “Hospitalization, Potentially Starting in Emergency Department and or with 
+
+Observation” (EncounterwithQualifyingAge)
+
+```
+
+The primary issue seems to be a need to relate a diagnosis that is indicated as present upon arrival with an active Diagnosis record and be able to reliably ensure they are the “same” diagnosis. How do you accomplish this?
+
+ANSWER: This is done by comparing the codes of the diagnosis to the diagnosis as seen upon arrival. The diagnosis code is written as:
+
+```
+
+“Denominator” EncounterwithQualifyingAge
+
+where [“Diagnosis”: “Pressure Ulcer Stage”] PressureInjuryStage
+
+such that (PressureInjuryStage.code ~ Pressure Ulcer Stage 2 (disorder)”
+
+or PressureInjuryStage.code ~ Pressure Ulcer Stage 3 (disorder)”
+
+or PressureInjuryStage.code ~ Pressure Ulcer Stage 4 (disorder)”
+
+or PressureInjuryStage.code ~ Nonstageable Pressure Ulcer(disorder)”
+
+or PressureInjuryStage.code ~ Pressure Injury of Deep Tissue (disorder)”
+
+and PressureInjuryStage.prevelancePeriod starts more than 24 hours after start of “Hospitalization, Potentially Starting in
+
+ Emergency Department and or with Observation” (EncounterwithQualifyingAge)
+
+```
+
+
+Notice that “with” has been changed to “where”.
+
+The code for a Pressure Injury Present On Admission is as:
+
+```
+
+“Initial Population” Encounter
+
+with [Diagnosis] Dx
+
+such that Dx.prevelencePeriod overlaps Encounter.relevantPeriod
+
+and Dx.code in (Encounter.diagnoses D return D.code)
+
+where exists (Encounter.diagnosis EncounterDiagnosis where EncounterDiagnosis.code in “Pressure Injury” and 
+
+EncounterDiagnosis.presentOnAdmissionIndicator ~ “Y”)
+
+```
+
+
+This “Pressure Injury” will return an error since it does not have the value sets.
+
+
+Note that in QDM 5.5, we added support for “PresentOnAdmission” using the model: 
+
+```
+
+define “Encounter with “Ischemic Stroke Diagnosis Present On Admission”:
+
+[“Encounter. Performed”: “Inpatient”] E
+
+where exists (E.diagnoses D where D.code in “Ischemic Stroke”
+
+and D.presentOnAdmissionIndicator ~” Y”)
+
+```
+
+</details>
+
+
+<details>
+  <summary><strong>Structured Query Language (SQL) joins</strong>: How do you represent Structured Query Language (SQL) joins in Clinical Quality Language (CQL)? (Session 37 - 7/25/19)</summary>
+
+* In Structured Query Language (SQL), joins are used to combine data from multiple tables. In Clinical Quality Language (CQL), the focus is on simplest possible expression of single-source queries. But multi-source queries are possible as well. Some examples:
+
+```
+
+define "Semi-join Example":
+
+["Encounter, Performed": "Outpatient"] Encounter
+
+with ["Laboratory Test, Performed": "Streptococcus Test"] Test
+
+such that Test.resultDatetime during Encounter.relevantPeriod
+
+```
+
+```
+
+define "Semi-minus Example":
+
+["Encounter, Performed": "Outpatient"] Encounter
+
+without ["Laboratory Test, Performed": "Streptococcus Test"] Test
+
+such that Test.resultDatetime during Encounter.relevantPeriod
+
+```
+
+```
+
+define "Join Example":
+
+from
+
+["Encounter, Performed": "Outpatient"] Encounter,
+
+["Laboratory Test, Performed": "Streptococcus Test"] Test
+
+where Test.resultDatetime during Encounter.relevantPeriod
+
+return { Encounter: Encounter, Test: Test }
+
+```
+
+```
+
+define "Join Example with Select":
+
+from
+
+["Encounter, Performed": "Outpatient"] Encounter,
+
+["Laboratory Test, Performed": "Streptococcus Test"] Test
+
+where Test.resultDatetime during Encounter.relevantPeriod
+
+return {
+
+encounterId: Encounter.id,
+
+encounterCode: Encounter.code,
+
+encounterRelevantPeriod: Encounter.relevantPeriod
+
+testId: Test.id,
+
+testCode: Test.code,
+
+testResultDatetime: Test.resultDatetime,
+
+   testResult: Test.result
+
+}
+
+```
+
+```
+
+define "Cartesian-product Example":
+
+from
+
+["Encounter, Performed": "Outpatient"] Encounter,
+
+["Laboratory Test, Performed": "Streptococcus Test"] Test
+
+```
+
+The Default result from a multi-source query is a tuple with an element for each query source
+{ Encounter: "Encounter, Performed", Test: "Laboratory Test, Performed" }
+
+```
+
+define "Left-outer-join Example":
+
+["Encounter, Performed": "Outpatient"] Encounter
+
+let Test: singleton from (["Laboratory Test, Performed": "Streptococcus Test"] LabTest
+
+  where LabTest.resultDatetime during Encounter.relevantPeriod)
+
+return { Encounter: Encounter, Test: Test }
+
+```
+
+Note, there is an open source project that allows you to translate CQL to SQL. It was a pilot project in the Healthe-Decisions initiative. It is available on the Clinical Quality Framework Repository. It’s a little outdated, but the structure is there.
+
+You can have a native environment that runs SQL directly. There are vendor systems that can do this and three open source implementations of a SQL engine that runs SQL directly. On the GitHub Wiki, there is a community projects page that has links to all of those open source implementations.
+
+</details>
+
