@@ -11,8 +11,6 @@
 
 	*/
 
-	
-
 	// connectathon/fhir4/cql/EXM105_FHIR4-8.1.000.cql
 
 	define "Statin Allergy":
