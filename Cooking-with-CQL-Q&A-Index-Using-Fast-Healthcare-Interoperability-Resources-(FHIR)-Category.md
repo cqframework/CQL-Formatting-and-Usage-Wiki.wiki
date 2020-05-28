@@ -1,7 +1,7 @@
 # Using Fast Healthcare Interoperability Resources (FHIR) Q&A from Cooking with CQL Sessions
 
 <details>
-  <summary><strong>AllergyIntolerance</strong>: In the example on AllergyIntolerance, why are some Quality Improvement (QI)-Core Patterns, such as “allergy-active” and “allergy-confirmed,” represented in the Global Common Library? (Session 42 - 2/27/29)</summary>
+  <summary><strong>AllergyIntolerance</strong>: In the example on AllergyIntolerance, why are some Quality Improvement (QI)-Core Patterns, such as “allergy-active” and “allergy-confirmed,” represented in the Global Common Library? 
 
 ```
 
@@ -26,6 +26,7 @@ Global."allergy-active")
 Global."allergy-confirmed" }
 
 ```
+(Session 42 - 2/27/29)</summary>
 
 * We define several direct reference codes related to AllergyIntolerance and other resources profiled by QI-Core in the Global Common Library so it is easy to reference. If there was a value set established, then that could be referenced directly from the Clinical Quality Language (CQL). In the interim, we reference the direct reference codes in the Global Common Library.
 	
@@ -122,7 +123,7 @@ where P.status = 'completed'
 </details>
 
 <details>
-  <summary><strong>EXM130 - FHIR.Timing and FHIR.String</strong>: In the EXM130 expression below, would it be better to move the FHIR.Timing and the FHIR.string to the bottom of the list if one were to prioritize the list? (Session 41 - 1/16/20)</summary>
+  <summary><strong>EXM130 - FHIR.Timing and FHIR.String</strong>: In the EXM130 expression below, would it be better to move the FHIR.Timing and the FHIR.string to the bottom of the list if one were to prioritize the list? 
 
 ```
 
@@ -180,13 +181,14 @@ FHIR.Range).high) + 1 year)
 
 
 ```
+(Session 41 - 1/16/20)</summary>
 
 * The case expression in Clinical Quality Language (CQL) doesn’t carry any implication of ordered processing and in any given instance choices are exclusive. Therefore, you will only have one set of the types chosen at a given time. For example, you would not have a FHIR.dateTime and a FHIR.Timing in the same element. However, implementations may walk through each of the instances from top to bottom so it would be reasonable to move the FHIR.Timing and the FHIR.string to the bottom to allow for the more common instances to be hit first, but it doesn’t change the actual semantics of the function. 
 
 </details>
 
 <details>
-  <summary><strong>EXM130 - Message Function</strong>: Based on the EXM130 expression below, can you explain the “Message” function and each component of it? (Session 41 - 1/16/20)</summary>
+  <summary><strong>EXM130 - Message Function</strong>: Based on the EXM130 expression below, can you explain the “Message” function and each component of it? 
 
 ```
 
@@ -240,6 +242,7 @@ FHIR.instant)]
 
 
 ```
+(Session 41 - 1/16/20)</summary>
 
 * Clinical Quality Language (CQL) is a functional language, meaning everything in CQL is going to return a value. Even in the case where we’re throwing an ‘Error’ or returning a ‘Warning,’ it will still return a value. The first argument to the Message function is the value it will return as an Interval. You can also add conditions to log the Message. Below are the components of this line broken down:
 Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute a single interval from a Timing type')
@@ -340,7 +343,7 @@ It’s a great idea to have a “Normalize Interval” function in the global li
 </details>
 
 <details>
-  <summary><strong>EXM130 - Timing, Instance, and String</strong>: Based on the EXM130 expression below, why does the message only happen to the timing, instance, and string? Does it not apply for all resources?  (Session 41 - 1/16/20)</summary>
+  <summary><strong>EXM130 - Timing, Instance, and String</strong>: Based on the EXM130 expression below, why does the message only happen to the timing, instance, and string? Does it not apply for all resources?  
 
 ```
 
@@ -395,6 +398,7 @@ Timing type')
 		end
 
 ```
+(Session 41 - 1/16/20)</summary>
 
 * In the case of a timing element as highlighted above, a FHIR.string means you have a string that the user entered as the value for that time. For example, in this condition the resource string could have a value of “last spring.” With Fast Healthcare Interoperability Resources (FHIR) in the condition resource, it is possible to communicate that the user has actually entered the timing as just a natural language string and that’s what the string choice type means. Regarding FHIR.Instant as highlighted above, it is okay since it is just a DateTime that has to be to the millisecond. Regarding timing, in R4 it is an observation which was expanded to support not only DateTime and Period, but also Timing and Instant.
 
@@ -450,7 +454,7 @@ So, excluding the abatement time assumes that the condition abated some time bef
 </details>
 
 <details>
-  <summary><strong>Matches Function</strong>: Regarding the measure Device Indicating Frailty, when considering Fast Healthcare Interoperability Resources (FHIR)-based Clinical Quality Language (CQL) Quality Improvement (QI)-Core Patterns (http://build.fhir.org/ig/HL7/fhir-qi-core/patterns.html) within the DeviceRequest.intent comparison, is there a way to ask whether the code is “like ‘%order’”, similar to the what is supported by some database query languages? (Session 42 - 2/27/20)</summary>
+  <summary><strong>Matches Function</strong>: Regarding the measure Device Indicating Frailty, when considering Fast Healthcare Interoperability Resources (FHIR)-based Clinical Quality Language (CQL) Quality Improvement (QI)-Core Patterns (http://build.fhir.org/ig/HL7/fhir-qi-core/patterns.html) within the DeviceRequest.intent comparison, is there a way to ask whether the code is “like ‘%order’”, similar to the what is supported by some database query languages? 
 
 ```
 
@@ -474,6 +478,7 @@ order' }
 
 
 ```
+(Session 42 - 2/27/20)</summary>
 
 * Yes, CQL does have that capability. There is a Matches function that supports string-based pattern matching and there are StartsWith or EndsWith functions that you can use. However, because these comparisons are terminological, the recommended approach is to define a value set that contains all and only the specific codes of interest. This example is listing the codes for illustration purposes only. Using a string-based pattern matching function for terminological comparison introduces a risk of matching on unintentional codes.  
 
