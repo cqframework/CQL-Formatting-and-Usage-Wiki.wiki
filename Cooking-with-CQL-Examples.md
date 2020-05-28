@@ -7,7 +7,7 @@ Tentative topics:
 1. CQL Basics and Resources Review
 2. Query Return Types
 3. Using Collapse and Expand
-4. Quality Reporting in FHIR w/ Measure and MeasureReport
+4. Troponin Continuous Variable Measure
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/44)
 
