@@ -1,6 +1,40 @@
 # Using Fast Healthcare Interoperability Resources (FHIR) Q&A from Cooking with CQL Sessions
 
 <details>
+  <summary><strong>AllergyIntolerance</strong>: In the example on AllergyIntolerance, why are some Quality Improvement (QI)-Core Patterns, such as “allergy-active” and “allergy-confirmed,” represented in the Global Common Library? (Session 42 - 2/27/29)</summary>
+
+```
+
+/*
+
+	Use of AllergyIntolerance
+
+	*/
+
+	
+
+	// connectathon/fhir4/cql/EXM105_FHIR4-8.1.000.cql
+
+	define "Statin Allergy":
+
+	  ["AllergyIntolerance": "Statin Allergen"] StatinAllergy
+
+	    where (StatinAllergy.clinicalStatus is null or FHIRHelpers.ToConcept(StatinAllergy.clinicalStatus) ~ 
+
+Global."allergy-active")
+
+	      and FHIRHelpers.ToConcept(StatinAllergy.verificationStatus) in { Global."allergy-unconfirmed", 
+
+Global."allergy-confirmed" }
+
+```
+
+* We define several direct reference codes related to AllergyIntolerance and other resources profiled by QI-Core in the Global Common Library so it is easy to reference. If there was a value set established, then that could be referenced directly from the Clinical Quality Language (CQL). In the interim, we reference the direct reference codes in the Global Common Library.
+	
+</details>
+
+
+<details>
   <summary><strong>Commonly Used QDM Datatypes in FHIR</strong>: How would some of the most commonly used datatypes in Quality Data Model (QDM) be expressed in a Fast Healthcare Interoperability Resource (FHIR)-based measure? (Session 37 - 7/25/19)</summary>
 
 * The common datatype examples below are expressed in Fast Healthcare Interoperability Resource (FHIR)-using Quality Data Model version 5.4, FHIR version 4.0.0, and include FHIRHelpers version 4.0.0. 
@@ -406,6 +440,47 @@ So, excluding the abatement time assumes that the condition abated some time bef
 
 </details>
 
+<details>
+  <summary><strong>FHIR Resources</strong>: Can you provide some resources for using Clinical Quality Language (CQL) in Fast Healthcare Interoperability Resources (FHIR)? (Session 42 - 2/27/20)</summary>
+
+* Here are some CQL resources:
+•	Getting Started with CQL (used at the January 2020 Connectathon in Baltimore MD) https://confluence.hl7.org/download/attachments/46892187/Getting%20Started%20with%20CQL.pptx?version=1&modificationDate=1555608720936&api=v2
+•	Community Projects – Lists all the known open source community project (discussing all the technical aspects) and implementation projects. https://github.com/cqframework/clinical_quality_language/wiki/Community-Projects
+•	Clinical Quality Language Project Home Page  – This Health Level Seven International (HL7) Confluence page houses all of the up to date information about the project. https://confluence.hl7.org/display/CDS/Clinical+Quality+Language)
+•	The Clinical Decision Support (CDS) Work group will be balloting CQL Normative in the 2020 May cycle and the May Ballot plan. https://confluence.hl7.org/download/attachments/76160321/CQL%20Ballot%20Plan%20-%202020%20May.pptx?version=1&modificationDate=1582694882432&api=v2
+
+</details>
+
+<details>
+  <summary><strong>Matches Function</strong>: Regarding the measure Device Indicating Frailty, when considering Fast Healthcare Interoperability Resources (FHIR)-based Clinical Quality Language (CQL) Quality Improvement (QI)-Core Patterns (http://build.fhir.org/ig/HL7/fhir-qi-core/patterns.html) within the DeviceRequest.intent comparison, is there a way to ask whether the code is “like ‘%order’”, similar to the what is supported by some database query languages? (Session 42 - 2/27/20)</summary>
+
+```
+
+/*
+
+	Use of DeviceRequest
+
+	*/
+
+	// connectathon/fhir4/cql/AdvancedIllnessandFrailtyExclusion_FHIR4-4.0.000.cql
+
+	define "Device Indicating Frailty":
+
+	  [DeviceRequest: "Frailty Device"] FrailtyDeviceOrder
+
+	    where FrailtyDeviceOrder.status in { 'active', 'on-hold', 'completed' }
+
+	      and FrailtyDeviceOrder.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-
+
+order' }
+
+
+```
+
+* Yes, CQL does have that capability. There is a Matches function that supports string-based pattern matching and there are StartsWith or EndsWith functions that you can use. However, because these comparisons are terminological, the recommended approach is to define a value set that contains all and only the specific codes of interest. This example is listing the codes for illustration purposes only. Using a string-based pattern matching function for terminological comparison introduces a risk of matching on unintentional codes.  
+
+</details>
+
 
 <details>
   <summary><strong>Quality Improvement (QI)-Core QUICK</strong>: Once the Quality Improvement (QI)-Core QUICK model is fully mature and supported, will that be the expected mechanism to write a Fast Healthcare Interoperability Resources (FHIR)-based measure? (Session 39 - 10/24/19)</summary>
@@ -503,7 +578,4 @@ define "Single Live Birth Encounter With Newborn Fed Breast Milk Only Since Birt
 | Using Fast Healthcare Interoperability Resources (FHIR) | [Over the last year, there have been changes to CQL. Is the version of CQL that was used to build the Expression Logical Model (ELM) available?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
 | Using Fast Healthcare Interoperability Resources (FHIR) | [Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
 | Using Fast Healthcare Interoperability Resources (FHIR) | [In regard to Slices in Quality Improvement Core (QI-Core), where do you find the naming to define a new QI-Core profile more directly? How do you define values that you need to put in? For example, how is the “observation-bp” defined and applied?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Can you provide some resources for using Clinical Quality Language (CQL) in Fast Healthcare Interoperability Resources (FHIR)?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2042%202020-02-27%20Cooking%20with%20CQL%20Q%26A.pdf) | 42 - 2/27/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [In the example on AllergyIntolerance, why are some Quality Improvement (QI)-Core Patterns, such as "allergy-active" and "allergy-confirmed," represented in the Global Common Library? (the rest of the question is in the answer)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2042%202020-02-27%20Cooking%20with%20CQL%20Q%26A.pdf) | 42 - 2/27/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Regarding the measure Device Indicating Frailty, when considering Fast Healthcare Interoperability Resources (FHIR)-based Clinical Quality Language (CQL) Quality Improvement (QI)-Core Patterns within the DeviceRequest.intent comparison, is there a way to ask whether the code is "like "%order"", similar to the what is supported by some database query languages? (the rest of the question is in the answer)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2042%202020-02-27%20Cooking%20with%20CQL%20Q%26A.pdf) | 42 - 2/27/20 |
 
