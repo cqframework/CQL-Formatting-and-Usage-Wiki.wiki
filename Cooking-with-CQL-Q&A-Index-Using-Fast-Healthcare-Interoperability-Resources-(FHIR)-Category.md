@@ -494,16 +494,17 @@ define TestSlices:
 2 QI-Core Profiles
 The table lists the QI-Core profiles that are part of the IG, from which USCore profile they are derived, if any, and the underlying Fast Healthcare Interoperability Resources (FHIR) resources:
 
-QI-Core Profile	    USCore Profile	Base Resource
-QICoreAdverseEvent                      AdverseEvent
-
+|QI-Core Profile|USCore Profile|Base Resource|
+|---------------|--------------|-------------|
+|QICoreAdverseEvent||AdverseEvent|
+	
 However, if the element you are defining is pulled in from an underlying source and does not have QI-Core written in front of it, you would select the element (e.g., FHIR Vital Signs) from the QI-Core Profile table, as in the example below:
 
 2 QI-Core Profiles
 The table lists the QI-Core profiles that are part of the IG, from which USCore profile they are derived, if any, and the underlying FHIR resources:
-
-QI-Core Profile	   USCore Profile	Base Resource
-	           FHIR Vital Signs     Observation
+|QI-Core Profile|USCore Profile|Base Resource|
+|---------------|--------------|-------------|
+||FHIR Vital Signs|Observation|
 
 This will take you to the element’s profile page. Scroll to and select the profile name of choice (e.g., Blood pressure systolic and diastolic). This will bring you to the Content tab of the StructureDefinition page. Click on the Differential Table tab to locate the ID of the profile (e.g., observation-vitalsigns). 
 
