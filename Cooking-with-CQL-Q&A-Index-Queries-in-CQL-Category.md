@@ -29,19 +29,12 @@
 ```
 
 // Result Type:
-
 {
-
-  { HeartRate: { id: 'obs-1', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-1', code: ... } }  
-    
-  { HeartRate: { id: 'obs-2', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-1', code: ... } }    
-  
-  { HeartRate: { id: 'obs-3', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-2', code: ... } }   
-   
-  { HeartRate: { id: 'obs-4', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-2', code: ... } }  
-    
+  { HeartRate: { id: 'obs-1', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-1', code: ... } }     
+  { HeartRate: { id: 'obs-2', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-1', code: ... } }     
+  { HeartRate: { id: 'obs-3', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-2', code: ... } }     
+  { HeartRate: { id: 'obs-4', code: ... }, ModerateOrSevereLVSDHFInpatientEncounter: { id: 'enc-2', code: ... } }     
   ...
-
 }
 
 ```
@@ -81,42 +74,25 @@ If you don’t specify a return, then for each of the items in your “from,” 
 ```
 
 define "New SUD Encounter":
-
   "SUD Encounters" S
-
     without "SUD Encounters" S2 such that S2.relevantPeriod ends 60 days or less before start of S.relevantPeriod
-
     where S.relevantPeriod starts during "Identification Period"
 
     
 define "Follow Up QOL Assessment":
-
 	from
-
 		"SUD Encounter During Identification Period with Patient Age at Start" NewSUDEncounter,
-
 		"QOL Assessment" BaselineAssessment,
-
 		"QOL Assessment" FollowupAssessment
-
 		where (BaselineAssessment.authorDatetime 14 days or less before or on start of 
-
 NewSUDEncounter.relevantPeriod
-
       or BaselineAssessment.authorDatetime during NewSUDEncounter.relevantPeriod)
-
       and FollowupAssessment.authorDatetime 3 months or more after start of NewSUDEncounter.relevantPeriod
-
 			and FollowupAssessment.authorDatetime 6 months or less after start of 
-
 NewSUDEncounter.relevantPeriod
-
       and exists ("SUD Encounter" SUDEncounter where SUDEncounter.relevantPeriod starts 60 days or less before or on
-
  FollowupAssessment.authorDatetime)
-
       and BaselineAssessment.code ~ FollowupAssessment.code
-
     return FollowupAssessment
 
 ```
