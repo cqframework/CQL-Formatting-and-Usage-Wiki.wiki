@@ -5,25 +5,17 @@
 
 ```
 define "Ambulatory Numerator Days":
-
   "Ambulatory Numerator" N
-
     return date from start of N.relevantPeriod
 ```
 
 ```
 define OneEncounterPerDay:
-
 	  "Ambulatory Numerator Days" D
-
 	    return Last(
-
 	      "Ambulatory Numerator" N
-
 	        where N.relevantPeriod starts same day as D
-
 	        sort by end of relevantPeriod
-
 	    )
 
 
@@ -39,9 +31,7 @@ define OneEncounterPerDay:
 
 ```
 define "Ambulatory Numerator Days":
-
 	  "Ambulatory Numerator" N
-
 	    return date from start of N.relevantPeriod
 
 ```
@@ -49,11 +39,8 @@ define "Ambulatory Numerator Days":
 
 ```
 define "Ambulatory Numerator Days":
-
        "Ambulatory Numerator" N
-
          return date from start of N.relevantPeriod
-
 list<System.Date>
 
 ```
@@ -70,9 +57,7 @@ Qualifying Encounter:
 
 ```
 define "Qualifying Encounter":
-
 	["Encounter, Performed": "Office Visit"] Encounter
-
 	      where Encounter.relevantPeriod during "Measurement Period"
 
 ```
@@ -81,11 +66,8 @@ Initial Population:
 
 ```
 define "Initial Population:
-
 	  exists ( "Bladder Cancer Diagnosis" )
-
 	    and "Most Recent Bladder Cancer Staging Tumor Ta HG, Tis, T1"
-
 	    and exists "Qualifying Encounter"
 
 ```
@@ -94,11 +76,8 @@ Bladder Cancer Staging:
 
 ```
 Define "Most Recent Bladder Cancer Staging Tumor Ta HG, Tis, T1":
-
 	  "Bladder Cancer Staging".result ~ "T1: Tumor invades lamina propria or submucosa (finding)"
-
 	    or "Bladder Cancer Staging".result ~ "Ta: Noninvasive papillary carcinoma (urinary tract) (finding)"
-
 	    or "Bladder Cancer Staging".result in ( "Bladder Cancer Staging Tis for Urology Care" )
 
 ```
@@ -107,11 +86,8 @@ Bladder Cancer Diagnosis:
 
 ```
 Define "Bladder Cancer Diagnosis":
-
 	  ["Diagnosis": "Bladder Cancer for Urology Care"] BladderCancer
-
 	    where BladderCancer.prevalencePeriod starts same day or before
-
 	    end "Measurement Period"
 
 ```
@@ -120,17 +96,11 @@ First BCG Administered:
 
 ```
 define "First BCG Administered":
-
 	  First(["Medication, Administered": "BCG Bacillus Calmette Guerin for Urology Care"] BCG
-
 	      with "Bladder Cancer Diagnosis" BladderCancer
-
 	        such that BCG.relevantPeriod starts 6 months or less after start BladderCancer.prevalencePeriod
-
 	          and BCG.relevantPeriod overlaps "Measurement Period"
-
 	      sort by start of relevantPeriod
-
 	  )
 
 ```
@@ -153,17 +123,11 @@ You can incorporate a definition for Pressure Injury Diagnosis and would name th
 
 [“Diagnosis”: “Pressure Injury”]
 
-
 “Denominator” EncounterWithQualityingAge
-
 	with “Pressure Injury Diagnosis” PressureInjury
-
 		such that PressureInjury.prevalencePeriod during EncounterWithQualifyingAge.relevantPeriod
-
 			and exists (“Pressure Injury Diagnosis” SeparateInjury
-
 				where separateInjury.prevelancePeriod during EncounterWithQualifyingAge.relevancePeriod and
-
  PressureInjury.anatomicalSiteLocation !~ SeparateInjury.anatomicalSiteLocation
 
 ```
@@ -182,54 +146,30 @@ Option 1 (using ‘let’):
 ```
 
 define "Encounter With New Harmful Pressure Injury":
-
 	"Denominator" EncounterWithQualifyingAge
-
 		  let PressureInjuryPOA:
-
 			  "Harmful Pressure Injury" PressureInjury
-
 				  where PressureInjury.prevalencePeriod
-
 						during "Hospitalization, Potentially Starting in Emergency Department and
-
- or with Observation"(EncounterWithQualifyingAge)
-
+or with Observation"(EncounterWithQualifyingAge)
 						and exists (
-
 							EncounterWithQualifyingAge.diagnoses EncounterDiagnosis
-
 								where EncounterDiagnosis.code ~ PressureInjury.code // Best 
-
 approximation in QDM, no way to link encounter diagnoses directly to Diagnosis elements
-
 								  and EncounterDiagnosis.presentOnAdmissionIndicator ~ "y"
 						)
-
 			where exists ("Harmful Pressure Injury" PressureInjury
-
 			  where PressureInjury.prevalencePeriod during "Hospitalization, Potentially Starting in Emergency
-
  Department and or with Observation"(EncounterWithQualifyingAge)
-
 				  and AllTrue(
-
 						PressureInjuryPOA POA
-
 						  where PressureInjury.prevalencePeriod starts more than 24 hours after 
-
 start of "Hospitalization, Potentially Starting in Emergency Department and or with Observation"
-
 (EncounterWithQualifyingAge)
-
 							  and PressureInjury.anatomicalLocationSite !~ 
-
 POA.anatomicalLocationSite
-
 							return true
-
 					)
-
 			)
 
 ```
@@ -239,57 +179,31 @@ Option 2 (using a ‘with’ statement in place of the ‘let’ and include a �
 ```
 
 define "Encounter With New Harmful Pressure Injury":
-
 	"Denominator" EncounterWithQualifyingAge
-
 		with (
-
 			"Harmful Pressure Injury" PressureInjury
-
 				where PressureInjury.prevalencePeriod
-
 					during "Hospitalization, Potentially Starting in Emergency Department and or with
-
  Observation"(EncounterWithQualifyingAge)
-
 						and exists (
-
 				EncounterWithQualifyingAge.diagnoses EncounterDiagnosis
-
 								where EncounterDiagnosis.code ~ PressureInjury.code // Best 
-
 approximation in QDM, no way to link encounter diagnoses directly to Diagnosis elements
-
 								and EncounterDiagnosis.presentOnAdmissionIndicator ~ "y"
-
 								)
-
 					)  PressureInjuryPOA
-
 						such that exists ("Harmful Pressure Injury" PressureInjury
-
 						  where PressureInjury.prevalencePeriod during "Hospitalization,
-
  Potentially Starting in Emergency Department and or with Observation"(EncounterWithQualifyingAge)
-
 							  and AllTrue(
-
 									PressureInjuryPOA POA
-
 									  where PressureInjury.prevalencePeriod starts more 
-
 than 24 hours after start of "Hospitalization, Potentially Starting in Emergency Department and or with Observation"
-
 (EncounterWithQualifyingAge)
-
 										  and PressureInjury.anatomicalLocationSite
-
  !~ POA.anatomicalLocationSite
-
 										return true
-
 								)
-
 						)
 
 ```
@@ -305,19 +219,12 @@ Regardless of whether the expression uses ‘let’ or ‘with’, the following
 
 ```
 Global.HospitalizationLocations (Encounter "Encounter, Performed") Encounter Visit
-
     let EDVisit: Last(["Encounter, Performed": "Emergency Department Visit"] LastED
-
         where LastED.relevantPeriod ends 1 hour or less on or before start of
-
           Visit.relevantPeriod
-
         sort by end of relevantPeriod)
-
         return if EDVisit is null then Visit.facilityLocations
-
             else flatten
-
             { EDVisit.facilityLocations, Visit.facilityLocations }
 
 ```
@@ -327,15 +234,10 @@ Global.HospitalizationLocations (Encounter "Encounter, Performed") Encounter Vis
 ```
 
 define function "AdmitDecisionUsingAssessment"(Encounter "Encounter, Performed" ):
-
 	Last(["Assessment, Performed": "ED Evaluation"] EDEvaluation
-
 	      where EDEvaluation.relevantDatetime during "RelatedEDVisit"(Encounter).relevantPeriod
-
 	        and EDEvaluation.result in "Admit Inpatient"
-
 	      sort by relevantDatetime
-
 	  )
 
 ```
@@ -346,11 +248,8 @@ The “EDDepartureTime”(“RelatedEDVisit”(Encounter)) is represented by the
 ```
 
 define “Initial Population”:
-
     Global."Inpatient Encounter" EncounterInpatient
-
         with "ED Encounter with Decision to Admit" EDAdmit
-
             such that EDAdmit.relevantPeriod 1 hour or less before or on start of   EncounterInpatient.relevantPeriod
 
 ```
@@ -358,21 +257,13 @@ define “Initial Population”:
 ```
 
 define “ED Encounter with Decision to Admit”:
-
   ( ( Global."ED Encounter" EDVisit where          "AdmitDecisionUsingAssessmentDuringRelatedEDBeforeDeparture"
-
 (EDVisit).relevantDatetime
-
         during EDVisit.relevantPeriod)
-
     union ( Global."ED Encounter" EDVisit where "AdmitDecisionUsingEncounterOrderDuringRelatedEDandBeforeDeparture"
-
 (EDVisit).authorDatetime
-
         during EDVisit.relevantPeriod
-
   ) ) EDVisitAdmit
-
   where EDVisitAdmit.facilityLocations.locationPeriod is not null
 
 ```
@@ -389,11 +280,8 @@ If an ED visit is followed by an inpatient encounter, it’s safe to assume ther
 ```
 
 define "Medications Active at Admission":
-
 ["Medication, Active"] M
-
 with ["Encounter, Performed"] E
-
 such that M.relevantPeriod contains start of E.relevantPeriod
 
 ```
@@ -411,25 +299,15 @@ The measure code will be written (continued in the answer). (Session 36 - 6/27/1
 ```
 
 “Denominator” EncounterwithQualifyingAge
-
 with [“Diagnosis”: “Pressure Ulcer Stage”] PressureInjuryStage
-
 such that (PressureInjuryStage.code ~ Pressure Ulcer Stage 2 (disorder)”
-
 or PressureInjuryStage.code ~ Pressure Ulcer Stage 3 (disorder)”
-
 or PressureInjuryStage.code ~ Pressure Ulcer Stage 4 (disorder)”
-
 or PressureInjuryStage.code ~ Nonstageable Pressure Ulcer(disorder)”
-
 or PressureInjuryStage.code ~ Pressure Injury of Deep Tissue (disorder)”
-
 and PressureInjuryStage.prevelancePeriod starts more than 24 hours after start of “Hospitalization, Potentially Starting in 
-
 Emergency Department and or with Observation” (EncounterwithQualifyingAge)
-
 and PressureInjuryStage.prevelancePeriod during “Hospitalization, Potentially Starting in Emergency Department and or with 
-
 Observation” (EncounterwithQualifyingAge)
 
 ```
@@ -441,21 +319,13 @@ ANSWER: This is done by comparing the codes of the diagnosis to the diagnosis as
 ```
 
 “Denominator” EncounterwithQualifyingAge
-
 where [“Diagnosis”: “Pressure Ulcer Stage”] PressureInjuryStage
-
 such that (PressureInjuryStage.code ~ Pressure Ulcer Stage 2 (disorder)”
-
 or PressureInjuryStage.code ~ Pressure Ulcer Stage 3 (disorder)”
-
 or PressureInjuryStage.code ~ Pressure Ulcer Stage 4 (disorder)”
-
 or PressureInjuryStage.code ~ Nonstageable Pressure Ulcer(disorder)”
-
 or PressureInjuryStage.code ~ Pressure Injury of Deep Tissue (disorder)”
-
 and PressureInjuryStage.prevelancePeriod starts more than 24 hours after start of “Hospitalization, Potentially Starting in
-
  Emergency Department and or with Observation” (EncounterwithQualifyingAge)
 
 ```
@@ -468,15 +338,10 @@ The code for a Pressure Injury Present On Admission is as:
 ```
 
 “Initial Population” Encounter
-
 with [Diagnosis] Dx
-
 such that Dx.prevelencePeriod overlaps Encounter.relevantPeriod
-
 and Dx.code in (Encounter.diagnoses D return D.code)
-
 where exists (Encounter.diagnosis EncounterDiagnosis where EncounterDiagnosis.code in “Pressure Injury” and 
-
 EncounterDiagnosis.presentOnAdmissionIndicator ~ “Y”)
 
 ```
@@ -490,11 +355,8 @@ Note that in QDM 5.5, we added support for “PresentOnAdmission” using the mo
 ```
 
 define “Encounter with “Ischemic Stroke Diagnosis Present On Admission”:
-
 [“Encounter. Performed”: “Inpatient”] E
-
 where exists (E.diagnoses D where D.code in “Ischemic Stroke”
-
 and D.presentOnAdmissionIndicator ~” Y”)
 
 ```
@@ -510,11 +372,8 @@ and D.presentOnAdmissionIndicator ~” Y”)
 ```
 
 define "Semi-join Example":
-
 ["Encounter, Performed": "Outpatient"] Encounter
-
 with ["Laboratory Test, Performed": "Streptococcus Test"] Test
-
 such that Test.resultDatetime during Encounter.relevantPeriod
 
 ```
@@ -522,11 +381,8 @@ such that Test.resultDatetime during Encounter.relevantPeriod
 ```
 
 define "Semi-minus Example":
-
 ["Encounter, Performed": "Outpatient"] Encounter
-
 without ["Laboratory Test, Performed": "Streptococcus Test"] Test
-
 such that Test.resultDatetime during Encounter.relevantPeriod
 
 ```
@@ -534,15 +390,10 @@ such that Test.resultDatetime during Encounter.relevantPeriod
 ```
 
 define "Join Example":
-
 from
-
 ["Encounter, Performed": "Outpatient"] Encounter,
-
 ["Laboratory Test, Performed": "Streptococcus Test"] Test
-
 where Test.resultDatetime during Encounter.relevantPeriod
-
 return { Encounter: Encounter, Test: Test }
 
 ```
@@ -550,31 +401,18 @@ return { Encounter: Encounter, Test: Test }
 ```
 
 define "Join Example with Select":
-
 from
-
 ["Encounter, Performed": "Outpatient"] Encounter,
-
 ["Laboratory Test, Performed": "Streptococcus Test"] Test
-
 where Test.resultDatetime during Encounter.relevantPeriod
-
 return {
-
 encounterId: Encounter.id,
-
 encounterCode: Encounter.code,
-
 encounterRelevantPeriod: Encounter.relevantPeriod
-
 testId: Test.id,
-
 testCode: Test.code,
-
 testResultDatetime: Test.resultDatetime,
-
    testResult: Test.result
-
 }
 
 ```
@@ -582,11 +420,8 @@ testResultDatetime: Test.resultDatetime,
 ```
 
 define "Cartesian-product Example":
-
 from
-
 ["Encounter, Performed": "Outpatient"] Encounter,
-
 ["Laboratory Test, Performed": "Streptococcus Test"] Test
 
 ```
@@ -597,13 +432,9 @@ The Default result from a multi-source query is a tuple with an element for each
 ```
 
 define "Left-outer-join Example":
-
 ["Encounter, Performed": "Outpatient"] Encounter
-
 let Test: singleton from (["Laboratory Test, Performed": "Streptococcus Test"] LabTest
-
   where LabTest.resultDatetime during Encounter.relevantPeriod)
-
 return { Encounter: Encounter, Test: Test }
 
 ```
