@@ -6,23 +6,14 @@
 ```
 
 /*
-
 	Use of AllergyIntolerance
-
 	*/
-
 	// connectathon/fhir4/cql/EXM105_FHIR4-8.1.000.cql
-
 	define "Statin Allergy":
-
 	  ["AllergyIntolerance": "Statin Allergen"] StatinAllergy
-
 	    where (StatinAllergy.clinicalStatus is null or FHIRHelpers.ToConcept(StatinAllergy.clinicalStatus) ~ 
-
 Global."allergy-active")
-
 	      and FHIRHelpers.ToConcept(StatinAllergy.verificationStatus) in { Global."allergy-unconfirmed", 
-
 Global."allergy-confirmed" }
 
 ```
@@ -42,18 +33,12 @@ Global."allergy-confirmed" }
 
 ```
 define "QDM Diagnosis":
-
 [Diagnosis: "Intravenous or Intra arterial Thrombolytic (tPA) Therapy Prior to Arrival"]
 
-
 FHIR Equivalent:
-
 define "FHIR Diagnosis":
-
 [FHIR.Condition: "Intravenous or Intra arterial Thrombolytic (tPA) Therapy Prior to Arrival"] PriorTPA
-
 where PriorTPA.clinicalStatus in "Active Condition"
-
 
 ```
 
@@ -87,16 +72,12 @@ QDM to QI Core Mapping would be a good starting point. This goes through all of 
 ```
 
 define "QDM Medication Order":
-
 ["Medication, Order": "Low Dose Unfractionated Heparin for VTE Prophylaxis"]
 
 
 FHIR Equivalent:
-
 define "FHIR Medication Order":
-
 ["MedicationRequest": "Low Dose Unfractionated Heparin for VTE Prophylaxis"] M
-
 where M.intent = 'order'
 
 ```
@@ -107,20 +88,24 @@ where M.intent = 'order'
 ```
 
 define "QDM Procedure Performed":
-
 ["Procedure, Performed": "Comfort Measures"]
 
 
 FHIR Equivalent:
-
 Define "FHIR Procedure Performed":
-
 ["Procedure": "Comfort Measures"] P
-
 where P.status = 'completed'
 
 ```
 </details>
+
+<details>
+  <summary><strong>CQL Version for ELM</strong>: Over the last year, there have been changes to CQL. Is the version of CQL that was used to build the Expression Logical Model (ELM) available? (Session 43 - 4/23/20)</summary>
+
+* Yes, it is included in the latest ELM output version of the CQL-to-ELM translator.
+
+ </details>
+
 
 <details>
   <summary><strong>EXM130 - FHIR.Timing and FHIR.String</strong>: In the EXM130 expression below, would it be better to move the FHIR.Timing and the FHIR.string to the bottom of the list if one were to prioritize the list? 
@@ -128,55 +113,30 @@ where P.status = 'completed'
 ```
 
 define function "Normalize Interval"(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, 
-
 FHIR.Age, FHIR.Range>):
-
 	case
-
 	  when choice is FHIR.dateTime then
-
 	    	Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]
-
 	  when choice is FHIR.Period then
-
 	  		FHIRHelpers.ToInterval(choice as FHIR.Period)
-
 	  when choice is FHIR.instant then
-
 				Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as
-
  FHIR.instant)]
-
 	  when choice is FHIR.Age then
-
 			  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),
-
 				  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 
-
 year)
-
 	  when choice is FHIR.Range then
-
 			  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as 
-
 FHIR.Range).low),
-
 				  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as 
-
 FHIR.Range).high) + 1 year)
-
 	  when choice is FHIR.Timing then
-
 			  Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute a single interval from a
-
  Timing type')
-
 	    when choice is FHIR.string then
-
 	      Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute an interval from a String value')
-
 			else null as Interval<DateTime>
-
 		end
 
 
@@ -193,51 +153,28 @@ FHIR.Range).high) + 1 year)
 ```
 
 define function "Normalize Interval"(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, 
-
 FHIR.Age, FHIR.Range>):
-
 case
-
   when choice is FHIR.dateTime then
-
     	Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]
-
   when choice is FHIR.Period then
-
   		FHIRHelpers.ToInterval(choice as FHIR.Period)
-
   when choice is FHIR.instant then
-
 			Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as 
-
 FHIR.instant)]
-
   when choice is FHIR.Age then
-
 		  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),
-
 			  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)
-
   when choice is FHIR.Range then
-
 		  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),
-
 			  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1
-
  year)
-
   when choice is FHIR.Timing then
-
 		  Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute a single interval from a Timing
-
  type')
-
     when choice is FHIR.string then
-
       Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute an interval from a String value')
-
 		else null as Interval<DateTime>
-
 	end
 
 
@@ -264,15 +201,10 @@ In the Fast Healthcare Interoperability Resources (FHIR) Standard for Trial Use 
 ```
 
 For STU3, the standard “Normalize Interval” function works:
-
 define "Total Colectomy Performed":
-
 	[Procedure: "Total Colectomy"] Colectomy
-
 		where Colectomy.status = 'completed'
-
 			and Global."Normalize Interval"(Colectomy.performed) starts on or before end of "Measurement 
-
 Period"
 
 ```
@@ -283,55 +215,30 @@ But for R4, we need to expand the “Normalize Interval” function to allow for
 ```
 
 define function "Normalize Interval"(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, 
-
 FHIR.Age, FHIR.Range>):
-
 	case
-
 	  when choice is FHIR.dateTime then
-
 	    	Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]
-
 	  when choice is FHIR.Period then
-
 	  		FHIRHelpers.ToInterval(choice as FHIR.Period)
-
 	  when choice is FHIR.instant then
-
 				Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as
-
  FHIR.instant)]
-
 	  when choice is FHIR.Age then
-
 			  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),
-
 				  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 
-
 year)
-
 	  when choice is FHIR.Range then
-
 			  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as 
-
 FHIR.Range).low),
-
 				  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as 
-
 FHIR.Range).high) + 1 year)
-
 	  when choice is FHIR.Timing then
-
 			  Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute a single interval from a
-
  Timing type')
-
 	    when choice is FHIR.string then
-
 	      Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute an interval from a String value')
-
 			else null as Interval<DateTime>
-
 		end
 
 ```
@@ -348,53 +255,30 @@ It’s a great idea to have a “Normalize Interval” function in the global li
 ```
 
 define function "Normalize Interval"(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, 
-
 FHIR.Age, FHIR.Range>):
-
 	case
-
 	  when choice is FHIR.dateTime then
-
 	    	Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]
-
 	  when choice is FHIR.Period then
-
 	  		FHIRHelpers.ToInterval(choice as FHIR.Period)
-
 	  when choice is FHIR.instant then
-
 				Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as
  FHIR.instant)]
-
 	  when choice is FHIR.Age then
-
 			  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),
-
 				  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 
 year)
-
 	  when choice is FHIR.Range then
-
 			  Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as
-
  FHIR.Range).low),
-
 				  FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as
-
  FHIR.Range).high) + 1 year)
-
 	  when choice is FHIR.Timing then
-
 			  Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute a single interval from a 
-
 Timing type')
-
 	    when choice is FHIR.string then
-
 	      Message(null as Interval<DateTime>, true, '1', 'Error', 'Cannot compute an interval from a String value')
-
 			else null as Interval<DateTime>
-
 		end
 
 ```
@@ -412,7 +296,6 @@ Timing is a very complex object that lets you build up very complex schedules, t
 ```
 
 define function "Prevalence Period"(condition Condition):
-
 	  Interval[start of "Normalize Onset"(condition.onset), end of "Normalize Abatement"(condition))
 
 ```
@@ -436,11 +319,64 @@ So, excluding the abatement time assumes that the condition abated some time bef
 </details>
 
 <details>
-  <summary><strong>FHIR Bulk Export</strong>: From a performance perspective of a Quality Data Model (QDM) approach vs. a Fast Healthcare Interoperability Resource (FHIR) approach, you might be able to have a pretty efficient database access with QDM. With the FHIR measure doing one patient at time, you’re going to be making a lot of FHIR application programming interface (API) calls. One option might be to use a FHIR bulk export, which would return a large Newline-Delimited JavaScript Object Notation (ND JSON) file (the file format used for bulk data transfer in FHIR), that might be a way to get a lot of information at one time. Is there some thought to using a bulk concept to frontload the data?(Session 39 - 10/24/19)</summary>
+  <summary><strong>Extensions</strong>: For the current Fast Healthcare Interoperability Resource (FHIR) resource version, implementers created an extension due to some missing information that was required for Quality Improvement Core (QI-Core). For the next FHIR version, will this extension be replaced by a formal element? (Session 43 - 4/23/20)</summary>
+
+* Extensions are defined to support use cases that are not covered by the base resource. If the extensions are broadly applicable, they could be submitted back to the base specification to be considered for inclusion as an element on that base resource. The committee that stewards the base resource would need to go through the consensus process before that extension can be replaced by a formal element. During the consensus process, the extension would be evaluated to determine whether it is broadly applicable and if so, it would be replaced by a formal element in the resource.  Extensions are not automatically included in the next FHIR version until they go through this consensus process to ensure they are applicable universally. 
+
+</details>
+
+<details>
+  <summary><strong>Extensions vs Slices</strong>: When using Clinical Quality Language (CQL) with Fast Healthcare Interoperability Resource (FHIR), FHIR has some things called Extensions and Slices. What’s the difference between them? In which scenario should we use them? (Session 43 - 4/23/20)</summary>
+
+* An extension is a special kind of slice since it is a repeating element and is always discriminated by a URL. Whereas a slice can be discriminated by any of the elements.
+
+In the blood pressure profile example below, you have a component. If you are not saying something different, but simply slicing to put some constraints on it, then you use a slice. However, if you want to say something new, then you use an extension.
+
+```
+
+define TestSlices:
+	  [Observation: “Blood Pressure”] BP
+	    let
+	      SystolicBP: singleton from (BP.component C where C.code ~ "Systolic blood pressure"),
+	      DiastolicBP: singleton from (BP.component C where C.code ~ "Diastolic blood pressure")
+	    where SystolicBP.value < 140 'mm[Hg]'
+	      and (DiastolicBP.value < 90 'mm[Hg]'
+
+```
+
+	
+```
+
+define TestSlices:
+	  [“observation-bp”] BP
+	    where BP.SystolicBP.value < 140 'mm[Hg]'
+	      and BP.DiastolicBP.value < 90 'mm[Hg]'
+
+```
+
+</details>
+
+<details>
+  <summary><strong>FHIR Bulk Export</strong>: From a performance perspective of a Quality Data Model (QDM) approach vs. a Fast Healthcare Interoperability Resource (FHIR) approach, you might be able to have a pretty efficient database access with QDM. With the FHIR measure doing one patient at time, you’re going to be making a lot of FHIR application programming interface (API) calls. One option might be to use a FHIR bulk export, which would return a large Newline-Delimited JavaScript Object Notation (ND JSON) file (the file format used for bulk data transfer in FHIR), that might be a way to get a lot of information at one time. Is there some thought to using a bulk concept to frontload the data? (Session 39 - 10/24/19)</summary>
 
 * The bulk export is certainly one option for retrieving all the data at one time. The way Clinical Quality Language (CQL) is built, all of the data access is expressed in terms of these retrieves so you can characterize the overall data requirements for this library by only looking at this set of retrieves and use that as parameters for an export operation to say “export all of the data required for this whole population given these data requirements.” You can think of evaluating this patient at the time against a Fast Healthcare Interoperability Resources (FHIR) endpoint where these retrieves are converted into actual FHIR Uniform Resource Locators (URLs) is one approach to implementation. You can also imagine an implementation that went behind the scenes to access the same infrastructure that is supporting the FHIR application programming interface (API) and dig into that directly. With the reference implementation that is plugged into a HAPI FHIR server that reaches into the data access layer, you’re hitting the underlying data access layer instead of going back out through the endpoint when you run the CQL in process in the HAPI FHIR server. It’s still the case that in the reference implementation, the processing is happening a patient at a time, but you can imagine an implementation that does the same kind of thing but across the population rather than a patient at a time. The key aspect that’s being communicated from the logic perspective is what the structure looks like and what the criteria are. It may be the case that you actually have a structured query language (SQL) database that has your FHIR resources in it and the way that you take the CQL and run it in that environment may be to translate it to an SQL query across patients. So there are a lot of potential approaches to evaluating the CQL and one of the primary goals of this approach is to make sure the logic can be shared and evaluated in all those different environments that makes the most sense for those environments.
 
 </details>
+
+<details>
+  <summary><strong>FHIR Helpers in QI-Core</strong>: Does the Quality Improvement Core (QI-Core) model info 4.0.0 Extensible Markup Language (XML) use Fast Healthcare Interoperability Resources (FHIR) Helpers? (Session 43 - 4/23/20)</summary>
+
+* It does not. QI-Core maps are in the model info. Example: the CQL to ELM translator is outputting gender.value, but the authoring environment is just gender.
+
+</details>
+
+<details>
+  <summary><strong>FHIR Helpers in QUICK</strong>: Is the Quality Information and Clinical Knowledge (QUICK) data model Extensible Markup Language (XML) using Fast Healthcare Interoperability Resources (FHIR) Helpers? (Session 43 - 4/23/20)</summary>
+
+* The QUICK 1.6 version of FHIR was manually built and is not using any type of FHIR Helpers. It is still being developed to secure a more automatic process. There is also QUICK 3.0 XML and 3.0.0 XML which are in various stages of completion, but not ready for use and are not using FHIR helpers.
+
+</details>
+
 
 <details>
   <summary><strong>FHIR Resources</strong>: Can you provide some resources for using Clinical Quality Language (CQL) in Fast Healthcare Interoperability Resources (FHIR)? (Session 42 - 2/27/20)</summary>
@@ -454,26 +390,25 @@ So, excluding the abatement time assumes that the condition abated some time bef
 </details>
 
 <details>
+  <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
+
+* Yes, this could be an update since it is not changing QI-Core. At the moment, an update is still in the exploration phase. The team is trying to provide simple and consistent approaches as well as making sure it can be maintained and implemented based on the authoring model. The CQL to ELM translator v1.4.9 snapshot supports using QI-Core. The translator is being used in the Atom plugin and the Measure Authoring Tool (MAT)-on-Fast Healthcare Interoperability Resources (FHIR) to make sure there is consistent usage of Clinical Quality Language (CQL) across the board.
+
+</details>
+
+<details>
   <summary><strong>Matches Function</strong>: Regarding the measure Device Indicating Frailty, when considering Fast Healthcare Interoperability Resources (FHIR)-based Clinical Quality Language (CQL) Quality Improvement (QI)-Core Patterns (http://build.fhir.org/ig/HL7/fhir-qi-core/patterns.html) within the DeviceRequest.intent comparison, is there a way to ask whether the code is “like ‘%order’”, similar to the what is supported by some database query languages? 
 
 ```
 
 /*
-
 	Use of DeviceRequest
-
 	*/
-
 	// connectathon/fhir4/cql/AdvancedIllnessandFrailtyExclusion_FHIR4-4.0.000.cql
-
 	define "Device Indicating Frailty":
-
 	  [DeviceRequest: "Frailty Device"] FrailtyDeviceOrder
-
 	    where FrailtyDeviceOrder.status in { 'active', 'on-hold', 'completed' }
-
 	      and FrailtyDeviceOrder.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-
-
 order' }
 
 
@@ -484,6 +419,12 @@ order' }
 
 </details>
 
+<details>
+  <summary><strong>Quality Improvement (QI)-Core QUICK</strong>: Which model should measure developers use while coding within Fast Healthcare Interoperability Resources (FHIR)? (Session 43 - 4/23/20)</summary>
+
+* The Quality Improvement Core (QI-Core) 4.0.0 model is the correct one at this point. Testing is still being done to cover all of the use cases.
+
+</details>
 
 <details>
   <summary><strong>Quality Improvement (QI)-Core QUICK</strong>: Once the Quality Improvement (QI)-Core QUICK model is fully mature and supported, will that be the expected mechanism to write a Fast Healthcare Interoperability Resources (FHIR)-based measure? (Session 39 - 10/24/19)</summary>
@@ -493,6 +434,155 @@ order' }
 </details>
 
 <details>
+  <summary><strong>Slices in Blood Pressure Profile Example</strong>: Regarding Slices in Quality Improvement Core (QI-Core) version 4.0.0, how do you get the blood pressure profile in the example? Is it using the name or the code? Because it is not really defined with the condition we are going to follow. Right?
+
+```
+
+define TestSlices:
+	  [Observation: “Blood Pressure”] BP
+	    let
+	      SystolicBP: singleton from (BP.component C where C.code ~ "Systolic blood pressure"),
+	      DiastolicBP: singleton from (BP.component C where C.code ~ "Diastolic blood pressure")
+	    where SystolicBP.value < 140 'mm[Hg]'
+	      and (DiastolicBP.value < 90 'mm[Hg]'
+
+```
+	
+```
+
+define TestSlices:
+	  [“observation-bp”] BP
+	    where BP.SystolicBP.value < 140 'mm[Hg]'
+	      and BP.DiastolicBP.value < 90 'mm[Hg]'
+
+```
+
+(Session 43 - 4/23/20)</summary>
+
+* The slice is defined in the profile and this profile’s code is Blood Pressure (BP). You would use the print name. It is important to note that typically when we say BP in a measure, we are talking about more than one code. It is a value set with a specified list of codes that constitutes all the values of BP. However, for observation BP, Fast Healthcare Interoperability Resources (FHIR) states “observations shall use LOINC code…” We are relying on the definition of the profile to provide the slice. The bottom expression is saying give me observation BP and then I can treat it like a BP and it behaves and manifests in Clinical Quality Language (CQL) using the slicing. As part of the CQL to ELM translation, the top expression is the output. The underlying Expression Logical Model (ELM) runs against the base FHIR. Therefore, systems do not change what they are doing on the implementation side. This is just an authoring simplification.
+
+</details>
+
+<details>
+  <summary><strong>Slices - "observation-bp"</strong>: In regard to Slices in Quality Improvement Core (QI-Core), where do you find the naming to define a new QI-Core profile more directly? How do you define values that you need to put in? For example, how is the “observation-bp” defined and applied? 
+
+```
+
+define TestSlices:
+	  [Observation: “Blood Pressure”] BP
+	    let
+	      SystolicBP: singleton from (BP.component C where C.code ~ "Systolic blood pressure"),
+	      DiastolicBP: singleton from (BP.component C where C.code ~ "Diastolic blood pressure")
+	    where SystolicBP.value < 140 'mm[Hg]'
+	      and (DiastolicBP.value < 90 'mm[Hg]'
+
+```
+
+```
+
+define TestSlices:
+  [“observation-bp”] BP
+    where BP.SystolicBP.value < 140 'mm[Hg]'
+      and BP.DiastolicBP.value < 90 'mm[Hg]'
+
+```
+
+(Session 43 - 4/23/20) </summary>
+
+* That is a good question. Navigate to the latest published QI-Core Implementation Guide (IG), go to Section 1.2 Contents and click on Profiles. This will take you to the QI-Core Profiles page. If the profile has QI-Core written in front of it, just use the name (e.g., AdverseEvent) as in the example:
+
+2 QI-Core Profiles
+The table lists the QI-Core profiles that are part of the IG, from which USCore profile they are derived, if any, and the underlying Fast Healthcare Interoperability Resources (FHIR) resources:
+
+QI-Core Profile	    USCore Profile	Base Resource
+QICoreAdverseEvent                      AdverseEvent
+
+However, if the element you are defining is pulled in from an underlying source and does not have QI-Core written in front of it, you would select the element (e.g., FHIR Vital Signs) from the QI-Core Profile table, as in the example below:
+
+2 QI-Core Profiles
+The table lists the QI-Core profiles that are part of the IG, from which USCore profile they are derived, if any, and the underlying FHIR resources:
+
+QI-Core Profile	   USCore Profile	Base Resource
+	           FHIR Vital Signs     Observation
+
+This will take you to the element’s profile page. Scroll to and select the profile name of choice (e.g., Blood pressure systolic and diastolic). This will bring you to the Content tab of the StructureDefinition page. Click on the Differential Table tab to locate the ID of the profile (e.g., observation-vitalsigns). 
+
+Side note: As Bryn was answering this question; he realized that he did not have all of the QICore 4.0.0 elements displayed on the StructureDefintion pages. He will post all of the definitions on the Clinical Quality Language Test QICore github page for users. He will submit this as a tracker to surface the name of the profile. The list of elements he will display and track are:
+
+```
+
+define TestAdverseEvent: ["AdverseEvent"]	
+	define TestAllergyIntolerance: ["AllergyIntolerance"]
+	define TestBodyStructure: ["BodyStructure"]
+	define TestCarePlan: ["CarePlan"]
+	define TestCareTeam: ["CareTeam"]
+	define TestClaim: ["Claim"]
+	define TestCommunication: ["Communication"]
+	define TestCommunicationNotDone: ["CommunicationNotDone"]
+	define TestCommunicationRequest: ["CommunicationRequest"]
+	define TestCondition: ["Condition"]
+	define TestCoverage: ["Coverage"]
+	define TestDevice: ["Device"]
+	define TestDeviceNotRequested: ["DeviceNotRequested"]
+	define TestDeviceRequest: ["DeviceRequest"]
+	define TestDeviceUseStatement: ["DeviceUseStatement"]
+	define TestDiagnosticReport: ["DiagnosticReportLab"]
+	define TestDiagnosticReportNote: ["DiagnosticReportNote"]
+	define TestEncounter: ["Encounter"]
+	define TestFamilyMemberHistory: ["FamilyMemberHistory"]
+	define TestFlag: ["Flag"]
+	define TestGoal: ["Goal"]
+	define TestImagingStudy: ["ImagingStudy"]
+	define TestImmunization: ["Immunization"]
+	define TestImmunizationEvaluation: ["ImmunizationEvaluation"]
+	define TestImmunizationNotDone: ["ImmunizationNotDone"]
+	define TestImmunizationRecommendation: ["ImmunizationRecommendation"]
+	define TestImplantableDevice: ["USCoreImplantableDeviceProfile"]
+	define TestLaboratoryResult: ["USCoreLaboratoryResultObservationProfile"]
+	define TestLocation: ["Location"]
+	define TestMedication: ["Medication"]
+	define TestMedicationAdministration: ["MedicationAdministration"]
+	define TestMedicationAdministrationNotDone: ["MedicationAdministrationNotDone"]
+	define TestMedicationDispense: ["MedicationDispense"]
+	define TestMedicationNotDispensed: ["MedicationDispenseNotDone"]
+	define TestMedicationNotRequested: ["MedicationNotRequested"]
+	define TestMedicationRequest: ["MedicationRequest"]
+	define TestMedicationStatement: ["MedicationStatement"]
+	define TestObservation: ["Observation"]
+	define TestObservationNotDone: ["ObservationNotDone"]
+	define TestOrganization: ["Organization"]
+	define TestPatient: ["Patient"]
+	define TestVitalsPanel: ["observation-vitalspanel"]
+	define TestRespRate: ["observation-resprate"]
+	define TestHeartRate: ["observation-heartrate"]
+	define TestOxygenSat: ["observation-oxygensat"]
+	define TestBodyTemp: ["observation-bodytemp"]
+	define TestBodyHeight: ["observation-bodyheight"]
+	define TestHeadCircum: ["observation-headcircum"]
+	define TestBodyWeight: ["observation-bodyweight"]
+	define TestBMI: ["observation-bmi"]
+	define TestBP: ["observation-bp"]
+	define TestSmokingStatus: ["USCoreSmokingStatusProfile"]
+	define TestPulseOximetry: ["USCorePulseOximetryProfile"]
+	define TestPediatricBMIForAge: ["USCorePediatricBMIforAgeObservationProfile"]
+	define TestPediatricWeightForHeight: ["USCorePediatricWeightForHeightObservationProfile"]
+	define TestPractitioner: ["Practitioner"]
+	define TestPractitionerRole: ["PractitionerRole"]
+	define TestProcedure: ["Procedure"]
+	define TestProcedureNotDone: ["ProcedureNotDone"]
+	define TestRelatedPerson: ["RelatedPerson"]
+	define TestServiceNotRequested: ["ServiceNotRequested"]
+	define TestServiceRequest: ["ServiceRequest"]
+	define TestSpecimen: ["Specimen"]
+	define TestSubstsance: ["Substance"]
+	define TestTask: ["Task"]
+
+```
+
+</details>
+
+
+<details>
   <summary><strong>Status with Negation</strong>: In the draft of the Exclusive Breast Milk Feeding Measure - PC-05 (snippet from EXM9_FHIR4 version 8.1.000), there are some specific changes on how to represent some of the concepts used in this measure within Fast Healthcare Interoperability Resources (FHIR). Specifically, there are some changes around representation of total parenteral nutrition and nutrition intake resource that are planned for R5. When looking at a single newborn with no parenteral nutrition given, generally does status matter if it’s a negation? (Session 39 - 10/24/19)</summary>
 
 * The example below states that “there is no evidence that parenteral nutrition was applied because there is no record that it happened.” That’s not a guarantee that it didn’t happen since some occurrences may not be reflected in the database. The statement is merely saying that there is no evidence that parenteral nutrition was applied. We could take it one step further and say we are looking for positive evidence (for example, documentation) that it wasn’t applied, but such documentation rarely, if ever, exists. Appropriate statuses are: in-progress, not-done, on-hold, completed, entered-in-error, stopped, and unknown. Other than entered-in-error and unknown, this set of responses are valid statuses in this context. However, when you get Fast Healthcare Interoperability Resources (FHIR) to indicate the Quality Data Model (QDM) concept of negation rationale, you have to add a status to say it didn’t happen and there is no evidence of it. In the example below, the expression only evaluates that there is no evidence of MedicationAdministration: Parenteral Nutrition. A reason for absence of the activity is not requested. Note, the code below was tested and the updated measure was presented at the 11/4/2019 QDM Weekly Touchpoint meeting.
@@ -500,24 +590,23 @@ order' }
 ```
 
 define "Single Live Birth Encounter Without Galactosemia and Parenteral Nutrition":
-
   "Single Live Birth Encounter" SingleLiveBirthEncounter
-
     without ["MedicationAdministration": "Parenteral Nutrition"] ParenteralNutrition
-
     	such that ParenteralNutrition.effective as Period starts during SingleLiveBirthEncounter.period
-
     //where not (Global.EncounterDiagnosis(SingleLiveBirthEncounter).code in "Galactosemia")
-
 		where not exists (
-
 			(Global.EncounterDiagnosis(SingleLiveBirthEncounter)) EncounterDiagnosis
-
 		    where EncounterDiagnosis.code in "Galactosemia"
-
 		)
 
 ```
+
+</details>
+
+<details>
+  <summary><strong>Using 'Statement'</strong>: Where can I find the using statement that references Quality Improvement Core (QI-Core) 4.0.0? (Session 43 - 4/23/20)</summary>
+
+* It is located on the Clinical Quality Framework Github repository in the Clinical Quality Language (CQL)-to-Expression Logical Model (ELM) translator.  Quality Improvement Core (QI-Core) is one of the models that are in line as resources in that translator. 
 
 </details>
 
@@ -532,53 +621,23 @@ When the Quality Data Model says Substance Administered, empirically we know wha
 ```
 
 define "Single Live Birth Encounter With Newborn Fed Breast Milk Only Since Birth":
-
   "Single Live Birth Encounter With Gestational Age 37 Weeks or More" QualifyingEncounter
-
 	  with ["Procedure": "Enteral Feeding"] BreastMilkFeeding
-
 		  such that BreastMilkFeeding.status in { 'complete', 'in-progress' }
-
         and BreastMilkFeeding.performed as Period starts during QualifyingEncounter.period
-
 				and BreastMilkFeeding.usedCode in "Breast Milk"
-
     //with ["Procedure": usedCode in "Breast Milk"] BreastMilkFeeding
-
 	  //  such that BreastMilkFeeding.status = 'complete'
-
     //    and BreastMilkFeeding.performed as Period starts during QualifyingEncounter.period
-
     without ["Procedure": "Enteral Feeding"] OtherFeeding
-
       such that OtherFeeding.status in {'complete', 'in progress'}
-
         and OtherFeeding.performed as Period starts during QualifyingEncounter.period
-
 				and not (OtherFeeding.usedCode in "Breast Milk")
-
     //without ["Procedure": usedCode in "Dietary Intake Other than Breast Milk"] OtherFeeding
-
     //  such that OtherFeeding.status in {'complete', 'in progress'}
-
     //    and OtherFeeding.performed as Period starts during QualifyingEncounter.period
 
 ```
 
 </details>
-
-
-
-|Category|Question|Session # and Date|
-|--------|--------|------------------|
-| Using Fast Healthcare Interoperability Resources (FHIR) | [When using Clinical Quality Language (CQL) with Fast Healthcare Interoperability Resource (FHIR), FHIR has some things called Extensions and Slices. What’s the difference between them? In which scenario should we use them?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [For the current Fast Healthcare Interoperability Resource (FHIR) resource version, implementers created an extension due to some missing information that was required for Quality Improvement Core (QI-Core). For the next FHIR version, will this extension be replaced by a formal element?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Regarding Slices in Quality Improvement Core (QI-Core) version 4.0.0, how do you get the blood pressure profile in the example? Is it using the name or the code? Because it is not really defined with the condition we are going to follow. Right?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Where can I find the using statement that references Quality Improvement Core (QI-Core) 4.0.0?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Is the Quality Information and Clinical Knowledge (QUICK) data model Extensible Markup Language (XML) using Fast Healthcare Interoperability Resources (FHIR) Helpers?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Does the Quality Improvement Core (QI-Core) model info 4.0.0 Extensible Markup Language (XML) use Fast Healthcare Interoperability Resources (FHIR) Helpers?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Which model should measure developers use while coding within Fast Healthcare Interoperability Resources (FHIR)?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Over the last year, there have been changes to CQL. Is the version of CQL that was used to build the Expression Logical Model (ELM) available?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
-| Using Fast Healthcare Interoperability Resources (FHIR) | [In regard to Slices in Quality Improvement Core (QI-Core), where do you find the naming to define a new QI-Core profile more directly? How do you define values that you need to put in? For example, how is the “observation-bp” defined and applied?](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2043%202020-04-23%20Cooking%20with%20CQL%20Q%26A.pdf) | 43 - 4/23/20 |
 
