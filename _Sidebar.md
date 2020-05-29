@@ -37,6 +37,7 @@
 
 <details>
   <summary>Additional Q&A Examples</summary>
+  * [Home](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Questions-and-Answers)
 
   * [Q&A Diagnoses is a List on an Encounter, Performed](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Diagnoses-is-a-List-on-an-Encounter,-Performed)
 
@@ -99,8 +100,6 @@
 
 
 [QDM Known Issues](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QDM-Known-Issues)
-
-[Questions and Answers](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Questions-and-Answers)
 
 [Specific Occurrences](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Specific-Occurrences)
 
