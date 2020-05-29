@@ -8,7 +8,13 @@
 </details>
 
 <details>
-  <summary><strong>Ambulatory Numerator</strong>: In the example below, N (line 8) is the alias of Ambulatory Numerator. Does that definition return a list of the dates? (Session 43 - 4/23/20)</summary>
+  <summary><strong>Allergy vs Allergy Intolerance - Diagnosis</strong>: Why are we using diagnosis to represent allergy instead of allergy intolerance?  (Session 16 - 7/20/17)</summary>
+
+* The QDM supports the description of an allergy/intolerance to provide more detailed information than is available in a Diagnosis alone. However, this flexibility means there is the potential for underlying systems to provide the data as both a Diagnosis or as an Allergy/Intolerance. Measure authors can express the allergy in both ways to cover this possibility. For example, to address the type of reaction that meets the measure criteria, the measure can indicate “Diagnosis: Anaphylactic reaction to penicillin” using a precoordinated SNOMED CT concept, or use a post-coordinated approach “Allergy/Intolerance: Penicillin (type: anaphylaxis).” The latter approach may be more consistent with the way an allergy or intolerance is managed using non-measure transactions in HL7 V2, V3, and FHIR, except that FHIR uses the metadata element “reaction” to address the QDM attribute “type.”
+</details>
+
+<details>
+  <summary><strong>Ambulatory Numerator</strong>: In the example below, N (line 8) is the alias of Ambulatory Numerator. Does that definition return a list of the dates? 
 
 ```
 define "Ambulatory Numerator Days":
@@ -27,7 +33,7 @@ define OneEncounterPerDay:
 
 
 ```
-
+(Session 43 - 4/23/20)</summary>
 
 * Ambulatory Numerator is an alias in the CQL using list of elements, each described by a QDM “Encounter, Performed”. In the first line of the example, the Ambulatory Numerator Days definition is used to range over the days that had an encounter that ended. Since we are dealing with ambulatory, it’s unlikely that the encounter will be more than one day, but it is a possibility. 
 
@@ -143,6 +149,21 @@ define function "Hospitalization with Observation"(Encounter "Encounter, Perform
 </details>
 
 <details>
+  <summary><strong>Coalesce with Data Types and Attributes</strong>: Did you have to use Coalesce since you are using two different data types or are the attributes the same? (Session 22 - 2/22/18)</summary>
+
+* Coalesce is used when the attributes differ to give preference to a particular value if it is present. For Procedure, Performed, we have both an authorDatetime and a relevantPeriod, but for Immunization, Administered, we only have an authorDatetime, so the Coalesce in this case is saying “Use the start of the relevantPeriod if it’s present, otherwise use the authorDatetime.”
+
+</details>
+
+<details>
+  <summary><strong>Coalesce Patterns</strong>: Is there a preferred pattern to use if not using Coalesce? (Session 22 - 2/22/18)</summary>
+
+* It depends how often the definition needs to be used in subsequent logic. If the definition is used often, and the Coalesce pattern is required for each usage, then it makes sense to change the definition so that it returns the same kinds of tuples, so that subsequent references can just reference a single attribute and not have to use the Coalesce pattern.
+
+</details>
+
+
+<details>
   <summary><strong>Combining Several Definitions into 1</strong>: For the measure CMS646, Bladder Cancer (https://oncprojectracking.healthit.gov/support/browse/CQLIT-206), how do you express specific references for bladder cancer and combine several definitions into one? (Session 40 - 12/5/19)</summary>
 
 * The clinical workflow presented by the measure developer is that bladder cancer is diagnosed and then the tumor is staged and coded with either Ta HG (noninvasive papillary carcinoma – high grade), Tis (carcinoma in situ), or T1 (tumor has spread to the connective tissue). Bacillus Calmette-Guerin (BCG) is the standard immunotherapy drug (regardless of tumor stage) for bladder cancer and will be administered up to six times, but for this measure we are only interested in the first administration. The intent of this measure is to assure that staging occurs prior to the first BCG administration. The measure only looks at the first BCG administration, not at BCG dose/frequency/etc., even if the staging occurred up to six months prior; we are interested in the first encounter after the bladder cancer diagnosis within the measurement period. Note, the diagnosis must overlap the measurement period. The first BCG given is associated with the staging and obviously the encounter. We are specifically checking that the BCG administered happened after the staging.
@@ -209,21 +230,58 @@ Solutions:
 </details>
 
 <details>
-  <summary><strong>Contraception.code</strong>: “Most or Moderately Effective Contraception Provided” Contraception
-	Return Contraception.code
-This will return different types of contraceptives including counseling. Do they need to be listed independently or can a definition be used in the supplemental element? (Session 26 - 6/28/18)
+  <summary><strong>Computation of Measures/strong>:If there are differences regarding the computation of measures, can you walk through how the measure is computed and point out differences? (Session 23 - 3/29/18)</summary>
 
-* The supplemental data element definition can just return the code, even though that will, in general, return multiple different types of contraceptives. For each actual instance, the specific code in the reporting system will be returned. In a summary report, these would be aggregated by code. In an individual report, the data for this individual would be returned.
+*We will add this as a topic for a future Cooking with CQL session.
 
 </details>
 
 <details>
-  <summary><strong>Define Function</strong>: Can the ‘define function’ pattern be used to customize measures where an outpatient visit is not to be considered as an episode of care? (Session 28 - 7/26/18)
+  <summary><strong>Contraception.code</strong>: “Most or Moderately Effective Contraception Provided” Contraception
+	Return Contraception.code
+This will return different types of contraceptives including counseling. Do they need to be listed independently or can a definition be used in the supplemental element? (Session 26 - 6/28/18)</summary>
 
-* Yes, in that case, you would use the Hospitalization with Observation function rather than the Hospitalization with Outpatient function. In addition, measures that did not consider observation status to be part of the episode of care would continue to use the current Hospitalization function.
-
+* The supplemental data element definition can just return the code, even though that will, in general, return multiple different types of contraceptives. For each actual instance, the specific code in the reporting system will be returned. In a summary report, these would be aggregated by code. In an individual report, the data for this individual would be returned.
 </details>
 
+<details>
+  <summary><strong>Datetime Return</strong>: What unit is returned in this example? 
+
+```
+
+Define function “Arrival and Departure Time” (Encounter “Encounter, Performed”):
+     Interval
+     [
+         First(Encounter.facilityLocations Location
+	Return start of Location.locationPeriod sort ascending),
+        Last(Encounter.facilityLocations location
+	Return end of Location.locationPeriod sort ascending)
+    ]
+
+```
+(Session 18 - 9/21/17)</summary>
+
+* The interval would return a full Datetime, e.g., the first return would be locationPeriod: 10:30..11:21 
+</details>
+
+
+<details>
+  <summary><strong>Define Function</strong>: Can the ‘define function’ pattern be used to customize measures where an outpatient visit is not to be considered as an episode of care? (Session 28 - 7/26/18)</summary>
+
+* Yes, in that case, you would use the Hospitalization with Observation function rather than the Hospitalization with Outpatient function. In addition, measures that did not consider observation status to be part of the episode of care would continue to use the current Hospitalization function.
+</details>
+
+<details>
+  <summary><strong>Definitions vs Parameters</strong>: What is the difference between using definitions vs. parameters when expressing a measure? (Session 19 - 10/26/17)</summary>
+
+* Parameters are external values that are provided when the measure is evaluated, whereas definitions are used to organize criteria within the measure.
+</details>
+<details>
+  <summary><strong>Denominator in Patient-based and Non-Patient-based Measures</strong>: Is the statement, “The denominator is always a subset of the initial population, so the criteria entered to define ‘Initial Population’ does not have to be duplicated for define ‘Denominator’” only true for patient-based measures? (Session 24 - 4/26/18)</summary>
+
+* No, it is true for both patient-based and non-patient based measures. However, for non-patient based measures, because the criteria expression has to return the same type as the rest of the measure population criteria, it is often easiest to just reference the “Initial Population”.
+
+</details>
 
 <details>
   <summary><strong>Diagnosis Appears in Both the Encounter Diagnosis and in the Present on Admission Indicator and a Diagnosis Record</strong>: In the example measure on Pressure Injury, how would the code for diagnosis display the information if the diagnosis appears in both the Encounter diagnosis and in the Present on Admission indicator and a diagnosis record? It seems that you would say there is a diagnosis record and it has the same code as the diagnosis code in the encounter diagnosis. (Session 36 - 6/27/19)</summary>
@@ -248,7 +306,38 @@ You can incorporate a definition for Pressure Injury Diagnosis and would name th
 </details>
 
 <details>
-  <summary><strong>Encounter with Pressure Injury</strong>: CMS826v0 - Hospital Harm - Pressure Injury – How would you express an encounter with a new harmful pressure injury?(Session 40 - 12/5/19)</summary>
+  <summary><strong>Difference Between “Encounter With ED Visit Less Than Two Days” and “ED Visit Less Than Two Days”:</strong>: What is the difference in the query order between:
+
+```
+            a) Define “Encounter With ED Visit Less Than Two Days”:
+   “Encounter with Ischemic Stroke” E
+        with “ED visit” ED
+
+```
+
+And
+
+```
+
+           b) Define “ED Visit Less Than Two Days”:
+   “ED Visit” ED
+       with “Encounter With Ischemic Stroke” E
+
+```
+
+(Session 14 - 5/18/17)</summary>
+
+* A.	Query (a) is returning the inpatient encounters, not the ED visits. What should be counted in this measure is inpatient encounters. We are interested in a case where there was a prior ED visit to consider as part of the encounter. Query (b) is returning the ED visits immediately following an inpatient encounter. 
+</details>
+
+<details>
+  <summary><strong>Different Results That Have the Same Types of Values</strong>: Referring to the example that uses the code of each component within a Diagnostic Study to identify different results, would this mean an additional setup/implementation will be required for healthcare systems to "map" to these additional codes around a newly created component1 or component 2? (Session 18 - 9/21/17)</summary>
+
+* If there is a need to distinguish different results that have the same types of values, then yes, there would need to be some way to map that content from the source system. However, for cases that do not need to distinguish different results (e.g., because the result values are precoordinated, so no two components could have the same result value), then the code layer can be ignored. It depends on the use case. The structure and logic support both approaches.
+</details>
+
+<details>
+  <summary><strong>Encounter with Pressure Injury</strong>: CMS826v0 - Hospital Harm - Pressure Injury – How would you express an encounter with a new harmful pressure injury? (Session 40 - 12/5/19)</summary>
 
 * Paraphrased description of the measure: This measure assesses the proportion of inpatient encounters of patients 18 years of age or older at admission, who have a pressure ulcer present on admission (POA) and suffer the harm of developing a new pressure injury (stage 2, stage 3, stage 4, deep tissue pressure injury, or nonstageable pressure injury) subsequent to admission. The measure does not consider the number of new pressure injuries per encounter, it is only concerned about a new pressure injury in patients admitted with an existing pressure injury. Thus, the measure must identify a pressure injury that is POA and a new pressure injury in a different anatomical location identified at least 24 hours after arrival. This new harmful pressure injury’s prevalence period overlaps, but starts after an existing pressure ulcer.
  
@@ -324,11 +413,62 @@ than 24 hours after start of "Hospitalization, Potentially Starting in Emergency
 The difference between the ‘with’ and ‘let’ is that the ‘let’ introduces “PressureInjuryPOA” so you can talk about it in multiple places throughout the query, whereas the ‘with’ only lets you talk about it within ‘such that’. If you need to talk about it in a subsequent ‘with’ or ‘where’ then the ‘let’ permits you to repeatedly talk about the same expression. The ‘with’ only references the Pressure Injury POA within the ‘such that’ condition. The scope of the ‘let’ variable goes on after the initial ‘where’ or filtering that is done. As far as performance, expressing it as a ‘with’ or a ‘let’ depends on how the underlying implementation decides to deal with it because it might translate into a ‘join’ in a structured query language database environment vs. an ‘apply’. It is up to the optimizer of the target system to determine how best to run it.
  
 Regardless of whether the expression uses ‘let’ or ‘with’, the following issue may represent a challenge in testing and evaluating this measure. A potential challenge with this approach is the terminology used when recording an anatomical site. For example, if the anatomical location site is recorded as hip ulcer, but didn’t specify laterality (right or left) and then a new hip ulcer developed on the other hip, the straight code comparison here wouldn’t differentiate the two. Conversely, if the existing ulcer code indicates “greater trochanter,” and a separate reference to the same pressure ulcer used the code “hip,” the result might suggest there are two pressure ulcers when only one exists. Thus coding variation could lead to missing a new pressure ulcer or over-counting an existing pressure ulcer as newly developed. A possible solution would be to develop very specific value sets that distinguish the encounter.
-
 </details>
 
 <details>
-  <summary><strong>Median Admit Decision Time to ED Departure Time for Admitted Patients</strong>:  or measure CMS111, Median Admit Decision Time to ED Departure Time for Admitted Patients (https://oncprojectracking.healthit.gov/support/browse/CQLIT-207), we are having a measure observation calculation issue, where some duration calculation results are based on the ending interval (end time of encounter). If the emergency department (ED) encounter does not include the facility location, it should not calculate a "Visit" encounter for the measure observation time. If the ED facility location departure time is missing, a measure observation time should not be calculated, but in Bonnie this does occur. Is this due to the logic below? Should we add a null clause in the Initial Population to indicate if there is no ED facility location departure time the encounter will not be included?(Session 40 - 12/5/19)</summary>
+  <summary><strong>Episode of Care - Measure 72</strong>: Is measure 72, which defines exceptions for antithrombotic therapy, an example that could be simplified in logic to reference an episode of care?  (Session 9 - 11/17/16)</summary>
+
+* Yes, it could reference an episode of care where the exclusions were associated with any encounter in that episode of care.
+</details>
+
+<details>
+  <summary><strong>Estimation of Due Date</strong>: To estimate due date, do you take the return of a record, within physical exam performed estimated due date codes that would have access to all the actual fields and cast it to datetime? (Session 10 - 1/26/17)</summary>
+
+* Yes. You can find further information about this example on the CQL Formatting and Usage Wiki - Cooking with CQL examples 
+Link: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/tree/master/Source/Cooking%20With%20CQL/10
+</details>
+
+<details>
+  <summary><strong>“gestational age at birth”</strong>: When define “gestational age at birth”: 280 – (days between “Estimated Due Date” and “Time of Delivery”) div 7 is entered into the MAT, is it entered as a function or a definition? (Session 10 - 1/26/17)</summary>
+
+* In this expression, it is entered as a definition, but you could also define a gestational age at birth function. define "Estimated Due Date": Last( ["Physical Exam, Performed": Vx."Estimated Due Date"] Exam sort by start of relevantPeriod ).result as DateTime
+define "Gestational Age in Days at Birth": (280 - (duration in days between "Estimated Due Date" and "Birth Date")) div 7
+Link: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/tree/master/Source/Cooking%20With%20CQL/10
+</details>
+
+<details>
+  <summary><strong>Hepatitis B Immunizations Procedure - Value Set or Definition?</strong>: Is the Hepatitis B immunizations procedure a value set or definition? (Session 22 - 2/22/18)</summary>
+
+* It is a definition. Value set declarations are defined in the CQL header and are local identifiers for value sets stored in a terminology service like the Value Set Authority Center. Definitions are defined in the body of the CQL library and specify chunks of logic that can be used throughout the library or within the measure as population criteria.
+</details>
+
+<details>
+  <summary><strong>Hospitalization Function</strong>: What does the hospitalization function mean? (Session 16 - 7/20/17)</summary>
+
+* The hospitalization function has been considered as an approach to identifying an encounter plus the time immediately prior to the emergency department visit. In a lot of the current hospital measures, they are looking for that pattern because there is an inpatient encounter with an immediately prior ED visit. In previous logic, those cases had to be considered independently. The hospitalization function gives us the duration, the interval from the start to the end of either the encounter or the immediately prior ED visit. It collapses that logic for determining what the overall duration of the hospitalization is, and by using this function, then we pass an encounter and it tells us from admission to discharge. Note, to determine arrival time within the hospitalization function requires use of the Encounter, Performed location attribute.
+</details>
+
+<details>
+  <summary><strong>Hospitalization Function - "if null"</strong>: In the hospitalization function where it says, “if null,” does it mean that if there is no ED encounter, it will start counting from the inpatient encounter?   (Session 16 - 7/20/17)</summary>
+
+* Yes.
+</details>
+
+<details>
+  <summary><strong>Inpatient Encounters</strong>: You used the definition called “Inpatient Encounters” throughout the measure, but I thought it only had the length of stay and end string measurement period? (Session 15 - 6/15/17)</summary>
+
+* That’s correct, it’s better to use “AMI Encounter” because it has all the necessary criteria. 
+</details>
+
+<details>
+  <summary><strong>Intersecting Inpatient Encounters with Another Category</strong>: We tried to use “Inpatient Encounters” and intersect it with something else, but it would not work. Why is that?   (Session 15 - 6/15/17)</summary>
+
+* The Intersect operator takes two lists and returns only those elements that are in both lists, so the lists should have the same kinds of values, such as lists of encounters. You cannot intersect encounters and orders.
+</details>
+
+
+<details>
+  <summary><strong>Median Admit Decision Time to ED Departure Time for Admitted Patients</strong>: CMS111, Median Admit Decision Time to ED Departure Time for Admitted Patients (https://oncprojectracking.healthit.gov/support/browse/CQLIT-207), we are having a measure observation calculation issue, where some duration calculation results are based on the ending interval (end time of encounter). If the emergency department (ED) encounter does not include the facility location, it should not calculate a "Visit" encounter for the measure observation time. If the ED facility location departure time is missing, a measure observation time should not be calculated, but in Bonnie this does occur. Is this due to the logic below? Should we add a null clause in the Initial Population to indicate if there is no ED facility location departure time the encounter will not be included?(Session 40 - 12/5/19)</summary>
 
 ```
 Global.HospitalizationLocations (Encounter "Encounter, Performed") Encounter Visit
@@ -411,6 +551,38 @@ The Medication, Active must have a relevant period that includes the start date 
 </details>
 
 <details>
+  <summary><strong>Occurrences</strong>: Are occurrences still a concept that will be used? (Session 20 - 11/30/17)</summary>
+
+* CQL takes a different approach to representing what specific occurrences were achieving, namely identifying a specific instance and associating criteria with that instance. Because CQL can describe queries and their results, and then use those results in subsequent operations, specific occurrences are not required to tie the different appearances of a data element together throughout the measure definition. Rather, with CQL, additional criteria are applied to specific instances of a data element by referencing the same expressions. For more information and examples, see the Specific Occurrences topic in the Formatting and Usage Wiki - https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Specific-Occurrences.
+
+</details>
+
+<details>
+  <summary><strong>Opened vs Closed Boundaries</strong>: In the specifications, is it necessary to specify that the boundary is closed or open? (Session 24 - 4/26/18)</summary>
+
+* No, whether a boundary is closed or open is an aspect of the value, not the type. The systems providing the information indicate whether they are giving an interval that has closed or open boundaries.
+</details>
+
+<details>
+  <summary><strong>"or" vs "and"</strong>: In the Encounter Diagnoses example below, can “or” be changed to “and” and still provide the two diagnoses? 
+
+```
+
+define “Single Live Birth Encounter or Gestational Diabetes”:
+    “Inpatient-Encounter” Encounter
+           where exists (Encounter.diagnoses Diagnosis
+	 where Diagnosis in “Single Live Birth”
+	       or Diagnosis in Gestational Diabetes”
+)
+
+```
+
+(Session 18 - 9/21/17)</summary>
+
+* No because it indicates you want any diagnosis in the inpatient encounter that has a diagnosis code of “Single Live Birth” and “Gestational Diabetes”. The single code cannot satisfy both those requirements at the same time. 
+</details>
+
+<details>
   <summary><strong>Present Upon Arrival with an Active Diagnosis Record</strong>: In discussing CLONE Hospital Harm – Pressure Injury Draft 0.00, the measure assesses the proportion of inpatient encounters for patients 18 years and older upon admission and the presence of stage 2, 3, or 4 deep tissue pressure injury or unstageable deep tissue pressure injury. This measure documents deep tissue pressure injury upon arrival or 24 hours after admission. (May be a need to create value sets for anatomical sites to support this measure.)
 The measure code will be written (continued in the answer). (Session 36 - 6/27/19)</summary>
 
@@ -483,11 +655,17 @@ and D.presentOnAdmissionIndicator ~” Y”)
 
 </details>
 
+
 <details>
   <summary><strong>QDM Medication Elements</strong>: In calculating methods for determining doses per day using the QDM medication elements, can active medications be used instead of ordered, assuming the patient is taking the medication as directed? (Session 28 - 9/27/18)</summary>
 
 * If the frequency is available, then the QDM medication elements calculation would work, but if you are using the supply and the relevant periods to back into a daily value, that might not work because there is no certainty that supply is correlated with the relevant period. Refer to the Cooking with CQL presentation for this session for examples on how to calculate using both methods: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/28/68_DosesPerDayCalculations.cql
+</details>
 
+<details>
+  <summary><strong>QDM Length of Stay Attribute</strong>: What is the recommendation for measure developers regarding the QDM length of stay attribute? Should they use the attribute or should they indicate length of stay using CQL expression without invoking the attribute?  (Session 16 - 7/20/17)</summary>
+
+* Because length of stay is an attribute of the encounter, it doesn’t work for defining the overall length of stay in the case where we want to consider the encounter immediately prior to the emergency department visit. Using the CQL expression is more general and it allows you to handle that case transparently. The length of stay attribute of Encounter, Performed can be used to define the time from admission to discharge for a specific encounter. However, if the measure developer needs to express the time from admission to a previous, but related encounter (i.e., an Emergency Department visit), the length of stay attribute would not be sufficient and a CQL expression provides such ability. Note, that to determine the arrival time at the previous Emergency Department visit, the measure needs to address the Encounter, Performed location attribute.
 </details>
 
 <details>
@@ -618,5 +796,93 @@ necessarily designated as observation beds
 (Session 27 - 7/26/18)</summary>
 
 * The “union” in this question is referring to the common use of unions to bring together encounters from different value sets in to a single expression for consideration. With option 1, because the observation status is determined by looking at a facility code, the encounter codes are still used in the way that they are now (i.e. to represent the type of encounter: inpatient, outpatient, etc.). With option 2, however, “Observation” is represented as another type of encounter, so you wouldn’t be able to distinguish other types of encounters within Observation. 
+</details>
 
+<details>
+  <summary><strong>Time Duration Calculations</strong>: How are time durations calculated in CQL? (session 10 - 1/26/17)</summary>
+
+* Time durations in CQL are always in terms of a single duration. If it was necessary to say 32 weeks and 1 day, you would define it in days (or use addition to add 32 weeks + 1 day).
+Link: https://ecqi.healthit.gov/system/files/eCQM-Logic-and-Guidance-2018-0504.pdf.
+</details>
+
+
+<details>
+  <summary><strong>Timing - Less Than 30 days</strong>: Explain why, if the timing is less than 30 days, 29 days is used in the CQL expression?  (session 12 - 3/16/17)</summary>
+
+* Because the timing phrase in 1.1 doesn’t have a way to say, “less than 30 days”, only “29 days or less”. The 1.2 version of CQL will introduce the ability to say, “less than 30 days”.
+</details>
+
+<details>
+  <summary><strong>Two Encounters in the same Measurement Period</strong>: If the Enc1 is in June, the previous one is still in the measurement period. Could you move the age to separate statement instead of a where? (session 19 - 10/26/17)</summary>
+
+* Yes, the age criteria is independent of the other conditions here, so it could be moved to a separate definition, especially if the intent was to reuse that component in other definitions. 
+Review the full expression in the CQL Formatting and Usage Wiki - https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/19/49_CMS161.cql#L69.
+</details>
+
+<details>
+  <summary><strong>Union - Unique codes for Multiple Diagnoses</strong>: Does union return a unique code for both diagnosis of asthma and other illness? (session 9 - 11/17/16)</summary>
+
+* Yes, in the new version of CQL 1.2, distinctions will not be necessary because duplicates will be automatically eliminated. 
+</details>
+
+<details>
+  <summary><strong>Using a Subset of an Existing Value Set</strong>: When developing a new measure and I want to use an existing value set, how do I pull out specific codes, a subset of the existing value set, in a new value set? E.g. pulling one contraceptive from a list. (session 23 - 3/29/18)</summary>
+
+* If you need to reference only a subset of the codes from an existing value set, this can be done two ways; 1) define another value set with only that code in it or, 2) reference a specific code. In general, if the use case clearly identifies a specific code to reference, you can use it as a direct reference code. However, if there are multiple codes necessary, a new value set is needed.  
+
+Note that although CQL does provide set operations that could be used to compute the subset of a value set using some expressive criteria, performing calculations involving value sets is not recommended for several reasons:
+1)	Terminology operations, such as membership, are communicated in the machine-readable file in specific ways that enable implementations to make use of terminology servers. Performing calculations on value sets requires the use of expansion, which is not required for membership testing when that testing is done by the terminology server. As a result, using value sets in calculation would impose an additional implementation burden on vendors consuming the measure.
+2)	The definition of terminology is by design a separate aspect of quality measure development. This separation of concerns has multiple benefits, including that the maintenance and governance of value sets can be performed independent of the maintenance and governance of the measures.
+3)	Value set definition often involves operations that are specific to the terminologies involved, so there is a great deal of variability in the way that these expressions are represented.
+
+</details>
+
+<details>
+  <summary><strong>Using Exist and Unions</strong>: In the example below, does using exist have any impact when also using the union to define the numerator? 
+
+```
+
+Define “Numerator”:
+       “Encounter With Antithrombotic Therapy”
+
+```
+
+```
+
+union “Encounter With ED Visit With Antithrombotic Therapy”
+
+```
+(session 14 - 5/18/17)</summary>
+
+* A.	Yes, and it depends on whether we are defining a patient-based or encounter-based measure. For an encounter based measure, what we are returning from all the criteria are lists of encounters. In a patient-based measure, what we are returning from all the criteria is true or false. So, in a patient-based measure you use exist to get a list to be true or false. In an episode-based measure, we are returning lists, so we don’t use exist.
+</details>
+
+<details>
+  <summary><strong>Using "with" in the "such that" Expression</strong>: When using “with” in the “such that” expression, do you have to put it before all the such that’s or is there a significance to the order? (session 10 - 1/26/17)</summary>
+
+* Each “with” needs a “such that” to describe the relationship of the “with” source to the “primary” source.
+https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/tree/master/Source/Cooking%20With%20CQL/10
+</details>
+
+<details>
+  <summary><strong>Using "within"</strong>: When using within to make the range clearer, does that mean the 60 days can be either side? (session 19 - 10/26/17)</summary>
+
+* Yes, within 60 days can be before or after.
+</details>
+
+<details>
+  <summary><strong>"Where" Clause</strong>: When the “where” clause is used in the example; does it mean that the ‘let…’ statement can only be assigned one line of code? 
+
+```
+
+let procedure: (
+	“Total Hip Total Knee Procedure” (QualifyingEncounters) P
+	where P.ordinality in “Principal”
+       )
+
+```
+
+(Session 24 - 4/26/18)</summary>
+
+* No, the “where” clause in a query will not change the result type of the query.
 </details>
