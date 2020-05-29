@@ -1,6 +1,13 @@
 # Measure Logic in CQL Q&A from Cooking with CQL Sessions
 
 <details>
+  <summary><strong>AgeInYearsAt()</strong>: Which is recommended; use patient directly or patient.birthdatetime? (Session 29 - 10/25/18)</summary>
+
+* For the simplest case of determining the age of the patient in years, use the `AgeInYearsAt()` function directly.
+
+</details>
+
+<details>
   <summary><strong>Ambulatory Numerator</strong>: In the example below, N (line 8) is the alias of Ambulatory Numerator. Does that definition return a list of the dates? (Session 43 - 4/23/20)</summary>
 
 ```
@@ -44,6 +51,95 @@ define "Ambulatory Numerator Days":
 list<System.Date>
 
 ```
+</details>
+
+<details>
+  <summary><strong>Attribute Result vs Attribute Component</strong>: I see there is an attribute result. How does this differ from the attribute component?  (Session 25 - 5/31/18)</summary>
+
+* The attribute component is the list of results. This example illustrates that. For example, a diagnostic study performed may have a single result or a result and a code. It is a way to represent both components within the QDM datatype.
+
+```
+
+library StudyComponents
+
+using QDM version '5.3'
+
+valueset "Macular Exam": '1.1' // { ME001: Macular Exam }
+valueset "Retinopathy Severity Finding": '2.1' // { F001: Retinopathy Severity }
+valueset "Level of Severity of Retinopathy Findings": '3.1' // { Mild: Mild Retinopathy, Moderate: Moderate Retinopathy, Severe: Severe Retinopathy }
+valueset "Macular Edema Finding": '2.2' // { F002: Macular Edema Finding }
+valueset "Macular Edema Findings Absent": '3.2' // { Absent: No macular edema findings }
+valueset "Macular Edema Findings Present": '3.3' // { Present: Macular edema findings present }
+
+parameter "Measurement Period" Interval<DateTime>
+
+context Patient
+
+define "Appropriate Macular Exam":
+  ["Diagnostic Study, Performed": "Macular Exam"] Study
+    where exists ( Study.components component1
+      where component1.code in "Macular Exam"
+        and component1.result in "Level of Severity of Retinopathy Findings"
+    )
+      and exists ( Study.components component2
+        where component2.code in "Macular Exam"
+          and ( component2.result in "Macular Edema Findings Absent"
+            or component2.result in "Macular Edema Findings Present"
+          )
+      )
+
+define "Retinopathy Findings":
+  ["Diagnostic Study, Performed": "Macular Exam"] Study
+    where Study.result in "Level of Severity of Retinopathy Findings"
+   
+define "Macular Edema Findings":
+  ["Diagnostic Study, Performed": "Macular Exam"] Study
+    where Study.result in "Macular Edema Findings Absent"
+      or Study.result in "Macular Edema Findings Present"
+
+```
+
+</details>
+
+
+
+<details>
+  <summary><strong>Blood Pressure as an Observation vs Component of an Observation</strong>: Is blood pressure identified as an observation or as a component of an observation?  (Session 28 - 9/27/18)</summary>
+
+* For blood pressure, there is a physical exam result or components result and the challenge depends on what you're looking for. It is a single observation, but it depends on how it is recorded.
+
+</details>
+
+<details>
+  <summary><strong>CalculateAgeInYearsAt()</strong>: For the calculate age in years expression, do we have to add the date from patient birth time and the date from start of measurement period?  (Session 29 - 10/25/18)</summary>
+
+*   `CalculateAgeInYearsAt(date from Patient.birthDatetime, date from start of "Measurement Period")`
+
+</details>
+
+<details>
+  <summary><strong>Change of Status from Outpatient to Inpatient</strong>: Does the logic shown cover a scenario where the patient goes from outpatient status directly to inpatient? 
+
+```
+
+define function "Hospitalization with Observation"(Encounter "Encounter, Performed" ):
+  Encounter E
+    let 
+      ObsVisit: Last(["Encounter, Performed": "Observation"] O
+          where O.relevantPeriod ends 1 hour or less on or before start of E.relevantPeriod
+            sort by end of relevantPeriod),
+      VisitStart: Coalesce(start of ObsVisit.relevantPeriod, start of E.relevantPeriod),
+      EDVisit: Last(["Encounter, Performed": "Emergency Department Visit"] ED
+          where ED.relevantPeriod ends 1 hour or less on or before VisitStart
+            sort by end of relevantPeriod
+        )
+    return Interval[Coalesce(start of EDVisit.relevantPeriod, VisitStart), end of E.RelevantPeriod]
+
+```
+(Session 28 - 7/26/18)</summary>
+
+* Yes, because there would be no observation or ED visit. The outpatient visit can be compared to the start of the encounter’s relevant period.
+
 </details>
 
 <details>
@@ -111,6 +207,23 @@ Solutions:
 3.	Use ~ equivalence function for code but use in() function to Value Set Authority Center object identifiers for tumor staging definition.
 
 </details>
+
+<details>
+  <summary><strong>Contraception.code</strong>: “Most or Moderately Effective Contraception Provided” Contraception
+	Return Contraception.code
+This will return different types of contraceptives including counseling. Do they need to be listed independently or can a definition be used in the supplemental element? (Session 26 - 6/28/18)
+
+* The supplemental data element definition can just return the code, even though that will, in general, return multiple different types of contraceptives. For each actual instance, the specific code in the reporting system will be returned. In a summary report, these would be aggregated by code. In an individual report, the data for this individual would be returned.
+
+</details>
+
+<details>
+  <summary><strong>Define Function</strong>: Can the ‘define function’ pattern be used to customize measures where an outpatient visit is not to be considered as an episode of care? (Session 28 - 7/26/18)
+
+* Yes, in that case, you would use the Hospitalization with Observation function rather than the Hospitalization with Outpatient function. In addition, measures that did not consider observation status to be part of the episode of care would continue to use the current Hospitalization function.
+
+</details>
+
 
 <details>
   <summary><strong>Diagnosis Appears in Both the Encounter Diagnosis and in the Present on Admission Indicator and a Diagnosis Record</strong>: In the example measure on Pressure Injury, how would the code for diagnosis display the information if the diagnosis appears in both the Encounter diagnosis and in the Present on Admission indicator and a diagnosis record? It seems that you would say there is a diagnosis record and it has the same code as the diagnosis code in the encounter diagnosis. (Session 36 - 6/27/19)</summary>
@@ -291,7 +404,14 @@ The Medication, Active must have a relevant period that includes the start date 
 </details>
 
 <details>
-  <summary><strong>Present Upon Arrival with an Active Diagnosis Record</strong>:In discussing CLONE Hospital Harm – Pressure Injury Draft 0.00, the measure assesses the proportion of inpatient encounters for patients 18 years and older upon admission and the presence of stage 2, 3, or 4 deep tissue pressure injury or unstageable deep tissue pressure injury. This measure documents deep tissue pressure injury upon arrival or 24 hours after admission. (May be a need to create value sets for anatomical sites to support this measure.)
+  <summary><strong>No End Date</strong>: If you have overlapping depression periods with no end-date in the measurement period, do you get a query with all the diagnoses? (Session 30 - 12/6/18)</summary>
+
+* That's correct because when you don't have an end to the prevalence period and it’s characterized with a closed brace, which is typically how they are characterized, then that means it goes to the end of time. So, when we intersect that with the measurement period, we only get the portion of the prevalence period that is entirely within the measurement period. For example, if you have a diagnosis that starts in March and another that starts in April and they both have no end-date then you'll just get one result.
+
+</details>
+
+<details>
+  <summary><strong>Present Upon Arrival with an Active Diagnosis Record</strong>: In discussing CLONE Hospital Harm – Pressure Injury Draft 0.00, the measure assesses the proportion of inpatient encounters for patients 18 years and older upon admission and the presence of stage 2, 3, or 4 deep tissue pressure injury or unstageable deep tissue pressure injury. This measure documents deep tissue pressure injury upon arrival or 24 hours after admission. (May be a need to create value sets for anatomical sites to support this measure.)
 The measure code will be written (continued in the answer). (Session 36 - 6/27/19)</summary>
 
 * The measure code will be written:
@@ -363,6 +483,31 @@ and D.presentOnAdmissionIndicator ~” Y”)
 
 </details>
 
+<details>
+  <summary><strong>QDM Medication Elements</strong>: In calculating methods for determining doses per day using the QDM medication elements, can active medications be used instead of ordered, assuming the patient is taking the medication as directed? (Session 28 - 9/27/18)</summary>
+
+* If the frequency is available, then the QDM medication elements calculation would work, but if you are using the supply and the relevant periods to back into a daily value, that might not work because there is no certainty that supply is correlated with the relevant period. Refer to the Cooking with CQL presentation for this session for examples on how to calculate using both methods: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/28/68_DosesPerDayCalculations.cql
+
+</details>
+
+<details>
+  <summary><strong>Risk Adjustment</strong>: What value is returned in risk adjustment? Is it different between EP measures vs. EH measures? (Session 30 - 12/6/18)</summary>
+
+* No, risk adjustment variables can return any value. They are presented in the context of the patient and can return anything. For example, consider this risk adjustment variable definition from the TestRiskAdj_CQL example measure from the CQL-Based HQMF IG:
+
+```
+
+define "Bilirubin Test": ["Laboratory Test, Performed": "Bilirubin"] L
+    with "CABG_Open and Endoscopic During Encounter" C
+      such that L.relevantPeriod starts before start of C.relevantPeriod
+    with "Encounter Inpatient 365" E
+      such that L.relevantPeriod starts during E.relevantPeriod
+    where L.result as Quantity > 2 'mg/dL'
+
+```
+This returns all Bilirubin Tests for the patient that occurred during an Open and Endoscopic CABG during a qualifying encounter and with a result > 2 'mg/dL'.
+
+</details>
 
 <details>
   <summary><strong>Structured Query Language (SQL) joins</strong>: How do you represent Structured Query Language (SQL) joins in Clinical Quality Language (CQL)? (Session 37 - 7/25/19)</summary>
@@ -445,3 +590,33 @@ You can have a native environment that runs SQL directly. There are vendor syste
 
 </details>
 
+<details>
+  <summary><strong>Unions in ED Encounter Expression</strong>: In the ED encounter observation expression, can the union be used with both option 1 (use of an Encounter code to model observation) and option 2 (use of an Encounter facility location to model observation)? 
+
+```
+
+/*
+O) As a different type of Encounter, separate from the Inpatient and Emergency Department encounters:
+*/
+
+define "Observation (Approach O)":
+  ["Encounter, Performed": "Observation"]
+  
+/*
+P) As a different location within the Inpatient Encounter:
+*/
+
+define "Observation (Approach P)":
+  ["Encounter, Performed": "Encounter Inpatient"] E
+    return E.facilityLocations L where L.code in "Observation"
+
+/*    
+NOTE: Observation beds are often scattered throughout the hospital and are not 
+necessarily designated as observation beds
+
+```
+(Session 27 - 7/26/18)</summary>
+
+* The “union” in this question is referring to the common use of unions to bring together encounters from different value sets in to a single expression for consideration. With option 1, because the observation status is determined by looking at a facility code, the encounter codes are still used in the way that they are now (i.e. to represent the type of encounter: inpatient, outpatient, etc.). With option 2, however, “Observation” is represented as another type of encounter, so you wouldn’t be able to distinguish other types of encounters within Observation. 
+
+</details>
