@@ -35,26 +35,6 @@
 
   * [Value Sets and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Value-Sets-and-CQL-Category)
 
-</details>
-
-[CQL 1.3 Impact Guidance](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQL-1.3-Impact-Guidance)
-
-[CQL Error Messages](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQL-Error-Messages)
-
-[Developers Introduction to CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Developers-Introduction-to-CQL)
-
-[Discussion Items](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Discussion-Items)
-
-[Example Measures](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Example-Measures)
-
-[Formatting and Usage Topics](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Formatting-and-Usage-Topics)
-
-[Formatting Conventions](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Formatting-Conventions)
-
-[Library Versioning](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Library-Versioning)
-
-[Negation in QDM](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Negation-in-QDM)
-
 <details>
   <summary>QA Examples</summary>
 
@@ -95,6 +75,28 @@
   * [QA Validation Error Due to Aliases in Sort By](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QA-Validation-Error-Due-to-Aliases-in-Sort-By)
 
 </details>
+
+
+</details>
+
+[CQL 1.3 Impact Guidance](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQL-1.3-Impact-Guidance)
+
+[CQL Error Messages](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQL-Error-Messages)
+
+[Developers Introduction to CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Developers-Introduction-to-CQL)
+
+[Discussion Items](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Discussion-Items)
+
+[Example Measures](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Example-Measures)
+
+[Formatting and Usage Topics](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Formatting-and-Usage-Topics)
+
+[Formatting Conventions](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Formatting-Conventions)
+
+[Library Versioning](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Library-Versioning)
+
+[Negation in QDM](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Negation-in-QDM)
+
 
 [QDM Known Issues](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QDM-Known-Issues)
 
