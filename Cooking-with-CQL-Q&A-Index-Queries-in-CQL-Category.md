@@ -1,4 +1,4 @@
-# Queries in CQL Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>Cross-Context Query for a Related Person</strong>: Looking at the solution for the connection of the mother and baby, is the capability for a cross-context query for a related person new to CQL? (Session 33 - 3/28/19)</summary>
