@@ -1,4 +1,4 @@
-# Tooling and Implementation Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>Hospitalization Function</strong>: Is the hospitalization function posted on the Wiki? Is Hospitalization function in a library on MAT 5.3 staging? (Session 16 - 11/30/17)</summary>
