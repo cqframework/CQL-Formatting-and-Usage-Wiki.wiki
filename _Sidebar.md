@@ -11,11 +11,11 @@
 
   * [Home](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index---All-Categories)
 
-  * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Date-and-Time-Calculations)
+  * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A---Date-and-Time-Calculations)
  
-  * [eCQM Specifications and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--eCQM-Specifications-and-CQL-Category)
+  * [eCQM Specifications and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A----eCQM-Specifications-and-CQL)
 
-  * [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Functions-in-CQL-Category)
+  * [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----Functions-in-CQL)
 
   * [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--General-CQL-Category)
 
