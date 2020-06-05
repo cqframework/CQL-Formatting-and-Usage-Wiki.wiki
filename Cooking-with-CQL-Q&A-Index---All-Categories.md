@@ -1,6 +1,6 @@
 # Index By Category
     
-* [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Date-and-Time-Calculations)
+* [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A---Date-and-Time-Calculations)
 
 * [eCQM Specifications and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A----eCQM-Specifications-and-CQL)
 
