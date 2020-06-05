@@ -1,4 +1,4 @@
-# General CQL Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>authorDatetime</strong>: For medication order, is authorDatetime a timestamp or is it a period? (Session 12 - 3/16/17)</summary>
