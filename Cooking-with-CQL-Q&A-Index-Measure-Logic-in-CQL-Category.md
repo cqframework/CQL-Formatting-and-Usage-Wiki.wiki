@@ -1,4 +1,4 @@
-# Measure Logic in CQL Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>AgeInYearsAt()</strong>: Which is recommended; use patient directly or patient.birthdatetime? (Session 29 - 10/25/18)</summary>
