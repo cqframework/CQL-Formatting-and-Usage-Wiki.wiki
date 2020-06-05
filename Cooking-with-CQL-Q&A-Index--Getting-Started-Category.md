@@ -1,4 +1,4 @@
-# Getting Started Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>Connectathons</strong>: Will there be any CQL related activities at the HL7 work group meeting - the connectathon? (Session 20 - 11/30/17)</summary>
