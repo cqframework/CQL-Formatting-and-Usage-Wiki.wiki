@@ -1,4 +1,4 @@
-# Hospitalization Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>Hospitalization Library</strong>: Where can I find the hospitalization library? (Session 31 - 1/31/19)</summary>
