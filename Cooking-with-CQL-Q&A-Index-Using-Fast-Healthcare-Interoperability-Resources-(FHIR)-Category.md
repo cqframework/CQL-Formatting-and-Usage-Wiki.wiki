@@ -1,4 +1,4 @@
-# Using Fast Healthcare Interoperability Resources (FHIR) Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>AllergyIntolerance</strong>: In the example on AllergyIntolerance, why are some Quality Improvement (QI)-Core Patterns, such as “allergy-active” and “allergy-confirmed,” represented in the Global Common Library? 
