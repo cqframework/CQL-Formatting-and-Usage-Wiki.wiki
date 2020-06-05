@@ -16,8 +16,6 @@
 
 * [Queries in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Queries-in-CQL-Category)
 
-* [Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Time-Calculations-Category)
-
 * [Tooling and Implementation](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Tooling-and-Implementation-Category)
 
 * [Using Fast Healthcare Interoperability Resources (FHIR)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Using-Fast-Healthcare-Interoperability-Resources-(FHIR)-Category)
