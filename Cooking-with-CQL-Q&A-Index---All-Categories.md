@@ -14,9 +14,6 @@
 
 * [Measure Logic in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Measure-Logic-in-CQL-Category)
 
-
-* [Quality Data Model](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Quality-Data-Model-Category)
-
 * [Queries in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Queries-in-CQL-Category)
 
 * [Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Time-Calculations-Category)
