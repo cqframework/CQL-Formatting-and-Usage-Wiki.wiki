@@ -1,4 +1,4 @@
-# Using Quality Data Model Q&A from Cooking with CQL Sessions
+# 
 
 <details>
   <summary><strong>Diagnoses vs Diagnosis</strong>: With the new changes to the QDM, is the attribute now “Diagnoses” instead of “Diagnosis”? (Session 17 - 8/17/17)</summary>
