@@ -7,6 +7,8 @@ Tentative topics:
 1. Operator Precedence Rules
 2. Coalesce Operator
 
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/45)
+
 ## Cooking with CQL - Session 44 - 2020-05-28
 
 Topics covered:
