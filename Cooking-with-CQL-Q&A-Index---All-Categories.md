@@ -86,9 +86,9 @@
 | Measure Logic in CQL | In the specifications, is it necessary to specify that the boundary is closed or open? | 24 - 4.26.18 |
 | Measure Logic in CQL | When the "where" clause is used in the example; does it mean that the "let…" statement can only be assigned one line of code? | 24 - 4.26.18 |
 | Measure Logic in CQL | Is the statement, "The denominator is always a subset of the initial population, so the criteria entered to define "Initial Population" does not have to be duplicated for define "Denominator"" only true for patient-based measures? | 24 - 4.26.18 |
-| Measure Logic in CQL | Is the Hepatitis B immunizations procedure a value set or definition? | [Session 21](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2021%202018-02-22%20Cooking%20with%20CQL%20Q%26A.pdf)|
 | Measure Logic in CQL | Did you have to use Coalesce since you are using two different data types or are the attributes the same? | 23 - 2.22.18 |
 | Measure Logic in CQL | Is there a preferred pattern to use if not using Coalesce? | 23 - 2.22.18 |
+| Measure Logic in CQL | Is the Hepatitis B immunizations procedure a value set or definition? | 23 - 2.22.18 |
 | Measure Logic in CQL | Are occurrences still a concept that will be used? | 20 - 11.30.17 |
 | Measure Logic in CQL | When using within to make the range clearer, does that mean the 60 days can be either side? | 19 - 10.26.17 |
 | Measure Logic in CQL | What is the difference between using definitions vs. parameters when expressing a measure? | 19 - 10.26.17 |
