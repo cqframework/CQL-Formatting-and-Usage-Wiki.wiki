@@ -787,9 +787,9 @@ Link: https://ecqi.healthit.gov/system/files/eCQM-Logic-and-Guidance-2018-0504.p
 <details>
   <summary><strong>Troponin Continuous Variable Measure - multiple Toponin tests and communication</strong>: The Troponin Continuous Variable measure is a pathology-driven quality measure under development that relates to critical value reporting and is seeking the time interval in minutes from the time the results for troponin tests are determined and when the laboratory communicates the critical troponin levels to the responsible provider using the electronic health record (EHR) as the source of the data. The measure observation evaluates only the first troponin test followed by a communication (e.g., email, fax) during the encounter. The communication should be completed after the test and should be related to the test for which it is attributed. The issue is in trying to create the logic to relate the communication about a specific test when there are multiple troponin tests during an encounter. As an example, during an encounter we have two troponin tests and one communication:  
 
--The first troponin test result date time: 2/12/2019 1100
--The second troponin test result date time: 2/12/2019 1205
--The first communication sent date time: 2/12/2019 1305
+* The first troponin test result date time: 2/12/2019 1100
+* The second troponin test result date time: 2/12/2019 1205
+* The first communication sent date time: 2/12/2019 1305
 
 The measure should be comparing the communication to test result to which it corresponds. The current logic relates the communication to the first troponin test in the example. How can one address a scenario in which there are multiple toponin tests and related each communication to its respective test result? (session 44 - 5/28/20)</summary>
 
