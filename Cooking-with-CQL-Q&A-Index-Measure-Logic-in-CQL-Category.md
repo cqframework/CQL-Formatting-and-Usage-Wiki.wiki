@@ -768,35 +768,7 @@ You can have a native environment that runs SQL directly. There are vendor syste
 
 </details>
 
-<details>
-  <summary><strong>Unions in ED Encounter Expression</strong>: In the ED encounter observation expression, can the union be used with both option 1 (use of an Encounter code to model observation) and option 2 (use of an Encounter facility location to model observation)? 
 
-```
-
-/*
-O) As a different type of Encounter, separate from the Inpatient and Emergency Department encounters:
-*/
-
-define "Observation (Approach O)":
-  ["Encounter, Performed": "Observation"]
-  
-/*
-P) As a different location within the Inpatient Encounter:
-*/
-
-define "Observation (Approach P)":
-  ["Encounter, Performed": "Encounter Inpatient"] E
-    return E.facilityLocations L where L.code in "Observation"
-
-/*    
-NOTE: Observation beds are often scattered throughout the hospital and are not 
-necessarily designated as observation beds
-
-```
-(Session 27 - 7/26/18)</summary>
-
-* The “union” in this question is referring to the common use of unions to bring together encounters from different value sets in to a single expression for consideration. With option 1, because the observation status is determined by looking at a facility code, the encounter codes are still used in the way that they are now (i.e. to represent the type of encounter: inpatient, outpatient, etc.). With option 2, however, “Observation” is represented as another type of encounter, so you wouldn’t be able to distinguish other types of encounters within Observation. 
-</details>
 
 <details>
   <summary><strong>Time Duration Calculations</strong>: How are time durations calculated in CQL? (session 10 - 1/26/17)</summary>
@@ -920,6 +892,36 @@ define function "Minutes between results and communication by id or timing"(Enco
 
 * Yes, the age criteria is independent of the other conditions here, so it could be moved to a separate definition, especially if the intent was to reuse that component in other definitions. 
 Review the full expression in the CQL Formatting and Usage Wiki - https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/19/49_CMS161.cql#L69.
+</details>
+
+<details>
+  <summary><strong>Unions in ED Encounter Expression</strong>: In the ED encounter observation expression, can the union be used with both option 1 (use of an Encounter code to model observation) and option 2 (use of an Encounter facility location to model observation)? 
+
+```
+
+/*
+O) As a different type of Encounter, separate from the Inpatient and Emergency Department encounters:
+*/
+
+define "Observation (Approach O)":
+  ["Encounter, Performed": "Observation"]
+  
+/*
+P) As a different location within the Inpatient Encounter:
+*/
+
+define "Observation (Approach P)":
+  ["Encounter, Performed": "Encounter Inpatient"] E
+    return E.facilityLocations L where L.code in "Observation"
+
+/*    
+NOTE: Observation beds are often scattered throughout the hospital and are not 
+necessarily designated as observation beds
+
+```
+(Session 27 - 7/26/18)</summary>
+
+* The “union” in this question is referring to the common use of unions to bring together encounters from different value sets in to a single expression for consideration. With option 1, because the observation status is determined by looking at a facility code, the encounter codes are still used in the way that they are now (i.e. to represent the type of encounter: inpatient, outpatient, etc.). With option 2, however, “Observation” is represented as another type of encounter, so you wouldn’t be able to distinguish other types of encounters within Observation. 
 </details>
 
 <details>
