@@ -1,4 +1,5 @@
-# 
+### Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question.
+ 
 
 <details>
   <summary><strong>Cross-Context Query for a Related Person</strong>: Looking at the solution for the connection of the mother and baby, is the capability for a cross-context query for a related person new to CQL? (Session 33 - 3/28/19)</summary>
