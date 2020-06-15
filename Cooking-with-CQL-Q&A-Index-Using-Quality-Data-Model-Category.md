@@ -1,4 +1,5 @@
-# 
+### Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question.
+ 
 
 <details>
   <summary><strong>Diagnoses vs Diagnosis</strong>: With the new changes to the QDM, is the attribute now “Diagnoses” instead of “Diagnosis”? (Session 17 - 8/17/17)</summary>
