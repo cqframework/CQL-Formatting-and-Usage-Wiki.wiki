@@ -42,22 +42,22 @@
 | [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----Functions-in-CQL) | Encounters do not end in the Electronic Health Record (EHR) until closed. Completion of documentation could occur 3 days after the patient has left even though they were only there for 20 minutes. Most implementers figure out how to say the encounter has ended. They either say Departure Time and apply that to the ended encounter or they automatically end all encounters for the measure calculation at the end of the day. While Fast Healthcare Interoperability Resource (FHIR) or Quality Data Model (QDM) allows you say the end, that is not really where the EHR sees it as an end. The implementer has to figure that out and it can get a little complicated. Would it be reasonable to say the beginning of the encounter starts on that day, if you are talking ambulatory, because you’re looking for the number that started that day? Is that significantly different? I am asking that question to decrease implementer variability. | 43 - 4/23/20 |
 | [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----Functions-in-CQL) | How is hospital arrival time defined? | 32 - 2/28/19 |
 | [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----Functions-in-CQL) | There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? | 32 - 2/28/19 |
-| General CQL | How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? | 25 - 5/31/18|
-| General CQL | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
-| General CQL | Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
-| General CQL | For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
-| General CQL | To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3/16/17|
-| General CQL | Will comments be included for reference when Bryn posts updated measure examples to the WIKI?| 9 - 11/17/16|
-| General CQL | How does CQL simplify more than other traditional query languages?| 3 - 6/8/16|
-| General CQL | How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? | 3 - 6/8/16|
-| General CQL | What is a library? Does it import something from another measure?| 3 - 6.8.16|
-| General CQL | What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools? | 3 - 6.8.16|
-| General CQL | In the multi-source example shown below, what is the result type? The query in question is: define "Emergency Department Encounters": | 3 - 6.8.16|
-| General CQL | What"s the purpose of the library here? Is this something you"re creating for reuse in other measures? | 3 - 6.8.16|
-| General CQL | Where can I find more detailed description on the temporal operators used by CQL? | 3 - 6.8.16|
-| General CQL | Is the CQL Author"s guide part of the HL7 documentation? Or where can this be accessed? | 3 - 6.8.16|
-| General CQL | Was the goal of CQL to encourage modularity for re-usability? | 3 - 6.8.16|
-| General CQL | Do you see CQL implementation impacting how vendors write their code to extract the data elements? | 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? | 25 - 5/31/18|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3/16/17|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | Will comments be included for reference when Bryn posts updated measure examples to the WIKI?| 9 - 11/17/16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | How does CQL simplify more than other traditional query languages?| 3 - 6/8/16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? | 3 - 6/8/16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | What is a library? Does it import something from another measure?| 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools? | 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | In the multi-source example shown below, what is the result type? The query in question is: define "Emergency Department Encounters": | 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | What"s the purpose of the library here? Is this something you"re creating for reuse in other measures? | 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | Where can I find more detailed description on the temporal operators used by CQL? | 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | Is the CQL Author"s guide part of the HL7 documentation? Or where can this be accessed? | 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | Was the goal of CQL to encourage modularity for re-usability? | 3 - 6.8.16|
+| [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | Do you see CQL implementation impacting how vendors write their code to extract the data elements? | 3 - 6.8.16|
 | Getting Started | Do you know of any CQL classes made available in person?| 20 - 11.30.17 |
 | Getting Started | Will there be any CQL related activities at the HL7 work group meeting - the connectathon? | 20 - 11.30.17 |
 | Getting Started | How can I learn about setting up the data access layer? | 7 - 9.15.16 |
