@@ -62,7 +62,7 @@
 | [Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Getting-Started-Category) | Will there be any CQL related activities at the HL7 work group meeting - the connectathon? | 20 - 11.30.17 |
 | [Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Getting-Started-Category) | How can I learn about setting up the data access layer? | 7 - 9.15.16 |
 | [Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Getting-Started-Category) | Are there any in-person CQL classes available? | 7 - 9.15.16 |
-| Hospitalization | Where can I find the hospitalization library? | 31 - 1.31.19 |
+| [Hospitalization](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Hospitalization-Category) | Where can I find the hospitalization library? | 31 - 1.31.19 |
 | Measure Logic in CQL | In the example below, N (line 8) is the alias of Ambulatory Numerator. Does that definition return a list of the dates? | 43 - 4/22/20 |
 | Measure Logic in CQL | When using the Quality Data Model (QDM) 5.5 as shown in the example, does this return a date? | 43 - 4/22/20 |
 | Measure Logic in CQL | CMS826v0 - Hospital Harm - Pressure Injury – How would you express an encounter with a new harmful pressure injury? | 40 - 12.5.19|
