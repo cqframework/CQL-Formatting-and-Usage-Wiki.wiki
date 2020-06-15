@@ -888,6 +888,34 @@ define function "Minutes between results and communication by id or timing"(Enco
 
 
 <details>
+  <summary><strong>Troponin Continuous Variable Measure - minutes between results and communication by id or timing</strong>: The Troponin Continuous Variable measure expression provided is looking for minutes between results and communication by id or timing. The expression related to timing makes sense, but the highlighted line says “not exists” so would not that untie the id? 
+
+```
+
+define function "Minutes between results and communication by id or timing"(Encounter "Encounter, Performed"):
+	  Min(
+	    ["Laboratory Test, Performed": "Cardiac Troponin"] T
+	      let
+	        Communication: First(
+	          ["Communication, Performed": "Lab Communications"] C
+	            where C.sentDatetime during Encounter.relevantPeriod
+	              and C.sentDatetime after T.resultDatetime
+	              and (not exists (C.relatedTo) or C.relatedTo includes T.id)
+	            sort by sentDatetime
+	        )
+	      return minutes between T.resultDatetime and Communication.sentDatetime
+	  )
+
+```
+
+(session 44 - 5/28/20)</summary>
+
+* The communication includes a relatedTo element, that is a list of strings so the communication is potentially related to multiple items. What this expression is saying is “if there is no relatedTo, then this expression is true.” We would not want to say C.relatedTo includes T.id because if relatedTo is empty, the statement would be false and this component of the expression would not be applied. If we have relatedTo, we should use it, but if we do not have relatedTo, then fall back to timing. The "not exists" (C.relatedTo) component is true if there are no relatedTo T.id elements present, in which case, we rely upon just the timing relationship to link the communication to the appropriate troponin test. If the electronic health record (EHR) is not capturing the explicit link between the order and the communication or does not have the information available, then we are falling back to timing in this approach because the function we’re defining in the example is looking for the minutes between results and communications by id or timing. By having (not exists (C.relatedTo) or C.relatedTo includes T.id) entirely in parenthesis, the entire statement in the parenthesis has to be true. 
+
+
+</details>
+
+<details>
   <summary><strong>Two Encounters in the same Measurement Period</strong>: If the Enc1 is in June, the previous one is still in the measurement period. Could you move the age to separate statement instead of a where? (session 19 - 10/26/17)</summary>
 
 * Yes, the age criteria is independent of the other conditions here, so it could be moved to a separate definition, especially if the intent was to reuse that component in other definitions. 
