@@ -20,6 +20,8 @@ Topics covered:
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/44)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2044%202020-05-28%20Cooking%20with%20CQL%20Q%26A.docx)
+     * Troponin Continuous Variable Measure - multiple Toponin tests and communication
+     * Troponin Continuous Variable Measure - minutes between results and communication by id or timing
 
 
 ## Cooking with CQL - Session 43 - 2020-04-23
