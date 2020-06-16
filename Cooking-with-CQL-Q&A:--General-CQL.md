@@ -1,4 +1,4 @@
-### Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question. 
+_Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question. _
 
 <details>
   <summary><strong>authorDatetime</strong>: For medication order, is authorDatetime a timestamp or is it a period? (Session 12 - 3/16/17)</summary>
