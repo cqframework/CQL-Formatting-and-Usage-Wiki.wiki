@@ -1,11 +1,23 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 45 - TBD
+## Cooking with CQL - Session 46 - TBD
 
 Tentative topics:
 
-1. Operator Precedence Rules
-2. Coalesce Operator
+1. FHIR Measure and Library Anatomy
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/46)
+
+## Cooking with CQL - Session 45 - 2020-06-25
+
+Topics:
+
+1. Connectathon Announcement
+2. Feedback Request on CDS Connect Authoring Tool
+3. Coalesce Review
+4. High Risk Medications
+5. Advanced Illness
+6. Troponin Measure Followup
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/45)
 
