@@ -1,4 +1,4 @@
-## This page contains archived examples from Cooking with CQL sessions 2016-2017.
+
 
 ## Cooking with CQL - Session 20 - 2017-11-30
 
