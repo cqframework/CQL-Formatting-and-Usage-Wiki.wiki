@@ -45,8 +45,6 @@
 | [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----Functions-in-CQL) | How is hospital arrival time defined? | 32 - 2/28/19 |
 | [Functions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----Functions-in-CQL) | There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? | 32 - 2/28/19 |
 | [General CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:--General-CQL) | How do we actually use CQL against a database to generate results? Is this just another way to express measure functions, or does it run somewhere? | 25 - 5/31/18|
-
-
 | [Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Getting-Started-Category) | Do you know of any CQL classes made available in person?| 20 - 11.30.17 |
 | [Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Getting-Started-Category) | Will there be any CQL related activities at the HL7 work group meeting - the connectathon? | 20 - 11.30.17 |
 | [Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index--Getting-Started-Category) | How can I learn about setting up the data access layer? | 7 - 9.15.16 |
