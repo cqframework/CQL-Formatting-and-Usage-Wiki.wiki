@@ -182,3 +182,11 @@ Example 2 looked at the measure “Depression Remission or Response for Adolesce
 
 * [Example 01](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/01/Example01.cql)
 * [Example 02](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/01/Example02.cql)
+
+
+
+
+|Question|Session # and Date|
+|--------|------------------|
+| Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
+| Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
