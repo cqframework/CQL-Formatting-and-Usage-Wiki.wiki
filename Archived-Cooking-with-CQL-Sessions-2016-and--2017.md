@@ -184,7 +184,7 @@ Example 2 looked at the measure “Depression Remission or Response for Adolesce
 * [Example 02](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/01/Example02.cql)
 
 
-
+____________________________________________________________________________________________________________________________________
 ### QUESTIONS FROM 2016-2017
 
 |Question|Session # and Date|
