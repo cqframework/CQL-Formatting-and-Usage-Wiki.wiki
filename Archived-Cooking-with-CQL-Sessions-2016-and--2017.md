@@ -191,3 +191,4 @@ ________________________________________________________________________________
 |--------|------------------|
 | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
 | Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
+| For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
