@@ -20,6 +20,7 @@ Topics:
 6. Troponin Measure Followup
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/45)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2045%202020-6-25%20Cooking%20with%20CQL%20Q%26A.docx)
 
 ## Cooking with CQL - Session 44 - 2020-05-28
 
