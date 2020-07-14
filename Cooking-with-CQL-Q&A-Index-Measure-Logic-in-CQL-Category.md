@@ -225,7 +225,7 @@ Solutions:
 </details>
 
 <details>
-  <summary><strong>Computation of Measures/strong>:If there are differences regarding the computation of measures, can you walk through how the measure is computed and point out differences? (Session 23 - 3/29/18)</summary>
+  <summary><strong>Computation of Measures</strong>:If there are differences regarding the computation of measures, can you walk through how the measure is computed and point out differences? (Session 23 - 3/29/18)</summary>
 
 *We will add this as a topic for a future Cooking with CQL session.
 
