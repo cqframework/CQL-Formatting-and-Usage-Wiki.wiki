@@ -1,12 +1,4 @@
 _Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question._
- 
-
-<details>
-  <summary><strong>Diagnoses vs Diagnosis</strong>: With the new changes to the QDM, is the attribute now “Diagnoses” instead of “Diagnosis”? (Session 17 - 8/17/17)</summary>
-
-* Yes. This change was made to support the fact that a single encounter may have multiple diagnoses associated with it. Note that the “Principal Diagnosis” attribute is still singular.
-
-</details>
 
 <details>
   <summary><strong>EHR and QDM Attributes</strong>: QDMs are not really used for interoperability like FHIR is, it defines the type of metadata that we call attributes. Is it true that EHRs have been implemented to be able to export the full QDM set of attributes every time you ask for something? That’s the ideal. (Session 35 - 5/23/19)</summary>
@@ -59,16 +51,6 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
 
 
 * Yes, in version 1.3 of CQL, the Date type can be used for the daysInPeriod argument (i.e. List<Date> instead of List<DateTime>).
-
-</details>
-
-<details>
-  <summary><strong>“id” uses in QDM v5.3</strong>: Which are the other uses for “id” in QDM v5.3? (Session 17 - 8/17/17)</summary>
-
-* 
-1) When using observations with different dates 
-2) For an episode of care
-3) When using the same encounter from two different expressions.
 
 </details>
 
