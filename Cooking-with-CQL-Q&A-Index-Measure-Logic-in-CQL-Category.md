@@ -786,6 +786,35 @@ Link: https://ecqi.healthit.gov/system/files/eCQM-Logic-and-Guidance-2018-0504.p
 </details>
 
 <details>
+  <summary><strong>Troponin Continuous Variable Measure - CQL calculated sort order</strong>: Regarding the Troponin Continuous Variable measure (which refers to critical value reporting timeliness) and the use of the CQL calculated sort order within the logic expression where the relatedTo events appear first, will this function calculate the combination that has the minimum or least number of minutes between the two?
+
+
+```
+
+define function "Minutes between results and communication by id THEN timing"(Encounter "Encounter, Performed"):
+	  Min(
+	    ["Laboratory Test, Performed": "Cardiac Troponin"] T
+	      let
+	        Communication: First(
+	          ["Communication, Performed": "Lab Communications"] C
+	            where C.sentDatetime during Encounter.relevantPeriod
+	              and C.sentDatetime after T.resultDatetime
+	              and (not exists (C.relatedTo) or C.relatedTo includes T.id)
+	            sort by if exists (relatedTo) then 0 else 1, sentDatetime
+
+	        )
+	      return minutes between T.resultDatetime and Communication.sentDatetime
+	  )
+
+
+```
+
+(session 45 - 6/25/20)</summary>
+
+* Yes, the calculation performed would select the communication associated with this lab test and choose the least number of minutes between the two. For example, if you have a lab test with related communications that span 60 minutes and then you have a lab test with unrelated communications that span 50 minutes, the return would be 60 minutes between T.resultDatetime and the Communication.sentDatetime. The lab test that had related communications would return 60 minutes and the lab test that had no related communications would return 50 minutes. Therefore, the calculation performed would select the related results first, then the minimum number of minutes out of that value set. The point of the exists (relateTo) is to find related items first, with fallback to unrelated only if related results are not present.
+</details>
+
+<details>
   <summary><strong>Troponin Continuous Variable Measure - multiple Toponin tests and communication</strong>: The Troponin Continuous Variable measure is a pathology-driven quality measure under development that relates to critical value reporting and is seeking the time interval in minutes from the time the results for troponin tests are determined and when the laboratory communicates the critical troponin levels to the responsible provider using the electronic health record (EHR) as the source of the data. The measure observation evaluates only the first troponin test followed by a communication (e.g., email, fax) during the encounter. The communication should be completed after the test and should be related to the test for which it is attributed. The issue is in trying to create the logic to relate the communication about a specific test when there are multiple troponin tests during an encounter. As an example, during an encounter we have two troponin tests and one communication:  
 
 * The first troponin test result date time: 2/12/2019 1100
