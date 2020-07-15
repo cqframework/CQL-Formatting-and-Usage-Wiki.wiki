@@ -18,7 +18,7 @@ Global."allergy-active")
 Global."allergy-confirmed" }
 
 ```
-(Session 42 - 2/27/29)</summary>
+(Session 42 - 2/27/20)</summary>
 
 * We define several direct reference codes related to AllergyIntolerance and other resources profiled by QI-Core in the Global Common Library so it is easy to reference. If there was a value set established, then that could be referenced directly from the Clinical Quality Language (CQL). In the interim, we reference the direct reference codes in the Global Common Library.
 	
