@@ -192,3 +192,9 @@ ________________________________________________________________________________
 | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
 | Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
 | For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
+| To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3/16/17|
+| Will comments be included for reference when Bryn posts updated measure examples to the WIKI?| 9 - 11/17/16|
+| How does CQL simplify more than other traditional query languages?| 3 - 6/8/16|
+| How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? | 3 - 6/8/16|
+| What is a library? Does it import something from another measure?| 3 - 6.8.16|
+| What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools? | 3 - 6.8.16|
