@@ -196,3 +196,45 @@ ________________________________________________________________________________
 | How is terminology maintained? For Example, List of Values (LOVs). | 20 - 11.30.17 
 | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
 | Will there be any CQL related activities at the HL7 work group meeting - the connectathon? | 20 - 11.30.17 |
+| If the Enc1 is in June, the previous one is still in the measurement period. Could you move the age to separate statement instead of a where? | 19 - 10.26.17 |
+| What is the difference between using definitions vs. parameters when expressing a measure? | 19 - 10.26.17 |
+| When using within to make the range clearer, does that mean the 60 days can be either side? | 19 - 10.26.17 |
+| In the Encounter Diagnoses example below, can "or" be changed to "and" and still provide the two diagnoses? | 18 - 9.21.17 |
+| Referring to the example that uses the code of each component within a Diagnostic Study to identify different results, would this mean an additional setup/implementation will be required for healthcare systems to "map" to these additional codes around a newly created component1 or component 2? | 18 - 9.21.17 |
+| What unit is returned in this example? Define function "Arrival and Departure Time" (Encounter "Encounter, Performed"): | 18 - 9.21.17 |
+| With the new changes to the QDM, is the attribute now "Diagnoses" instead of "Diagnosis"? | 17 - 8.17.17 |
+| Which are the other uses for "id" in QDM v5.3? | 17 - 8.17.17 |
+| Can the Length of Stay function be included in the MAT tool? | 16 - 7.20.17 |
+| In the hospitalization function where it says, "if null," does it mean that if there is no ED encounter, it will start counting from the inpatient encounter? | 16 - 7.20.17 |
+| Is the hospitalization function posted on the Wiki? Is Hospitalization function in a library on MAT 5.3 staging? | 16 - 7.20.17 |
+| What does the hospitalization function mean? | 16 - 7.20.17 |
+| What is the recommendation for measure developers regarding the QDM length of stay attribute? Should they use the attribute or should they indicate length of stay using CQL expression without invoking the attribute? | 16 - 7.20.17 |
+| Why are we using diagnosis to represent allergy instead of allergy intolerance? | 16 - 7.20.17 |
+| We tried to use "Inpatient Encounters" and intersect it with something else, but it would not work. Why is that? | 15 -6.15.17 |
+| You used the definition called "Inpatient Encounters" throughout the measure, but I thought it only had the length of stay and end string measurement period? | 15 -6.15.17 |
+| In the example below, does using exist have any impact when also using the union to define the numerator? "Encounter With Antithrombotic Therapy" | 14 - 5.18.17 |
+| What is the difference in the query order between: Define "Encounter With ED Visit Less Than Two Days" and ED Visit Less Than Two Days"? | 14 - 5.18.17 |
+| Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
+| Can measures be shared to use as examples? | 12 - 3.16.17 |
+| Explain why, if the timing is less than 30 days, 29 days is used in the CQL expression? | 12 - 3.16.17 |
+| For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
+| To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3/16/17|
+| How are time durations calculated in CQL? | 10 - 1.26.17 |
+| To estimate due date, do you take the return of a record, within physical exam performed estimated due date codes that would have access to all the actual fields and cast it to datetime? | 10 - 1.26.17 |
+| When define "gestational age at birth": 280 – (days between "Estimated Due Date" and "Time of Delivery") div 7 is entered into the MAT, is it entered as a function or a definition? | 10 - 1.26.17 |
+| When using "with" in the "such that" expression, do you have to put it before all the such that’s or is there a significance to the order? | 10 - 1.26.17 |
+| Does union return a unique code for both diagnosis of asthma and other illness? | 9 - 11.17.16 |
+| Is measure 72, which defines exceptions for antithrombotic therapy, an example that could be simplified in logic to reference an episode of care? | 9 - 11.17.16 |
+| Will comments be included for reference when Bryn posts updated measure examples to the WIKI?| 9 - 11/17/16|
+| Are there any in-person CQL classes available? | 7 - 9.15.16 |
+| How can I learn about setting up the data access layer? | 7 - 9.15.16 |
+| Do you see CQL implementation impacting how vendors write their code to extract the data elements? | 3 - 6.8.16|
+| How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? | 3 - 6/8/16|
+| How does CQL simplify more than other traditional query languages?| 3 - 6/8/16|
+| In the multi-source example shown below, what is the result type? The query in question is: define "Emergency Department Encounters": | 3 - 6.8.16|
+| Is the CQL Author"s guide part of the HL7 documentation? Or where can this be accessed? | 3 - 6.8.16|
+| Was the goal of CQL to encourage modularity for re-usability? | 3 - 6.8.16|
+| What is a library? Does it import something from another measure?| 3 - 6.8.16|
+| What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools? | 3 - 6.8.16|
+| What”s the purpose of the library here? Is this something you"re creating for reuse in other measures? | 3 - 6.8.16|
+| Where can I find more detailed description on the temporal operators used by CQL? | 3 - 6.8.16|
