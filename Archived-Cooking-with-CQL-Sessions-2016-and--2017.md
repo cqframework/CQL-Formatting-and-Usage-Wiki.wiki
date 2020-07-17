@@ -189,12 +189,10 @@ ________________________________________________________________________________
 
 |Question|Session # and Date|
 |--------|------------------|
+| Any source code implementing CQL? What programming language(s) are samples written in? | 20 - 11.30.17 |
+| Are occurrences still a concept that will be used? | 20 - 11.30.17 |
+| Do you know of any CQL classes made available in person?| 20 - 11.30.17 |
+| How do I indicate a change version of the LOVs? | 20 - 11.30.17 |
+| How is terminology maintained? For Example, List of Values (LOVs). | 20 - 11.30.17 
 | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
-| Where is the encounter defined in the Hospitalization function?| 14 - 5/18/17|
-| For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
-| To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3/16/17|
-| Will comments be included for reference when Bryn posts updated measure examples to the WIKI?| 9 - 11/17/16|
-| How does CQL simplify more than other traditional query languages?| 3 - 6/8/16|
-| How does CQL compare to DROOLS and is there any sample available for CQL to DRL (drools) conversion? | 3 - 6/8/16|
-| What is a library? Does it import something from another measure?| 3 - 6.8.16|
-| What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools? | 3 - 6.8.16|
+| Will there be any CQL related activities at the HL7 work group meeting - the connectathon? | 20 - 11.30.17 |
