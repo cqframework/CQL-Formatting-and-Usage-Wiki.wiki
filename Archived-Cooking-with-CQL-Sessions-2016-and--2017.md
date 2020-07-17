@@ -236,5 +236,5 @@ ________________________________________________________________________________
 | Was the goal of CQL to encourage modularity for re-usability? | 3 - 6.8.16|
 | What is a library? Does it import something from another measure?| 3 - 6.8.16|
 | What is the driving benefit of CQL in eCQMs and does it justify extensive vendor resources to re-write parsing tools? | 3 - 6.8.16|
-| What”s the purpose of the library here? Is this something you"re creating for reuse in other measures? | 3 - 6.8.16|
+| What's the purpose of the library here? Is this something you"re creating for reuse in other measures? | 3 - 6.8.16|
 | Where can I find more detailed description on the temporal operators used by CQL? | 3 - 6.8.16|
