@@ -189,7 +189,7 @@ ________________________________________________________________________________
 
 |Question|Session # and Date|
 |--------|------------------|
-| Any source code implementing CQL? What programming language(s) are samples written in? | 20 - 11.30.17 |
+| Any source code implementing CQL? What programming language(s) are samples written in? | [20 - 11.30.17](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2020%202017-11-30%20Cooking%20with%20CQL%20Q%26A.pdf) |
 | Are occurrences still a concept that will be used? | 20 - 11.30.17 |
 | Do you know of any CQL classes made available in person?| 20 - 11.30.17 |
 | How do I indicate a change version of the LOVs? | 20 - 11.30.17 |
