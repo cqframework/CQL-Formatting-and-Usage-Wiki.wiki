@@ -3,7 +3,7 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 <details>
   <summary><strong>Age-based Risk Factors</strong>: Can the age-based risk factors example be plugged into the Measure Authoring Tool or tested with Bonnie? The way CQL is structured, the ‘defines’ are listed programmatically. (Session 32 - 2/28/19)</summary>
 
-* Yes, the way that ‘defines’ are listed in CQL allows them to be forward referenced anywhere in the library.
+* Yes, the way that ‘defines’ are listed in CQL allows them to be forward referenced anywhere in the library. It should be noted that age ranges could be defined as stratifications in the MAT and tested as such within Bonnie.
 
 </details>
 
