@@ -201,7 +201,7 @@ ________________________________________________________________________________
 | When using within to make the range clearer, does that mean the 60 days can be either side? | 19 - 10.26.17 |
 | In the Encounter Diagnoses example below, can "or" be changed to "and" and still provide the two diagnoses? | 18 - 9.21.17 |
 | Referring to the example that uses the code of each component within a Diagnostic Study to identify different results, would this mean an additional setup/implementation will be required for healthcare systems to "map" to these additional codes around a newly created component1 or component 2? | 18 - 9.21.17 |
-| What unit is returned in this example? Define function "Arrival and Departure Time" (Encounter "Encounter, Performed"): | 18 - 9.21.17 |
+| What unit is returned in this example? Define function "Arrival and Departure Time" (Encounter "Encounter, Performed"): | [18 - 9.21.17](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2018%202017-09-21%20Cooking%20with%20CQL%20Q%26A.pdf) |
 | With the new changes to the QDM, is the attribute now "Diagnoses" instead of "Diagnosis"? | 17 - 8.17.17 |
 | Which are the other uses for "id" in QDM v5.3? | 17 - 8.17.17 |
 | Can the Length of Stay function be included in the MAT tool? | 16 - 7.20.17 |
