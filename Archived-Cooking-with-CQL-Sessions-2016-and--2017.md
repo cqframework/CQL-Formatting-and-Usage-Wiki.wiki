@@ -215,7 +215,7 @@ ________________________________________________________________________________
 | In the example below, does using exist have any impact when also using the union to define the numerator? "Encounter With Antithrombotic Therapy" | [14 - 5.18.17](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2014%202017-05-18%20Cooking%20with%20CQL%20Q%26A.pdf) |
 | What is the difference in the query order between: Define "Encounter With ED Visit Less Than Two Days" and ED Visit Less Than Two Days"? | [14 - 5.18.17](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2014%202017-05-18%20Cooking%20with%20CQL%20Q%26A.pdf) |
 | Where is the encounter defined in the Hospitalization function?| [14 - 5.18.17](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2014%202017-05-18%20Cooking%20with%20CQL%20Q%26A.pdf)|
-| Can measures be shared to use as examples? | 12 - 3.16.17 |
+| Can measures be shared to use as examples? | [12 - 3.16.17](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2012%202017-03-16%20Cooking%20with%20CQL%20Q%26A.pdf) |
 | Explain why, if the timing is less than 30 days, 29 days is used in the CQL expression? | 12 - 3.16.17 |
 | For medication order, is authorDatetime a timestamp or is it a period?| 12 - 3/16/17|
 | To compare a timestamp and relevant Period, is the comparison based on the start or end of the period?| 12 - 3/16/17|
