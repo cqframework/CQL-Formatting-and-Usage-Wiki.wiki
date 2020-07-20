@@ -28,7 +28,7 @@ Global."allergy-confirmed" }
 <details>
   <summary><strong>Commonly Used QDM Datatypes in FHIR</strong>: How would some of the most commonly used datatypes in Quality Data Model (QDM) be expressed in a Fast Healthcare Interoperability Resource (FHIR)-based measure? (Session 37 - 7/25/19)</summary>
 
-* The common datatype examples below are expressed in Fast Healthcare Interoperability Resource (FHIR)-using Quality Data Model version 5.4, FHIR version 4.0.0, and include FHIRHelpers version 4.0.0. 
+* These common datatype examples below are expressed in Fast Healthcare Interoperability Resource (FHIR)-using Quality Data Model version 5.4, FHIR version 4.0.0, and include FHIRHelpers version 4.0.0. 
 
 1.	QDM Diagnosis to FHIR Diagnosis from CMS72v8:
 
