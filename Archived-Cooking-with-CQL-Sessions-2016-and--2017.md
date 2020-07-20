@@ -196,7 +196,7 @@ ________________________________________________________________________________
 | How is terminology maintained? For Example, List of Values (LOVs). | 20 - 11.30.17 
 | Is there any sample available for CQL to DRL (drools) conversion? | 20 - 11/30/17 |
 | Will there be any CQL related activities at the HL7 work group meeting - the connectathon? | 20 - 11.30.17 |
-| If the Enc1 is in June, the previous one is still in the measurement period. Could you move the age to separate statement instead of a where? | 19 - 10.26.17 |
+| If the Enc1 is in June, the previous one is still in the measurement period. Could you move the age to separate statement instead of a where? | [19 - 10.26.17](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2019%202017-10-26%20Cooking%20with%20CQL%20Q%26A.pdf) |
 | What is the difference between using definitions vs. parameters when expressing a measure? | 19 - 10.26.17 |
 | When using within to make the range clearer, does that mean the 60 days can be either side? | 19 - 10.26.17 |
 | In the Encounter Diagnoses example below, can "or" be changed to "and" and still provide the two diagnoses? | 18 - 9.21.17 |
