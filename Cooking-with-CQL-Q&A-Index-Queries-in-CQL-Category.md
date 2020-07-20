@@ -63,7 +63,7 @@ If you don’t specify a return, then for each of the items in your “from,” 
 <details>
   <summary><strong>Running CQL Queries</strong>: I am new to CQL, how do we run CQL queries - is it against C-CDA documents? (Session 31 - 1/31/19)</summary>
 
-* CQL can be used with any data model. In the examples in this series we are focused on using the Quality Data Model (QDM), which has a serialization as Quality Reporting Document Architecture (QRDA). QRDA is similar to C-CDA (they are both HL7 V3 standards), but not the same. 
+* CQL can be used with any data model. In the examples in this series we are focused on using the Quality Data Model (QDM), which has a serialization as Quality Reporting Document Architecture (QRDA). QRDA is similar to C-CDA (they are both Health Level Seven International [HL7] V3 standards), but not the same. FHIR resources may also be used.
 
 </details>
 
