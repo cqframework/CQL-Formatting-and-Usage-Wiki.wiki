@@ -1,10 +1,20 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 46 - TBD
+## Cooking with CQL - Session 47 - TBD (NOTE: There will not be an August session, the next session will be in September)
 
 Tentative topics:
 
-1. FHIR Measure and Library Anatomy
+1. Composite Measure Calculation
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/47)
+
+## Cooking with CQL - Session 46 - 2020-07-30
+
+1. QDM Organization Attributes
+    1. What value to use for namingSystem for NPI or other formal identifiers for organizations
+    1. Check that the organization associated with a blood pressure is the same as the encounter
+1. Using `with` vs `from`
+1. CQL Timing Phrases
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/46)
 
