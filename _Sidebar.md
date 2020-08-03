@@ -32,6 +32,7 @@
   * [Value Sets and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Value-Sets-and-CQL-Category)
 
   * [Archived Cooking with CQL Sessions](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Archived-Cooking-with-CQL-Sessions-2016-and--2017)
+  * [TEST](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/TEST)
 
 <details>
   <summary>Additional Q&A Examples</summary>
@@ -112,4 +113,3 @@
 
 [Unions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Unions-in-CQL)
 
-[TEST](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/TEST)
