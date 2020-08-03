@@ -112,4 +112,4 @@
 
 [Unions in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Unions-in-CQL)
 
-TEST
+[TEST](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/TEST)
