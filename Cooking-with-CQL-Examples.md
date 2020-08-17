@@ -19,6 +19,9 @@ Tentative topics:
 1. CQL Timing Phrases
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/46)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2046%202020-07-30%20Cooking%20with%20CQL%20Q%26A.docx)
+    * Quality Data Model (QDM) v.5.5 attributes for organizations
+    * Date & Time Calculations - subtraction of one hour when there is a leap second
 
 ## Cooking with CQL - Session 45 - 2020-06-25
 
