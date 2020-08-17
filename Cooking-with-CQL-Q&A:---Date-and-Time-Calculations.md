@@ -79,7 +79,14 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
 
 </details>
 
+<details>
+ <summary><strong>Interpreting time phrases</strong>: When interpreting time phrases in Clinical Quality Language (CQL), for example, an encounter started at midnight on 1/1/2020 and the diagnosis also started at midnight on 1/1/2020. In this case, did the diagnosis start during the encounter? (Session 46 - 07/30/2020)</summary>
 
+* Using the example provided, this expression returns true because it defines during inclusively. The diagnosis is during that interval because during hits the boundaries of this expression. Whether the diagnosis started at midnight or 10:30 am, both of those would count if we are just looking at starts during because it is an inclusive comparison.
+
+@2020-01-01T00:00:00.0 during Interval[@2020-01-01T00:00:00.0, @2020-01-01T10:30:00:00]
+
+</details>
 
 <details>
   <summary><strong>Leap Year</strong>: CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? (Session 34 - 4/24/2019)</summary>
@@ -87,6 +94,7 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
 * No, because months are still by calendar year too. If you had gone through February in 2012, you would have gotten 29 days. In order to avoid the issue with leap years, you should not combine moths and days and only use days to avoid this variability.
 
 </details>
+
 
 <details>
   <summary><strong>Relevant Period</strong>: Referring to CMS52v7, does the laboratory test always have a relevant period? (Session 35 - 5/23/19)</summary>
