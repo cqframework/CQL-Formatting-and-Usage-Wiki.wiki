@@ -1,6 +1,39 @@
 _Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question._
 
 <details>
+  <summary><strong>Attributes for Organizations</strong>: When using the Quality Data Model (QDM) v.5.5 attributes for organizations, does this example make sense? 
+
+```
+
+/*
+This example shows how to check that the organization associated with a blood pressure is the same as the encounter:
+*/
+
+define "Qualifying Blood Pressures":
+	  ["Physical Exam, Performed": "Blood Pressure"] BP
+	    with ["Encounter, Performed": "Office Visit"] Encounter
+	      such that BP.relevantPeriod during Encounter.relevantPeriod
+	        and EINOf(Encounter.participant.identifier) = EINOf(BP.performer.identifier)
+	
+
+	define "EIN Identifier System": 'urn:oid:2.16.840.1.113883.4.4'
+	
+
+	define function EINOf(identifier Identifier):
+	  identifier I where I.namingSystem = "EIN Identifier System" return I
+
+```
+
+
+
+
+(Session 46 - 7/30/2020)</summary>
+
+* Yes. For simplicity, we explicitly decided QDM would only represent one participant, performer, or organization within any given data element. This representation provides a little bit of flexibility in terms of how a submitting system populates that data element. There needs to be guidance associated with the use of the entity type to indicate that participants are expected to be the organization and the organization would have to use their own naming system identifier to run the string of code. 
+
+</details>
+
+<details>
   <summary><strong>EHR and QDM Attributes</strong>: QDMs are not really used for interoperability like FHIR is, it defines the type of metadata that we call attributes. Is it true that EHRs have been implemented to be able to export the full QDM set of attributes every time you ask for something? That’s the ideal. (Session 35 - 5/23/19)</summary>
 
 * In typical implementation, that’s the structure seen. A typical scenario is a database with columns that match to attributes in QDM so the overall structure will look like that but not all of the columns will necessarily be filled. From an architectural perspective, this would be a straightforward and reasonable way to do the implementation.
