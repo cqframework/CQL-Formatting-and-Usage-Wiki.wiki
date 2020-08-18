@@ -1,4 +1,5 @@
 # Index By Category
+ Please click on any of the following categories to be taken to Cooking with CQL Q&As within that category.
     
 * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:---Date-and-Time-Calculations)
 
@@ -20,6 +21,7 @@
 
 * [Value Sets and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Value-Sets-and-CQL-Category)
 
+The table below contains all the questions within a category.
 |Category|Question|Session # and Date|
 |--------|--------|------------------|
 | [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:---Date-and-Time-Calculations) | When interpreting time phrases in Clinical Quality Language (CQL), what is the subtraction of one hour when there is a leap second? | 46 - 7/30/2020 |
