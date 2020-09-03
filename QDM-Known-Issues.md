@@ -7,7 +7,7 @@
   - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM QDM Medication Active Timing (QDM 5.4 and 5.5)](#qdm-medication-active-timing-qdm-54-and-55)
   - [QDM Laboratory Test Performed Timing (QDM 5.4 and 5.5)](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
-  - [QDM Errata - 2.6.5 Specifying an individual actor is a member of an organization (QDM 5.5)](#qdm-errata-2.6.5-specifying-an-individual-actor-is-a-member-of-an-organization-qdm-55)
+  - [QDM Errata - 2.6.5 Specifying an individual actor is a member of an organization (QDM 5.5)](#QDM-Known-Issues#qdm-errata---265-specifying-an-individual-actor-is-a-member-of-an-organization-qdm-55)
 
 ### QDM Immunization, Administered timing attribute advisory (QDM 5.4)
 Reference: QDM Issue Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)
