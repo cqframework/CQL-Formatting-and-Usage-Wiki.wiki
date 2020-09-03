@@ -7,6 +7,7 @@
   - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM QDM Medication Active Timing (QDM 5.4 and 5.5)](#qdm-medication-active-timing-qdm-54-and-55)
   - [QDM Laboratory Test Performed Timing (QDM 5.4 and 5.5)](#qdm-laboratory-test-performed-timing-qdm-54-and-55)
+  - [QDM Errata - 2.6.5 Specifying an individual actor is a member of an organization (QDM 5.5)](#qdm-errata---2.6.5-specifying-an-individual-actor-is-a-member-of-an-organization-qdm-55)
 
 ### QDM Immunization, Administered timing attribute advisory (QDM 5.4)
 Reference: QDM Issue Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)
@@ -205,6 +206,6 @@ ExamOrder.requester.organization is EyeExam.performer.organization is Encounter.
 
 To so indicate requires a new attribute to the QDM Practitioner entity - I.e., organization.id and this new attribute requires a cardinality of 0..* since any given practitioner may be a member of more than one organization.
 
-For now, the issue is being published as a QDM Known Issue (I.e., indicating the Section 2.6.5 in QDM 5.5 is incorrect.
+For now, the issue is being published as a QDM Known Issue (I.e., indicating the Section 2.6.5 in QDM 5.5 is incorrect).
 
 Moving forward, the QDM User Group will decide if QDM 5.6 should add the organization.id attribute to the Practitioner entity.  Note that FHIR allows the reference desired since PractitionerRole includes an organization element so such a change would be consistent with a future FHIR transition. 
