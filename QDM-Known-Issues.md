@@ -149,3 +149,62 @@ Rationale for this change:
   - The result dateTime is 0800.
 * Laboratory Test, Performed author dateTime should only be used to reference the time for negation rationale, i.e., the time a physician enters a reason acceptable to the eCQM logic for not performing the laboratory test.
 
+### QDM Errata - 2.6.5 Specifying an individual actor is a member of an organization (QDM 5.5)
+QDM 5.5 defines four entities:
+
+* Patient
+* Care Partner
+* Organization
+* Practitioner
+Purpose of entities: Allow expressions to reference the performer of an activity and to specify details about that performer, and to allow evaluation of eCQMs that address attribution.
+
+Examples provided in QDM 5.5:
+
+2.6.1 Specifying an organization as an encounter participant
+2.6.2 Specifying a practitioner as an encounter participant
+2.6.3 Specifying an encounter organization identifier
+2.6.4 Specifying a physical examination performed by a care partner
+2.6.5 Specifying an individual actor as a member of an organization
+The first 4 examples are correctly stated but further evaluation determined that the fifth (2.6.5) example is not currently possible. 
+
+The example:
+
+2.6.5 Specifying an individual actor is a member of an organization
+
+Example provided in QDM 5.5:
+
+define “Qualifying Encounters”
+
+[“Encounter, Performed”: “Inpatient”] Encounter
+
+    where Encounter.participant is “Organization”
+
+define “Eye Exam Order”
+
+[Intervention, Order”: “Diabetic Eye Exam”] ExamOrder
+
+   where Exam.Order.requester is Practitioner
+
+      and ExamOrder.requester.id in [Encounter.participant as Organization]
+
+define “Eye Exam Complete”
+
+[“Intervention, Performed”: “Diabetic Eye Exam”] EyeExam
+
+   where EyeExam.performer is Practitioner
+
+      and Eye.Exam.performer.id in Encounter.participant.organization
+
+I.e. The doctor ordering the diabetic eye exam and the doctor performing the exam are both members of the organization responsible for the initial encounter.
+
+ 
+
+However, the entities are not fully specified to allow the "Encounter, Performed" participant to be an organization and the "Physical Exam, Performed" performer to be a practitioner who is a member of that referenced organization. It would require the ability to indicate:
+
+ExamOrder.requester.organization is EyeExam.performer.organization is Encounter.participant in which both the ExamOrder.requester and the EyeExam.performed are both Practitioner members.
+
+To so indicate requires a new attribute to the QDM Practitioner entity - I.e., organization.id and this new attribute requires a cardinality of 0..* since any given practitioner may be a member of more than one organization.
+
+For now, the issue is being published as a QDM Known Issue (I.e., indicating the Section 2.6.5 in QDM 5.5 is incorrect.
+
+Moving forward, the QDM User Group will decide if QDM 5.6 should add the organization.id attribute to the Practitioner entity.  Note that FHIR allows the reference desired since PractitionerRole includes an organization element so such a change would be consistent with a future FHIR transition. 
