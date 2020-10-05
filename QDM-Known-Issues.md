@@ -50,6 +50,8 @@ In QDM version 5.4, author dateTime should address the actual dateTime the immun
 This Known Issue is also addressed in the QDM Issues Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211).
 
 ### QDM Procedure, Performed completion time (All QDM versions)
+Posted 15 March 2019
+
 Reference: QDM Issue Tracker [QDM-210](https://oncprojectracking.healthit.gov/support/browse/QDM-210)
 
 QDM does not provide a method to determine a procedure was adequately performed and not terminated without meeting its objective.
@@ -97,6 +99,8 @@ QDM assumes that any information expected will be in a clinical record. The situ
 The syntax in the human readable HQMF is described in CQL examples and in the MAT User Guide. QDM 5.4 and earlier versions used the syntax, “Procedure, Performed not done.” QDM 5.5 uses the syntax, “Procedure, not Performed” associated with either a direct reference code (DRC) or a value set used to identify “the expected thing,” that was not done. The negation rationale attribute value indicates a one-time documentation of a reason an activity is not performed and must always use the author dateTime attribute to reference timing.
 
 ### QDM Encounter, performed "diagnosis" attribute timing (QDM 5.4 and 5.5)
+Posted 15 March 2019
+
 The Encounter, Performed diagnosis attribute is intended to capture ALL diagnoses, including the principal diagnosis, i.e., all diagnoses addressed during the encounter regardless of onset time and represented by the diagnosis (code) used in the expression. There is no dependency on the timing of the diagnosis in relation to the encounter.
 
 Note that QDM 5.5 (intended for 2021 eCQM reporting) redefines the Encounter, Performed "diagnosis" attribute such that it now includes three components
@@ -107,6 +111,8 @@ Note that QDM 5.5 (intended for 2021 eCQM reporting) redefines the Encounter, Pe
 In QDM 5.5, to reference an encounter diagnosis, the expression must include the diagnosis code component. The PresentOnAdmissionIndicator and Rank are optional components. The other components are optional. The expression should only include the presentOnAdmissionIndicator code and, or the rank if it is necessary to reference present on admission or principal diagnosis. 
 
 ### QDM Assessment, Performed Timing (QDM 5.3 and 5.4)
+Posted 15 March 2019
+
 The QDM 5.5 version updates timing attribute options for Assessment, Performed to include Relevant dateTime, Relevant Period and author dateTime. The change allows eCQM expressions to reference the actual performance time (effective time) for an observation using the QDM Assessment, Performed datatype. QDM version 5.3 (used for eCQMs to be reported in calendar year 2019) and QDM version 5.4 (use for eCQMs to be reported in calendar year 2020) reference only author dateTime. The QDM User Group agreed in the April 2019 and May 2019 meetings that implementers can reference the actual performance time when retrieving data to meet measure expression criteria for Assessment, Performed. That capability may improve performance for eCQMs referencing observations (assessments) recorded after the end of an encounter but that actually occurred during the required time period. For those implementing measures using QDM 5.3 or 5.4 (2019 or 2020 reporting periods), the actual dateTime the assessment was performed may be substituted for the author dateTime.         
 
 ### QDM Medication Active Timing (QDM 5.4 and 5.5)
