@@ -151,6 +151,7 @@ Rationale for this change:
 * Laboratory Test, Performed author dateTime should only be used to reference the time for negation rationale, i.e., the time a physician enters a reason acceptable to the eCQM logic for not performing the laboratory test.
 
 ### QDM 5.5 Section 2.6.5 Errata (QDM 5.5)
+Posted 03 September 2020
 QDM 5.5 defines four entities:
 
 * Patient
