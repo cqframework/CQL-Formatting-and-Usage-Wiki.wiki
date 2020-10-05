@@ -80,6 +80,8 @@ Updated guidance:
 * Measure developers should carefully address clinical workflow and documentation practice to evaluate feasibility for data elements. To determine the priority of a principal procedure use the Encounter, Performed priority attribute for the encounter in which the procedure occurs.
 
 ### Negation Rationale Timing (QDM 5.4 and 5.5)
+Posted 15 March 2019
+
 JIRA Ticket [QDM-219](https://oncprojectracking.healthit.gov/support/browse/QDM-219) indicated confusion about the language regarding timing of Negation Rationale. 
 To clarify, the negation rationale attribute references a one-time documentation of a reason an activity is not performed. Hence, only author dateTime applies to Negation Rationale.
 QDM (5.5) provides the following clarifying language regarding negation rationale: 
@@ -152,6 +154,7 @@ Rationale for this change:
 
 ### QDM 5.5 Section 2.6.5 Errata (QDM 5.5)
 Posted 03 September 2020
+
 QDM 5.5 defines four entities:
 
 * Patient
