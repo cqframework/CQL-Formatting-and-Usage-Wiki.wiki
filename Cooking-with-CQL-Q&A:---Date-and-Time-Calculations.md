@@ -1,9 +1,9 @@
 _Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question._
 
 <details>
-  <summary><strong>authorDatetime</strong>: With regard to authorDatetime, if that’s the time it’s entered into the clinical software then what happens when someone goes back to edit it? Is it the last modified time or the original creation time and do we have a way of handling that? (Session 35 - 5/23/19)</summary>
+  <summary><strong>authorDatetime</strong>: With regard to the QDM attribute author dateTime, if that’s the time it’s entered into the clinical software then what happens when someone goes back to edit it? Is it the last modified time or the original creation time and do we have a way of handling that?  (Session 35 - 5/23/19)</summary>
 
-* We’re not sure as that has not come up before. There’s an amended time, which would still be the recorded time, so it may depend on your use case. The relevantDatetime would still be the dispense time. QDM doesn’t say how to handle it, but we may want to specify if it was the original time or amended time – we’d likely have to define it.
+* Thank you for this question. The issue is something the implementer needs to address. The QDM attribute author dateTime is defined as “The time the data element was entered into the clinical software.” This timing should be equivalent to a time stamp in the software. Any edits to the information entered might update the relevant dateTime or relevantPeriod to address the actual time an action occurred will have a new timestamp for the edits, but the original timestamp to indicate the activity should remain. All changes are new revisions with their own timestamps. While the answer may depend on the activity desired by the measure, the author dateTime should most likely be the time originally documented. Note that another use of author dateTime is to identify the timestamp for documenting negationRationale, the reason an action was not taken. Even if the negationRationale reason was modified, the original time documenting an action that did not happen for a reason should be the timestamp used for the measure concept. In this example, the “Medication, Dispensed” relevant dateTime is the time dispensed (in FHIR, whenHandedOver). If that were edited in a pharmacy system the actual relevant dateTime would be used for the calculation (i.e., the revised version). Implementers will need to determine if the edits are valid and acceptable as part of routine local data maintenance rules. 
 
 </details>
 
@@ -30,6 +30,12 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
   <summary><strong>Cumulative Medication Duration</strong>: In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, what if the first date is only at the day level but the second level precision is at the time level, do you still end up with an indecision? (Session 34 - 4/24/2019)</summary>
 
 * The engines do all the calculations so the lowest value of the less precise to the highest possible value of the less precise and they do the duration calculation between those and that gives them the result as an interval. In the example below, it would calculate from the earliest possible time, midnight, and the latest possible time, 11:59 PM, on the first date, giving you the same result. In general, it is okay for the format to be different between the 2 days. The actual result will be an uncertainty.
+
+```
+
+define DurationInDays: days between @2017-08-07T and @2017-08-14T17:00 // [6, 7]
+
+```
 
 </details>
 
@@ -73,7 +79,7 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
 </details>
 
 <details>
-  <summary><strong>Estimated Due Date</strong>: Regarding estimated due date definition – how can we be sure it's the last physical exam we're interested in. Mothers can have multiple babies over a period of time so how do we know which baby it is associated with on the mother"s record? For example, if a mother has 3 pregnancies but we want to reference the 2nd pregnancy, how do we link this last due date in the second pregnancy to the mother's record? (Session 33 - 3/28/2019)</summary>
+  <summary><strong>Estimated Due Date</strong>: Regarding estimated due date definition – how can we be sure it's the last physical exam we're interested in. Mothers can have multiple babies over a period of time so how do we know which baby it is associated with on the mother's record? For example, if a mother has 3 pregnancies but we want to reference the 2nd pregnancy, how do we link this last due date in the second pregnancy to the mother's record? (Session 33 - 3/28/2019)</summary>
 
 * This is a case of retrospective data. It might be possible to indicate a one-year time period prior to the delivery date of the referenced pregnancy. One might need to seek guidance from the American College of Obstetrics and Gynecology (ACOG) to get a definition of due date. Regardless, if the expectation is to perform a context-based query, the patient record and the related person might have to exist at the same time.
 
@@ -99,7 +105,9 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
 <details>
   <summary><strong>Relevant Period</strong>: Referring to CMS52v7, does the laboratory test always have a relevant period? (Session 35 - 5/23/19)</summary>
 
-* It does. It also has a resultDatetime, the time the result was actually reported. The authorDatetime is used to provide the negation time when representing a laboratory test not performed, but resultDatetime is used to indicate when it became available or posted and the relevantDatetime is used for the physiologic time, when it was drawn. There are some specimens that are obtained over a period of time. 
+* Since QDM 5.5, a “Laboratory Test, Performed” uses relevant dateTime to represent an activity that occurs at a single point in time (e.g., a fasting blood glucose with a single point in time collection), and relevantPeriod start and stop times for a laboratory test that occurs over a time interval (e.g., a 24-hour urine collection for creatinine clearance).
+
+Note, a measure developer should work with implementers to determine if timed collections are truly documented as a period or as a point in time to determine the appropriate representation in a measure. 
 
 </details>
 
