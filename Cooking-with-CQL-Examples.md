@@ -17,6 +17,9 @@ Topics:
 1. Composite Measure Calculation
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/47)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2047%202020-10-01%20Cooking%20with%20CQL%20Q%26As.pdf)
+     * Composite Measure Scoring 
+     * Linear Combination Options
 
 ## Cooking with CQL - Session 46 - 2020-07-30
 
