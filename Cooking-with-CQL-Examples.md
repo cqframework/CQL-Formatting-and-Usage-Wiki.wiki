@@ -1,10 +1,22 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 49 - 2020-12-03
+
+Tentative Topics:
+
+1. Cumulative Medication Duration
+2. Medication Coverage
+3. Risk Adjustment
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/49)
+
 ## Cooking with CQL - Session 48 - 2020-10-29
 
 Topics:
 
-1. Medication Coverage
+1. Lab Tests Every Six Weeks Redux
+2. QDM Timings
+3. Interval Boundary Access
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/48)
 
