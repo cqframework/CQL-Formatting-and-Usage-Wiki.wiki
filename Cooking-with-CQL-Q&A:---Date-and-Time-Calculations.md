@@ -196,7 +196,7 @@ define function "NormalizeInterval"(pointInTime DateTime, period Interval<DateTi
 </details>
 
 <details>
-  <summary><strong>normalizeInterval Function #2</strong>: When utilizing the normalizeInterval guidance, how do you clearly convey to the person retrieving the information how they should calculate the timing criteria (Session 48 - 10/29/20)</summary>
+  <summary><strong>normalizeInterval Function #2</strong>: When utilizing the normalizeInterval guidance, how do you clearly convey to the person retrieving the information how they should calculate the timing criteria? (Session 48 - 10/29/20)</summary>
 
 * You need to specify how you want the comparison to happen (e.g., start of or end of the interval). The example is concerned with the start of the interval; it starts 12 months or less before the start of “Measurement Period”.
 
@@ -210,6 +210,12 @@ Given that this "NormalizeInterval" will return an interval, the authoring envir
 
 </details>
 
+<details>
+  <summary><strong>normalizeInterval Function vs relevantPeriod</strong>: The 2021 HL7 and CMS QRDA Implementation Guides are not using the normalizeInterval function, but are using relevantPeriod and the period could be a dateTime or a period. If the QRDA file only includes a period, but the criteria is looking for a point of time, should we always pick the start of the period, end of the period, or consult the measure author to see which one is the intent of the measure? (Session 48 - 10/29/20)</summary>
+
+* The guidance would be to consult the measure author to confirm the intent of the measure. There are variations in the use of every data type such that either representation should be considered as part of the criteria in every case. Please submit all questions through the eCQM JIRA Issue Tracker by creating an issue ticket using the following link: https://oncprojectracking.healthit.gov/support/secure/CreateIssue!default.jspa. 
+
+</details>
 
 <details>
   <summary><strong>Relevant Period</strong>: Referring to CMS52v7, does the laboratory test always have a relevant period? (Session 35 - 5/23/19)</summary>
