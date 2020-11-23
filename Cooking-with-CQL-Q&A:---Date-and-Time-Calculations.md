@@ -118,6 +118,7 @@ define "Numerator":
 
 <details>
   <summary><strong>Lab Tests Every Six Weeks Revisited #2</strong>: In the Lab Tests Every Six Weeks Revisited example where lab tests need to happen every six weeks or LESS while the therapy is ongoing, why have you chosen to use days instead of weeks? (Session 48 - 10/29/2020)</summary>
+
 * To achieve this you can bound the start of chemotherapy to the start of the measurement period:
 ```
 
