@@ -95,6 +95,28 @@ define function "Glucocorticoids Dosage Per Day"(glucocorticoids List<Tuple {
 </details>
 
 <details>
+  <summary><strong>Lab Tests Every Six Weeks Revisited </strong>: In the Lab Tests Every Six Weeks Revisited example where lab tests need to happen every six weeks or LESS while the therapy is ongoing, why have you chosen to use days instead of weeks? 
+
+```
+
+
+define "Has Lab Test Intervals More Than Six Weeks":
+  "Valid Lab Test Intervals" LTI
+   where duration in days of LTI > 42
+
+define "Numerator":
+  Count("Valid Lab Test Intervals") >= 2
+    and not exists "Has Lab Test Intervals More Than Six Weeks"
+
+
+```
+(Session 48 - 10/29/2020)</summary>
+
+* We do not want tests performed in the 6th week. If you have a test that is performed at 6 weeks and 1 day, the duration would be 6 weeks since it has not yet hit the 7th week. Any test that is performed up to the day before the 7th week will still render as 6 weeks and since we do not want to count tests performed in the 6th week we need to use days.
+
+</details>
+
+<details>
   <summary><strong>Leap Year</strong>: CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? (Session 34 - 4/24/2019)</summary>
 
 * No, because months are still by calendar year too. If you had gone through February in 2012, you would have gotten 29 days. In order to avoid the issue with leap years, you should not combine moths and days and only use days to avoid this variability.
