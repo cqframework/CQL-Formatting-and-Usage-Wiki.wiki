@@ -198,6 +198,37 @@ And what will this Latest normalizeInterval function return?
 </details>
 
 <details>
+  <summary><strong>Latest and normalizeInterval Functions</strong>: For interval boundary access, are both the Latest and normalizeInterval functions applicable for the 2021 Annual Measure updates when we have six or seven data elements each of which have relevantDatetime and relevantPeriod? (Session 48 - 10/29/2020)</summary>
+
+* Yes, the Latest (used when the measure only requires one dateTime point) and NormalizeInterval functions need to be applied for any data element that has both relevantDatetime and relevantPeriod for the 2021 Annual Update. From the clinical perspective, the use of start time or end time needs to be determined by the measure author. The LatestOf and EarliestOf function can be used to apply both Latest/Earliest and NormalizeInterval. In order for measure developers to align with assessmentPerformed or procedurePerformed, the measure developers should utilize these expressions. 
+
+```
+define function Latest(period Interval<DateTime>):
+	  if (HasEnd(period)) then
+	    end of period
+	  Else
+	    start of period
+
+define function Earliest(period Interval<DateTime>):
+	  if (HasStart(period)) then
+	    start of period
+	  Else
+	    end of period
+
+//Latest(NormalizeInterval(Procedure.relevantDateTime, Procedure.relevantPeriod))
+
+define function LatestOf(pointInTime dateTime, period Interval<DateTime>):
+	  Latest(NormalizeInterval(pointInTime, period))
+
+define function EarliestOf(pointInTime dateTime, period Interval<DateTime>):
+	  Earliest(NormalizeInterval(pointInTime, period))
+
+```
+
+
+</details>
+
+<details>
   <summary><strong>Leap Year</strong>: CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? (Session 34 - 4/24/2019)</summary>
 
 * No, because months are still by calendar year too. If you had gone through February in 2012, you would have gotten 29 days. In order to avoid the issue with leap years, you should not combine moths and days and only use days to avoid this variability.
