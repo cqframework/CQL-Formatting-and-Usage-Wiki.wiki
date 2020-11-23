@@ -171,6 +171,33 @@ Min({
 </details>
 
 <details>
+  <summary><strong>Latest Function</strong>: For interval boundary access, what is the rationale for defining the Latest function?
+
+```
+
+define function Latest(period Interval<DateTime>):
+	  if (HasEnd(period)) then
+	    end of period
+	  Else
+	    start of period
+
+```
+
+And what will this Latest normalizeInterval function return?
+
+```
+
+//Latest(NormalizeInterval(Procedure.relevantDateTime, Procedure.relevantPeriod))
+
+```
+
+ (Session 48 - 10/29/2020)</summary>
+
+* The Latest function is only used for a dateTime interval. The Latest normalizeInterval function will return the latest point in the interval that is specified. If the dateTime interval has an end, meaning it does not have a null ending boundary, then the Latest function is going to return the end of that dateTime interval. Otherwise, the Latest function will return the start of that dateTime interval. 
+
+</details>
+
+<details>
   <summary><strong>Leap Year</strong>: CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? (Session 34 - 4/24/2019)</summary>
 
 * No, because months are still by calendar year too. If you had gone through February in 2012, you would have gotten 29 days. In order to avoid the issue with leap years, you should not combine moths and days and only use days to avoid this variability.
