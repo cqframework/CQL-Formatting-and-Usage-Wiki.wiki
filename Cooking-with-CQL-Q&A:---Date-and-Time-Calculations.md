@@ -177,6 +177,39 @@ Min({
 
 </details>
 
+<details>
+  <summary><strong>normalizeInterval Function</strong>: When discussing the normalizeInterval function, if the period is not known and the period only contains low with high as null flavor, will this function use the low to populate both periods? 
+
+```
+
+define function "NormalizeInterval"(pointInTime DateTime, period Interval<DateTime>):
+  if pointInTime is not null then Interval[pointInTime, pointInTime]
+    else if period is not null then period
+    else null as Interval<DateTime>
+
+```
+
+(Session 48 - 10/29/2020)</summary>
+
+* No because this function does not look inside the period that is provided. If a period is provided, it will return a result such as: if pointInTime is not null then Interval[pointInTime, pointInTime]. If the end point is null, it will stay as null. Even if the interval provided has null for both high and low, this function will still return this type of result since it is not a null interval; it is an interval with null boundaries.
+
+</details>
+
+<details>
+  <summary><strong>normalizeInterval Function #2</strong>: When utilizing the normalizeInterval guidance, how do you clearly convey to the person retrieving the information how they should calculate the timing criteria (Session 48 - 10/29/20)</summary>
+
+* You need to specify how you want the comparison to happen (e.g., start of or end of the interval). The example is concerned with the start of the interval; it starts 12 months or less before the start of “Measurement Period”.
+
+```["Procedure, Performed": "Primary TKA Procedure"] TKAProcedure
+ where Global."NormalizeInterval"(TKAProcedure.relevantDatetime, TKAProcedure.relevantPeriod)
+  starts 12 months or less before start of "Measurement Period"
+
+```
+
+Given that this "NormalizeInterval" will return an interval, the authoring environment will ensure that your timing phrase makes sense for that type. If you are comparing to a date, you have to consider the question of whether the comparison is to the start or end of the interval returned from NormalizeInterval.
+
+</details>
+
 
 <details>
   <summary><strong>Relevant Period</strong>: Referring to CMS52v7, does the laboratory test always have a relevant period? (Session 35 - 5/23/19)</summary>
