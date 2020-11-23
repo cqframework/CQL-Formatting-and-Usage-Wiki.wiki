@@ -117,6 +117,59 @@ define "Numerator":
 </details>
 
 <details>
+  <summary><strong>Lab Tests Every Six Weeks Revisited #2</strong>: In the Lab Tests Every Six Weeks Revisited example where lab tests need to happen every six weeks or LESS while the therapy is ongoing, why have you chosen to use days instead of weeks? (Session 48 - 10/29/2020)</summary>
+* To achieve this you can bound the start of chemotherapy to the start of the measurement period:
+```
+
+2019/11/01
+	      |--------------|----------------|----------------|--------------|
+	                |----------------------------------|
+	              2020/01/01                        2020/12/31
+	                                            |--------------|----------|
+
+
+```
+
+In this example, the measurement period is defined as:
+
+```
+
+define "Chemotherapy During Measurement Period":
+  ["Medication, Active": "Chemotherapy for Advanced Cancer"] Chemotherapy
+    where ( Chemotherapy.relevantPeriod starts 1 year or less before start "Measurement Period"
+        //and Chemotherapy.relevantPeriod overlaps "Measurement Period"
+    )
+
+```
+
+where the start of the chemotherapy (2019/11/01) is bound to the start of the measurement period (2020/01/01) and is defined as:
+
+```
+
+define "Start of Chemotherapy During Measurement Period":
+  Min("Chemotherapy During Measurement Period" Chemotherapy
+    return start of Chemotherapy.relevantPeriod
+)
+
+```
+
+The expression for the end of the measurement period is:
+
+```
+
+define "End of Chemotherapy During Measurement Period":
+Min({
+    end of "Measurement Period",
+    "Start of Chemotherapy During Measurement Period" + 1 year,
+    Max("Chemotherapy During Measurement Period" Chemotherapy
+      return end of Chemotherapy.relevantPeriod )
+})
+
+```
+
+</details>
+
+<details>
   <summary><strong>Leap Year</strong>: CQL logic calculates an interval using both days and months. The specific line of code in question refers to: FirstIndexAssessment.authorDatetime where we can use a combination of months and days. For this line of code, are leap years accounted for if you use 14 months? (Session 34 - 4/24/2019)</summary>
 
 * No, because months are still by calendar year too. If you had gone through February in 2012, you would have gotten 29 days. In order to avoid the issue with leap years, you should not combine moths and days and only use days to avoid this variability.
