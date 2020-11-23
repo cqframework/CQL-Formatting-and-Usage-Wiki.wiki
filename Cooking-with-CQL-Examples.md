@@ -20,6 +20,8 @@ Topics:
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/48)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2048%20-%202020-10-29%20Cooking%20with%20CQL.docx)
+     * Date and Time Calculation - Lab Tests Every Six Weeks Revisited 
+     * Date and Time Calculation - normalizeInterval function
 
 ## Cooking with CQL - Session 47 - 2020-10-01
 
