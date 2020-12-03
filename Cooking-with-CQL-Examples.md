@@ -2,11 +2,10 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 ## Cooking with CQL - Session 49 - 2020-12-03
 
-Tentative Topics:
+Topics:
 
-1. Cumulative Medication Duration
-2. Medication Coverage
-3. Risk Adjustment
+1. Connectathon 26 Review
+2. Cumulative Medication Duration
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/49)
 
