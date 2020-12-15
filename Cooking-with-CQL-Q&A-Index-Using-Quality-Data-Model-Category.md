@@ -70,7 +70,7 @@ Measurement Period is a calendar calculation. If you are using Measurement Perio
 <details>
   <summary><strong>Glucocorticoid Dosage Expression</strong>: For the glucocorticoid dosage expression, is using Date appropriate in place of DateTime? (Session 31 - 1/31/19)</summary>
 
-https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/31/87_GlucocorticoidDosage.cql#L128
+https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/31/87_GlucocorticoidDosage.cql#L128
 
 ```
 
