@@ -1,5 +1,16 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 50 - 2021-01-21
+
+Topics:
+
+1. Collapse with null ending boundary
+2. Medication Coverage (rolling out intervals)
+3. Falls per 1000 patient days (QDM and FHIR Ratio Measure)
+4. QDM 5.6 Entities
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/50)
+
 ## Cooking with CQL - Session 49 - 2020-12-03
 
 Topics:
