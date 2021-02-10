@@ -121,6 +121,54 @@ define "My Qualifying Encounters":
 </details>
 
 <details>
+  <summary><strong>QDM 5.5 and the RatioExample library</strong>: Using Quality Data Model (QDM) 5.5 and the RatioExample library, we want to calculate the number of inpatient falls with major injury per 1,000 patient days. We can represent the measure as an encounter-based ratio measure, but there is not a mechanism in the current Clinical Quality Language (CQL)-based Health Quality Measure Format (HQMF) to specify that the ratio should be “per 1,000 days.” How can we build this in CQL so we can express in the Measure Authoring Tool (MAT)?  (Session 50 - 1/21/21)</summary>
+
+* When we try to express the measure as a continuous variable measure, it results in the calculation happening per case rather than at the population level, e.g., per 1,000 days. Therefore, it does not combine the fractions properly. This question is in reference to the measure Qualifying Encounters and Falls with Major Injury.
+
+```
+
+define "Qualifying Encounters":
+	  ["Encounter, Performed": "Inpatient"]
+
+define "Falls with Major Injury":
+	  ["Assessment, Performed": "Fall"]
+
+```
+
+The Denominator Observation for an Encounter is the duration in hours of the Hospitalization Encounter divided by 24. The Numerator Observation is the count of Falls with Major Injury during that Encounter. You set this up as a ratio measure where the observation for the denominator uses Function 1 and the observation for the numerator uses Function 2.
+
+```
+
+Function 1:
+define function "Denominator Observation"(Encounter "Encounter, Performed"):
+	  duration in hours of Global.Hospitalization(Encounter) / 24
+
+Function 2:
+define function "Numerator Observation"(Encounter "Encounter, Performed"):
+	  Count(
+	    "Falls with Major Injury" Falls
+	      where Falls.relevantDatetime during Encounter.relevantPeriod
+	        or Falls.relevantPeriod during Encounter.relevantPeriod
+	  )
+
+```
+
+We are able to express this ratio measure in the Measure Authoring Tool (MAT) and get a successful export, but the last piece of the performance rate is to express per 1,000 patient days. To allow the measure to express the “rate per 1000” requirement, we are proposing an extension to the Clinical Quality Language (CQL)-based Health Quality Measure Format (HQMF) Implementation Guide (IG) that serves as a post-production calculation in implementation:
+
+Proposed Extension
+```
+
+<component typeCode="COMP">
+	        <cql-ext:measureValue nullFlavor="DER" xsi:type="PQ">
+	            <unit value="/1000d"/>
+	        </cql-ext:measureValue>
+	    </component>
+
+```
+
+</details>
+
+<details>
   <summary><strong>Related Person QDM datatype</strong>: Does the new Related Person QDM datatype allow an eCQM specification to reference information about a related person that is already present in the patient’s record? As an example, instead of a direct context query, maternal information may be shared in a C-CDA and incorporated into an infant’s record. (Session 33 - 3/28/19)</summary>
 
 * Yes, the new QDM datatype Related Person will allow reference to information that is already present in the patient’s record yet represents information about the related person.
