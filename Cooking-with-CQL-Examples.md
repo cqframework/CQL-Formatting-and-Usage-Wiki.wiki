@@ -10,6 +10,10 @@ Topics:
 4. QDM 5.6 Entities
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/50)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2050%202021-01-21%20Cooking%20with%20CQL%20Q%26A.docx)
+     * Date and Time Calculation - Third test as successor maximum for test expressions for collapse with null ending boundary
+     * Using Quality Data Model - Number of inpatient falls with major injury per 1,000 patient days
+     * Using Quality Data Model - Specifying an Individual Actor is a Member of an Organization expression
 
 ## Cooking with CQL - Session 49 - 2020-12-03
 
