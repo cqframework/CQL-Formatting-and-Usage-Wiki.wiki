@@ -23,6 +23,7 @@ Topics:
 2. Cumulative Medication Duration
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/49)
+* There were no Q&As for this session
 
 ## Cooking with CQL - Session 48 - 2020-10-29
 
