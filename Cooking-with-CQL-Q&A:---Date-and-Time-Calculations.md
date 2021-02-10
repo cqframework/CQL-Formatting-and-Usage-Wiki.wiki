@@ -18,6 +18,43 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 
 </details>
 
+<details>
+  <summary><strong>Collapse with Null Entry Boundary</strong>: In the example test expressions for collapse with null ending boundary, if you define a third test as successor maximum, would that throw an error?
+
+```
+
+define Test1:
+	  collapse(
+	    {
+	      Interval[@2021-01-06, @2021-01-08],
+	      Interval[@2021-01-08, null]
+	    }
+	  )
+
+define Test2:
+	  collapse(
+	    {
+	      Interval[@2021-01-06, @2021-01-08],
+	      Interval[@2021-01-08, null],
+	      Interval[@2021-01-15, @2021-01-18]
+	    }
+	  )
+
+
+/*
+	Results:
+	Test1=[Interval[2021-01-06, 9999-12-31]]
+	Test2=[Interval[2021-01-06, 9999-12-31]]
+	*/
+
+```
+(Session 50 - 1/21/2021)</summary>
+
+* Yes. A third test, successor of maximum DateTime, does throw an error. The Java and Java Script implementations are mostly likely testing the boundary first. The eCQM Standards Team will confirm what the Java and Java Script implementations are testing. The pseudo code used to test this function is: http://build.fhir.org/ig/HL7/cql/09-b-cqlreference.html#collapse.
+
+Define Test 3: successor of maximum DateTime – when tested presented an error
+
+</details>
 
 <details>
   <summary><strong>Cumulative Medication Duration</strong>: In the example of the QDM documentation illustrating the Cumulative Medication Duration calculation, if the second date is prior to the first date, does that always get to negative? Does this uncertainty play into that calculation? (Session 34 - 4/24/2019)</summary>
