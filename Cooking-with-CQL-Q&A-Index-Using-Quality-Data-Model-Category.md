@@ -174,3 +174,30 @@ Proposed Extension
 * Yes, the new QDM datatype Related Person will allow reference to information that is already present in the patient’s record yet represents information about the related person.
 
 </details>
+
+
+<details>
+  <summary><strong>Specifying an Individual Actor is a Member of an Organization</strong>: The example as seen below relates to Specifying an Individual Actor is a Member of an Organization. The expression defines an Organization as the Quality Data Model (QDM) Entity used for the encounter participant. Further, it indicates that the individual who orders an eye examination (Intervention, Order) using the QDM Entity Practitioner and that the practitioner identifier is within the organization identified as the performer of the qualifying encounter. The expression also assures the individual who performs the eye examination (Intervention, Performed) is also a practitioner whose identifier is within the organization identified as the performer of the qualifying encounter. Note that this is a hypothetical example. All the actor identification requirements are optional at the discretion of the measure developer and all require validation that seeking such detail is feasible for implementation.
+
+```
+
+define "Eye Exam Complete":
+
+  ["Intervention, Performed": "Diabetic Eye Exam"] EyeExam
+    with "Qualifying Encounters (4)" Encounter
+      such that exists (
+        EyeExam.performer Performer
+          where Performer is Organization
+            and Performer.id in Encounter.participant.id
+      )
+        and exists (
+          EyeExam.performer Performer
+            where Performer is "Practitioner"
+              and Performer.specialty in "Ophthalmology"
+        )
+```
+
+In this example, will the expression work in Bonnie? (Session 50 - 1/21/21)</summary>
+
+* The solution will work in Bonnie FHIR (since it is using the latest version of the JavaScript engine that supports the is/as operators), but will not work in Bonnie QDM.
+</details>
