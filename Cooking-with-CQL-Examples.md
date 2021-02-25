@@ -1,5 +1,25 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 52 - TBD
+
+Topics (tentative):
+
+1. TSH Testing Every 8 Weeks
+1. Bleeding Events
+1. Conversion of existing QDM-based CQL to FHIR
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/52)
+
+## Cooking with CQL - Session 51 - 2021-02-25
+
+Topics:
+
+1. Cumulative Medication Duration in FHIR
+1. Calculating Months
+1. Week or wk?
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/51)
+
 ## Cooking with CQL - Session 50 - 2021-01-21
 
 Topics:
