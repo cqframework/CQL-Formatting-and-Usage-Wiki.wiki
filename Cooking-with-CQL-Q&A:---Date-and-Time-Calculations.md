@@ -8,6 +8,25 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 </details>
 
 <details>
+  <summary><strong>Calculating the overall expected duration (days) of a medication request in FHIR</strong>: In calculating the overall expected duration (days) of a medication request in Fast Healthcare Interoperability Resources® (FHIR)®, would the logic expression used for variable frequency and periodUnit still apply if the prescription is an absolute order, such as one dosage a day or one dosage every 12 hours? For a prescription that is an absolute order, such as that described, does the logic of using a variable frequency and periodUnit still apply?
+
+```
+
+(quantity / (dosage * frequency)) * (1 + numberOfRepeatsAllowed)
+
+dosage: Coalesce(end of doseAndRate.doseRange, doseAndRate.doseQuantity)
+frequency: Coalesce(frequencyMax, frequency)
+period: Quantity(period, periodUnit)
+
+```
+
+(Session 51 - 2/25/2021)</summary>
+
+* The variable logic expression would still apply for defined medication orders (e.g., defined quantity, specified duration). The frequencyMax would be empty and period max would not be defined. The calculation would only return the frequency and period.
+
+</details>
+
+<details>
   <summary><strong>Coalesce</strong>: In the Coalesce expression, if the patient record has an order performed date of 12/12 but the performed author DateTime is 12/07 what is the result? 
 
 `Coalesce(start of ComfortMeasures.relevantPeriod, ComfortMeasures.authorDatetime)` 
