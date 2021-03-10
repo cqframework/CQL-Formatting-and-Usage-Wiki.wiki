@@ -19,6 +19,9 @@ Topics:
 1. Week or wk?
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/51)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2051%202021-02-25%20Cooking%20with%20CQL%20Q%26A.docx)
+     * Date and Time Calculation - Calculating the overall expected duration (days) of a medication request in FHIR (periodUnit)
+     * Date and Time Calculation - Calculating the cumulative period or start date for a single medication request in FHIR (validityPeriod or authoredOn)
 
 ## Cooking with CQL - Session 50 - 2021-01-21
 
