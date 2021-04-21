@@ -15,8 +15,9 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 
 </details>
 
-details>
+<details>
   <summary><strong>immune check inhibitor (ICI) therapies</strong>: How do you write an expression to return all immune check inhibitor (ICI) therapies, over a 12-month period, where the ICI administration dates are eight weeks or less between administration? (Session 52 - 3/25/21)</summary>
+
 * The intent is that the administrations are eight weeks or less apart. There is a string of data points that are no more than eight weeks apart until the endpoint. The endpoint could be where the ICI therapy is greater than eight weeks from the previous administration, the end of the one-year treatment period from the start of ICI therapy, or the end of the measurement period.
 
 ```
