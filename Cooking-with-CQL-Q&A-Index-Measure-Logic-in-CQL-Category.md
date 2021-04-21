@@ -102,7 +102,22 @@ define "Macular Edema Findings":
 
 </details>
 
+<details>
+  <summary><strong>Bleeding events encounters</strong>: Using Quality Data Model (QDM) 5.5 and encounter-based logic, we are looking for encounters where bleeding events occur during both the encounter and within 5 days following an anticoagulant medication administration. If we use the 'from' and 'let' query, does that eliminate an occurrence issue to ensure that all three things (qualifying encounter, anticoagulant medication administration, and bleeding event diagnosis) occurred on the one encounter? There could be multiple qualifying encounters and some of these could happen across encounters but not all occurring on the same exact encounter.  (Session 52 - 3/25/21)</summary>
+* The keyword 'from' followed by multiple sources of qualifying encounters, bleeding diagnoses, and administered anticoagulant medications specifies a “multi-source query”. In a multi-source query, conceptually, all combinations of elements from each of the input sources are considered. This particular query has 3 sources, so the query ranges over “triples” representing the combined elements from each source. The elements from each source can be referenced within the query by its alias name. The Global "HospitalizationWithObservation" function expands the time constraints of a "Qualifying Encounters" inpatient hospitalization to include an immediately preceding Observation and/or Emergency Department stay. The 'where' clause filters the results to encounters where the bleeding diagnosis started during the “HospitalizationWithObservation” period of the encounter. The where clause also filters the results to encounters where there is an anticoagulant medication administered during the hospitalization period of the encounter and the bleeding diagnosis starts 120 hours or less after the anticoagulant medication was administered. Note that if the where clause does not constrain the results, all possible combinations of the input sources will be returned.
 
+```
+define "Encounters With Critical Bleeding Diagnosis":
+  from
+    "Qualifying Encounters" QualifyingEncounter,
+    ["Diagnosis": "Bleeding at Critical Site"] BleedingDiagnosis,
+    ["Medication, Administered": "Anticoagulants for VTE Prophylaxis"] AnticoagulantMedication
+    where BleedingDiagnosis.prevalencePeriod during Global."HospitalizationWithObservation" ( QualifyingEncounter )
+      and BleedingDiagnosis.prevalencePeriod starts 120 hours or less after AnticoagulantMedication.relevantDatetime
+      and AnticoagulantMedication.relevantDatetime during Global."HospitalizationWithObservation" ( QualifyingEncounter )
+    return QualifyingEncounter
+```
+</details>
 
 <details>
   <summary><strong>Blood Pressure as an Observation vs Component of an Observation</strong>: Is blood pressure identified as an observation or as a component of an observation?  (Session 28 - 9/27/18)</summary>
