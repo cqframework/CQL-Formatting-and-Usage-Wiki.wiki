@@ -128,3 +128,50 @@ NewSUDEncounter.relevantPeriod
 ```
 
 </details>
+
+<details>
+  <summary><strong>TST Testing very 8 Weeks</strong>: When working with a measure that is looking for patients for whom thyroid stimulating hormone (TSH or T4) testing is performed at least once every 8 weeks while receiving immune check inhibitor (ICI) therapy for a maximum duration of 1 year from the start of ICI therapy, how can the data be sorted into relevant bins while looking for an abnormal TSH or T4 result? (Session 52 - 3/25/21)</summary>
+
+* For each TSH or T4 lab test performed, there should be a laboratory test result returned to the eight-week bin that the lab result is associated with. Lab results are assigned to a bin by the result date being within the bin boundaries. Bins start with the beginning of ICI therapy, indexed 1 through x, where bin 1 is from zero to eight weeks after the start of ICI therapy and x is the end of that eight-week period. The subsequent bin, e.g., bin 2, starts at the previous bin’s ending point and goes through the next eight-week period.
+
+The bin intervals could be constructed as follows:
+Bin 1:   0 weeks <= x <   8 weeks
+Bin 2:   8 weeks <= x < 16 weeks
+Bin 3: 16 weeks <= x < 24 weeks
+Bin 4: 24 weeks <= x < 32 weeks
+Bin 5: 32 weeks <= x < 40 weeks
+Bin 6: 40 weeks <= x < 48 weeks
+Bin 7: 48 weeks <= x < 56 weeks
+
+If the patient stops therapy before exactly 1 year from therapy start date, look for 1 TSH test within the bin for which the patient therapy end date falls. If the patient is still on therapy when they reach 1 year from therapy start date, look for a final TSH test within bin 7 (week 48-56). If the patient is on therapy for less than 8 weeks, look for 1 TSH test within bin 1.
+
+```
+define "ICI Therapy Bins":
+   expand Interval[1, "Required Bins"]
+
+```
+Then use the bin numbers to construct 8-week intervals, beginning at the start of ICI:
+```
+define "ICI Therapy Bin Periods":
+   "ICI Therapy Bins" Bin
+     return Interval["Start of ICI" + ((Bin - 1) * 8 weeks), "Start of ICI" + (Bin * 8 weeks))
+
+```
+Then look for bin periods that contain the expected tests:
+```
+define "ICI Therapy Bin Periods with Required Test Lab":
+   "ICI Therapy Bin Periods" Period
+     with "Test Lab" LT
+       such that LT.relevantDatetime during Period
+
+```
+Then in the numerator:
+```
+define "Required Bins":
+  (weeks between "Start of ICI" and "End of ICI") div 8
+
+define "Proposed Numerator":
+   Count("ICI Therapy Bin Periods with Required Test Lab") = "Required Bins"
+
+```
+</details>
