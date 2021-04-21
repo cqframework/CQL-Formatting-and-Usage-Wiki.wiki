@@ -15,6 +15,34 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 
 </details>
 
+details>
+  <summary><strong>immune check inhibitor (ICI) therapies</strong>: How do you write an expression to return all immune check inhibitor (ICI) therapies, over a 12-month period, where the ICI administration dates are eight weeks or less between administration? (Session 52 - 3/25/21)</summary>
+* The intent is that the administrations are eight weeks or less apart. There is a string of data points that are no more than eight weeks apart until the endpoint. The endpoint could be where the ICI therapy is greater than eight weeks from the previous administration, the end of the one-year treatment period from the start of ICI therapy, or the end of the measurement period.
+
+```
+
+define "ICI Starts Within 8 weeks Interval":
+  "ICI Therapy" Therapy
+    without "ICI Therapy" PriorTherapy
+      such that PriorTherapy !~ Therapy
+        and PriorTherapy.relevantPeriod starts 57 days or more before day of start of Therapy.relevantPeriod
+
+define "Start of ICI":
+  Min("ICI Starts Within 8 weeks Interval" ICITherapy
+      return start of ICITherapy.relevantPeriod
+  )
+
+define "End of ICI":
+  Min({
+    end of "Measurement Period", "Start of ICI" + 1 year, Max("ICI Starts Within 8 weeks Interval" Therapy
+        return
+        end of Therapy.relevantPeriod
+    )}
+  )
+
+```
+</details>
+
 <details>
   <summary><strong>Multiple Source Queries with No Attributes</strong>: In multi-source queries, if an attribute is not mentioned specifically in the query, like the "method" attribute, will it still be included in the return? (Session 35 - 5/23/19)</summary>
 
