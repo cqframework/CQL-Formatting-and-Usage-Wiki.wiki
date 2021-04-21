@@ -19,6 +19,11 @@ Topics:
 1. Composite Measure Calculation with mixed-basis components
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/52)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2052%202021-03-25%20Cooking%20with%20CQL%20Q%26As.docx)
+     * Queries in CQL - Immune Check Inhibitor (ICI) therapies Expressions
+     * Queries in CQL - TST Testing very 8 Weeks
+     * Measure Logic in CQL - Bleeding Events Encounters
+
 
 ## Cooking with CQL - Session 51 - 2021-02-25
 
