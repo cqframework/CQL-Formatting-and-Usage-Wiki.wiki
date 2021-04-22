@@ -1,12 +1,22 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 53 - 2021-04-22 (Tentative)
+## Cooking with CQL - Session 54 - 2021-05-27 (Tentative)
 
-Topics (tentative):
+Topics (Tentative):
 
+1. Cumulative Medication Duration in FHIR
+1. Full Example of QDM to QICore Measure Translation
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/54)
+
+## Cooking with CQL - Session 53 - 2021-04-22
+
+Topics:
+
+1. TSH Testing Monitoring
 1. Expand Interval Examples
 1. Resolving and Tracing FHIR References in CQL
-1. Conversion of existing QDM-based CQL to FHIR
+1. [CQL Exercises](https://github.com/cqframework/cqf-exercises)
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/53)
 
