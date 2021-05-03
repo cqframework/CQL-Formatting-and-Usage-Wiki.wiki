@@ -640,7 +640,7 @@ CQL provides a complete set of interval comparison operators:
 
 ## Timing Phrases
 
-CQL also supports timing phrases that make it easier to express precise relationships between intervals using natural language. The `before` and `after operators can have a prefix of `starts` or `ends`, and a suffix of `start` or `end`. For example:
+CQL also supports timing phrases that make it easier to express precise relationships between intervals using natural language. The `before` and `after` operators can have a prefix of `starts` or `ends`, and a suffix of `start` or `end`. For example:
 
     IntervalX starts before start IntervalY
 
