@@ -19,6 +19,12 @@ Topics:
 1. [CQL Exercises](https://github.com/cqframework/cqf-exercises)
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/53)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2053%202021-04-22%20Cooking%20with%20CQL%20Q%26A.docx)
+     * Queries in CQL - Immune Check Inhibitor (ICI) therapy with Thyroid Stimulating Hormone (TSH) testing in overlapping measurement periods
+     * Queries in CQL - Therapy.relevantPeriod 
+     * Queries in CQL - Immune Check Inhibitor (ICI) therapy Bins - expand operator
+     * Queries in CQL - library to illustrate  patterns for accessing FHIR through references
+     * General CQL - CQL vs FHIRv4.0 nested structure
 
 ## Cooking with CQL - Session 52 - 2021-03-24
 
