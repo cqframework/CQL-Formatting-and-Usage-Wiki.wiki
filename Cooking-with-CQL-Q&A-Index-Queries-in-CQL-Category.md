@@ -131,7 +131,9 @@ define "End of ICI":
 
 <details>
   <summary><strong>Library to illustrate patterns for accessing FHIR through references</strong>: When using a library to illustrate patterns for accessing related Fast Healthcare Interoperability Resources® (FHIR®) through references, what does the highlighted term Medication refer to in the line of code below? 
+
 ```
+
 1.5 Translator also supports related context retrieve usage:
 
 define TestMedicationRequest1B:
@@ -140,7 +142,9 @@ define TestMedicationRequest1B:
       such that M.code in "Aspirin"
 
 ```
+
 (Session 53 - 4/22/21)</summary>
+
 * In this line of code, Medication references that a medication request can have as its medication element a codable concept or a reference to a medication resource, depending on the server. The example defines it as a reference to a medication resource.
 
 </details>
