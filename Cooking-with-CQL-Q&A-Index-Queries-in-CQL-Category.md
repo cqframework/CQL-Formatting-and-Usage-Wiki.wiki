@@ -133,7 +133,7 @@ define "End of ICI":
   <summary><strong>Library to illustrate patterns for accessing FHIR through references</strong>: When using a library to illustrate patterns for accessing related Fast Healthcare Interoperability Resources® (FHIR®) through references, what does the highlighted term Medication refer to in the line of code below? 
 ```
 1.5 Translator also supports related context retrieve usage:
-*/
+
 define TestMedicationRequest1B:
   [MedicationRequest] MR
     with [MR.medication -> Medication] M
