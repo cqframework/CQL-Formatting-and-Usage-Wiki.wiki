@@ -16,6 +16,65 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 </details>
 
 <details>
+  <summary><strong>immune check inhibitor (ICI) therapy with Thyroid Stimulating Hormone (TSH) testing in overlapping measurement periods</strong>: For patients receiving immune checkpoint inhibitor (ICI) therapy for the treatment of cancer, and need thyroid-stimulating hormone (TSH) testing every eight weeks, how do you write an expression to capture appropriate TSH testing during ICI therapy administration where the first ICI treatment period starts within the measurement period? An ICI treatment period is defined as consecutive ICI administrations no more than eight weeks apart.
+
+The example below illustrates a patient with three ICI treatment periods in the lines under the designation of the years: one beginning in the previous measurement year (2019), one beginning in the current measurement year (2020), and one beginning in the following year (2021). The 2nd treatment period is selected because it is the first treatment period that starts within the measurement period of 2020.
+
+```
+2019                     2020                  2021
+|------------------------|---------------------|--------------------|
+         |--|--|--|---|---|---|    |---|----|---|---|----|      |---|---|--|
+
+```
+
+(Session 53 - 4/22/21)</summary>
+
+* To create the logic expression for the 2022 measurement period, scan across all the ICI therapies and find the first 8-week course interval that has an administration start date in the intended measurement period (August 2021). Exclude the 8-week course of therapy that was captured in the previous measurement period and that overlaps into the current measurement period (October 2020 – March 2021). The expression is:
+
+```
+define "ICI Therapy":
+  ["Medication, Administered": "Immune Checkpoint Inhibitor"] ICI
+
+define “ICI Starts Within 8 weeks Interval”:
+  {
+	    First(
+	      "ICI Therapy" Therapy
+	        without "ICI Therapy" PriorTherapy
+	          such that PriorTherapy.relevantPeriod starts 57 days or more before day of start of Therapy.relevantPeriod
+	        where Therapy.relevantPeriod starts 1 year or less before start of "Measurement Period"
+	        sort by start of relevantPeriod
+	    )
+	  }
+
+
+```
+</details>
+
+<details>
+  <summary><strong>immune check inhibitor (ICI) therapy with Thyroid Stimulating Hormone (TSH) testing - Therapy.relevantPeriod </strong>:When writing an expression to capture thyroid-stimulating hormone (TSH) lab tests at the start of an 8-week course of immune checkpoint inhibitor (ICI) therapy, specifically dates that are in between measurement periods and you do not want to duplicate administration dates captured in a previous measurement period, is the statement where Therapy.relevantPeriod starts 1 year or less before start of "Measurement Period" in the logic expression redundant since this statement is the timing for the ICI therapy definition? (Session 53 - 4/22/21)</summary>
+* The where Therapy.relevantPeriod starts 1 year or less before start of "Measurement Period" statement should remain within the logic expression since, in this case, we deleted it from the define "ICI Therapy": ["Medication, Administered": "Immune Checkpoint Inhibitor"] ICI, which then removed the limitation.
+
+```
+define "ICI Therapy":
+  ["Medication, Administered": "Immune Checkpoint Inhibitor"] ICI
+
+define “ICI Starts Within 8 weeks Interval”:
+  {
+	    First(
+	      "ICI Therapy" Therapy
+	        without "ICI Therapy" PriorTherapy
+	          such that PriorTherapy.relevantPeriod starts 57 days or more before day of start of Therapy.relevantPeriod
+	        where Therapy.relevantPeriod starts 1 year or less before start of "Measurement Period"
+	        sort by start of relevantPeriod
+	    )
+	  }
+
+
+```
+</details>
+
+
+<details>
   <summary><strong>immune check inhibitor (ICI) therapies</strong>: How do you write an expression to return all immune check inhibitor (ICI) therapies, over a 12-month period, where the ICI administration dates are eight weeks or less between administration? (Session 52 - 3/25/21)</summary>
 
 * The intent is that the administrations are eight weeks or less apart. There is a string of data points that are no more than eight weeks apart until the endpoint. The endpoint could be where the ICI therapy is greater than eight weeks from the previous administration, the end of the one-year treatment period from the start of ICI therapy, or the end of the measurement period.
