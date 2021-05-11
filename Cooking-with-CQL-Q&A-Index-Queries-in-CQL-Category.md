@@ -17,12 +17,15 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 
 <details>
   <summary><strong>immune check inhibitor (ICI) therapy Bins - expand operator</strong>: When defining the immune checkpoint inhibitor (ICI) therapy Bins, the expand operator was used to create a list. Since the return point from X will return an integer, are we able to subtract since it is an integer and not a list anymore?
+
 ```
 define "ICI Therapy Bins":
 //  expand Interval[1, "Required Bins"] // { 1, 2, 3, 4, 5 }
   (expand { Interval[1, "Required Bins"] }) X
     return point from X
+
 ```
+
 (Session 53 - 4/22/21)</summary>
 
 * The expand operator expression will always be used to create a list but it can be a list of integers or a list of integer intervals, depending on whether you pass it a single interval, or a list of intervals. The single interval option was introduced in CQL 1.5, so in 1.4, you need to use the syntax to 1) provide the Interval from 1 to Required Bins to the expand as a list (using the braces), and 2) return the result of each interval returned from the expand as a single point (using the return point from X):
