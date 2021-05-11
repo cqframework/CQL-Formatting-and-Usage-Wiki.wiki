@@ -77,7 +77,6 @@ define “ICI Starts Within 8 weeks Interval”:
   <summary><strong>immune check inhibitor (ICI) therapy with Thyroid Stimulating Hormone (TSH) testing - Therapy.relevantPeriod </strong>: When writing an expression to capture thyroid-stimulating hormone (TSH) lab tests at the start of an 8-week course of immune checkpoint inhibitor (ICI) therapy, specifically dates that are in between measurement periods and you do not want to duplicate administration dates captured in a previous measurement period, is the statement where 
 
 Therapy.relevantPeriod starts 1 year or less before start of "Measurement Period" 
-
 in the logic expression redundant since this statement is the timing for the ICI therapy definition? (Session 53 - 4/22/21)</summary>
 * The where Therapy.relevantPeriod starts 1 year or less before start of "Measurement Period" statement should remain within the logic expression since, in this case, we deleted it from the define "ICI Therapy": ["Medication, Administered": "Immune Checkpoint Inhibitor"] ICI, which then removed the limitation.
 
