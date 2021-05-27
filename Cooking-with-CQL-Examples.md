@@ -1,11 +1,12 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-## Cooking with CQL - Session 54 - 2021-05-27 (Tentative)
+## Cooking with CQL - Session 54 - 2021-05-27
 
 Topics (Tentative):
 
 1. Cumulative Medication Duration in FHIR
-1. Full Example of QDM to QICore Measure Translation
+1. Patterns and Practices
+1. Stratification
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/54)
 
