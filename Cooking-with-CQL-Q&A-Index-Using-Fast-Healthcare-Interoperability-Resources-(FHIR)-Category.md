@@ -139,6 +139,42 @@ define function MedicationDispensePeriod(Dispense "MedicationDispense"):
 </details>
 
 <details>
+  <summary><strong>Cumulative Medication Duration - semantic clinical drug (SCD) concept</strong>: Regarding Cumulative Medication Duration in FHIR, what logic expression should the measure developer use for a prescription specifying a number of tablets and uses a semantic clinical drug (SCD) concept that specifies the tablet strength (e.g., lisinopril 10 mg tablet, administer two tablets)? (Session 54 - 5/27/21)</summary>
+
+* The MedicationRequestPeriod logic expression applies the doseQuantity function to calculate the prescription amount, depending on the preparation of the medication (e.g., tablets, liquid, patches). The code for the particular medication (e.g., lisinopril) provides the dosage strength.
+
+```
+define function MedicationRequestPeriod(Request "MedicationRequest"):
+	  Request R
+	    let
+	      dosage: singleton from R.dosageInstruction,
+	      doseAndRate: singleton from dosage.doseAndRate,
+	      doseRange: doseAndRate.dose as Range,
+	      doseQuantity: doseAndRate.dose as SimpleQuantity,
+	      dose: Coalesce(end of doseRange, doseQuantity),
+	      timing: dosage.timing,
+	      frequency: Coalesce(timing.repeat.frequencyMax, timing.repeat.frequency),
+	      period: System.Quantity { value: timing.repeat.period, unit: timing.repeat.periodUnit.value },
+	      dosesPerDay: Coalesce(ToDaily(frequency, period), Count(timing.repeat.timeOfDay), 1.0),
+	      boundsPeriod: timing.repeat.bounds as Period,
+	      daysSupply: R.dispenseRequest.expectedSupplyDuration,
+	      quantity: R.dispenseRequest.quantity,
+	      refills: Coalesce(R.dispenseRequest.numberOfRepeatsAllowed, 0),
+	      startDate:
+	        Coalesce(
+	          start of boundsPeriod,
+	          start of R.dispenseRequest.validityPeriod,
+	          R.authoredOn
+	        )
+	    return
+	      if HasEnd(boundsPeriod) then
+	        Interval[startDate, end of boundsPeriod]
+	      else
+	        Interval[startDate, startDate + Coalesce(daysSupply, quantity / (dose * dosesPerDay)) * (1 + refills)]
+```
+</details>
+
+<details>
   <summary><strong>EXM130 - FHIR.Timing and FHIR.String</strong>: In the EXM130 expression below, would it be better to move the FHIR.Timing and the FHIR.string to the bottom of the list if one were to prioritize the list? 
 
 ```
