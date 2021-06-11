@@ -109,7 +109,9 @@ where P.status = 'completed'
 
 <details>
   <summary><strong>Cumulative Medication Duration - MedicationDispensePeriod</strong>: Regarding Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), within the define function of the MedicationDispensePeriod logic expression, when would a measure developer use the start of boundsPeriod compared to D.whenPrepared? The structure of the Coalesce line of code is written in a way that suggests start of boundsPeriod is the preferential timing attribute for the MedicationDispensePeriod logic expression in all cases. 
+
 ```
+
 define function MedicationDispensePeriod(Dispense "MedicationDispense"):
 	  Dispense D
 	    let
@@ -135,6 +137,8 @@ define function MedicationDispensePeriod(Dispense "MedicationDispense"):
 	      else
 	        Interval[startDate, startDate + Coalesce(D.daysSupply, D.quantity / (dose * dosesPerDay))]
 ```
+
+
 (Session 54 - 5/27/21)</summary>
 
 * The CQI/Clinical Decision Support (CDS) Work Group discussed this topic at the meeting with the Pharmacy Work Group on May 28, 2021, where the Work Groups agreed that the start of boundsPeriod should not be used to determine when the medication becomes available to the patient. The Work Groups determined the preference is whenHandedOver, but if unavailable, then whenPrepared is a reliable boundary. Therefore, the Work Group removed the start of boundsPeriod from the MedicationDispensePeriod definition in the updated version.
