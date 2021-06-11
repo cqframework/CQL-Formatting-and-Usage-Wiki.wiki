@@ -645,7 +645,54 @@ define "Bilirubin Test": ["Laboratory Test, Performed": "Bilirubin"] L
 This returns all Bilirubin Tests for the patient that occurred during an Open and Endoscopic CABG during a qualifying encounter and with a result > 2 'mg/dL'.
 
 </details>
+<details>
+  <summary><strong>Stratification - libraries:</strong>With the stratifications being somewhat independent of the measure logic itself, it would be interesting to put the stratifiers in a stratifier library, but if you do, how do you reference outside that measure to the library in Fast Healthcare Interoperability Resources® (FHIR)? This would effectively have a library referencing another library resource (Session 54 - 5/27/21)</summary>
 
+* The use of a library, in this case a stratifier library, is a specific conformance requirement put on measures, and the Quality Measure Implementation Guide references specifically, so that all the expressions in a given measure are referencing the expressions in a single library. From an implementation perspective, that means the engine does not have to resolve library references outside of the engine, it only has to resolve references within that boundary. 
+</details>
+
+<details>
+  <summary><strong>Stratifiers within a numerator:</strong>The expectation is for a stratifier to be a complete and disjoint partitioning of the population. For implementations that perform case-at-a-time processing, the calculation and collection of the stratifiers may be part of processing each time, whereas for implementations that evaluate at the population level, there may be independent calculation of the stratifiers. If the logic applies stratifiers to each set of population criteria by default, what is the advantage of applying a stratifier only within a numerator? What is a use case for which that scenario would come up? 
+
+
+```
+
+define "Initial Population for Stratifier 1":
+  AgeInYearsAt(start of "Measurement Period") >= 6
+    and AgeInYearsAt(start of "Measurement Period") < 20
+    and exists ( "Qualifying Encounters" )
+    // AND the Stratifier 1 criteria
+    and AgeInYearsAt(start of "Measurement Period") >= 12
+    and AgeInYearsAt(start of "Measurement Period") < 20
+
+define "Denominator":
+  "Initial Population"
+    // AND the Stratifier 1 criteria
+    and AgeInYearsAt(start of "Measurement Period") >= 12
+    and AgeInYearsAt(start of "Measurement Period") < 20
+
+define "Denominator Exclusions":
+  Hospice."Has Hospice"
+    // AND the Stratifier 1 criteria
+    and AgeInYearsAt(start of "Measurement Period") >= 12
+    and AgeInYearsAt(start of "Measurement Period") < 20
+
+define "Numerator":
+  exists ( ["Procedure": "Fluoride Varnish Application for Children"] FluorideApplication
+    where FluorideApplication.performed during "Measurement Period"
+      and FluorideApplication.status = 'completed'
+  )
+    // AND the Stratifier 1 criteria
+    and AgeInYearsAt(start of "Measurement Period") >= 12
+    and AgeInYearsAt(start of "Measurement Period") < 20
+
+```
+(Session 54 - 5/27/21)</summary>
+
+* Generally, a stratifier reports the stratification for all measure criteria. From the code in the question, the initial population, including the numerator and denominator, and each stratum with the associated score can be seen. To calculate the score for the stratifier, one should partition each stratifier into a mini measure with the same criteria. The application of the stratifiers is to the criteria to establish that stratum score. The reason the measure developer might only apply the stratifier to the numerator is if they want the actual counts for the numerator and do not care what the counts are for the other components of the measure. In this case, the numerator is the reported result, but the measure developer still needs to calculate the full stratification in order to get the numerator value. 
+One example use case where one might only apply a stratifier to the numerator is CMS 111, the Emergency Department (ED) Measure, where the measure stratifies the measure population by mental health diagnoses, but does not stratify for the other populations.
+
+</details>
 <details>
   <summary><strong>Structured Query Language (SQL) joins</strong>: How do you represent Structured Query Language (SQL) joins in Clinical Quality Language (CQL)? (Session 37 - 7/25/19)</summary>
 
