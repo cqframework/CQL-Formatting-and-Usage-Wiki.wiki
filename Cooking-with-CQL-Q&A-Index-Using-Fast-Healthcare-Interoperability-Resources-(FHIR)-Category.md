@@ -108,6 +108,31 @@ where P.status = 'completed'
  </details>
 
 <details>
+  <summary><strong>Cumulative Medication Duration - adjacent intervals and the collapse function?</strong>: Within the Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), is there a calculation that works well with adjacent intervals and the collapse function?  (Session 54 - 5/27/21)</summary>
+
+* The most effective calculation involves the CumulativeDuration function for intervals and collapse. This logic provides the ability to look at the boundaries of the intervals for an adjacent collapse on a per day perspective supplying the necessary granularity to generate a successful collapse.
+
+```
+
+define function CumulativeDuration(Intervals List<Interval<DateTime>>):
+	  Sum((collapse Intervals per day) X return all difference in days between start of X and end of X)
+Next, define a function that rolls out intervals.
+define function RolloutIntervals(intervals List<Interval<DateTime>>):
+	  intervals I
+	    aggregate R starting (null as List<Interval<DateTime>>):
+	      R union ({
+	        I X
+	          let
+	            S: Max({ end of Last(R) + 1 day, start of X }),
+	            E: S + duration in days of X
+	          return Interval[S, E]
+	      })
+
+```
+
+</details>
+
+<details>
   <summary><strong>Cumulative Medication Duration - MedicationDispensePeriod</strong>: Regarding Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), within the define function of the MedicationDispensePeriod logic expression, when would a measure developer use the start of boundsPeriod compared to D.whenPrepared? The structure of the Coalesce line of code is written in a way that suggests start of boundsPeriod is the preferential timing attribute for the MedicationDispensePeriod logic expression in all cases. 
 
 ```
