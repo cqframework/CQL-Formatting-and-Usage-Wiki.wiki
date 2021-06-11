@@ -9,6 +9,11 @@ Topics (Tentative):
 1. Stratification
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/54)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2054%202021-05-27%20Cooking%20with%20CQL%20Q%26As.docx)
+     * Using FHIR - Cumulative Medication Duration 
+     * Using FHIR - Cumulative Medication Duration within the define function of the MedicationDispensePeriod 
+     * Using FHIR - Cumulative Medication Duration with a RolloutIntervals function 
+     * Measure Logic in CQL - Stratification
 
 ## Cooking with CQL - Session 53 - 2021-04-22
 
