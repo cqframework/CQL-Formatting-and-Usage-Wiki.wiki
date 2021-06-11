@@ -108,7 +108,7 @@ where P.status = 'completed'
  </details>
 
 <details>
-  <summary><strong>Cumulative Medication Duration - adjacent intervals and the collapse function?</strong>: Within the Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), is there a calculation that works well with adjacent intervals and the collapse function?  (Session 54 - 5/27/21)</summary>
+  <summary><strong>Cumulative Medication Duration - adjacent intervals and the collapse function</strong>: Within the Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), is there a calculation that works well with adjacent intervals and the collapse function?  (Session 54 - 5/27/21)</summary>
 
 * The most effective calculation involves the CumulativeDuration function for intervals and collapse. This logic provides the ability to look at the boundaries of the intervals for an adjacent collapse on a per day perspective supplying the necessary granularity to generate a successful collapse.
 
@@ -220,6 +220,37 @@ define function MedicationDispensePeriod(Dispense "MedicationDispense"):
 
 ```
 </details>
+
+<details>
+  <summary><strong>Cumulative Medication Duration - RolloutIntervals</strong>: In Cumulative Medication Duration using the Fast Healthcare Interoperability Resources (FHIR®) standard, what logic expression should the measure developer use to accommodate an early refill on a medication dispense?  (Session 54 - 5/27/21)</summary>
+
+* The RolloutIntervals function is the appropriate logic expression, which bumps out the intervals without altering the original dispense medication date. The current medication dispense date is set in the system (e.g., every 30 days). When there is a request for an early refill of the medication (e.g., a week early), the patient receives an add on supply of the medication equal to the time period of the current medication supply (e.g., 30 days). The roll out interval algorithm dispenses the second interval of medications (e.g., next 30 days) when the first medication interval has completed the original medication time period. 
+
+```
+
+define function CumulativeMedicationDuration(
+  Medications List<Choice<"MedicationRequest",
+    "MedicationDispense",
+    "MedicationAdministration"
+  >>):
+  CumulativeDuration((
+      Medications M
+        where M is MedicationRequest
+        return MedicationPeriod(M)
+    )
+      union (
+        RolloutIntervals(
+          Medications M
+            where M is MedicationDispense or M is MedicationAdministration
+            return MedicationPeriod(M)
+        )
+      )
+  )
+
+```
+
+</details>
+
 
 <details>
   <summary><strong>Cumulative Medication Duration - semantic clinical drug (SCD) concept</strong>: Regarding Cumulative Medication Duration in FHIR, what logic expression should the measure developer use for a prescription specifying a number of tablets and uses a semantic clinical drug (SCD) concept that specifies the tablet strength (e.g., lisinopril 10 mg tablet, administer two tablets)? (Session 54 - 5/27/21)</summary>
