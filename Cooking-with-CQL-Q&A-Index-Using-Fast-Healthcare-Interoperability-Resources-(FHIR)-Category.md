@@ -107,6 +107,36 @@ where P.status = 'completed'
 
  </details>
 
+<details>
+  <summary><strong>Cumulative Medication Duration - Refills</strong>: When calculating Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), are refills considered in a medication dispense for individual prescription refills?  (Session 54 - 5/27/21)</summary>
+
+* Prescription refills are disregarded in a medication dispense period because there is an expectation that there are multiple dispense records: a dispense record for the initial fill and a separate dispense record for each refill.
+
+
+```
+
+define function MedicationDispensePeriod(Dispense "MedicationDispense"):
+	  Dispense D
+	    let
+	      dosage: singleton from D.dosageInstruction,
+	      doseAndRate: singleton from dosage.doseAndRate,
+	      doseRange: doseAndRate.dose as Range,
+	      doseQuantity: doseAndRate.dose as SimpleQuantity,
+	      dose: Coalesce(end of doseRange, doseQuantity),
+	      timing: dosage.timing,
+	      frequency: Coalesce(timing.repeat.frequencyMax, timing.repeat.frequency),
+	      period: System.Quantity { value: timing.repeat.period, unit: timing.repeat.periodUnit.value },
+	      dosesPerDay: Coalesce(ToDaily(frequency, period), Count(timing.repeat.timeOfDay), 1.0),
+	      startDate:
+	        Coalesce(
+	          D.whenHandedOver,
+	          D.whenPrepared
+	        )
+	    return
+	        Interval[startDate, startDate + Coalesce(D.daysSupply, D.quantity / (dose * dosesPerDay))]
+
+```
+</details>
 
 <details>
   <summary><strong>EXM130 - FHIR.Timing and FHIR.String</strong>: In the EXM130 expression below, would it be better to move the FHIR.Timing and the FHIR.string to the bottom of the list if one were to prioritize the list? 
