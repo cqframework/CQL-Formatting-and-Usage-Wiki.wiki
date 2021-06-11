@@ -108,6 +108,60 @@ where P.status = 'completed'
  </details>
 
 <details>
+  <summary><strong>Cumulative Medication Duration - MedicationDispensePeriod</strong>: Regarding Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), within the define function of the MedicationDispensePeriod logic expression, when would a measure developer use the start of boundsPeriod compared to D.whenPrepared? The structure of the Coalesce line of code is written in a way that suggests start of boundsPeriod is the preferential timing attribute for the MedicationDispensePeriod logic expression in all cases. 
+```
+define function MedicationDispensePeriod(Dispense "MedicationDispense"):
+	  Dispense D
+	    let
+	      dosage: singleton from D.dosageInstruction,
+	      doseAndRate: singleton from dosage.doseAndRate,
+	      doseRange: doseAndRate.dose as Range,
+	      doseQuantity: doseAndRate.dose as SimpleQuantity,
+	      dose: Coalesce(end of doseRange, doseQuantity),
+	      timing: dosage.timing,
+	      frequency: Coalesce(timing.repeat.frequencyMax, timing.repeat.frequency),
+	      period: System.Quantity { value: timing.repeat.period, unit: timing.repeat.periodUnit.value },
+	      dosesPerDay: Coalesce(ToDaily(frequency, period), Count(timing.repeat.timeOfDay), 1.0),
+	      boundsPeriod: timing.repeat.bounds as Period,
+	      startDate:
+	        Coalesce(
+	          start of boundsPeriod,
+	          D.whenHandedOver,
+	          D.whenPrepared
+	        )
+	    return
+	      if HasEnd(boundsPeriod) then
+	        Interval[startDate, end of boundsPeriod]
+	      else
+	        Interval[startDate, startDate + Coalesce(D.daysSupply, D.quantity / (dose * dosesPerDay))]
+```
+(Session 54 - 5/27/21)</summary>
+
+* The CQI/Clinical Decision Support (CDS) Work Group discussed this topic at the meeting with the Pharmacy Work Group on May 28, 2021, where the Work Groups agreed that the start of boundsPeriod should not be used to determine when the medication becomes available to the patient. The Work Groups determined the preference is whenHandedOver, but if unavailable, then whenPrepared is a reliable boundary. Therefore, the Work Group removed the start of boundsPeriod from the MedicationDispensePeriod definition in the updated version.
+```
+define function MedicationDispensePeriod(Dispense "MedicationDispense"):
+	  Dispense D
+	    let
+	      dosage: singleton from D.dosageInstruction,
+	      doseAndRate: singleton from dosage.doseAndRate,
+	      doseRange: doseAndRate.dose as Range,
+	      doseQuantity: doseAndRate.dose as SimpleQuantity,
+	      dose: Coalesce(end of doseRange, doseQuantity),
+	      timing: dosage.timing,
+	      frequency: Coalesce(timing.repeat.frequencyMax, timing.repeat.frequency),
+	      period: System.Quantity { value: timing.repeat.period, unit: timing.repeat.periodUnit.value },
+	      dosesPerDay: Coalesce(ToDaily(frequency, period), Count(timing.repeat.timeOfDay), 1.0),
+	      startDate:
+	        Coalesce(
+	          D.whenHandedOver,
+	          D.whenPrepared
+	        )
+	    return
+	        Interval[startDate, startDate + Coalesce(D.daysSupply, D.quantity / (dose * dosesPerDay))]
+```
+</details>
+
+<details>
   <summary><strong>Cumulative Medication Duration - Refills</strong>: When calculating Cumulative Medication Duration in Fast Healthcare Interoperability Resources (FHIR®), are refills considered in a medication dispense for individual prescription refills?  (Session 54 - 5/27/21)</summary>
 
 * Prescription refills are disregarded in a medication dispense period because there is an expectation that there are multiple dispense records: a dispense record for the initial fill and a separate dispense record for each refill.
