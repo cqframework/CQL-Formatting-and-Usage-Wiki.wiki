@@ -99,7 +99,7 @@ QDM assumes that any information expected will be in a clinical record. The situ
 
 The syntax in the human readable HQMF is described in CQL examples and in the MAT User Guide. QDM 5.4 and earlier versions used the syntax, “Procedure, Performed not done.” QDM 5.5 and 5.6 use the syntax, “Procedure, not Performed” associated with either a direct reference code (DRC) or a value set used to identify “the expected thing,” that was not done. The negation rationale attribute value indicates a one-time documentation of a reason an activity is not performed and must always use the author dateTime attribute to reference timing.
 
-Note, that for converting QDM-based measures to FHIR measures, the QDM-to-QI-Core Mapping section of the [QI-Core Implementation Guide| http://hl7.org/fhir/us/qicore/qdm-to-qicore.html] includes specific guidance for modeling QDM's concept of negation rationale using FHIR.
+Note, that for converting QDM-based measures to FHIR measures, the QDM-to-QI-Core Mapping section of the [QI-Core Implementation Guide](http://hl7.org/fhir/us/qicore/qdm-to-qicore.html) includes specific guidance for modeling QDM's concept of negation rationale using FHIR.
 
 ### QDM Encounter, performed "diagnosis" attribute timing (QDM 5.4, 5.5, and 5.6)
 Posted 15 March 2019, Reviewed 17 June 2021
@@ -139,7 +139,7 @@ Based on these considerations the User Group concluded that only way to address 
 * Implementers can use this updated definition for evaluating eCQMs using QDM 5.3 (2019 reporting), QDM 5.4 (2020 reporting) and QDM 5.5 (2021 reporting).
 * Subsequent versions QDM will include this updated definition.
 
-Note that the [QDM to QI-Core Mapping Tables|http://hl7.org/fhir/us/qicore/qdm-to-qicore.html] also references active medication consistent with the US Core definition. US Core (and, by reference QI-Core) identifies medications on the active medication list using the MedicationRequest resource with a status = active and an intent = order (for physician orders) or intent = plan (for patient-reported medications).
+Note that the QDM to [QI-Core Mapping Tables](http://hl7.org/fhir/us/qicore/qdm-to-qicore.html) also references active medication consistent with the US Core definition. US Core (and, by reference QI-Core) identifies medications on the active medication list using the MedicationRequest resource with a status = active and an intent = order (for physician orders) or intent = plan (for patient-reported medications).
 
 ### QDM Laboratory Test Performed Timing (QDM 5.4, 5.5, and 5.6)
 Posted 21 November 2019, Updated 17 June 2021
