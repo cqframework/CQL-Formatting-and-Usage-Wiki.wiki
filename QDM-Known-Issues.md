@@ -2,7 +2,7 @@
  - [QDM Immunization, Administered timing attribute advisory (QDM 5.4)](#qdm-immunization-administered-timing-attribute-advisory-qdm-54)
   - [QDM Procedure, Performed completion time (All QDM versions)](#qdm-procedure-performed-completion-time-all-qdm-versions)
   - [Differentiating Elective Vs Emergent or Urgent Procedures (QDM 5.5)](#differentiating-elective-vs-emergent-or-urgent-procedures-qdm-55)
-  - [QDM Negation Rationale Timing (QDM 5.4, 5.5 and 5.6)](#Negation-Rationale-Timing-qdm-54-55-and-56)
+  - [QDM Negation Rationale Timing (QDM 5.4, 5.5 and 5.6)](#Negation-Rationale-Timing-qdm-54-5.5-and-5.6)
   - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4, 5.5, and 5.6)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-55-and-56)
   - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM QDM Medication Active Timing (QDM 5.4, 5.5 and 5.6)](#qdm-medication-active-timing-qdm-54-55-and-56)
@@ -86,7 +86,7 @@ Updated guidance (for QDM 5.5):
 * Measure developers should carefully address clinical workflow and documentation practice to evaluate feasibility for data elements. To determine the priority of a principal procedure use the Encounter, Performed priority attribute for the encounter in which the procedure occurs.
 * Note, QDM 5.6 retired the "Procedure, Performed" priority attribute
 
-### Negation Rationale Timing (QDM 5.4, 5.5, 5.6)
+### Negation Rationale Timing (QDM 5.4, 5.5, and 5.6)
 Posted 15 March 2019, Updated 17 June 2021
 
 JIRA Ticket [QDM-219](https://oncprojectracking.healthit.gov/support/browse/QDM-219) indicated confusion about the language regarding timing of Negation Rationale. 
@@ -118,7 +118,7 @@ Posted 15 March 2019, Reviewed 17 June 2021
 
 The QDM 5.5 version updates timing attribute options for Assessment, Performed to include Relevant dateTime, Relevant Period and author dateTime. The change allows eCQM expressions to reference the actual performance time (effective time) for an observation using the QDM Assessment, Performed datatype. QDM version 5.3 (used for eCQMs to be reported in calendar year 2019) and QDM version 5.4 (use for eCQMs to be reported in calendar year 2020) reference only author dateTime. The QDM User Group agreed in the April 2019 and May 2019 meetings that implementers can reference the actual performance time when retrieving data to meet measure expression criteria for Assessment, Performed. That capability may improve performance for eCQMs referencing observations (assessments) recorded after the end of an encounter but that actually occurred during the required time period. For those implementing measures using QDM 5.3 or 5.4 (2019 or 2020 reporting periods), the actual dateTime the assessment was performed may be substituted for the author dateTime.         
 
-### QDM Medication Active Timing (QDM 5.4, 5.5, 5.6)
+### QDM Medication Active Timing (QDM 5.4, 5.5, and 5.6)
 Posted 21 November 2019, Updated 17 June 2021
 
 The QDM datatype Medication, Active includes several time-related attributes:
