@@ -2,7 +2,7 @@
  - [QDM Immunization, Administered timing attribute advisory (QDM 5.4)](#qdm-immunization-administered-timing-attribute-advisory-qdm-54)
   - [QDM Procedure, Performed completion time (All QDM versions)](#qdm-procedure-performed-completion-time-all-qdm-versions)
   - [Differentiating Elective Vs Emergent or Urgent Procedures (QDM 5.5)](#differentiating-elective-vs-emergent-or-urgent-procedures-qdm-55)
-  - [QDM Negation Rationale Timing (QDM 5.4, 5.5 and 5.6)](#Negation-Rationale-Timing-qdm-54-5.5-and-5.6)
+  - [QDM Negation Rationale Timing (QDM 5.4, 5.5 and 5.6)](#negation-rationale-timing-qdm-54-55-and-56)
   - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4, 5.5, and 5.6)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-55-and-56)
   - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM QDM Medication Active Timing (QDM 5.4, 5.5 and 5.6)](#qdm-medication-active-timing-qdm-54-55-and-56)
