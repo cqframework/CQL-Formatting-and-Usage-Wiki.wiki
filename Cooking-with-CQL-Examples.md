@@ -1,8 +1,18 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 55 - 2021-06-24
+
+Topics:
+
+1. Blood Pressure Example
+1. Age Calculation Example
+1. Immunization Not Done Example
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/55)
+
 ## Cooking with CQL - Session 54 - 2021-05-27
 
-Topics (Tentative):
+Topics:
 
 1. Cumulative Medication Duration in FHIR
 1. Patterns and Practices
