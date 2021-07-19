@@ -12,6 +12,10 @@ Topics:
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/55)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2055%202021-06-24%20Cooking%20with%20CQL%20Q%26As.docx)
+     * FHIRHelpers.ToDate(Patient.birthDate) - Global Common Library v5.0 to calculate age
+     * Influenza Vaccine measure (CMS 147) - negation rationale pattern for Immunization Not Done queries 
+     * ImmunizationNotDoneExample - define “Influenza Vaccine Not Administered” 
+     * Difference between "GetBaseExtensions", "GetExtensions", and "GetExtension"
 
 ## Cooking with CQL - Session 54 - 2021-05-27
 
