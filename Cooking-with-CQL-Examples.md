@@ -2,7 +2,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 ## Cooking with CQL - Session 55 - 2021-06-24
 
-* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2055%202021-06-24%20Cooking%20with%20CQL%20Q%26As.docx)
+
 
 Topics:
 
@@ -11,6 +11,7 @@ Topics:
 1. Immunization Not Done Example
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/55)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2055%202021-06-24%20Cooking%20with%20CQL%20Q%26As.docx)
 
 ## Cooking with CQL - Session 54 - 2021-05-27
 
