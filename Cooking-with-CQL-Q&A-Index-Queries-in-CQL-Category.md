@@ -9,6 +9,41 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 </details>
 
 <details>
+  <summary><strong>FHIRHelpers.ToDate(Patient.birthDate) - Global Common Library v5.0 to calculate age</strong>:  (Session 55 - 6/24/21)</summary>
+
+* Yes, the change to remove age calculation functions from Global Common Library v6 means that when the system-defined Age calculation functions are used, the FHIRHelpers.ToDate function will be applied as part of the tooling. More specifically, one of the functions in CQL is the ability to calculate the age of the patient. The CQL model information understands the patient context and knows how to retrieve the patient birthdate. Therefore, the measure developers do not need to write the FHIRHelpers.ToDate(Patient.birthDate) function in the logic expression, since the function is included in the generated code to transform the birthdate expressed as a FHIR date into a CQL date. 
+Example Logic Expression using Global Common Library v5
+
+```
+
+define "HPV Test Within 5 Years for Women Age 30 and Older (124)":
+	  [Observation: "HPV Test"] HPVTest
+	    where HPVTest.value is not null
+	      and HPVTest.status in { 'final', 'amended', 'corrected', 'preliminary' }
+	      and Global."CalendarAgeInYearsAt"(FHIRHelpers.ToDate(Patient.birthDate), start of Global."Normalize Interval"(HPVTest.effective)) >= 30
+	      and Global."Normalize Interval"(HPVTest.effective) ends 5 years or less on or before end of "Measurement Period"
+
+```
+
+Example Logic Expression using Global Common Library v6
+
+```
+
+define "HPV Test Within 5 Years for Women Age 30 and Older (124) (Global v6)":
+
+	  [Observation: "HPV Test"] HPVTest
+	    where HPVTest.value is not null
+	      and HPVTest.status in { 'final', 'amended', 'corrected', 'preliminary' }
+	      And AgeInYearsAt(start of Global6."Normalize Interval"(HPVTest.effective)) >= 30
+	      and Global6."Normalize Interval"(HPVTest.effective) ends 5 years or less on or before end of "Measurement Period"
+
+
+```
+
+
+</details>
+
+<details>
   <summary><strong>'from' vs 'with' with 2 sources</strong>: Is 'from' required when setting up a relationship between more than two sources and 'with' when setting up a relationship with only two sources? (Session 32 - 2/28/19)</summary>
 
 * Yes, that’s correct, ‘from’ is used to set up a “multi-source” query where you want to be able to talk about more than two sources at once. If you have a “single-source” query, you can use ‘with’ and ‘without’ to establish relationships between the primary source of the query and one other source at a time.
@@ -128,6 +163,31 @@ define "End of ICI":
 
 ```
 </details>
+
+<details>
+  <summary><strong>Influenza Vaccine measure (CMS 147) - negation rationale pattern for Immunization Not Done queries</strong>: In the Influenza Vaccine measure (CMS 147), when following the negation rationale pattern for Immunization Not Done queries in Clinical Quality Language (CQL), if more than one criterion is returned in the query, does the expression stop after the first criterion is met and returned? (Session 55 - 6/24/21)</summary>
+
+* If a patient has multiple codes from the negation rationale value sets, the “Medical Patient or System Reason for Not Administering Influenza Vaccine” definition will return multiple items. Multiple items are then converted by the code into a Boolean for this measure because the Denominator Exclusions population criteria uses an exists operator.
+
+```
+
+define "Medical Patient or System Reason for Not Administering Influenza Vaccine":
+	  [Immunization: "Influenza Vaccine"] NoFluVaccine
+	    where NoFluVaccine.recorded during "Influenza Season Including August and September of the Prior Year"
+	      and NoFluVaccine.status = 'not-done'
+	      and (
+	        NoFluVaccine.statusReason in "Medical Reason"
+	          or NoFluVaccine.statusReason in "Patient Reason"
+	          or NoFluVaccine.statusReason in "System Reason"
+	          or NoFluVaccine.statusReason in "Influenza Vaccination Declined"
+	      )
+
+```
+
+
+</details>
+
+
 
 <details>
   <summary><strong>Library to illustrate patterns for accessing FHIR through references</strong>: When using a library to illustrate patterns for accessing related Fast Healthcare Interoperability Resources® (FHIR®) through references, what does the highlighted term Medication refer to in the line of code below? 
