@@ -9,6 +9,33 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 </details>
 
 <details>
+  <summary><strong>Difference between "GetBaseExtensions", "GetExtensions", and "GetExtension"</strong>: What are the differences between the functions "GetBaseExtensions", "GetExtensions", and "GetExtension" in the current Global Common Library? (Session 55 - 6/24/21)</summary>
+
+* : "GetExtension" and "GetExtensions" are used to return extensions from FHIR elements and domain resources. Measure developers should use the plural if the extension is allowed to be specified multiple times (i.e. has a cardinality greater than 1 in the profile definition. The singular function ensures that only one extension will be returned to the measure developer as a result of the function. If the singular function is used on an extension that is allowed to be specified multiple times, it will result in an error if it is used with an instance that has multiple appearances of the extension. The function "GetBaseExtensions" provides a default for the base Uniform Resource Locator (URL), instead of writing out the entire URL. Extensions in FHIR are defined by a complete URL, for example http://hl7.org/fhir/StructureDefinition/valueset-source. The GetBaseExtension functions allow only the “tail” of this URL to be used, defaulting the portion that is common for all base FHIR extensions: http://hl7.org/fhir/StructureDefinition/. 
+
+```
+
+ define function "GetExtensions"(element Element, url String ):
+	  element.extension E
+	  	  where E.url = (url)
+	  		return E
+
+define function "GetExtension"(element Element, url String ):
+	  singleton from "GetExtensions"(element, url)
+
+define function "GetBaseExtensions"(domainResource DomainResource, url String ):
+	  domainResource.extension E
+	  	  where E.url = ('http://hl7.org/fhir/StructureDefinition/' + url)
+	  		return E
+
+define function "GetBaseExtension"(domainResource DomainResource, url String ):
+	  singleton from "GetBaseExtensions"(domainResource, url)
+
+
+```
+
+</details>
+<details>
   <summary><strong>Dosages and Number of Doses Per Day</strong>: There is significant logic involved with looking at dosages and number of doses per day. Is that part of the global library yet? (Session 32 - 2/28/19)</summary>
 
 * Not yet. The global library is based on what measure developers identify as being used in enough measures to warrant including in the library.
