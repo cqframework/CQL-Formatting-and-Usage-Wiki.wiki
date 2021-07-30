@@ -1,8 +1,23 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 57 - TBD (targeting September)
+
+Topics: TBD
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/57)
+
+## Cooking with CQL - Session 56 - 2021-07-29
+
+Topics:
+
+1. HL7/CMS Connectathon Review/Connectathon 28 CFP
+1. FHIR References Overview/Examples
+1. Open Source Tooling Stack Review
+1. Using Library/$evaluate and $cql Operations
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/56)
+
 ## Cooking with CQL - Session 55 - 2021-06-24
-
-
 
 Topics:
 
