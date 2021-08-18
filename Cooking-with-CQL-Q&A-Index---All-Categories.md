@@ -1,6 +1,8 @@
 # Index By Category
  Please click on any of the following categories to be taken to Cooking with CQL Q&As within that category.
     
+* [CQF Tooling or Tooling for CQL and IG Authors]()
+
 * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:---Date-and-Time-Calculations)
 
 * [eCQM Specifications and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----eCQM-Specifications-and-CQL)
