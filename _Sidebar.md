@@ -11,6 +11,8 @@
 
   * [Home](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index---All-Categories)
 
+  * [CQF Tooling or Tooling for CQL and IG Authors])https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQF-Tooling-or-Tooling-for-CQL-and-IG-Authors)
+
   * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:---Date-and-Time-Calculations)
  
   * [eCQM Specifications and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----eCQM-Specifications-and-CQL)
