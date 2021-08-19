@@ -1,8 +1,3 @@
-<details>
-  <summary><strong>Expected value of the initial population in the numerator in the Quality Measure IG</strong>: Does the Quality Measure Implementation Guide support testing to provide the expected value of the initial population in the numerator? (Session 56 - 7/29/21)</summary>
-
-* The Quality Measure IG defines a TestCase profile of MeasureReport that allows the expected results of a given measure evaluation to be specified. The TestCase is bundled as part of the measure content bundling. The ability to execute and run these test cases is on the Atom plugin backlog. However, the current Atom environment only supports execution of libraries. 
-</details>
 
 <details>
   <summary><strong>Forking the GitHub repository</strong>: When building the IG, if you fork the GitHub repository, and build on the fork, where does the resulting IG publish? (Session 56 - 7/29/21)</summary>
@@ -27,6 +22,12 @@
   <summary><strong>Refreshing content during the IG refresh process</strong>: When refreshing content during the IG refresh process, during the step of posting to the build site, does the bundled content have to go to the build site? (Session 56 - 7/29/21)</summary>
 
 * If the -f parameter is present after the publisher bundles, the publisher will attempt to post each bundled measure to the endpoint provided in the parameter. IGs typically include those generated bundles in a bundles output folder that is a peer of the IG, rather than in the IG itself, since all the measure and library resources are already included as content in the IG.
+</details>
+
+<details>
+  <summary><strong>Testing support for the Quality Measure IG</strong>: Does the Quality Measure Implementation Guide support testing to provide the expected value of the initial population in the numerator? (Session 56 - 7/29/21)</summary>
+
+* The Quality Measure IG defines a TestCase profile of MeasureReport that allows the expected results of a given measure evaluation to be specified. The TestCase is bundled as part of the measure content bundling. The ability to execute and run these test cases is on the Atom plugin backlog. However, the current Atom environment only supports execution of libraries. 
 </details>
 
 
