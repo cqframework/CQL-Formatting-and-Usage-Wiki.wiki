@@ -11,8 +11,6 @@
 
   * [Home](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index---All-Categories)
 
-  * [CQF Tooling or Tooling for CQL and IG Authors](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/CQF-Tooling-or-Tooling-for-CQL-and-IG-Authors)
-
   * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:---Date-and-Time-Calculations)
  
   * [eCQM Specifications and CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:----eCQM-Specifications-and-CQL)
@@ -26,6 +24,8 @@
   * [Measure Logic in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Measure-Logic-in-CQL-Category)
 
   * [Queries in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Queries-in-CQL-Category)
+
+  * [Tooling for CQL and IG Authors](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Tooling-for-CQL-and-IG-Authors)
 
   * [Using Fast Healthcare Interoperability Resources (FHIR)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Using-Fast-Healthcare-Interoperability-Resources-(FHIR)-Category)
 
