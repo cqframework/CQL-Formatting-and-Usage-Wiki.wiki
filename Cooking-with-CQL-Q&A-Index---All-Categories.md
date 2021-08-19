@@ -1,7 +1,5 @@
 # Index By Category
  Please click on any of the following categories to be taken to Cooking with CQL Q&As within that category.
-    
-* [Tooling for CQL and IG Authors](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Tooling-for-CQL-and-IG-Authors)
 
 * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:---Date-and-Time-Calculations)
 
@@ -16,6 +14,8 @@
 * [Measure Logic in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Measure-Logic-in-CQL-Category)
 
 * [Queries in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Queries-in-CQL-Category)
+
+* [Tooling for CQL and IG Authors](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Tooling-for-CQL-and-IG-Authors)
 
 * [Using Fast Healthcare Interoperability Resources (FHIR)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index-Using-Fast-Healthcare-Interoperability-Resources-(FHIR)-Category)
 
