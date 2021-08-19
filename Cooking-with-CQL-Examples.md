@@ -17,6 +17,7 @@ Topics:
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/56)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2056%202021-07-29%20Cooking%20with%20CQL%20Q%26A.docx)
+     * library resource refresh tooling process
 
 ## Cooking with CQL - Session 55 - 2021-06-24
 
