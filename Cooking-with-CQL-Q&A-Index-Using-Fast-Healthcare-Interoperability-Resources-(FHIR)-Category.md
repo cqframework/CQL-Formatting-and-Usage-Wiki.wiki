@@ -622,6 +622,13 @@ order' }
 </details>
 
 <details>
+  <summary><strong>References Within Bundles</strong>: Using Fast Healthcare Interoperability Resources® (FHIR®) version 4.0.1 resources, is there information on how to resolve references within bundles? (Session 56 - 7/29/21)</summary>
+
+* Within a bundle of resources, there are references that can be resolved in the context of that bundle utilizing specific rules. These rules are especially important when posting a transaction requiring a URL to new resources that do not currently have logical ids on the server. The link to [Resolving References in Bundles](http://hl7.org/fhir/bundle.html#references) provides a method and rules for resolving references correctly in bundles. There is also a helpful [link](http://hl7.org/fhir/references.html#_blank) to contained resources, which provides notes about the use and interpretation of contained resources. In general, you can access, query, and trace bundles and resources with contained elements in Clinical Quality Language.  
+
+</details>
+
+<details>
   <summary><strong>Slices in Blood Pressure Profile Example</strong>: Regarding Slices in Quality Improvement Core (QI-Core) version 4.0.0, how do you get the blood pressure profile in the example? Is it using the name or the code? Because it is not really defined with the condition we are going to follow. Right?
 
 ```
