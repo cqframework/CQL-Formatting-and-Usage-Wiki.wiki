@@ -615,6 +615,13 @@ order' }
 </details>
 
 <details>
+  <summary><strong>Reference and Identifier resource patterns</strong>: Regarding resource patterns in Fast Healthcare Interoperability Resources (FHIR®) version 4.0.1, could both the reference and the identifier fields be populated with different values? (Session 56 - 7/29/21)</summary>
+
+* The reference fields could be populated with different values given the underlying structures. Sometimes a reference will be provided with both the reference to the URL as well as an identifier. In this case, the reference datatype and the identifier field should have consistent populated fields, meaning that if the reference is resolved, one of the identifier elements on the resolved resource should match the identifier in the reference. The identifier element in FHIR references can also be used as an additional display element to help human readers locate the information.
+
+</details>
+
+<details>
   <summary><strong>Slices in Blood Pressure Profile Example</strong>: Regarding Slices in Quality Improvement Core (QI-Core) version 4.0.0, how do you get the blood pressure profile in the example? Is it using the name or the code? Because it is not really defined with the condition we are going to follow. Right?
 
 ```
