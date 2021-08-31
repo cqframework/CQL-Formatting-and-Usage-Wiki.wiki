@@ -232,3 +232,21 @@ To so indicate requires a new attribute to the QDM Practitioner entity - I.e., o
 For now, the issue is being published as a QDM Known Issue (I.e., indicating the Section 2.6.5 in QDM 5.5 is incorrect).
 
 The QDM User Group modified the entities in QDM 5.6 such that Practitioner now includes attributes of Organization and Location; Organization now includes attributes of organizationId and location, and a new Location entity includes an attribute of location.Id. This change allows more flexibility for defining relationships among the different entities. These changes are also consistent with modeling of the respective FHIR resources.
+
+**### QDM 5.6 Entity-Related Errata (QDM 5.6)**
+Posted 31 August 2021
+
+The QDM 5.6 Entity section correctly defines use of a QDM entity, indicating that any actor (defined as a performer of an action) can use any QDM entity: 
+> An eCQM developer can require further detail for each of the actors associated with QDM datatypes that represent actions, as noted in Table 4, by using a QDM entity to describe the actor
+(text before Table 4 on page 11)
+However, the detail in the Attribute Table (Table 29) is missing some text (Location):
+* recorder attribute (page 71)
+** the word 'prescriber' in the description should be 'recorder' 
+** Location was inadvertently omitted from the list of the entities in the parentheses, i.e., (Patient, Care Partner, Practitioner,  Organization, or Location); i.e., Location was missing and should be included.
+* performer attribute (page 68) inadvertently omitted Location from the list the entities that can be used (Patient, Care Partner, Practitioner, Organization, or Location); i.e., Location was missing and should be included.
+* prescriber attribute (page 69) inadvertently omitted Location from the list of the entities that can be used (Patient, Care Partner, Practitioner, Organization, or Location); i.e., Location was missing and should be included.
+
+**Impact:**
+The QDM 5.6 modelInfo used by the MAT and Bonnie tools does allow any QDM entity for all actor attributes: any QDM Entities: Patient, RelatedPerson, Practitioner, Organization, Location
+The MAT and Bonnie team confirmed that any QDM entity can be applied to any actor attribute; i.e., the tools are not affected by the missing text noted.  Therefore, there is no impact on measure expressions using QDM 5.6
+
