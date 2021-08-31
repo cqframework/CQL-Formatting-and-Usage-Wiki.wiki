@@ -8,6 +8,7 @@
   - [QDM QDM Medication Active Timing (QDM 5.4, 5.5 and 5.6)](#qdm-medication-active-timing-qdm-54-55-and-56)
   - [QDM Laboratory Test Performed Timing (QDM 5.4, 5.5 and 5.6)](#qdm-laboratory-test-performed-timing-qdm-54-55-and-56)
   - [QDM 5.5 Section 2.6.5 Errata (QDM 5.5)](#qdm-55-section-265-errata-qdm-55)
+  - [QDM 5.6 Entity-Related Errata (QDM 5.6)](#qdm-56-entity-related-errata-qdm-56)
 
 ### QDM Immunization, Administered timing attribute advisory (QDM 5.4)
 Posted 30 October 2018, Reviewed 17 June 2021
