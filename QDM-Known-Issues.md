@@ -240,6 +240,7 @@ Posted 31 August 2021
 The QDM 5.6 Entity section correctly defines use of a QDM entity, indicating that any actor (defined as a performer of an action) can use any QDM entity: 
 > An eCQM developer can require further detail for each of the actors associated with QDM datatypes that represent actions, as noted in Table 4, by using a QDM entity to describe the actor
 (text before Table 4 on page 11)
+
 However, the detail in the Attribute Table (Table 29) is missing some text (Location):
 * recorder attribute (page 71)
 ** the word 'prescriber' in the description should be 'recorder' 
