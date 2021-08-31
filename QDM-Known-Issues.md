@@ -233,7 +233,7 @@ For now, the issue is being published as a QDM Known Issue (I.e., indicating the
 
 The QDM User Group modified the entities in QDM 5.6 such that Practitioner now includes attributes of Organization and Location; Organization now includes attributes of organizationId and location, and a new Location entity includes an attribute of location.Id. This change allows more flexibility for defining relationships among the different entities. These changes are also consistent with modeling of the respective FHIR resources.
 
-**QDM 5.6 Entity-Related Errata (QDM 5.6)**
+### QDM 5.6 Entity-Related Errata (QDM 5.6)
 Posted 31 August 2021
 
 The QDM 5.6 Entity section correctly defines use of a QDM entity, indicating that any actor (defined as a performer of an action) can use any QDM entity: 
