@@ -1,8 +1,24 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 58 - 2021-10-28
+
+Topics:
+
+1. Focused on gathering community and stakeholder feedback on the concept of a shared CQL library repository
+2. Cumulative Medication Duration in FHIR
+3. $cql Operation and Test case representation and packaging in FHIR
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/58)
+
 ## Cooking with CQL - Session 57 - 2021-09-16
 
-Topics: TBD
+Topics:
+
+1. Age Calculations in QDM and FHIR
+2. Cumulative Medication Duration Calculations in QDM
+    * fix for durationInDays as a Quantity
+    * fix for authorDatetime if start boundary is unspecified
+3. UCUM Best Practice
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/57)
 
