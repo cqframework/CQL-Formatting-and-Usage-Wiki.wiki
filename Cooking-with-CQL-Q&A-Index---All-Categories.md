@@ -1,7 +1,7 @@
 # Index By Category
  Please click on any of the following categories to be taken to Cooking with CQL Q&As within that category.
 
-Get a start with CQL by visiting the  to review common questions and answers.
+Get a start with CQL by visiting the CQL FAQs page (https://ecqi.healthit.gov/cql?qt-tabs_cql=2) to review common questions and answers.
 
 * [Date and Time Calculations](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A:---Date-and-Time-Calculations)
 
