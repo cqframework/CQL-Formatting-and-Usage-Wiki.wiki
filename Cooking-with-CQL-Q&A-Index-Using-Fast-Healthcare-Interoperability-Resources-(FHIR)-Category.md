@@ -600,6 +600,14 @@ order' }
 
 </details>
 
+
+<details>
+  <summary><strong>Pharmacy Workgroup - harmonizing NCDCP and FHIR</strong>: Is there a group that is working to harmonize the National Council for Prescription Drug Programs (NCDCP) and Fast Healthcare Interoperability Resources® (FHIR)?  (Session 57 - 9/16/21)</summary>
+
+* Please email the Pharmacy Workgroup listserv at pharmacy@lists.HL7.org to ask for more information regarding the group that is harmonizing NCDCP and FHIR. You can also subscribe to the Pharmacy Workgroup listserv here: http://www.hl7.org/Special/committees/medication/listserv.cfm. The Pharmacy Workgroup Confluence page can be found here: https://confluence.hl7.org/display/PHAR. 
+
+</details>
+
 <details>
   <summary><strong>Quality Improvement (QI)-Core QUICK</strong>: Which model should measure developers use while coding within Fast Healthcare Interoperability Resources (FHIR)? (Session 43 - 4/23/20)</summary>
 
