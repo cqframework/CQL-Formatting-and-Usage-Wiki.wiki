@@ -1,5 +1,14 @@
 _Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question._
 
+
+
+<details>
+  <summary><strong>$cql operation and test case representation/packaging</strong>: Where can I locate the example used in the discussion of $cql operation and test case representation/packaging? (Session 57 - 9/16/21)</summary>
+
+* Find the examples used in the discussion of $cql operation and test case representation/packaging on GitHub. 
+
+</details>
+
 <details>
   <summary><strong>CQL vs FHIRv4.0 nested structures</strong>: Is the structure of Clinical Quality Language (CQL) in a similar format to the Fast Healthcare Interoperability Resources® (FHIR®) 4.0 nested structure? (Session 53 - 4/22/21)</summary>
 
