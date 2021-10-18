@@ -134,6 +134,114 @@ define "Encounters With Critical Bleeding Diagnosis":
 </details>
 
 <details>
+  <summary><strong>CumulativeMedicationsDuration - authorDatetime vs date</strong>: When calculating a CumulativeMedicationsDuration version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6, is the authorDatetime function the same as the date the provider writes the prescription? (Session 57 - 9/16/21)</summary>
+
+* In QDM, the authorDatetime is the time of entry of the data element into the clinical software. In Fast Healthcare Interoperability Resources® (FHIR), it is preferred to use the relevantPeriod, if it is present. The relevantPeriod is the time period the dispense is expected to cover. If the relevantPeriod is not present, then use the authorDatetime to calculate the start date and time for the prescription.
+
+```
+
+define function "MedicationOrderPeriod"(Order "Medication, Order" ):
+	  if Order.relevantPeriod.low is null and Order.authorDatetime is null then
+	    null
+	  else if Order.relevantPeriod.high is not null then
+	    Interval[date from Coalesce(Order.relevantPeriod.low, Order.authorDatetime), date from end of Order.relevantPeriod]
+	  else
+	    (
+	      Coalesce(
+	        Order.daysSupplied,
+	        Order.supply.value / (Order.dosage.value * ToDaily(Order.frequency))
+	      ) * (1 + Coalesce(Order.refills, 0))
+	    ) durationInDays
+	      let startDate: date from Coalesce(Order.relevantPeriod.low, Order.authorDatetime)
+	      return
+	        if durationInDays is not null then
+	          Interval[startDate, startDate + Quantity { value: durationInDays, unit: 'day' }]
+	        else
+	          null
+
+```
+
+</details>
+
+
+<details>
+  <summary><strong>CumulativeMedicationsDuration - calculating age and evaluating it against two integers</strong>: When calculating age and evaluating it against two integers using CumulativeMedicationsDuration version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6, can we use a closed bracket instead of an open parenthesis?  (Session 57 - 9/16/21)</summary>
+
+* You can use a closed bracket. In Clinical Quality Language (CQL), a closed bracket is an inclusive boundary and the parenthesis is an open boundary.
+
+Example with an open parenthesis - in this example, the bracket before 12 and parentheses after 20 indicates the interval is all values >= 12 and <20. 20 is not included.
+
+
+```
+
+define "Stratification 3 (74) (Global v7)":
+	  AgeInYearsAt(date from start of "Measurement Period" ) in Interval[12, 20 )
+	
+
+	define "Initial Population (74)":
+	  exists ( ["Patient Characteristic Birthdate": "Birth date"] BirthDate
+	      where Global."CalendarAgeInMonthsAt" ( BirthDate.birthDatetime, start of "Measurement Period" ) >= 6
+	        and Global."CalendarAgeInYearsAt" ( BirthDate.birthDatetime, start of "Measurement Period" ) < 20
+	  )
+	    and exists ( "Qualifying Encounters" )
+
+```
+
+Example with a closed bracket - in this example, the bracket before 12 and bracket after 19 indicates the interval is all values >=12 and <=19. 
+
+```
+
+define "Stratification 3 (74) (Global v7)":
+	  AgeInYearsAt(date from start of "Measurement Period" ) in Interval[12, 19 ]
+	
+
+	define "Initial Population (74)":
+	  exists ( ["Patient Characteristic Birthdate": "Birth date"] BirthDate
+	      where Global."CalendarAgeInMonthsAt" ( BirthDate.birthDatetime, start of "Measurement Period" ) >= 6
+	        and Global."CalendarAgeInYearsAt" ( BirthDate.birthDatetime, start of "Measurement Period" ) <= 19
+	  )
+	    and exists ( "Qualifying Encounters" )
+
+```
+
+</details>
+
+<details>
+  <summary><strong>CumulativeMedicationsDuration - combined and split doses</strong>: Does the Quality Data Model (QDM) version 5.6 allow for combined or split doses when calculating CumulativeMedicationsDuration version ‘0.3.000’ library logic?  (Session 57 - 9/16/21)</summary>
+
+* In QDM version 5.6, the medication order is not able to accommodate a combined or split dose. There is representation in Fast Healthcare Interoperability Resources® (FHIR) for ordering a split dose, but in FHIR-based calculations, currently there is a restriction to one dosage level, or unit dose, to align with the capability within QDM. This needs to be extended in the future.
+
+</details>
+
+<details>
+  <summary><strong>CumulativeMedicationsDuration - date vs date/time</strong>: If using the date instead of date/time when calculating CumulativeMedicationsDuration version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6, do you still have to add a quantity or can just the integer be used in the calculation?  (Session 57 - 9/16/21)</summary>
+
+* You must include the quantity since the integer may be days, weeks, or months.
+
+</details>
+
+<details>
+  <summary><strong>CumulativeMedicationsDuration - date/time vs date</strong>: In the CumulativeMedicationsDuration version ‘0.3.000’ library, is it important to return date/time as opposed to just date? (Session 57 - 9/16/21)</summary>
+
+* The HL7 Clinical Quality Information and Pharmacy Workgroups will discuss the use of date, rather than date/time at the HL7 Working Group Meeting session on Thursday, January 23, 2022. Prescription data is generally not at the time level so there would be no advantage to returning date/time. The only scenario where returning date/time that might be helpful is in inpatient scenarios where there is medication administration data. However, the intent of this logic is for use in outpatient prescription data where most use cases are oral medications.
+
+</details>
+
+<details>
+  <summary><strong>CumulativeMedicationsDuration - metric dosing (mg/dose) instead of tablets or capsules</strong>: When calculating CumulativeMedicationsDuration using version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6, should we use metric dosing (mg/dose) instead of tablets or capsules?  (Session 57 - 9/16/21)</summary>
+
+* In QDM version 5.6, you can express the current dosage used for calculating CumulativeMedicationsDuration version ‘0.3.000’ library in metric or tablets/capsules as long as you express the supply and dosage in the same units.
+
+</details>
+
+<details>
+  <summary><strong>CumulativeMedicationsDuration - tapering medications</strong>: How does the CumulativeMedicationsDuration version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6 work with tapering medications?   (Session 57 - 9/16/21)</summary>
+
+* Currently, the CumulativeMedicationsDuration version ‘0.3.000’ library does not handle tapering. The CumulativeMedicationsDuration version ‘0.3.000’ library provides cumulative medication duration calculation logic for use with QDM prescription, discharge, administration, and dispensing events and the logic assumes single-instruction dosing information. Since providers do not typically write tapers as multiple prescriptions with one dosing each, the taper needs multiple dosage instructions and needs to be handled explicitly. Right now, we are hesitant to write the logic without understanding what the representation would be in Fast Healthcare Interoperability Resources® (FHIR). Examples of real-world, tapered prescription data would help us write the code because it would show how a tapered dose coming from an electronic health record would look in FHIR. Tapering is the next use case for development in the CumulativeMedicationsDuration version ‘0.3.000’ library.
+
+</details>
+
+<details>
   <summary><strong>Change of Status from Outpatient to Inpatient</strong>: Does the logic shown cover a scenario where the patient goes from outpatient status directly to inpatient? 
 
 ```
@@ -511,6 +619,44 @@ define “ED Encounter with Decision to Admit”:
 ```
 
 If an ED visit is followed by an inpatient encounter, it’s safe to assume there’s missing data that wasn’t reported so you could assert that the end of the location period where it isn’t specified is the start of the inpatient encounter that wasn’t specified. Another thing you could do is to introduce a stratification that would detect the cases where EDFacilityLocation doesn’t have an ending date. This is a way to get the measure to indicate how many we’re getting that don’t have an end date documented. The measure observation would still be calculated but the AdmitTime would take place of the EDDepatureTime. 
+
+</details>
+
+<details>
+  <summary><strong>MedicationOrderPeriod vs MedicationDispensePeriod when calculating CumulativeMedicationsDuration</strong>: How does the MedicationOrderPeriod differ from the MedicationDispensePeriod when calculating CumulativeMedicationsDuration version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6? (Session 57 - 9/16/21)</summary>
+
+* From a QDM perspective, a medication order is a prescription event and a medication dispense is a dispense event. QDM considers these separate events. 
+
+</details>
+
+<details>
+  <summary><strong>MedicationOrderPeriod - day vs days</strong>: In the MedicationOrderPeriod function in Clinical Quality Language (CQL), how does day versus days differ in the code? (Session 57 - 9/16/21)</summary>
+
+* In CQL, a natural language expression is allowed. The functions day and days are equivalent.
+
+```
+
+define function "MedicationOrderPeriod"(Order "Medication, Order" ):
+	  if Order.relevantPeriod.low is null and Order.authorDatetime is null then
+	    null
+	  else if Order.relevantPeriod.high is not null then
+	    Interval[date from Coalesce(Order.relevantPeriod.low, Order.authorDatetime), date from end of Order.relevantPeriod]
+	  else
+	    (
+	      Coalesce(
+	        Order.daysSupplied,
+	        Order.supply.value / (Order.dosage.value * ToDaily(Order.frequency))
+	      ) * (1 + Coalesce(Order.refills, 0))
+	    ) durationInDays
+	      let startDate: date from Coalesce(Order.relevantPeriod.low, Order.authorDatetime)
+	      return
+	        if durationInDays is not null then
+	          Interval[startDate, startDate + Quantity { value: durationInDays, unit: 'day' }]
+	        else
+	          null
+
+```
+
 
 </details>
 
