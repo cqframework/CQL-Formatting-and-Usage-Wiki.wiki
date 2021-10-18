@@ -21,6 +21,17 @@ Topics:
 3. UCUM Best Practice
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/57)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2057%202021-09-16%20Cooking%20with%20CQL%20Q%26As.docx)
+     * CumulativeMedicationsDuration - calculating age and evaluating it against two integers
+     * CumulativeMedicationsDuration - combined and split doses  
+     * CumulativeMedicationsDuration - metric dosing (mg/dose) instead of tablets or capsules
+     * CumulativeMedicationsDuration - tapering medications
+     * CumulativeMedicationsDuration - date/time vs just date
+     * CumulativeMedicationsDuration - authorDatetime vs just date
+     * MedicationOrderPeriod vs MedicationDispensePeriod  when calculating CumulativeMedicationsDuration
+     * $cql operation and test case representation/packaging
+     * Pharmacy Workgroup - harmonizing NCDCP and FHIR
+
 
 ## Cooking with CQL - Session 56 - 2021-07-29
 
