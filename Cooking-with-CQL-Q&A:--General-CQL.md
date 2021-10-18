@@ -5,7 +5,7 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 <details>
   <summary><strong>$cql operation and test case representation/packaging</strong>: Where can I locate the example used in the discussion of $cql operation and test case representation/packaging? (Session 57 - 9/16/21)</summary>
 
-* Find the examples used in the discussion of $cql operation and test case representation/packaging on GitHub. 
+* Find the examples used in the discussion of $cql operation and test case representation/packaging on GitHub (https://github.com/WorldHealthOrganization/smart-anc/tree/master/input/tests/library/ANCDT01/charity-with-danger-signs). 
 
 </details>
 
