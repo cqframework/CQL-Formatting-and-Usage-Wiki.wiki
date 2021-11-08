@@ -6,6 +6,8 @@ The contents of this wiki are a work in progress and nothing contained here shou
 
 Please feel free to submit edits, comments, and concerns to the [ONC CQL JIRA](https://oncprojectracking.healthit.gov/support/browse/CQLIT), as well as examples of formatting and usage. We encourage active participation and look forward to your feedback!
 
+[Getting Started](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Getting-Started) - A collection of resources to help new users get started with CQL
+
 The Clinical Quality Framework Team
 
 ## Contents
