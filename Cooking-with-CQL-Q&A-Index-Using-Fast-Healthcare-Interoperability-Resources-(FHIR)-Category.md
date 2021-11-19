@@ -624,6 +624,27 @@ define "Encounter With First ICU Stay With Principal Procedure of SCIP VTE Selec
 </details>
 
 <details>
+  <summary><strong>Fluent function - libraries with the same name</strong>: When using fluent functions in Fast Healthcare Interoperability Resources (FHIR®) 4.0.1, how does FHIR resolve the conflict if two libraries have fluent functions with the same name? (Session 58 - 10/28/2021) </summary>
+
+* When two libraries contain fluent functions with the same name, resolution first occurs in the local library then you apply the fluent functions in the order as declared in the include statements.
+
+```
+include FHIRHelpers version '4.0.1'
+	
+
+	include Concepts called Concepts
+
+	include FHIRCommon called FC
+	
+
+	include MATGlobalCommonFunctionsFHIR4 called Global
+	include VTEFHIR4 called VTE
+```
+
+</details>
+
+
+<details>
   <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
 
 * Yes, this could be an update since it is not changing QI-Core. At the moment, an update is still in the exploration phase. The team is trying to provide simple and consistent approaches as well as making sure it can be maintained and implemented based on the authoring model. The CQL to ELM translator v1.4.9 snapshot supports using QI-Core. The translator is being used in the Atom plugin and the Measure Authoring Tool (MAT)-on-Fast Healthcare Interoperability Resources (FHIR) to make sure there is consistent usage of Clinical Quality Language (CQL) across the board.
