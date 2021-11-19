@@ -602,6 +602,28 @@ define fluent function plus(x Integer, y Integer):
 </details>
 
 <details>
+  <summary><strong>Fluent function - extensions in MAT</strong>: In Fast Healthcare Interoperability Resources® 4.0.1, the creation of US Core Elements library v3.1.1 and Quality Improvement (QI)-Core Elements library v4.1.0 were to define functions to expose extensions as fluent functions in Clinical Quality Language (CQL). How would the use of these fluent functions appear in the Measuring Authoring Tool (MAT) human readable format for a user? (Session 58 - 10/28/2021) </summary>
+
+* The human readable, MAT, and CQL code would be the same and appear as
+
+```
+define "Encounter With First ICU Stay With Principal Procedure of SCIP VTE Selected Surgery (2)":
+	  from
+	    "Encounter With ICU Location" QualifyingEncounterICU,
+	    "SCIP VTE Selected Surgery" SelectedProcedure
+	    let EncounterProcedure: singleton from (
+	      (QualifyingEncounterICU.procedure()) P
+	        where P.rank = 1
+	          and P.procedure.getId() = SelectedProcedure.id 
+	    )
+	  where date from end of SelectedProcedure.performed.toInterval()
+	    during VTE.CalendarDayOfOrDayAfter(VTE.StartOfFirstICU(QualifyingEncounterICU))
+	  return QualifyingEncounterICU
+```
+
+</details>
+
+<details>
   <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
 
 * Yes, this could be an update since it is not changing QI-Core. At the moment, an update is still in the exploration phase. The team is trying to provide simple and consistent approaches as well as making sure it can be maintained and implemented based on the authoring model. The CQL to ELM translator v1.4.9 snapshot supports using QI-Core. The translator is being used in the Atom plugin and the Measure Authoring Tool (MAT)-on-Fast Healthcare Interoperability Resources (FHIR) to make sure there is consistent usage of Clinical Quality Language (CQL) across the board.
