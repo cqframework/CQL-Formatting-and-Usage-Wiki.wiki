@@ -594,6 +594,12 @@ define fluent function plus(x Integer, y Integer):
 
 </details>
 
+<details>
+  <summary><strong>Fluent function - data requirements</strong>: In Fast Healthcare Interoperability Resources® 4.0.1, when using fluent functions, where do the data requirements display for the end user? (Session 58 - 10/28/2021) </summary>
+
+* The fluent functions will display in the Function section of the human readable output as a function dependency.
+
+</details>
 
 <details>
   <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
