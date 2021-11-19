@@ -659,6 +659,12 @@ define "Flexible Sigmoidoscopy Performed":
 
 </details>
 
+<details>
+  <summary><strong>Fluent function - overloading </strong>: Do fluent functions support overloading? (Session 58 - 10/28/2021) </summary>
+
+* Yes, fluent functions support overloading. Overloading allows a single function to have multiple uses based on the input and output parameters included with the function. Overloading reduces the complexity of the code.
+
+</details>
 
 <details>
   <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
