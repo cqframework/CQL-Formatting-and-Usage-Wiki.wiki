@@ -667,6 +667,21 @@ define "Flexible Sigmoidoscopy Performed":
 </details>
 
 <details>
+  <summary><strong>Fluent function - QDM specification </strong>: Are fluent functions only feasible in Fast Healthcare Interoperability Resources (FHIR®) and not in a Quality Data Model (QDM) specification? (Session 58 - 10/28/2021) </summary>
+
+* FHIR fluent functions are independent of the model. You can apply normalized intervals in the QDM global common functions library in QDM as fluent functions. The QDM global common functions library does not need extension functions because QDM doesn’t have extensions, but they can still be used to provide a post-fix notation.
+
+</details>
+
+<details>
+  <summary><strong>Fluent function - shared library </strong>: In Fast Healthcare Interoperability Resources® 4.0.1, is there a difference in the use of fluent functions if you define the fluent function in a shared library instead of the code? (Session 58 - 10/28/2021) </summary>
+
+* The expression does not change. You can define a fluent function in the code or in a shared library and it invokes the same way as if you defined it in the code.
+
+</details>
+
+
+<details>
   <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
 
 * Yes, this could be an update since it is not changing QI-Core. At the moment, an update is still in the exploration phase. The team is trying to provide simple and consistent approaches as well as making sure it can be maintained and implemented based on the authoring model. The CQL to ELM translator v1.4.9 snapshot supports using QI-Core. The translator is being used in the Atom plugin and the Measure Authoring Tool (MAT)-on-Fast Healthcare Interoperability Resources (FHIR) to make sure there is consistent usage of Clinical Quality Language (CQL) across the board.
