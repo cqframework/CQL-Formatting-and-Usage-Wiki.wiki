@@ -602,6 +602,13 @@ define fluent function plus(x Integer, y Integer):
 </details>
 
 <details>
+  <summary><strong>Fluent function - defining intervals </strong>: When using fluent functions in Fast Healthcare Interoperability Resources® 4.0.1, do you need to use the prefix if you define the intervals in different files? (Session 58 - 10/28/2021) </summary>
+
+* No, you can define the intervals in different files if the libraries include the defined intervals.
+
+</details>
+
+<details>
   <summary><strong>Fluent function - extensions in MAT</strong>: In Fast Healthcare Interoperability Resources® 4.0.1, the creation of US Core Elements library v3.1.1 and Quality Improvement (QI)-Core Elements library v4.1.0 were to define functions to expose extensions as fluent functions in Clinical Quality Language (CQL). How would the use of these fluent functions appear in the Measuring Authoring Tool (MAT) human readable format for a user? (Session 58 - 10/28/2021) </summary>
 
 * The human readable, MAT, and CQL code would be the same and appear as
