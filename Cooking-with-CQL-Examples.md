@@ -22,6 +22,7 @@ Topics:
      * Fluent function - extensions in MAT
      * Fluent function - QDM specification
      * Fluent function - shared library
+     * Fluent function - defining intervals
      * Fluent function - data requirements
      * Fluent function - libraries with the same name
      * Fluent function - overloading
