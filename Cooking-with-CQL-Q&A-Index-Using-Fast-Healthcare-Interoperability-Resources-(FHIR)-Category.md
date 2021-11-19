@@ -643,6 +643,22 @@ include FHIRHelpers version '4.0.1'
 
 </details>
 
+<details>
+  <summary><strong>Fluent function - Normalize interval</strong>: In the Fast Healthcare Interoperability Resources®-based Global Common library, is the “Normalize Interval” an example of a fluent function in Clinical Quality Language using syntactic sugar? Syntactic sugar is defined as a syntax in a programming language that also improves the readability of code. (Session 58 - 10/28/2021) 
+
+```
+define "Flexible Sigmoidoscopy Performed":
+	  [Procedure: Concepts"Flexible Sigmoidoscopy"] FlexibleSigmoidoscopy
+
+		  where FlexibleSigmoidoscopy.status = 'completed'
+			  and Global."Normalize Interval"(FlexibleSigmoidoscopy.performed) ends 5 years or less on or before end of "Measurement Period"
+```
+</summary>
+
+* Correct. It is exactly like an extension method in C sharp. The ELM translator expands the “toInterval” to a prefix implementation and used purely for readability.
+
+</details>
+
 
 <details>
   <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
