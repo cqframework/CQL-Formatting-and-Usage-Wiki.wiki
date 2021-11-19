@@ -571,6 +571,31 @@ define TestSlices:
 </details>
 
 <details>
+  <summary><strong>Fluent function - arithmetic operators</strong>: In Fast Healthcare Interoperability Resources® 4.0.1, when writing a calculation that requires complex arithmetic, would it be best to use the fluent function to make the logic more readable to the measure implementer? (Session 58 - 10/28/2021) </summary>
+
+* The intent of the fluent function is to help with complicated logic to provide a more human readable expression. You can use all arithmetic operators within this function to chain operations together to obtain closure and achieve a usable fluent syntax. However, it is important to look at each use case to determine whether it is best to use a fluent function or to use an equation with the required mathematics to achieve the most succinct and clear human readable expression. For additional details on the use of fluent functions, please refer to the Clinical Quality Language Developer’s Guide at https://cql.hl7.org/03-developersguide.html#fluent-functions.
+
+An example of a fluent function
+
+
+```
+
+define fluent function plus(x Integer, y Integer):
+	  Plus(x, y)
+	
+
+	define fluent function minus(x Integer, y Integer):
+	  x - y
+	
+
+	define Testplus:
+	  2.plus(2).minus(12)
+```
+
+</details>
+
+
+<details>
   <summary><strong>HL7 to Replace QI-Core with QUICK?</strong>: Once Quality Improvement Core (QI-Core) becomes stable, will HL7 publish an update to include the new model information and replace the Quality Information and Clinical Knowledge (QUICK) model tab? (Session 43 - 4/23/20) </summary>
 
 * Yes, this could be an update since it is not changing QI-Core. At the moment, an update is still in the exploration phase. The team is trying to provide simple and consistent approaches as well as making sure it can be maintained and implemented based on the authoring model. The CQL to ELM translator v1.4.9 snapshot supports using QI-Core. The translator is being used in the Atom plugin and the Measure Authoring Tool (MAT)-on-Fast Healthcare Interoperability Resources (FHIR) to make sure there is consistent usage of Clinical Quality Language (CQL) across the board.
