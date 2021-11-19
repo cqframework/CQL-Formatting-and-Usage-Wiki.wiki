@@ -17,6 +17,15 @@ Topics:
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/58)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2058%202021-10-28%20Cooking%20with%20CQL%20Q%26As%20.docx)
+     * Fluent function - arithmetic operators
+     * Fluent function - normalize interval
+     * Fluent function - extensions in MAT
+     * Fluent function - QDM specification
+     * Fluent function - shared library
+     * Fluent function - data requirements
+     * Fluent function - libraries with the same name
+     * Fluent function - overloading
+
 ## Cooking with CQL - Session 57 - 2021-09-16
 
 Topics:
