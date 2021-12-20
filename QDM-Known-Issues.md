@@ -172,83 +172,30 @@ Rationale for this change:
   - The result dateTime is 0800.
 * Laboratory Test, Performed author dateTime should only be used to reference the time for negation rationale, i.e., the time a physician enters a reason acceptable to the eCQM logic for not performing the laboratory test.
 
-### QDM 5.5 Section 2.6.5 Errata (QDM 5.5)
-Posted 03 September 2020, Updated 17 June 2021 to indicate updates in QDM 5.6 that correct this issue.
+### QDM 5.5 Section 2.6.5 Errata (QDM 5.5 and QDM 5.6)
+Posted 03 September 2020, Updated 20 December 2021 to indicate updates in QDM 5.6 and remaining challenges.
 
 QDM 5.5 defines four entities:
 
-* Patient
-* Care Partner
-* Organization
-* Practitioner
+* Patient – information about an individual receiving healthcare services
+* Care PPartner – a person that assists with a patient’s care (i.e., a family member and non-family, non-professional caregiver) but who is not the direct target of care
+* Organization – a grouping of people or organizations with a common purpose
+* Practitioner – a person with a formal responsibility in the provisioning of healthcare or related services
+
+QDM 5.6 added a new entity:
+* Location – the physical place where services and resources are provided. 
+
+The addition of Location allows reference to one of the other entities as the place the activity occurred, e.g., an Organization with a Location = a hospital; a Care Partner with a Location = home. 
+
 Purpose of entities: Allow expressions to reference the performer of an activity and to specify details about that performer, and to allow evaluation of eCQMs that address attribution.
 
-Examples provided in QDM 5.5:
+Examples provided in QDM 5.5 and QDM 5.6:
 
 2.6.1 Specifying an organization as an encounter participant
 2.6.2 Specifying a practitioner as an encounter participant
 2.6.3 Specifying an encounter organization identifier
 2.6.4 Specifying a physical examination performed by a care partner
 2.6.5 Specifying an individual actor as a member of an organization
-The first 4 examples are correctly stated but further evaluation determined that the fifth (2.6.5) example is not currently possible. 
+The first 4 examples are correctly stated but the example in 2.6.5 is not feasible as the QDM 5.5 and QDM 5.6 version of Practitioner entity is missing an attribute, organization.id. That additional attribute would allow a specification indicating that the practitioner is a member of the organization performing the action. Thus, an expression can specify a procedure or intervention performed by a specific practitioner and/or performed by a specific organization, but the expression currently cannot indicate that the practitioner is a member of that organization. The practitioner and organization are independent actors with the current QDM 5.5 or 5.6 model. 
 
-The example:
-
-2.6.5 Specifying an individual actor is a member of an organization
-
-Example provided in QDM 5.5:
-
-define “Qualifying Encounters”
-
-[“Encounter, Performed”: “Inpatient”] Encounter
-
-    where Encounter.participant is “Organization”
-
-define “Eye Exam Order”
-
-[Intervention, Order”: “Diabetic Eye Exam”] ExamOrder
-
-   where Exam.Order.requester is Practitioner
-
-      and ExamOrder.requester.id in [Encounter.participant as Organization]
-
-define “Eye Exam Complete”
-
-[“Intervention, Performed”: “Diabetic Eye Exam”] EyeExam
-
-   where EyeExam.performer is Practitioner
-
-      and Eye.Exam.performer.id in Encounter.participant.organization
-
-I.e. The doctor ordering the diabetic eye exam and the doctor performing the exam are both members of the organization responsible for the initial encounter.
-
- 
-
-However, the entities are not fully specified to allow the "Encounter, Performed" participant to be an organization and the "Physical Exam, Performed" performer to be a practitioner who is a member of that referenced organization. It would require the ability to indicate:
-
-ExamOrder.requester.organization is EyeExam.performer.organization is Encounter.participant in which both the ExamOrder.requester and the EyeExam.performed are both Practitioner members.
-
-To so indicate requires a new attribute to the QDM Practitioner entity - I.e., organization.id and this new attribute requires a cardinality of 0..* since any given practitioner may be a member of more than one organization.
-
-For now, the issue is being published as a QDM Known Issue (I.e., indicating the Section 2.6.5 in QDM 5.5 is incorrect).
-
-The QDM User Group modified the entities in QDM 5.6 such that Practitioner now includes attributes of Organization and Location; Organization now includes attributes of organizationId and location, and a new Location entity includes an attribute of location.Id. This change allows more flexibility for defining relationships among the different entities. These changes are also consistent with modeling of the respective FHIR resources.
-
-### QDM 5.6 Entity-Related Errata (QDM 5.6)
-Posted 31 August 2021
-
-The QDM 5.6 Entity section correctly defines use of a QDM entity, indicating that any actor (defined as a performer of an action) can use any QDM entity: 
-> An eCQM developer can require further detail for each of the actors associated with QDM datatypes that represent actions, as noted in Table 4, by using a QDM entity to describe the actor
-(text before Table 4 on page 11)
-
-However, the detail in the Attribute Table (Table 29) is missing some text (Location):
-* recorder attribute (page 71)
-** the word 'prescriber' in the description should be 'recorder' 
-** Location was inadvertently omitted from the list of the entities in the parentheses, i.e., (Patient, Care Partner, Practitioner,  Organization, or Location); i.e., Location was missing and should be included.
-* performer attribute (page 68) inadvertently omitted Location from the list the entities that can be used (Patient, Care Partner, Practitioner, Organization, or Location); i.e., Location was missing and should be included.
-* prescriber attribute (page 69) inadvertently omitted Location from the list of the entities that can be used (Patient, Care Partner, Practitioner, Organization, or Location); i.e., Location was missing and should be included.
-
-**Impact:**
-The QDM 5.6 modelInfo used by the MAT and Bonnie tools does allow any QDM entity for all actor attributes: any QDM Entities: Patient, RelatedPerson, Practitioner, Organization, Location
-The MAT and Bonnie team confirmed that any QDM entity can be applied to any actor attribute; i.e., the tools are not affected by the missing text noted.  Therefore, there is no impact on measure expressions using QDM 5.6
-
+The QDM User Group determined that specification of such granularity is not in scope for measure development (i.e., indicating a practitioner performer is part of an organization performer). Therefore, a future QDM version might include a new QDM Practitioner attribute (organization.id) but there is no plan for such an update and EHR vendors and implementers indicate the feasibility of capturing such granular detail is very low. The capability may wait for a transition to FHIR for measurement and reporting if a clear use case can be presented. 
