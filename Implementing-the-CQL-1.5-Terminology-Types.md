@@ -11,15 +11,6 @@ include FHIRHelpers version '4.0.1'
 
 valueset "Narcolepsy": 'https://example.org/fhir/ValueSet/narcolepsy'
 
-define function "VS Cast Function"(VSet List<System.Code>):
-  ( ( cast { "VSet", 1 }[0]as Tuple {
-      codes List<System.Code>,
-      oid System.String,
-      version System.String
-    }
-  ).codes ) VSetCodes
-    return System.Code { code: VSetCodes.code, system: VSetCodes.system }
-
 define function "Conditions in ValueSet"(conditions List<Condition>, codes List<System.Code>):
   conditions C
     where FHIRHelpers.ToConcept(C.code) in codes
@@ -27,9 +18,6 @@ define function "Conditions in ValueSet"(conditions List<Condition>, codes List<
 define TestConditions:
   [Condition] C
     where C.code in "Narcolepsy"
-
-define TestConditionsViaFunction:
-  "Conditions in ValueSet"([Condition], "VS Cast Function"("Narcolepsy"))
 
 define TestConditionsDirectly:
   "Conditions in ValueSet"([Condition], "Narcolepsy")
@@ -41,8 +29,10 @@ Specifically, in 1.5, the invocation signature of the value set references is Va
 2. Added a "codesystem" element to the ValueSet type to complete the representation of code system binding overrides used in value set declarations.
 3. Added an "ExpandValueSet" ELM node to allow value set expansion to be represented explicitly in ELM.
 4. Added a "preserve" attribute to the ValueSetRef node to allow engines to decide how to process value set references (i.e. expand, or return a ValueSet instance)
-5. Added "expression" elements to the terminology membership nodes in ELM to preserve backwards compatible ELM deserialization (this was done a while ago)
+5. Added "expression" elements to the terminology membership nodes in ELM to preserve backwards compatible ELM deserialization (this was done in [FHIR-32971](https://jira.hl7.org/browse/FHIR-32971))
 6. Added an implicit conversion in 1.5 from ValueSet to List<Code> using the ExpandValueSet operator
+
+These changes have been proposed to the specification in [FHIR-34804](https://jira.hl7.org/browse/FHIR-34804)
 
 To ensure the 1.5 translator running in 1.4 compatibility mode produces correct 1.4 ELM, the following changes were made (Github issue [#707](https://github.com/cqframework/clinical_quality_language/issues/707)):
 
@@ -100,7 +90,7 @@ In the 1.5 CQL, the reference to the `"Narcolepsy"` value set is of type `ValueS
 
 This approach allows engines to run 1.4 and 1.5 ELM. A 1.4 engine will always expand a `ValueSetRef` if it is evaluated, whereas a 1.5 engine will only expand a `ValueSetRef` if the `preserve` attribute is not present, or if it is set to false.
 
-To implement this behavior in the Java enginem the following changes were made (Github issue [#523](https://github.com/DBCG/cql_engine/issues/523)):
+To implement this behavior in the Java engine the following changes were made (Github issue [#523](https://github.com/DBCG/cql_engine/issues/523)):
 
 1. Added runtime types to represent the new terminology types (`Vocabulary`, `CodeSystem`, and `ValueSet`), rather than the `Def` elements that were being used
 2. Added support for the `ExpandValueSet` operator to explicitly expand a `ValueSet`
@@ -108,3 +98,4 @@ To implement this behavior in the Java enginem the following changes were made (
 4. Updated the `CodeSystemRef` implementation to return an instance of a `CodeSystem`
 5. Updated the terminology membership implementations to use the new `Expression` elements only if they are present, and continue to use the `Ref` elements directly otherwise
 6. Updated the engine to use the new runtime representations of terminology types throughout
+
