@@ -7,7 +7,7 @@ Topics (tentative):
 1. Cumulative Medication Duration in FHIR
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/59)
-
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2059%202021-12-21%20Cooking%20with%20CQL%20Q%26As%20.docx)
 ## Cooking with CQL - Session 58 - 2021-10-28
 
 Topics:
