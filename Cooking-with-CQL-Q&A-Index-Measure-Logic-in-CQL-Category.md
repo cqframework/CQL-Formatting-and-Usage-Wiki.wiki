@@ -228,6 +228,13 @@ define "Stratification 3 (74) (Global v7)":
 </details>
 
 <details>
+  <summary><strong>CumulativeMedicationsDuration - data model</strong>: Is the data model used to create the MedicationRequestPeriod function in the cumulative medication duration Fast Healthcare Interoperability Resource (FHIR®) 4.0.1 CQL library part of US Core profile? (Session 59 - 12/09/21)</summary>
+
+* Yes, the model used is based on the US Core 4.0.0 profile, which is based on FHIR® 4.0.1 specification. Information regarding the US Core Implementation Guide is located at URL hl7.org/fhir/us/core.  
+
+</details>
+
+<details>
   <summary><strong>CumulativeMedicationsDuration - metric dosing (mg/dose) instead of tablets or capsules</strong>: When calculating CumulativeMedicationsDuration using version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6, should we use metric dosing (mg/dose) instead of tablets or capsules?  (Session 57 - 9/16/21)</summary>
 
 * In QDM version 5.6, you can express the current dosage used for calculating CumulativeMedicationsDuration version ‘0.3.000’ library in metric or tablets/capsules as long as you express the supply and dosage in the same units.
