@@ -134,6 +134,13 @@ define "Encounters With Critical Bleeding Diagnosis":
 </details>
 
 <details>
+  <summary><strong>CumulativeMedicationsDuration - Atom plug-in for Medication Dispense Data</strong>: When calculating the Cumulative Medication Duration using Medication Dispense data, are the functions all executed using the Atom plug-in for CQL? Do you tell the Atom plug-in what version of CQL or execution engine to run?  (Session 59 - 12/09/21)</summary>
+
+* Yes, the Cumulative Medication Duration is calculated with the Atom plug-in for CQL. The Atom plug-in downloads a translator to support the language, compiling, and error messages as well as an evaluator to support running the test. There is also the same Atom plug-in for Visual Studio Code if that is your preferred environment. 
+
+</details>
+
+<details>
   <summary><strong>CumulativeMedicationsDuration - authorDatetime vs date</strong>: When calculating a CumulativeMedicationsDuration version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6, is the authorDatetime function the same as the date the provider writes the prescription? (Session 57 - 9/16/21)</summary>
 
 * In QDM, the authorDatetime is the time of entry of the data element into the clinical software. In Fast Healthcare Interoperability Resources® (FHIR), it is preferred to use the relevantPeriod, if it is present. The relevantPeriod is the time period the dispense is expected to cover. If the relevantPeriod is not present, then use the authorDatetime to calculate the start date and time for the prescription.
