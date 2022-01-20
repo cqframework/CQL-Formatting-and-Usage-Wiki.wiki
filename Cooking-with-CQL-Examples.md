@@ -8,11 +8,11 @@ Topics (tentative):
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/59)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2059%202021-12-21%20Cooking%20with%20CQL%20Q%26As%20.docx)
-     * Cumulative medication duration data model 
-     * Cumulative medication duration - MedicationRequestPeriod function
-     * Cumulative Medication Duration - Atom plug-in for Medication Dispense Data
-     * Cumulative Medication Duration - Collapse Interval per day
-     * Medication Dispense Period - Dispens.relevantdatetime
+     * CumulativeMedicationsDuration data model 
+     * CumulativeMedicationsDuration - MedicationRequestPeriod function
+     * CumulativeMedicationsDuration - Atom plug-in for Medication Dispense Data
+     * CumulativeMedicationsDuration - Collapse Interval per day
+     * MedicationDispensePeriod - Dispense.relevantdatetime
 
 
 ## Cooking with CQL - Session 58 - 2021-10-28
