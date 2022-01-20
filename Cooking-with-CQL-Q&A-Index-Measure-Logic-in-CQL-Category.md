@@ -214,6 +214,19 @@ define "Stratification 3 (74) (Global v7)":
 </details>
 
 <details>
+  <summary><strong>CumulativeMedicationsDuration - Collapse Interval per day</strong>: In the Cumulative Medication Duration expression (collapse Interval per day), does the per day need to be declared? (Session 59 - 12/09/21)</summary>
+
+```
+define function CumulativeDuration(Intervals List<Interval<Date>>):
+Sum((collapse Intervals per day) X return all difference in days between start of X and end of X) + 1
+
+```
+
+* The per day interval needs to be declared or it will collapse at the least granular interval in the expression. For example, if you have intervals per minute, it will collapse the interval to the minute so specifying per day is important. Otherwise, the logic will consider dates on sequential days as gaps. For example, if the event ends at 10 AM on Saturday and starts at 10 AM on Sunday, from a day perspective, those meet, equal one day and would collapse. If the calculation were performed per minute, there would be a gap of 24 hours. 
+
+</details>
+
+<details>
   <summary><strong>CumulativeMedicationsDuration - combined and split doses</strong>: Does the Quality Data Model (QDM) version 5.6 allow for combined or split doses when calculating CumulativeMedicationsDuration version ‘0.3.000’ library logic?  (Session 57 - 9/16/21)</summary>
 
 * In QDM version 5.6, the medication order is not able to accommodate a combined or split dose. There is representation in Fast Healthcare Interoperability Resources® (FHIR) for ordering a split dose, but in FHIR-based calculations, currently there is a restriction to one dosage level, or unit dose, to align with the capability within QDM. This needs to be extended in the future.
