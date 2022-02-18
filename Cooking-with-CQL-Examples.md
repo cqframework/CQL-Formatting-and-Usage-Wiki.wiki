@@ -8,6 +8,10 @@ Topics:
 2. QICore Authoring Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/60)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2060%202022-01-27Cooking%20with%20CQL%20QAs%20.docx)
+     * Value Set functions in CQL Library v1.5
+     * Profile Authoring in FHIR resources
+     * Measure Authoring Development Integrated Environment (MADiE) support profile authoring
 
 
 ## Cooking with CQL - Session 59 - 2021-12-02
