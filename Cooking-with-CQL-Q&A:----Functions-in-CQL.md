@@ -9,6 +9,13 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 </details>
 
 <details>
+  <summary><strong>CountOfListOfNulls vs. LengthOfListOfNulls functions</strong>: Regarding aggregate functions in Clinical Quality Language (CQL) using Fast Healthcare Interoperability Resources® (FHIR®) v4.0.1, what is the difference between the CountOfListOfNulls function versus the LengthOfListOfNulls function? (Session 61 - 2/24/22)</summary>
+
+* The CountOfListOfNulls, an aggregate operator, will ignore nulls consistent with the other aggregate operations available in CQL. The Count operator counts the number of non-null elements in a list. Whereas Length is a list operator that returns how many elements are in a list, including nulls. 
+
+</details>
+
+<details>
   <summary><strong>Difference between "GetBaseExtensions", "GetExtensions", and "GetExtension"</strong>: What are the differences between the functions "GetBaseExtensions", "GetExtensions", and "GetExtension" in the current Global Common Library? (Session 55 - 6/24/21)</summary>
 
 * : "GetExtension" and "GetExtensions" are used to return extensions from FHIR elements and domain resources. Measure developers should use the plural if the extension is allowed to be specified multiple times (i.e. has a cardinality greater than 1 in the profile definition. The singular function ensures that only one extension will be returned to the measure developer as a result of the function. If the singular function is used on an extension that is allowed to be specified multiple times, it will result in an error if it is used with an instance that has multiple appearances of the extension. The function "GetBaseExtensions" provides a default for the base Uniform Resource Locator (URL), instead of writing out the entire URL. Extensions in FHIR are defined by a complete URL, for example http://hl7.org/fhir/StructureDefinition/valueset-source. The GetBaseExtension functions allow only the “tail” of this URL to be used, defaulting the portion that is common for all base FHIR extensions: http://hl7.org/fhir/StructureDefinition/. 
@@ -46,6 +53,13 @@ define function "GetBaseExtension"(domainResource DomainResource, url String ):
   <summary><strong>Hospital Arrival Time</strong>: How is hospital arrival time defined? (Session 32 - 2/28/19)</summary>
 
 * The definition is included in the MAT Global Common Functions, it’s the start of the first location period for the locations in the encounter, or the immediately prior emergency department encounter if one exists.
+
+</details>
+
+<details>
+  <summary><strong>List Type specifiers in CQL</strong>: With regard to aggregate functions in Clinical Quality Language (CQL) using Fast Healthcare Interoperability Resources® (FHIR®) v4.0.1, considering the expression define EmpyList: List<Integer>  {  }, why does this definition include List<Integer>, where the previous one does not? (Session 61 - 2/24/22)</summary>
+
+* In the define EmptyList: List<Integer>  {  } expression, `List<Integer>` is the type specifier for the list. In a list selector in CQL, authors can optionally provide the type of the list (e.g., list of integers 1, 2, 3) in addition to the list itself. If the expression only provided the `{  }` braces, since there are no elements, the list is of type `List<Any>` (i.e. the list is a list of elements of any type). Since the `Sum` operator is defined only for lists of numeric types (e.g. List<Integer>), it is a type error to try to Sum it. By specifying that the expression is actually a list of Integers, the translator allows the list to be passed to the Sum function. If the list has elements, the type of the list will be inferred based on the type of elements in the list. For a complete reference of the aggregate functions available in CQL on the [CQL webpage](https://cql.hl7.org/09-b-cqlreference.html#aggregate-functions) as well as the Aggregate Functions topic in the [CQL Author's Guide](https://cql.hl7.org/02-authorsguide.html#aggregate-operators).
 
 </details>
 
