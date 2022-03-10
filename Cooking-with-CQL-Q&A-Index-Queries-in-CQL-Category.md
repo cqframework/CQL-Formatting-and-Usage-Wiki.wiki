@@ -340,3 +340,22 @@ define "Proposed Numerator":
 
 ```
 </details>
+
+<details>
+  <summary><strong>Use of the group by clause in CQL</strong>: Considering Clinical Quality Language (CQL) aggregate functions using Fast Healthcare Interoperability Resources® (FHIR®) v4.0.1 and calculating the number of each kind of observation a patient has, can the query use the GROUP BY clause?
+
+```
+define NumberOfObservationsPerCode:
+  [Observation] O
+    return {
+      code: O.code,
+      numberOfObservations: Count([Observation] InnerO where InnerO.code ~ O.code)
+    }
+
+```
+
+(Session 61 - 2/24/22)</summary>
+
+* No, CQL does not define a group by clause like SQL has, but grouping queries can still be expressed using the approach illustrated here. Users may submit feedback requesting the addition of a group by clause in CQL as a shorthand for this type of calculation.
+
+</details>
