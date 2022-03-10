@@ -8,6 +8,10 @@ Topics:
 2. Cooking with CQL Wiki and Feedback Request
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/61)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2061%202022-02-24%20Cooking%20with%20CQL%20Q%26As.docx)
+     * CountOfListOfNulls vs. LengthOfListOfNulls functions
+     * List Type specifiers in CQL
+     * Use of the group by clause in CQL
 
 ## Cooking with CQL - Session 60 - 2022-01-27
 
