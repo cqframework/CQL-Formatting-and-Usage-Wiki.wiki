@@ -1,8 +1,16 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 63 - 2022-04-28
+
+Based on requests from participants, this session will be a beginner's introduction to CQL
+
+1. Beginning CQL
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/63)
+
 ## Cooking with CQL - Session 62 - 2022-03-24
 
-TOpics:
+Topics:
 
 1. Community Acquired Pneumonia (CAP) Severity Scores (CURB-65 and CRB-65)
 
