@@ -7,6 +7,10 @@ Based on requests from participants, this session will be a beginner's introduct
 1. Beginning CQL
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/63)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2063%202022-04-28%20Cooking%20with%20CQL%20QAs.docx)
+     * Fast Healthcare Interoperability Resources® (FHIR®) encounter in a JAVA implementation
+     * Double quotes in Clinical Quality Language 1.5 Library
+     * AgeInYearsAt function in the Clinical Quality Language 1.5 Library
 
 ## Cooking with CQL - Session 62 - 2022-03-24
 
