@@ -19,6 +19,7 @@ Topics:
 1. Community Acquired Pneumonia (CAP) Severity Scores (CURB-65 and CRB-65)
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/62)
+* No Cooking with CQL Q&As from the 2022-03-24 session
 
 ## Cooking with CQL - Session 61 - 2022-02-24
 
