@@ -1,5 +1,20 @@
 _Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question._
 
+<details>
+  <summary><strong>Beginning of Encounter</strong>: In the Clinical Quality Language, library 1.5, is the AgeInYearsAt function in this expression example going to return yes or no without having operator access present?  (Session 63 - 4/28/22)
+
+````
+define "Initial Population":
+		AgeInYearsAt(date from start of "Measurement Period") in Interval[23, 64)
+		and Patient.gender = 'female'
+		and exists "Qualifying Encounters"
+````
+
+</summary>
+
+* The expression returns a Boolean true (yes) or Boolean false (no) because it is part of the “in” operator. Additionally within this code, the bracket - [ - represents a closed boundary [23 indicating that 23 is included; whereas, the parenthesis - ) - indicates an open boundary 64) indicating that up to, but excluding 64. The datatype of the interval (in this case an integer) and the precision of the expression as integer, number, year, day, minute, etc. (in this case the AgeInYearsAt function returns the number of years as an integer) impacts the granularity or how close a value can approach the open boundary. 
+
+</details>
 
 <details>
   <summary><strong>Beginning of Encounter</strong>: Encounters do not end in the Electronic Health Record (EHR) until closed. Completion of documentation could occur 3 days after the patient has left even though they were only there for 20 minutes. Most implementers figure out how to say the encounter has ended. They either say Departure Time and apply that to the ended encounter or they automatically end all encounters for the measure calculation at the end of the day. While Fast Healthcare Interoperability Resource (FHIR) or Quality Data Model (QDM) allows you say the end, that is not really where the EHR sees it as an end. The implementer has to figure that out and it can get a little complicated. Would it be reasonable to say the beginning of the encounter starts on that day, if you are talking ambulatory, because you’re looking for the number that started that day? Is that significantly different? I am asking that question to decrease implementer variability. (Session 43 - 4/23/20)</summary>
