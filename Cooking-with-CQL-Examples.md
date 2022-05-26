@@ -1,5 +1,11 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 64 - 2022-05-26
+
+This session will review the current proposed translations of shared libraries from the AU 2022 QDM publication
+
+See the [ecqm-content-r4-2022](https://github.com/cqframework/ecqm-content-r4-2022) repository for content for this session
+
 ## Cooking with CQL - Session 63 - 2022-04-28
 
 Based on requests from participants, this session will be a beginner's introduction to CQL
