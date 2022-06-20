@@ -1,57 +1,16 @@
 ## QDM Known Issues
- - [QDM Immunization, Administered timing attribute advisory (QDM 5.4)](#qdm-immunization-administered-timing-attribute-advisory-qdm-54)
   - [QDM Procedure, Performed completion time (All QDM versions)](#qdm-procedure-performed-completion-time-all-qdm-versions)
   - [Differentiating Elective Vs Emergent or Urgent Procedures (QDM 5.5)](#differentiating-elective-vs-emergent-or-urgent-procedures-qdm-55)
   - [QDM Negation Rationale Timing (QDM 5.4, 5.5 and 5.6)](#negation-rationale-timing-qdm-54-55-and-56)
   - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4, 5.5, and 5.6)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-55-and-56)
-  - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM Medication Active Timing (QDM 5.4, 5.5 and 5.6)](#qdm-medication-active-timing-qdm-54-55-and-56)
   - [QDM Medication Dispense Timing (QDM 5.6)](#qdm-medication-dispense-timing-qdm-56)
   - [QDM Laboratory Test Performed Timing (QDM 5.4, 5.5 and 5.6)](#qdm-laboratory-test-performed-timing-qdm-54-55-and-56)
   - [QDM 5.5 Section 2.6.5 Errata (QDM 5.5 and QDM 5.6)](#qdm-55-section-265-errata-qdm-55-and-qdm-56)
  
-### QDM Immunization, Administered timing attribute advisory (QDM 5.4)
-Posted 30 October 2018, Reviewed 17 June 2021, 20 December 2021
-
-Reference: QDM Issue Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211)
-
-eCQM implementers should interpret the author dateTime for Immunization, Administered as administered dateTime. The meaning of author dateTime for all other QDM datatypes remains unchanged. The next version of QDM will include this change (anticipated May or June 2019).
-
-Description of the Issue:
-Quality measure developers use the Quality Data Model (QDM) Immunization, Administered datatype to request retrieval of a vaccine indicated by the corresponding value set or direct reference code was administered to the patient. As determined by the QDM User Group, the QDM datatype Immunization, Administered is supported by the following attributes. The general description of each is included below as defined in the QDM 5.4 document:
-* Dosage:
-Details of how medication is taken or is to be taken, i.e., the quantity (mg, cc, tablets) to be taken at a single administration.
-* Negation rationale:
-The reason that an action was not performed. Only QDM datatypes that represent actions (e.g., performed, recommended, communication, order, dispensed) allow the “negation rationale” attribute. The intent is to indicate a justification that such action did not happen as expected. This attribute specifically does not address the presence or absence of information in a clinical record (e.g., documented absence of allergies Vs lack of documentation about allergies).  The syntax in the human readable HQMF is address in CQL examples and in the MAT User Guide. Prior versions of QDM used the syntax, “Procedure, Performed not done.” QDM 5.4 uses the syntax, “Procedure, not Performed.”
-* Reason:
-The thought process or justification for the datatype. In some measures, specific treatments are acceptable inclusion criteria only if a justified reason is present. Each of these measures uses a value set (often, but not exclusively, using SNOMED-CT®) to express acceptable justification reasons. Other measures specify reasons as justification for exclusions. 
-* Route:
-The path by which the medication or substance should be taken into the body systems, such as intradermally, intrathecally, intramuscularly, intranasally, intravenously, orally, rectally, subcutaneously, sublingually, topically, or vaginally.
-* Author dateTime: 
-The time the data element was entered into the clinical software.
-* Code:
-The single code or a member of the value set used to represent the quality data element. The code attribute explicitly specifies the value set (or direct reference code) filter such that the query will retrieve only values defined by the QDM data element value or value set. 
-* Id:
-The identifier of a specific instance of any QDM data element. CQL logic uses the .id reference to specify that a query expects a specific instance of an element to be retrieved. 
-
-Specifically for Immunization, Administered, author dateTime is defined as “time of administration or time authored.” This ambiguity causes duplicate and confusing mapping for vendors implementing the related eCQMs. Vendors have to write special code to overwrite a true author dateTime with administered dateTime for one QDM datatype.
-
-Considerations:
-Reviewing the options, the QDM User Group evaluated existing representations of time administered using the HL7 Fast Healthcare Interoperabilty Resources (FHIR) Standard for Trial Use (STU) 3.0 and FHIR R4:
-* The HL7 FHIR Immunization resource includes only one time element, date. [http://hl7.org/fhir/stu3/immunization.html](http://hl7.org/fhir/stu3/immunization.html)
-* HL7 FHIR R4 allows Immunization.occurrence [https://hl7.org/fhir/R4/immunization-definitions.html#Immunization.occurrence_x_] and Immunization.recorded [https://hl7.org/fhir/R4/immunization-definitions.html#Immunization.recorded]
-* The HL7 FHIR MedicationAdministration resource includes both an effectiveDateTime or an effectivePeriod, the former for use with administration at a single point in time, the latter for administration occurring over a period of time (e.g., an intravenous infusion). [http://hl7.org/fhir/stu3/medicationadministration.html](http://hl7.org/fhir/stu3/medicationadministration.html) 
-There is only one current immunization that might be administered over a period of time, the oral typhoid (Ty21a) vaccine, self-administered orally by patients as three capsules, each taken 48 hours apart. Review with the HL7 Public Health Workgroup in January 2018 indicates that this vaccine is documented once and no workflow exists for patients to document each dose as a separate administration.
-
-Feedback regarding current documentation suggests that for Immunization Administration always references a single point in time. Therefore, the QDM User Group agreed to reference a single Immunization administered dateTime.
-
-Summary:
-QDM 5.5 and 5.6 added Relevant dateTime to allow reference to the time the immunization was administered. For version 5.5, author dateTime should be used only to address negation rationale (i.e., immunizations intentionally not administered for a reason). 
-In QDM version 5.4, author dateTime should address the actual dateTime the immunization was administered or the author time of the negation rationale. The meaning of author dateTime for all other QDM datatypes remains unchanged.
-This Known Issue is also addressed in the QDM Issues Tracker [QDM-211](https://oncprojectracking.healthit.gov/support/browse/QDM-211).
 
 ### QDM Procedure, Performed completion time (All QDM versions)
-Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 December 2021
+Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022
 
 Reference: QDM Issue Tracker [QDM-210](https://oncprojectracking.healthit.gov/support/browse/QDM-210)
 
@@ -72,7 +31,7 @@ Feedback from vendors indicates that there is no clear, consistent manner in whi
 A QDM Procedure, Performed maps directly to a FHIR Procedure with .status = completed. However, there is no direct representation of outcome in QDM to align with the FHIR Procedure.outcome element. Moreover, there is no standard definition of what is meant by a successful outcome. The QDM User Group agreed that addressing procedure adequacy in an eCQM requires careful review of data feasibility, reliability and validity based on actual clinical documentation. Multiple discussions in HL7 Workgroups suggest that the most effective way to identify an effective procedure is to look for an observation that indicates a desired result. Using the colonoscopy example, a successful result can be expressed as (a) no cancer/suspicious lesions, (b) polyps/suspicious lesions identified, etc. To address procedure adequacy, measure developers should review what represents success with subject matter experts in the field addressed by the measure.
 
 ### Differentiating Elective Vs Emergent or Urgent Procedures (QDM 5.5)
-Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 December
+Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022
 
 Reference: QDM Issue Tracker [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212)
 QDM 5.5 includes a new Procedure, Performed attribute, "priority".  The QDM User Group reviewed workflow to determine the priority of a procedure (i.e., elective Vs. urgent) and determined that a consistent process to reference such information does not exist. A list of some of the factors considered:
@@ -88,7 +47,7 @@ Updated guidance (for QDM 5.5):
 * Note, QDM 5.6 retired the "Procedure, Performed" priority attribute
 
 ### Negation Rationale Timing (QDM 5.4, 5.5, and 5.6)
-Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 December 2021
+Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022
 
 JIRA Ticket [QDM-219](https://oncprojectracking.healthit.gov/support/browse/QDM-219) indicated confusion about the language regarding timing of Negation Rationale. 
 To clarify, the negation rationale attribute references a one-time documentation of a reason an activity is not performed. Hence, only author dateTime applies to Negation Rationale.
@@ -103,7 +62,7 @@ The syntax in the human readable HQMF is described in CQL examples and in the MA
 Note, that for converting QDM-based measures to FHIR measures, the QDM-to-QI-Core Mapping section of the [QI-Core Implementation Guide](http://hl7.org/fhir/us/qicore/qdm-to-qicore.html) includes specific guidance for modeling QDM's concept of negation rationale using FHIR.
 
 ### QDM Encounter, performed "diagnosis" attribute timing (QDM 5.4, 5.5, and 5.6)
-Posted 15 March 2019, Reviewed 17 June 2021, 20 December 2021
+Posted 15 March 2019, Reviewed 17 June 2021, 20 June 2022
 
 The Encounter, Performed diagnosis attribute is intended to capture ALL diagnoses, including the principal diagnosis, i.e., all diagnoses addressed during the encounter regardless of onset time and represented by the diagnosis (code) used in the expression. There is no dependency on the timing of the diagnosis in relation to the encounter.
 
@@ -114,13 +73,8 @@ Note that QDM 5.5 (intended for 2021 and 2022 eCQM reporting) redefines the Enco
 
 In QDM 5.5 or QDM 5.6, to reference an encounter diagnosis, the expression must include the diagnosis code component. The PresentOnAdmissionIndicator and Rank are optional components. The other components are optional. The expression should only include the presentOnAdmissionIndicator code and, or the rank if it is necessary to reference present on admission or principal diagnosis. 
 
-### QDM Assessment, Performed Timing (QDM 5.3 and 5.4)
-Posted 15 March 2019, Reviewed 17 June 2021, 20 December 2021
-
-The QDM 5.5 version updates timing attribute options for Assessment, Performed to include Relevant dateTime, Relevant Period and author dateTime. The change allows eCQM expressions to reference the actual performance time (effective time) for an observation using the QDM Assessment, Performed datatype. QDM version 5.3 (used for eCQMs to be reported in calendar year 2019) and QDM version 5.4 (use for eCQMs to be reported in calendar year 2020) reference only author dateTime. The QDM User Group agreed in the April 2019 and May 2019 meetings that implementers can reference the actual performance time when retrieving data to meet measure expression criteria for Assessment, Performed. That capability may improve performance for eCQMs referencing observations (assessments) recorded after the end of an encounter but that actually occurred during the required time period. For those implementing measures using QDM 5.3 or 5.4 (2019 or 2020 reporting periods), the actual dateTime the assessment was performed may be substituted for the author dateTime.         
-
 ### QDM Medication Active Timing (QDM 5.4, 5.5, and 5.6)
-Posted 21 November 2019, Updated 17 June 2021
+Posted 21 November 2019, Updated 20 June 2022
 
 The QDM datatype Medication, Active includes several time-related attributes:
 * Relevant dateTime – the time the medication is active on the medication record if it was given or taken at a single point in time.
@@ -160,7 +114,7 @@ Cumulative Medication Duration guidance generally recommends using daysSupplied 
 * No further action required. The QDM 5.6 documentation provides this explanation. The addition to the QDM Known Issues provides additional visibility to the definitions as discussed in the QDM User Group on March 16, 2022.
 
 ### QDM Laboratory Test Performed Timing (QDM 5.4, 5.5, and 5.6)
-Posted 21 November 2019, Updated 17 June 2021, Reviewed 20 December 2021
+Posted 21 November 2019, Updated 17 June 2021, Reviewed 20 June 2022
 
 The QDM datatype Laboratory Test, Performed includes several time-related attributes:
 * Relevant dateTime – the time the laboratory test is performed when the laboratory test occurs at a single point in time.
@@ -190,7 +144,7 @@ Rationale for this change:
 * Laboratory Test, Performed author dateTime should only be used to reference the time for negation rationale, i.e., the time a physician enters a reason acceptable to the eCQM logic for not performing the laboratory test.
 
 ### QDM 5.5 Section 2.6.5 Errata (QDM 5.5 and QDM 5.6)
-Posted 03 September 2020, Updated 17 June 2021, Updated 20 December 2021 to indicate updates in QDM 5.6 and remaining challenges.
+Posted 03 September 2020, Updated 17 June 2021, Updated 20 December 2021 to indicate updates in QDM 5.6 and remaining challenges, Reviewed 20 June 2022
 
 QDM 5.5 defines four entities:
 
