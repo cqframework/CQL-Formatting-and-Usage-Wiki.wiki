@@ -141,13 +141,11 @@ Based on these considerations the User Group concluded that only way to address 
 * Subsequent versions QDM will include this updated definition.
 
 Note that the QDM to [QI-Core Mapping Tables](http://hl7.org/fhir/us/qicore/qdm-to-qicore.html) also references active medication consistent with the US Core definition. US Core (and, by reference QI-Core) identifies medications on the active medication list using the MedicationRequest resource with a status = active and an intent = order (for physician orders) or intent = plan (for patient-reported medications).
+
 ### QDM Medication Dispense Timing (QDM 5.6)
 Posted 20 June 2022
-QDM v5.6 includes 3 timing attributes for “Medication, Dispense”
-* _relevantDatetime _
-* _relevantPeriod_
-* _author dateTime_ 
-These attributes also apply to other QDM datatypes; the specific timings associated with relevantDatetime and relevantPeriod are defined in the description associated with each QDM datatype. 
+
+QDM v5.6 includes 3 timing attributes for “Medication, Dispense”. Since these attributes also apply to other QDM datatypes; the specific timings associated with _relevantDatetime_ and _relevantPeriod_ are defined in the description associated with each QDM datatype. 
 The QDM datatype “Medication, Dispense”, details the timing attributes as follows:
 * _relevant dateTime_ references the dateTime the prescription dispensing event occurred, i.e., the time the prescription was handed to the patient or patient’s representative; similar to the QI-Core MedicationDispense.whenHandedOver element, or, if that time is not available, the MedicationDispense.whenPrepared element
 * _relevantPeriod_ addresses the time period for which the dispensed supply is to be administered/taken (i.e., not including refills; each dispensing event relevantPeriod is evaluated individually); similar to the QI-Core MedicationRequest.dosageInstruction.timing 
