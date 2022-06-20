@@ -6,7 +6,7 @@
   - [QDM Encounter, Performed diagnosis attribute timing (QDM 5.4, 5.5, and 5.6)](#QDM-Encounter-performed-diagnosis-attribute-timing-qdm-54-55-and-56)
   - [QDM Assessment, Performed Timing (QDM 5.3 and 5.4)](#qdm-assessment-performed-timing-qdm-53-and-54)
   - [QDM Medication Active Timing (QDM 5.4, 5.5 and 5.6)](#qdm-medication-active-timing-qdm-54-55-and-56)
-  - [QDM Medication Dispense Timing (QDM 5.6)] (#qdm-medication-dispense-timing-qdm-56)
+  - [QDM Medication Dispense Timing (QDM 5.6)] (https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/QDM-Known-Issues#qdm-medication-dispense-timing-qdm-56)
   - [QDM Laboratory Test Performed Timing (QDM 5.4, 5.5 and 5.6)](#qdm-laboratory-test-performed-timing-qdm-54-55-and-56)
   - [QDM 5.5 Section 2.6.5 Errata (QDM 5.5 and QDM 5.6)](#qdm-55-section-265-errata-qdm-55-and-qdm-56)
  
