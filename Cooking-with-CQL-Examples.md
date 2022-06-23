@@ -1,5 +1,11 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 65 - 2022-06-23
+
+This session will review CQL authoring using the VS Code plugin
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/65)
+
 ## Cooking with CQL - Session 64 - 2022-05-26
 
 This session will review the current proposed translations of shared libraries from the AU 2022 QDM publication
