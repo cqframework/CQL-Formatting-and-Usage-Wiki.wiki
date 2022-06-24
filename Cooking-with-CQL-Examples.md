@@ -12,6 +12,13 @@ This session will review the current proposed translations of shared libraries f
 
 See the [ecqm-content-r4-2022](https://github.com/cqframework/ecqm-content-r4-2022) repository for content for this session
 
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/64)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2064%202022-06-21%20Cooking%20with%20CQL%20QAs%20.docx)
+     * Execution error using Global Common Functions in Fast Interoperability Resources® (FHIR®) 4.0
+     * Writing a measure using Quality Improvement (QI)-Core in Fast Interoperability Resources® (FHIR®) 4.0
+     * Measure Quality using Quality Improvement (QI)-Core
+     * Locating 2022 electronic clinical quality measures (eCQMs)
+
 ## Cooking with CQL - Session 63 - 2022-04-28
 
 Based on requests from participants, this session will be a beginner's introduction to CQL
