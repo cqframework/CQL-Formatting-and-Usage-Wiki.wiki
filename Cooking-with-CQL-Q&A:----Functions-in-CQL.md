@@ -65,6 +65,13 @@ define function "GetBaseExtension"(domainResource DomainResource, url String ):
 </details>
 
 <details>
+  <summary><strong>Execution error using Global Common Functions in Fast Interoperability Resources® (FHIR®) 4.0</strong>: When using Global Common Functions in Fast Healthcare Interoperability Resources® (FHIR®) 4.0, would an execution error result in ATOM if an electronic clinical quality measure (eCQM) was run against the [eCQM-content-r4-2022 repository](https://github.com/cqframework/ecqm-content-r4-2022)?  (Session 64 - 5/26/22)</summary>
+
+* An error should not result from running an eCQM against the folder. However, using concurrent Global libraries for FHIR R4 and QI-Core could cause confusion at implementation.
+
+</details>
+
+<details>
   <summary><strong>Hospital Arrival Time</strong>: How is hospital arrival time defined? (Session 32 - 2/28/19)</summary>
 
 * The definition is included in the MAT Global Common Functions, it’s the start of the first location period for the locations in the encounter, or the immediately prior emergency department encounter if one exists.
@@ -79,12 +86,86 @@ define function "GetBaseExtension"(domainResource DomainResource, url String ):
 </details>
 
 <details>
+  <summary><strong>Locating 2022 electronic clinical quality measures (eCQMs)</strong>: When using Global Common Functions in Fast Healthcare Interoperability Resources® (FHIR®) 4.0, where are the 2022 electronic clinical quality measures (eCQMs) located? (Session 64 - 5/26/22)</summary>
+
+* The eCQMs are still in the process of being updated from the FHIR r4 2021 content. Only the shared libraries currently exist in the [eCQM-content-r4-2022 repository](https://github.com/cqframework/ecqm-content-r4-2022) to support measure developers. To support additional testing, many of the 2022 Annual Update measures are being converted to FHIR-based eCQMs and made available for connectathon usage in the [eCQM-content-r4-2022 repository](https://github.com/cqframework/ecqm-content-r4-2022).
+
+</details>
+
+<details>
+  <summary><strong>Measure run using Quality Improvement (QI)-Core</strong>: How is a measure run using Quality Improvement (QI)-Core? (Session 64 - 5/26/22)</summary>
+
+* There is a QI-Core repository in QI-Core version 4.1.1 that references the Fast Healthcare Interoperability Resources® (FHIR®) 4.0 Global Common Function library. In the example, the electronic clinical quality measure (eCQM) accesses patient ethnicity directly because the QI-Core model exposes ethnicity as an element of patient. The authoring of the eCQM would look different, but the engine would look the same in the Expression Logical Model translator.
+
+```
+
+library SupplementalDataElementsQICore4 version '2.0.0'
+	
+
+	/*
+	@update: @@BTR 2020-03-31 ->
+	Incremented version to 2.0.0
+	Updated FHIR version to 4.0.1
+	@@
+	*/
+	
+
+	using QICore version '4.1.1'
+	
+
+	include FHIRHelpers version '4.0.1'
+	
+
+	valueset "ONC Administrative Sex": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1'
+	valueset "Race": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.836'
+	valueset "Ethnicity": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.837'
+	valueset "Payer": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591'
+	
+
+	context Patient
+	
+
+	define "SDE Ethnicity":
+	  Patient.ethnicity.detailed
+	
+
+	define "SDE Payer":
+	    [Coverage: type in "Payer"] Payer
+	      return {
+	        code: Payer.type,
+	        period: Payer.period
+	      }
+	
+
+	define "SDE Race":
+	  Patient.race.detailed
+	
+
+	define "SDE Sex":
+	  case
+	    when Patient.gender = 'male' then Code { code: 'M', system: 'http://hl7.org/fhir/v3/AdministrativeGender', display: 'Male' }
+	    when Patient.gender = 'female' then Code { code: 'F', system: 'http://hl7.org/fhir/v3/AdministrativeGender', display: 'Female' }
+	    else null
+	  end
+
+```
+
+</details>
+
+<details>
   <summary><strong>Random</strong>: Does Clinical Quality Language (CQL) support a mechanism for randomly picking an item from a list? (Session 37 - 7/25/19)</summary>
 
 * The short answer is no. Clinical Quality Language (CQL) is purposely a deterministic language, so we don't have functions like Random(). This was a design decision in the very earliest phases of language development to ensure that systems could reliably cache intermediate results. Even functions like Today() and Now() are defined deterministically so that they return the same value within any given evaluation session. However, CQL 1.3 introduced the ability to define external libraries. From the perspective of the translator, external definitions are just function signatures; it's up to the engine to resolve external definitions and provide the run-time implementation for them. For engines, this would be fairly straightforward to support, but
 
      * It would tie the CQL that uses the external definitions to engines that understood those externals (reducing portability)
      * The Java-based open source engine does support external libraries, but it's not a feature that has been well-tested.
+
+</details>
+
+<details>
+  <summary><strong>Writing a measure using Quality Improvement (QI)-Core in Fast Interoperability Resources® (FHIR®) 4.0</strong>: When writing a measure using Quality Improvement (QI)-Core, can the electronic clinical quality measure reference the Global Common Function library in Fast Healthcare Interoperability Resources® (FHIR®) 4.0? (Session 64 - 5/26/22)</summary>
+
+* The Clinical Quality Language (CQL)-to-Expression Logical Model translator can load multiple libraries and the engine should use the same provider because the QI-Core will map to the same model when executing. While testing the process, the test cases defined in the [electronic clinical quality measure (eCQM)-content-r4-2021 repository](https://github.com/cqframework/ecqm-content-r4-2021) were brought over to the 2022 published [eCQM-content-r4-2022 repository](https://github.com/cqframework/ecqm-content-r4-2022), although dates may need to be updated. However, please note that an eCQM, such as ColorectalCancerScreeningsFHIR.cql, from 2021 would require edits to match the included libraries' names, version numbers, value sets, and pertinent CQL code alignment in addition to date alignment of test cases. 
 
 </details>
 
