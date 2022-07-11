@@ -163,9 +163,15 @@ library SupplementalDataElementsQICore4 version '2.0.0'
 </details>
 
 <details>
+  <summary><strong>Use of the expand operator in the Visual Studio Code (VS Code) CQL plugin</strong>: When using the Visual Studio Code (VS Code) CQL plugin, with regard to value sets, can the expand operator be used to expand a value set? (Session 65 - 6/23/22)</summary>
+
+* The VS Code CQL plugin is not currently able to make use of terminology servers directly, rather it relies on the presence of ValueSet resources in the vocabulary/valueset directory. If the ValueSet resources in that directory have an expansion element, that expansion will be used. If they do not have expansion elements, the plugin has a naïve implementation of expansion if the value set definition consists only of enumerated codes. This approach allows testing to proceed but is not suitable for final validation of the content. Adding the ability to make use of a FHIR Terminology Server is a planned enhancement to the plugin. 
+
+</details>
+
+<details>
   <summary><strong>Writing a measure using Quality Improvement (QI)-Core in Fast Interoperability Resources® (FHIR®) 4.0</strong>: When writing a measure using Quality Improvement (QI)-Core, can the electronic clinical quality measure reference the Global Common Function library in Fast Healthcare Interoperability Resources® (FHIR®) 4.0? (Session 64 - 5/26/22)</summary>
 
 * The Clinical Quality Language (CQL)-to-Expression Logical Model translator can load multiple libraries and the engine should use the same provider because the QI-Core will map to the same model when executing. While testing the process, the test cases defined in the [electronic clinical quality measure (eCQM)-content-r4-2021 repository](https://github.com/cqframework/ecqm-content-r4-2021) were brought over to the 2022 published [eCQM-content-r4-2022 repository](https://github.com/cqframework/ecqm-content-r4-2022), although dates may need to be updated. However, please note that an eCQM, such as ColorectalCancerScreeningsFHIR.cql, from 2021 would require edits to match the included libraries' names, version numbers, value sets, and pertinent CQL code alignment in addition to date alignment of test cases. 
 
 </details>
-
