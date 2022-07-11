@@ -5,6 +5,8 @@ This page provides an index to the examples developed as part of the Cooking wit
 This session will review CQL authoring using the VS Code plugin
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/65)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2065%202022-06-29%20Cooking%20with%20CQL%20QAs.docx)
+     * Use of the expand operator in the Visual Studio Code (VS Code) CQL plugin
 
 ## Cooking with CQL - Session 64 - 2022-05-26
 
