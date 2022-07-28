@@ -1,5 +1,13 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+> NOTE: No session this August, see you in September!!!
+
+## Cooking with CQL - Session 66 - 2022-007-28
+
+Review QICore Profile Elements and Patterns
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/66)
+
 ## Cooking with CQL - Session 65 - 2022-06-23
 
 This session will review CQL authoring using the VS Code plugin
