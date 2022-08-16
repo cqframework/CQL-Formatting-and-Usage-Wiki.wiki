@@ -24,7 +24,32 @@ define "Initial Population":
 </details>
 
 <details>
-  <summary><strong>CountOfListOfNulls vs. LengthOfListOfNulls functions</strong>: Regarding aggregate functions in Clinical Quality Language (CQL) using Fast Healthcare Interoperability Resources® (FHIR®) v4.0.1, what is the difference between the CountOfListOfNulls function versus the LengthOfListOfNulls function? (Session 61 - 2/24/22)</summary>
+  <summary><strong>Capturing principal diagnosis in the Quality Improvement (QI)-Core 5.0 release</strong>: In the Quality Improvement (QI)-Core 5.0 release, is there a function to capture principal diagnosis?  (Session 66 - 7/28/22) </summary>
+
+* There is currently not a function defined for principal diagnosis, though it is a good candidate. The Ischemic Stroke measure has an example of capturing the principal diagnosis. The logic uses "Inpatient Encounter" to find the principal diagnosis in the code:
+
+````
+// connectathon/fhir4/cql/MATGlobalCommonFunctions_FHIR4-4.0.000.cql
+define "Inpatient Encounter":
+  [Encounter: "Encounter Inpatient"] EncounterInpatient
+    where EncounterInpatient.status = 'finished'
+      and "LengthInDays"(EncounterInpatient.period) <= 120
+      and EncounterInpatient.period ends during "Measurement Period"
+
+
+// EXM105
+define "Inpatient Encounter with Principal Diagnosis of Ischemic Stroke":
+  "Inpatient Encounter" Encounter
+    let PrincipalDiagnosis:
+      (singleton from (Encounter.diagnosis D where D.use ~ ToConcept("Billing") and D.rank = 1)) PD
+        return singleton from ([Condition: id in Last(Split(PD.condition.reference, '/'))])
+    where PrincipalDiagnosis.code in "Ischemic Stroke"
+````
+
+</details>
+
+<details>
+  <summary><strong>CountOfListOfNulls vs. LengthOfListOfNulls functions</strong>: Regarding aggregate functions in Clinical Quality Language (CQL) using Fast Healthcare Interoperability Resources® (FHIR®) v4.0.1, what is the difference between the CountOfListOfNulls function versus the LengthOfListOfNulls function? (Session 61 - 2/24/22) </summary>
 
 * The CountOfListOfNulls, an aggregate operator, will ignore nulls consistent with the other aggregate operations available in CQL. The Count operator counts the number of non-null elements in a list. Whereas Length is a list operator that returns how many elements are in a list, including nulls. 
 
