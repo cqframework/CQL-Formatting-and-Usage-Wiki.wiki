@@ -10,6 +10,13 @@ _Each Q&A has the Cooking with CQL session number and date. For the most current
 </details>
 
 <details>
+  <summary><strong>Building measures for testing for the September 2022 Connectathon</strong>: For the September 2022 Connectathon, is it acceptable to build measures for testing using the Quality Improvement (QI)-Core 2022 repository? (Session 66 - 7/28/22)</summary>
+
+*  The standards team is currently addressing a few reported issues within the Visual Studio (VS) Code Clinical Quality Language (CQL) plug-in impacting some functionality (e.g., ToConcept). However, it is appropriate to use the QI-Core 2022 repository for the September 2022 Connectathon. Review known issues with the VS Code CQL plug-in at the [GitHub tracking site](https://github.com/cqframework/vscode-cql/issues). 
+
+</details>
+
+<details>
   <summary><strong>CQL vs FHIRv4.0 nested structures</strong>: Is the structure of Clinical Quality Language (CQL) in a similar format to the Fast Healthcare Interoperability Resources® (FHIR®) 4.0 nested structure? (Session 53 - 4/22/21)</summary>
 
 * Yes. The FHIR model information for CQL follows the same structure as in the FHIR documentation. The code, using FHIR version '4.0.1', tells the translator to bring FHIR into scope.
@@ -59,5 +66,12 @@ define "Qualifying Encounters":
   <summary><strong>IG Refresh tooling</strong>: In the IG Refresh tooling, when tracking patients that are inpatients in the hospital and have outpatient visits, can a quality measure reference data that would be expected to be present in different systems across both those visits? (Session 56 - 7/29/21)</summary>
 
 *  Measure specifications do not specify the location of the data or what system the data comes from, although eCQM guidance indicates that the data come from an Electronic Health Record. Current reporting processes typically report from a single data store, though that store may itself be an aggregate such as an HIE. Digital Quality Measures explicitly recognize that data for a measure may come from various sources, including EHRs, Clinical Data Repositories, Health Information Exchanges, and even Personal Health Records and other patient feeds. As an exchange standard, FHIR supports the description of data across all of these servers by using web URLs to reference resources. Note that some expressions used to trace references within FHIR CQL assume that the reference’s logical ID is on the same server., which is a known gap. Approaches are being added to CQL used in a FHIR context to address this issue.
+
+</details>
+
+<details>
+  <summary><strong>September 2022 Connectathon testing</strong>: Can we use the Quality Improvement (QI)-Core 5.0 release in the September 2022 Connectathon? (Session 66 - 7/28/22)</summary>
+
+*  The QI-Core 5.0 release will probably not be ready for the September 2022 Connectathon. We will use the 4.1.1 QI-Core release for testing.
 
 </details>
