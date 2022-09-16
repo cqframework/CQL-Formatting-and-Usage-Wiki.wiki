@@ -2,10 +2,12 @@ This topic will serve as an introduction to software developers on the basics of
 
 # Text Editor 
 
-Atom is a simple text editor that includes a CQL highlighter. It is the recommended text editor for working with CQL, and can be dowloaded here: https://atom.io/
+Atom is a simple text editor that includes a CQL highlighter. It is the recommended text editor for working with CQL, and can be dowloaded here: https://atom.io/  A CQL package can be installed to Atom by searching for `language-cql` in the install tab.
 
-A CQL package can be installed to Atom by searching for `language-cql` in the install tab. 
+While Atom has been the recommended editor, on June 8 2022 github announced that Atom and all projects under Atom are to be archived with an official sunset of December 15 2022. The current CQL plugin for Atom lacks functionality that is present in the VS Code plugin.
 
+It is recommended to transition to VS Code then install the Clinical Quality Language (CQL) plugin, currently version 0.2.0 as of September 2022, which has additional functionality all available here: https://code.visualstudio.com/  
+Documentation: https://code.visualstudio.com/docs
 
 # Introduction
 
