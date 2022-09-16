@@ -55,7 +55,7 @@ The `where` keyword introduces a *where* clause, which allows you to filter the 
 
 This query returns only those encounters from the source whose `relevantPeriod` occurred entirely during the measurement period:
 
-![where-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/where-example.png)
+![where-example](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Images/where-example.png)
 
 The where clause allows you to specify any condition in terms of the aliases introduced in the query, `Encounter` in this case. The condition in the where clause is evaluated for every encounter in the `"Outpatient Encounters"` query source, and the result then includes only those encounters for which the condition evaluated to `true`.
 
@@ -71,7 +71,7 @@ The `with` keyword can be used to describe cases that should only be considered 
       with ["Laboratory Test, Performed": "Streptococcus Test"] Test
         such that Test.resultDatetime during Encounter.relevantPeriod
 
-![with-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/with-example.png)
+![with-example](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Images/with-example.png)
 
 This query limits the outpatient encounters returned to only those that had a streptococcus test performed during the encounter. The `such that` clause describes the condition of the relationship, which is expressed in terms of the aliases `Encounter` (for the main source of the query) and `Test`, which is only available in the such that clause.
 
@@ -81,7 +81,7 @@ In addition, the `without` keyword can be used to describe cases that should onl
       without ["Laboratory Test, Performed": "Streptococcus Test"] Test
         such that Test.resultDatetime during Encounter.relevantPeriod
 
-![without-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/without-example.png)
+![without-example](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Images/without-example.png)
 
 This query limits the outpatient encounters returned to only those that did not have a streptococcus test performed during the encounter. Just like the with clause, the without clauses uses `such that` to describe the condition of the relationship.
 
@@ -118,7 +118,7 @@ CQL makes use of a *sort* clause to order data returning from a query:
 
 This query returns the results sorted by the start of the relevantPeriod element, ascending:
 
-![sort-example](https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/blob/master/Images/sort-example.png)
+![sort-example](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Images/sort-example.png)
 
 The alias `Encounter` is not used in the sort clause, as the sort applies only to the output of the query. There is no need to identify the source alias. 
 
@@ -223,21 +223,21 @@ The default result from a multi-source query is a tuple with an element for each
 
 ### Lists
 
-For more information about how lists are used in CQL, see the following link: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#lists
+For more information about how lists are used in CQL, see the following link: https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#lists
 
 ### Values and Calculations 
 
-For more information about how Numbers, Strings, Rounding, Exponents, Quantities, Dates and Times are used in CQL, see the following link: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#values-and-calculation
+For more information about how Numbers, Strings, Rounding, Exponents, Quantities, Dates and Times are used in CQL, see the following link: https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#values-and-calculation
 
 ### Time Interval Calculations
 
-For more information about how to calculate duration in Years, Months, Days, Hours and Minutes, see the following link: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#time-interval-calculations
+For more information about how to calculate duration in Years, Months, Days, Hours and Minutes, see the following link: https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#time-interval-calculations
 
-For more information about Difference Calculations, see the following link: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#difference-calculations
+For more information about Difference Calculations, see the following link: https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#difference-calculations
 
 ### Intervals 
 
-For more information about intervals, see the following link: https://github.com/esacinc/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#intervals
+For more information about intervals, see the following link: https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL#intervals
 
 ### Developers Guide
 
