@@ -1,6 +1,14 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
-> NOTE: No session this August, see you in September!!!
+## Cooking with CQL - Session 68 - 2022-10-27
+
+Agenda TBD - Feel free to submit examples and suggested topics!
+
+## Cooking with CQL - Session 67 - 2022-09-29
+
+Negation in QI Core
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/67)
 
 ## Cooking with CQL - Session 66 - 2022-07-28
 
