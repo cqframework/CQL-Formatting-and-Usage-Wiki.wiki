@@ -70,8 +70,44 @@ define "Qualifying Encounters":
 </details>
 
 <details>
+  <summary><strong>Measuring negation using QI-Core</strong>: If measuring a negation using Quality Improvement-Core, is it a requirement to use one code in the value set as a direct reference code? (Session 67 - 9/29/22)</summary>
+
+*  Yes. Use a single code in a direct reference code to measure negation.
+
+</details>
+
+<details>
   <summary><strong>September 2022 Connectathon testing</strong>: Can we use the Quality Improvement (QI)-Core 5.0 release in the September 2022 Connectathon? (Session 66 - 7/28/22)</summary>
 
 *  The QI-Core 5.0 release will probably not be ready for the September 2022 Connectathon. We will use the 4.1.1 QI-Core release for testing.
 
 </details>
+
+<details>
+  <summary><strong>Status information on negation in QI-Core</strong>: Where is the status information on negation in Quality Improvement Core (QI-Core) to understand the details and nuances of the functionality? (Session 67 - 9/29/22)</summary>
+
+*  You can find this information in the QI-Core Implementation Guide. We currently have this information in the Negation Reason Codes discussion and each of the profiles in QI-Core have the examples and usage. We also have a patterns page for high-level patterns. This guidance is being applied as part of the latest ballot for QICore and will be available in the next published release.
+
+</details>
+
+<details>
+  <summary><strong>Testing negation in QI-Core at the September 2022 Connectathon</strong>: At the September 2022 Connectathon, when testing negation in Quality Improvement-Core (QI-Core), did measure developers install a new plug-in resulting in a change in logic and test cases? (Session 67 - 9/29/22)</summary>
+
+*  The change was not related to the logic, but to the profile tag. The profile tag on the resource states this device request conforms to the QI-Core DeviceNotRequested profile. In Clinical Quality Language (CQL,) when logic asks for DeviceNotRequested, the profile tag is used. If you remove this meta profile tag, then the logic will not work correctly. You must use the profile tag. Additionally, the release of Visual Studio Code CQL plug-in v0.4.0 was around the time of Connectathon, which provided other features.
+
+</details>
+
+<details>
+  <summary><strong>Use of direct reference codes for the negation expression in QDM measure</strong>: In the current Quality Data Model (QDM) measures for the Annual Update, direct reference codes are not used in the negation expression. Can you use direct reference codes for the negation expression in the QDM measure? (Session 67 - 9/29/22)</summary>
+
+*  No. Direct reference codes will not work in QDM for negation purposes.
+
+</details>
+
+<details>
+  <summary><strong>Use of negation in future FHIR updates</strong>: Will there be updates to the use of negation in future updates of Fast Healthcare Interoperability Resources®? (Session 67 - 9/29/22)</summary>
+
+*  There is a plan for support of negation logic for the next Annual Update.
+
+</details>
+
