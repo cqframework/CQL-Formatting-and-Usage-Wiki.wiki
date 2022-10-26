@@ -9,6 +9,8 @@ Agenda TBD - Feel free to submit examples and suggested topics!
 Negation in QI Core
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/67)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2067%202022-10-18%20Cooking%20with%20CQL%20QAs.docx)
+     * Capturing principal diagnosis in the Quality Improve
 
 ## Cooking with CQL - Session 66 - 2022-07-28
 
@@ -16,9 +18,16 @@ Review QICore Profile Elements and Patterns
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/66)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2066%202022-07-28%20Cooking%20with%20CQL%20QAs.docx)
-     * Capturing principal diagnosis in the Quality Improvement (QI)-Core 5.0 release
-     * September 2022 Connectathon testing
-     * Building measures for testing for the September 2022 Connectathon
+     * D.code reference in "Venous Foot Pumps (VFP)"
+     * Querying for Instances of negation using QI-Core
+     * Difference in meaning between two General Not Done defining statements
+     * Direct reference code in negation
+     * Importance of being able to query using QI-Core
+     * Use of direct reference codes for the negation expression in QDM measure
+     * Measuring negation using QI-Core
+     * Use of negation in future FHIR updates
+     * Testing negation in QI-Core at the September 2022 Connectathon
+     * Status information on negation in QI-Core
 
 ## Cooking with CQL - Session 65 - 2022-06-23
 
