@@ -859,7 +859,11 @@ That something was not done, and what was not done, are also independent from th
 
 ```
 
-add code here!
+   {
+            "system": "http://snomed.info/sct",
+            "code": "410534003",
+            "display": "Not indicated (qualifier value)"
+          }
 
 
 ```
