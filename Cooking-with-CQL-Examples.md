@@ -10,7 +10,7 @@ Negation in QI Core
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/67)
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2067%202022-10-18%20Cooking%20with%20CQL%20QAs.docx)
-* D.code reference in "Venous Foot Pumps (VFP)"
+     * D.code reference in "Venous Foot Pumps (VFP)"
      * Querying for Instances of negation using QI-Core
      * Difference in meaning between two General Not Done defining statements
      * Direct reference code in negation
