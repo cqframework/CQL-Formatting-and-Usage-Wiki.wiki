@@ -528,7 +528,7 @@ You can incorporate a definition for Pressure Injury Diagnosis and would name th
 </details>
 
 <details>
-  <summary>Difference in meaning between two General Not Done defining statements<strong>: Using this Quality Improvement-Core negation example, what is the difference in the meaning between the two General Not Done defining statements?
+  <summary><strong>Difference in meaning between two General Not Done defining statements</strong>: Using this Quality Improvement-Core negation example, what is the difference in the meaning between the two General Not Done defining statements?
 
 ```
 
@@ -549,7 +549,7 @@ define TestGeneralDeviceNotRequestedActual:
 </details>
 
 <details>
-  <summary>Direct reference code in negation<strong>: Regarding negation in Quality Improvement-Core and Specific Not Done, is a direct reference code allowed in negation? (Session 67 - 9/29/22)</summary>
+  <summary><strong>Direct reference code in negation</strong>: Regarding negation in Quality Improvement-Core and Specific Not Done, is a direct reference code allowed in negation? (Session 67 - 9/29/22)</summary>
 
 * Supporting direct-reference codes in negation criteria is on the roadmap, but not currently supported. To use a single code, add it to a value set and use the value set negation criteria approach.
 
@@ -851,7 +851,7 @@ and D.presentOnAdmissionIndicator ~” Y”)
 </details>
 
 <details>
-  <summary><strong>Querying for Instances of negation using QI-Core<strong>: When querying for instances of negation using Quality Improvement-Core, why is the negation not included in a value set? If a value set has logic that says it should be accepted or excluded, what is the condition by which a value set or a certain value is not performed? (Session 67 - 9/29/22)</summary>
+  <summary><strong>Querying for Instances of negation using QI-Core</strong>: When querying for instances of negation using Quality Improvement-Core, why is the negation not included in a value set? If a value set has logic that says it should be accepted or excluded, what is the condition by which a value set or a certain value is not performed? (Session 67 - 9/29/22)</summary>
 
 * The fact that a particular resource is documenting a negation (i.e., an event that did not take place) is usually represented with a status indicating the event was not done, or sometimes with a modifying element such as “doNotPerform”. The “negated” aspect of the statement is independent of “what” is being negated. For example, I can say that I “did not order a Venous Foot Pump”. So, the value sets that we use to describe the “What” typically don’t have negation in them (and are almost always the same value sets we use to look for the positive statement that the event was done). 
 
