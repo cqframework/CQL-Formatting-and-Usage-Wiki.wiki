@@ -455,6 +455,23 @@ This will return different types of contraceptives including counseling. Do they
 </details>
 
 <details>
+  <summary><strong>D.code reference in "Venous Foot Pumps (VFP)"</strong>: In this Quality Improvement-Core negation example, is the reference to D.code in “Venous Foot Pumps (VFP)” referencing a value set, or is it referencing a direct reference code?
+
+```
+define TestGeneralDeviceNotRequestedExplicit:
+    ["DeviceNotRequested"] D
+      where D.code in "Venous Foot Pumps (VFP)"
+        or D.code ~ "Venous Foot Pumps (VFP)"
+
+```
+
+(Session 67 - 9/29/22)</summary>
+
+* In this example, “Venous Foot Pumps (VFP),” the DeviceNotRequested.code element is a choice of either a value set, or a coded value. Because the data being accessed can represent “what is being negated” as either a coded value or a value set reference, the logic needs to account for both possibilities. The first part of the where clause ‘D.code in “Venous Foot Pumps (VFP)” is treating D.code as a value set, and the second part of the where clause ‘D.code ~ “Venous Foot Pumps (VFP)” is treating D.code as a coded value and asking if that coded value is in the Venous Foot Pumps (VFP) value set. 
+
+</details>
+
+<details>
   <summary><strong>Denominator Exclusions in the Patient-Based Linear Combination Formula</strong>: Regarding the denominator exclusions in the patient-based linear combination formula, are the cases in the component individual numerators mutually exclusive?
 
 ```
@@ -510,7 +527,33 @@ You can incorporate a definition for Pressure Injury Diagnosis and would name th
 
 </details>
 
+<details>
+  <summary>Difference in meaning between two General Not Done defining statements<strong>: Using this Quality Improvement-Core negation example, what is the difference in the meaning between the two General Not Done defining statements?
 
+```
+
+define TestGeneralDeviceNotRequested:
+  ["DeviceNotRequested": "Venous Foot Pumps (VFP)"]
+
+define TestGeneralDeviceNotRequestedActual:
+    ["DeviceNotRequested": code in "Venous Foot Pumps (VFP)"]
+      union ["DeviceNotRequested": code ~ "Venous Foot Pumps (VFP)"]
+
+
+```
+
+(Session 67 - 9/29/22)</summary>
+
+* The first expression is a retrieve of any negated DeviceRequest, whether that request is indicating a specific device was not ordered (i.e., represented with a code) or indicating that none of a class of devices was ordered (i.e., represented with a value set). This first example is the best practice for retrieving general negation statements. The second example is just an illustration of how the first example is expanded for implementation to support the different approaches to representing negation.
+
+</details>
+
+<details>
+  <summary>Direct reference code in negation<strong>: Regarding negation in Quality Improvement-Core and Specific Not Done, is a direct reference code allowed in negation? (Session 67 - 9/29/22)</summary>
+
+* Supporting direct-reference codes in negation criteria is on the roadmap, but not currently supported. To use a single code, add it to a value set and use the value set negation criteria approach.
+
+</details>
 
 
 <details>
@@ -806,6 +849,23 @@ and D.presentOnAdmissionIndicator ~” Y”)
 
 * If the frequency is available, then the QDM medication elements calculation would work, but if you are using the supply and the relevant periods to back into a daily value, that might not work because there is no certainty that supply is correlated with the relevant period. Refer to the Cooking with CQL presentation for this session for examples on how to calculate using both methods: https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/28/68_DosesPerDayCalculations.cql
 </details>
+
+<details>
+  <summary><strong>Querying for Instances of negation using QI-Core<strong>: When querying for instances of negation using Quality Improvement-Core, why is the negation not included in a value set? If a value set has logic that says it should be accepted or excluded, what is the condition by which a value set or a certain value is not performed? (Session 67 - 9/29/22)</summary>
+
+* The fact that a particular resource is documenting a negation (i.e., an event that did not take place) is usually represented with a status indicating the event was not done, or sometimes with a modifying element such as “doNotPerform”. The “negated” aspect of the statement is independent of “what” is being negated. For example, I can say that I “did not order a Venous Foot Pump”. So, the value sets that we use to describe the “What” typically don’t have negation in them (and are almost always the same value sets we use to look for the positive statement that the event was done). 
+
+That something was not done, and what was not done, are also independent from the “reason” that it wasn’t done. For example, if the provider did not order a Venous Foot Pump because they determined there was no indication for the device for this patient, that could be represented using the “Not indicated” code as the reason for the negation.
+
+```
+
+add code here!
+
+
+```
+
+</details>
+
 
 <details>
   <summary><strong>Risk Adjustment</strong>: What value is returned in risk adjustment? Is it different between EP measures vs. EH measures? (Session 30 - 12/6/18)</summary>
