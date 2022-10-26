@@ -61,6 +61,14 @@ define "Medical Patient or System Reason for Not Administering Influenza Vaccine
 </details>
 
 <details>
+  <summary><strong>Importance of being able to query using QI-Core</strong>: What is the importance of being able to query for a negation when using Quality Improvement-Core? (Session 67 - 9/29/22)</summary>
+
+* There is importance in understanding what was not done among a value set. Instead of searching for all the codes individually in a value set, this process allows a search indicating none of the items in a value set were performed. For example, if there are 10 members in a value set, there is less clinical burden to state none of the 10 were performed rather than having to do so 10 times, once for each member.
+
+</details>
+
+
+<details>
   <summary><strong>Mother Relationship Value Set</strong>: What is the definition of "mother"? Is this a new value set to represent the mother relationship? I expect the new value set to represent the mother relationship (Session 33 - 3/28/19)</summary>
 
 * The concept “mother” is managed by the relationship attribute of Related Person and could be represented as a value set. If appropriate, it could also be a direct reference code. Consistency in defining relationships across all eCQMs is ideal.
