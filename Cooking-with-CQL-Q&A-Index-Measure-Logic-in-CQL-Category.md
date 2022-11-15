@@ -141,6 +141,50 @@ define "Encounters With Critical Bleeding Diagnosis":
 </details>
 
 <details>
+  <summary><strong>Casting with choice statements in Clinical Quality Language</strong>: When casting with choice statements in Clinical Quality Language, in the if-then statement, the if statement value is set to a quantity, why is there a redundant statement to express the quantity as an integer function?
+
+```
+/* 
+    @description: Returns the value, interpreted as an Integer
+    @comments: If the input is a Quantity, the result is the same as invoking `ToInteger(value as Quantity)`.
+    If the input is an Integer, the result is the same as invoking `value as Integer`
+    */
+    define function ToInteger(value Choice<Integer, Quantity>):
+     if value is Quantity then
+      ToInteger(value as Quantity)
+     else
+      value as Integer 
+
+```
+(Session 68 - 10/27/22)</summary>
+
+* In this CQL snippet, “ChoiceToInteger” accepts data value with a choice of integer or quantity. If not a quantity, it accepts the input attribute as an integer. If a quantity, it calls the QuantityToInteger function, which tests the value of quantity for appropriateness of conversion to integer and the unit as ‘1,’ which is the default Unified Code for Units of Measure. If both are suitable, it converts the quantity.value to an integer.
+
+```
+/*@description: Returns the value of the given Quantity, interpreted as an Integer if it is safe to do so. 
+    @comments: A Quantity value can be safely interpreted as an integer if it has no decimal component (i.e. zeros after the decimal),
+    and it has the default UCUM unit of '1'*/
+
+    define function "QuantityToInteger"(value Quantity):
+     case
+      when Abs(value.value - Truncate(value.value))> 0.00000001 then Message(null, true, 'ToInteger.InvalidArgument', ErrorSeverity, 'The quantity has a non-zero decimal component and cannot be safely interpreted as an Integer')
+      when value.unit != '1' then Message(null, true, 'ToInteger.InvalidUnit', ErrorSeverity, 'The quantity has non-default units specified and cannot be safely interpreted as an Integer')
+      else Truncate(value.value)
+     end
+
+    /*@description: Returns the value, interpreted as an Integer
+    @comments: If the input is a Quantity, the result is the same as invoking `ToInteger(value as Quantity)`.
+    If the input is an Integer, the result is the same as invoking `value as Integer`*/
+ 
+    define function "ChoiceToInteger"(value Choice<Integer, Quantity>):
+     if value is Quantity then "QuantityToInteger"(value as Quantity)
+      else value as Integer
+
+```
+
+</details>
+
+<details>
   <summary><strong>CumulativeMedicationsDuration - authorDatetime vs date</strong>: When calculating a CumulativeMedicationsDuration version ‘0.3.000’ library in the Quality Data Model (QDM) version 5.6, is the authorDatetime function the same as the date the provider writes the prescription? (Session 57 - 9/16/21)</summary>
 
 * In QDM, the authorDatetime is the time of entry of the data element into the clinical software. In Fast Healthcare Interoperability Resources® (FHIR), it is preferred to use the relevantPeriod, if it is present. The relevantPeriod is the time period the dispense is expected to cover. If the relevantPeriod is not present, then use the authorDatetime to calculate the start date and time for the prescription.
@@ -771,6 +815,22 @@ The Medication, Active must have a relevant period that includes the start date 
 </details>
 
 <details>
+  <summary><strong>Operational logic in Clinical Quality Language</strong>: When using the operation for unit conversion in Clinical Quality Language, in the example, does the operational logic perform the math as well as change the unit? 
+
+```
+// Explicit Conversions: https://cql.hl7.org/03-developersguide.html#explicit-conversion
+      define ConvertValues: convert '1' to Integer
+      define ConvertUnits: convert 5 'mg' to 'g'
+      define InvalidConvert: convert 'Foo' to Integer // Results in null
+
+```
+(Session 68 - 10/27/22)</summary>
+
+* The 'convert' operation performs the math and changes the unit. You must follow the Unified Code for Units of Measure conversion rules if a conversion is performed.
+
+</details>
+
+<details>
   <summary><strong>Present Upon Arrival with an Active Diagnosis Record</strong>: In discussing CLONE Hospital Harm – Pressure Injury Draft 0.00, the measure assesses the proportion of inpatient encounters for patients 18 years and older upon admission and the presence of stage 2, 3, or 4 deep tissue pressure injury or unstageable deep tissue pressure injury. This measure documents deep tissue pressure injury upon arrival or 24 hours after admission. (May be a need to create value sets for anatomical sites to support this measure.)
 The measure code will be written (continued in the answer). (Session 36 - 6/27/19)</summary>
 
@@ -1267,6 +1327,33 @@ Note that although CQL does provide set operations that could be used to compute
 
 </details>
 
+<details>
+  <summary><strong>Using choice types in Clinical Quality Language</strong>: When using choice types in Clinical Quality Language, why is a unit of '1' used instead of a Unified Code for Units of Measure (UCUM) annotation?
+
+```
+/*
+   @description: Returns the value of the given Quantity, interpreted as an Integer if it is safe to do so.
+   @comments: A Quantity value can be safely interpreted as an integer if it has no decimal component (i.e. zeros after the decimal),
+   and it has the default UCUM unit of '1'
+   */
+   define function ToInteger(value Quantity):
+    case
+     when Abs(value.value - Truncate(value.value)) > 0.00000001 then
+      Message(null, true, 'ToInteger.InvalidArgument', ErrorSeverity, 'The quantity has a non-zero decimal component and cannot be safely interpreted as an Integer')
+    when value.unit != '1' then
+      Message(null, true, 'ToInteger.InvalidUnit', ErrorSeverity, 'The quantity has non-default units specified and cannot be safely interpreted as an Integer')
+    else
+      Truncate(value.value)
+   end
+
+   /*
+
+```
+(Session 68 - 10/27/22)</summary>
+
+* The number ‘1’ is the default UCUM unit as the identity unit in UCUM math. An annotation cannot be used at the current time, though that would be a good enhancement to the function.
+
+</details>
 
 <details>
   <summary><strong>"Where" Clause</strong>: When the “where” clause is used in the example; does it mean that the ‘let…’ statement can only be assigned one line of code? 
