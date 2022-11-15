@@ -5,6 +5,10 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Deep Dive on Types, Values, and Choices
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/68)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2068%202022-10-27%20Cooking%20with%20CQL%20QAs.docx)
+     * Operational logic in Clinical Quality Language
+     * Casting with choice statements in Clinical Quality Language
+     * Using choice types in Clinical Quality Language
 
 ## Cooking with CQL - Session 67 - 2022-09-29
 
