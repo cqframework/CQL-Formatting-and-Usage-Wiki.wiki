@@ -1356,6 +1356,13 @@ Note that although CQL does provide set operations that could be used to compute
 </details>
 
 <details>
+  <summary><strong>Value set links in Clinical Quality Language</strong>: When running Clinical Quality Language (CQL) for clinical decision support, does the evaluation service remember the calculation, like a RESTful server? (Session 69 - 12/01/22)</summary>
+
+* The ability to remember the calculation is dependent on the service. Typically, the servers are stateless and do not have the ability to remember a calculation. However, within an evaluation, calculations can be cached but would not be retained for future access once the evaluation is completed.
+
+</details>
+
+<details>
   <summary><strong>"Where" Clause</strong>: When the “where” clause is used in the example; does it mean that the ‘let…’ statement can only be assigned one line of code? 
 
 ```
