@@ -835,13 +835,36 @@ The Medication, Active must have a relevant period that includes the start date 
 </details>
 
 <details>
+  <summary><strong>'Most recent' versus 'last' in Clinical Quality Language</strong>: In this Clinical Quality Language (CQL) statement, is 'most recent' used as a CQL expression? Why is 'most recent' used instead of 'last'?
+
+```
+define "Rationale":	
+	  Coalesce({
+	    'most recent FOBT issued on ' + ToString(date from CCE."Most Recent Fecal Occult Blood Test Result".issued),
+	    'most recent FIT DNA issued on ' + ToString(date from CCE."Most Recent Fecal Immunochemical Test DNA Result".issued),
+	    'most recent CT Colonography performed on ' + ToString(date from start of FC.ToInterval(CCE."Most Recent CT Colonography 
+            Performed".performed)),
+	    'most recent Flexible Sigmoidoscopy performed on ' + ToString(date from start of FC.ToInterval(CCE."Most Recent Flexible 
+            Sigmoidoscopy Performed".performed)),
+	    'most recent Colonoscopy performed on ' + ToString(date from start of FC.ToInterval(CCE."Most Recent Colonoscopy 
+            Performed".performed)),
+	    'no evidence of appropriate screening'
+	  })
+
+```
+
+(Session 69 - 12/01/22)</summary>
+
+* 'Most recent' is not a CQL expression but used instead as a more descriptive name for the defined function. The 'most recent' function allows for the application of the 'last' function with the application to sort by an interval. Since 'last' references the final element in a list, if the sort was other than chronological (e.g., result.value), 'last' could reference a different concept. 
+
+</details>
+
+<details>
   <summary><strong>No End Date</strong>: If you have overlapping depression periods with no end-date in the measurement period, do you get a query with all the diagnoses? (Session 30 - 12/6/18)</summary>
 
 * That's correct because when you don't have an end to the prevalence period and it’s characterized with a closed brace, which is typically how they are characterized, then that means it goes to the end of time. So, when we intersect that with the measurement period, we only get the portion of the prevalence period that is entirely within the measurement period. For example, if you have a diagnosis that starts in March and another that starts in April and they both have no end-date then you'll just get one result.
 
 </details>
-
-
 
 <details>
   <summary><strong>Opened vs Closed Boundaries</strong>: In the specifications, is it necessary to specify that the boundary is closed or open? (Session 24 - 4/26/18)</summary>
