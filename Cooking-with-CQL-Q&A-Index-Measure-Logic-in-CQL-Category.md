@@ -1,5 +1,33 @@
 _Each Q&A has the Cooking with CQL session number and date. For the most current and accurate information, please check the CQL Qs&As for a more recent answer to your question._
  
+<details>
+  <summary><strong>Abbreviation 'Cs' as an alias</strong>: In this code, what does the abbreviation Cs mean?
+
+```
+define "Flexible Sigmoidoscopy Performed":	
+	  [Procedure: Cs."Flexible Sigmoidoscopy"] FlexibleSigmoidoscopy
+			where FlexibleSigmoidoscopy.status = 'completed'
+```
+
+(Session 69 - 12/01/22)</summary>
+
+* The 'Cs', as used in this example, is an alias for the "ColorectalCancerConcepts" library. The "ColorectalCancerConcepts" library references all concepts for colorectal cancer, as seen in the code. Putting all the concepts in their own library allows for swapping out value sets and reusing decision support. 
+
+```
+library ColorectalCancerElements version '0.1.0'	
+	
+
+	using FHIR version '4.0.1'
+	
+
+	include FHIRHelpers version '4.0.1'
+	include FHIRCommon version '4.0.1' called FC
+	
+
+	include ColorectalCancerConcepts called Cs
+```
+
+</details>
 
 <details>
   <summary><strong>AgeInYearsAt()</strong>: Which is recommended; use patient directly or patient.birthdatetime? (Session 29 - 10/25/18)</summary>
