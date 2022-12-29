@@ -9,7 +9,7 @@ Agenda - Building Shareable CQL - Colorectal Cancer Screening Example
      * Value set links in Clinical Quality Language
      * Use of the abbreviation 'Cs' as an alias
      * 'Most recent' versus 'last' in Clinical Quality Language
-     * Does Clinical Quality Language evaluation service remember the calculation
+     * Clinical Quality Language evaluation service
 
 ## Cooking with CQL - Session 68 - 2022-10-27
 
