@@ -134,13 +134,6 @@ define "Encounters With Critical Bleeding Diagnosis":
 </details>
 
 <details>
-  <summary><strong>CumulativeMedicationsDuration - Atom plug-in for Medication Dispense Data</strong>: When calculating the Cumulative Medication Duration using Medication Dispense data, are the functions all executed using the Atom plug-in for CQL? Do you tell the Atom plug-in what version of CQL or execution engine to run?  (Session 59 - 12/09/21)</summary>
-
-* Yes, the Cumulative Medication Duration is calculated with the Atom plug-in for CQL. The Atom plug-in downloads a translator to support the language, compiling, and error messages as well as an evaluator to support running the test. There is also the same Atom plug-in for Visual Studio Code if that is your preferred environment. 
-
-</details>
-
-<details>
   <summary><strong>Casting with choice statements in Clinical Quality Language</strong>: When casting with choice statements in Clinical Quality Language, in the if-then statement, the if statement value is set to a quantity, why is there a redundant statement to express the quantity as an integer function?
 
 ```
@@ -181,6 +174,20 @@ define "Encounters With Critical Bleeding Diagnosis":
       else value as Integer
 
 ```
+
+</details>
+
+<details>
+  <summary><strong>Clinical Quality Language evaluation service</strong>: When running Clinical Quality Language (CQL) for clinical decision support, does the evaluation service remember the calculation, like a RESTful server? (Session 69 - 12/01/22)</summary>
+
+* The ability to remember the calculation is dependent on the service. Typically, the servers are stateless and do not have the ability to remember a calculation. However, within an evaluation, calculations can be cached but would not be retained for future access once the evaluation is completed.
+
+</details>
+
+<details>
+  <summary><strong>CumulativeMedicationsDuration - Atom plug-in for Medication Dispense Data</strong>: When calculating the Cumulative Medication Duration using Medication Dispense data, are the functions all executed using the Atom plug-in for CQL? Do you tell the Atom plug-in what version of CQL or execution engine to run?  (Session 59 - 12/09/21)</summary>
+
+* Yes, the Cumulative Medication Duration is calculated with the Atom plug-in for CQL. The Atom plug-in downloads a translator to support the language, compiling, and error messages as well as an evaluator to support running the test. There is also the same Atom plug-in for Visual Studio Code if that is your preferred environment. 
 
 </details>
 
@@ -1356,9 +1363,34 @@ Note that although CQL does provide set operations that could be used to compute
 </details>
 
 <details>
-  <summary><strong>Value set links in Clinical Quality Language</strong>: When running Clinical Quality Language (CQL) for clinical decision support, does the evaluation service remember the calculation, like a RESTful server? (Session 69 - 12/01/22)</summary>
+  <summary><strong>Value set links in Clinical Quality Language</strong>: Value sets allow us to share concepts within electronic Clinical Quality Measures (eCQMs,) as well as reuse the value set definition within Clinical Quality Language (CQL.) The library example is a set of value set definitions. Where are the value set links pulled from?
 
-* The ability to remember the calculation is dependent on the service. Typically, the servers are stateless and do not have the ability to remember a calculation. However, within an evaluation, calculations can be cached but would not be retained for future access once the evaluation is completed.
+```
+
+library FHIRCommon version '4.0.1'
+
+using FHIR version '4.0.1'
+
+
+include FHIRHelpers version '4.0.1'
+
+
+codesystem "LOINC": 'http://loinc.org'
+codesystem "SNOMEDCT": 'http://snomed.info/sct'
+codesystem "RoleCode": 'http://terminology.hl7.org/CodeSystem/v3-RoleCode'
+codesystem "Diagnosis Role": 'http://terminology.hl7.org/CodeSystem/diagnosis-role'
+codesystem "RequestIntent": 'http://terminology.hl7.org/CodeSystem/request-intent'
+codesystem "MedicationRequestCategory": 'http://terminology.hl7.org/CodeSystem/medicationrequest-category'
+codesystem "ConditionClinicalStatusCodes": 'http://terminology.hl7.org/CodeSystem/condition-clinical'
+codesystem "ConditionVerificationStatusCodes": 'http://terminology.hl7.org/CodeSystem/condition-ver-status'
+codesystem "AllergyIntoleranceClinicalStatusCodes": 'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical'
+codesystem "AllergyIntoleranceVerificationStatusCodes": 'http://terminology.hl7.org/CodeSystem/allergyintolerance-verification'
+
+```
+
+(Session 69 - 12/01/22)</summary>
+
+* The value set links are the canonical uniform resource locators (URLs) of the value sets in the Value Set Authority Center (VSAC.) While there are times when you can link an object identifier (OID) to a value set, similar to usage in QDM eCQMs, a Fast Healthcare Interoperability Resources® (FHIR®) measure or library uses a canonical URL. The canonical URL is a globally unique identifier for that value set, and it includes the base URL for the value set. If the publisher has made the value set available in a website or application programming interface (API,) clicking the canonical URL link will take the user to the definition of the value set. For ValueSets published in the HL7 terminology host 'terminology.hl7.org’, information on the value set is provided in narrative, JavaScript Object Notation (JSON,) and Extensible Markup Language (XML) forms. For VSAC value sets, the canonical URL will resolve to a FHIR API that returns the ValueSet content as JSON. Note that the use of this API, just like any access to the VSAC, requires a National Library of Medicine (NLM) account.
 
 </details>
 
