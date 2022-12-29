@@ -5,6 +5,11 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Building Shareable CQL - Colorectal Cancer Screening Example
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/69)
+* [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2069%202022-12-1%20Cooking%20with%20CQL%20QAs.docx)
+     * Value set links in Clinical Quality Language
+     * Use of the abbreviation 'Cs' as an alias
+     * 'Most recent' versus 'last' in Clinical Quality Language
+     * Does Clinical Quality Language evaluation service remember the calculation
 
 ## Cooking with CQL - Session 68 - 2022-10-27
 
