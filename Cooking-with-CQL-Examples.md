@@ -10,6 +10,7 @@ Agenda - Building Shareable CQL - Colorectal Cancer Screening Example
      * Abbreviation 'Cs' as an alias
      * 'Most recent' versus 'last' in Clinical Quality Language
      * Clinical Quality Language evaluation service
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Cooking+with+CQL+with+CC_2022-12-08_Updated.mp4)
 
 ## Cooking with CQL - Session 68 - 2022-10-27
 
