@@ -17,6 +17,14 @@ Agenda - Building Shareable CQL - Colorectal Cancer Screening Example
      * 'Most recent' versus 'last' in Clinical Quality Language
      * Clinical Quality Language evaluation service
 * [Recording](https://cooking-with-cql.s3.amazonaws.com/Cooking+with+CQL+with+CC_2022-12-08_Updated.mp4)
+     * 5:50 Colorectal Cancer Screening Example
+     * 9:54 Flexible Sigmoidoscopy
+     * 14:48 Abbreviation 'Cs' as an alias
+     * 19:37 Constructing a Rationale
+     * 20:23 Use of 'Most recent' versus 'last' in CQL
+     * 26:21 Review 2021 Update of Colorectal Cancer: Screening Recommendation
+     * 32:55 Applying 2021 Update of Colorectal Cancer: Screening Recommendation in CQL
+     * 37:00 CQL Evaluation Service
 
 ## Cooking with CQL - Session 68 - 2022-10-27
 
