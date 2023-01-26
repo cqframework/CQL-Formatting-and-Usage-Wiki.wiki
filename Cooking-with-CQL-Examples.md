@@ -19,6 +19,7 @@ Agenda - Building Shareable CQL - Colorectal Cancer Screening Example
 * [Recording](https://cooking-with-cql.s3.amazonaws.com/Cooking+with+CQL+with+CC_2022-12-08_Updated.mp4)
      * 5:50 Colorectal Cancer Screening Example
      * 9:54 Flexible Sigmoidoscopy
+     * 13:28 Value Set Links in CQL
      * 14:48 Abbreviation 'Cs' as an alias
      * 19:37 Constructing a Rationale
      * 20:23 Use of 'Most recent' versus 'last' in CQL
