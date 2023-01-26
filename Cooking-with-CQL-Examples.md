@@ -1,5 +1,11 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to cql-esac@esacinc.com.
 
+## Cooking with CQL - Session 70 - 2023-01-26
+
+Agenda - Authoring Patterns
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/70)
+
 ## Cooking with CQL - Session 69 - 2022-12-01
 
 Agenda - Building Shareable CQL - Colorectal Cancer Screening Example
