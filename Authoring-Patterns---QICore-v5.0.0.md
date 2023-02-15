@@ -92,6 +92,14 @@ define "Virtual Encounters":
   [Encounter: class ~ QICoreCommon."virtual"]
 ```
 
+Note that although QDM-based eCQMs have typically used a type-based approach to filtering encounters, because `class` is a required element in USCore, we propose using class to filter encounters by type first. Additional filtering may be required beyond the class to limit encounters based on specialty, for example:
+
+```cql
+define "Opthalmology Encounter Codes":
+  [Encounter: class in "Inpatient Encounter Classes"] InpatientEncounter
+    where InpatientEncounter.type in "Opthalmology Encounter Codes"
+```
+
 #### Completed encounters in a period
 
 Encounters often need to be filtered based on `status` and `period`, for example:
