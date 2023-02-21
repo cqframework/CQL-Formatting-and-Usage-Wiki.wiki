@@ -179,21 +179,48 @@ define "Active Diabetes Conditions":
 
 The [QICoreCommon](input/cql/QICoreCommon.cql) library defines `isProblemListItem()` and `isHealthConcern()` functions to facilitate identifying the category of a Condition, as well as an `isActive()` function to facilitate determining whether the Condition indicates the presence of a particular diagnosis for the patient. The `isActive()` function is equivalent to testing the `clinicalStatus` element for the `active`, `recurrence`, and `relapse` values.
 
-#### Conditions indicated during an encounter
+#### Encounters with a condition
 
-For encounter diagnoses, QICoreCommon defines an `isEncounterDiagnosis()` function to facilitate identifying encounter diagnoses:
+For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
 
 ```cql
-define "Diabetes Conditions Indicated during an Encounter":
-  [Condition: Diabetes] Condition
-    where Condition.isEncounterDiagnosis()
+define "Encounters with a Diabetes Condition":
+  "Completed Encounters During the Measurement Period" CompletedEncounter
+    where Condition.encounterDiagnosis().code in "Diabetes"
 ```
 
 Note the absence of testing for the clinical status of the condition.
 
+#### History of a condition
+
+When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced.
+
+```cql
+define "History of Diabetes":
+  [Condition: Diabetes] Condition
+```
+
+Note that depending on measure intent, it may still be necessary to reference elements such as:
+
+1. Completion status of the associated encounter for encounter diagnoses
+2. Clinical status of problem list items and health concerns
+3. Verification status of problem list items and health concerns, especially `refuted` conditions
+
+For example:
+
+```cql
+define "History of Diabetes":
+  [Condition: Diabetes] Condition
+    where (Condition.isEncounterDiagnosis() and Condition.getEncounter().status = 'finished')
+      or (
+        (Condition.isProblemListItem() or Condition.isHealthConcern()) 
+          and Condition.isActive() and Condition.verificationStatus !~ "refuted"
+    )
+```
+
 #### Onset, abatement, and prevalence period
 
-The Condition profiles defines onset and abatement elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QICore profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
+The Condition resource defines onset and abatement elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QICore profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
 
 ```cql
 define "Active Diabetes Conditions Onset During the Measurement Period":
