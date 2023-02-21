@@ -186,7 +186,7 @@ For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to
 ```cql
 define "Encounters with a Diabetes Condition":
   "Completed Encounters During the Measurement Period" CompletedEncounter
-    where Condition.encounterDiagnosis().code in "Diabetes"
+    where CompletedEncounter.encounterDiagnosis().code in "Diabetes"
 ```
 
 Note the absence of testing for the clinical status of the condition.
