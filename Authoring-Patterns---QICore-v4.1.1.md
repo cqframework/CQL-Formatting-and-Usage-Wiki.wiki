@@ -85,6 +85,8 @@ define "Office Visit Encounters":
 
 #### Encounters by class
 
+_Reviewed 2023-02-16_
+
 The QICore profile also supports characterizing encounters by the `class` element, which is used to categorize encounters more broadly than the `type` element, using the [ActEncounterCode](https://terminology.hl7.org/3.1.0/ValueSet-v3-ActEncounterCode.html) value set. For example:
 
 ```cql
@@ -164,6 +166,8 @@ To summarize, cardinality determines whether data will be present at all, must s
 
 #### Active conditions
 
+_Reviewed 2023-02-21_
+
 By default, Condition resources are characterized by the `code` element which is typically associated with a value set of diagnosis codes.
 
 Many clinical systems make a distinction between the active conditions for a patient (i.e. the problem list or health concerns) and the diagnoses associated with an encounter. Problem list items and health concerns are typically documented with additional information about the condition such as prevalence period and clinical status, while encounter diagnoses typically have less information, usually only the diagnosis code as part of the encounter information. Within FHIR, both these types of data are represented using the Condition resource. The `category` element is used to indicate which kind of data the Condition represents, a problem list item, a health concern, or an encounter diagnosis. 
@@ -181,6 +185,8 @@ The [QICoreCommon](input/cql/QICoreCommon.cql) library defines `isProblemListIte
 
 #### Encounters with a condition
 
+_Reviewed 2023-02-21_
+
 For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
 
 ```cql
@@ -192,6 +198,8 @@ define "Encounters with a Diabetes Condition":
 Note the absence of testing for the clinical status of the condition.
 
 #### History of a condition
+
+_Reviewed 2023-02-21_
 
 When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced.
 
