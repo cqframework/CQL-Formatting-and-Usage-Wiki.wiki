@@ -104,6 +104,8 @@ define "Opthalmology Encounter Codes":
 
 #### Completed encounters in a period
 
+_Reviewed 2023-02-21_
+
 Encounters often need to be filtered based on `status` and `period`, for example:
 
 ```cql
