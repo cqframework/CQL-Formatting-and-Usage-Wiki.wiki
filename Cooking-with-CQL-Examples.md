@@ -5,6 +5,17 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Authoring Patterns
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/70)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Cooking+with+CQL+with+CC_2022-12-08_Updated.mp4)
+     * 4:00 – Authoring Patterns Wiki Page
+     * 8:16 – Patient expression logic
+     * 14:01 – Encounters expression logic
+     * 16:21 – Conditions expression logic
+     * 25:23 – Observations expression logic 
+     * 27:53 – Medications expression logic 
+     * 33:47 – Procedures expression logic
+     * 34:07 – Devices expression logic
+     * 35:02 – Allergies expression logic
+     * 35:34 – Immunization examples
 
 ## Cooking with CQL - Session 69 - 2022-12-01
 
