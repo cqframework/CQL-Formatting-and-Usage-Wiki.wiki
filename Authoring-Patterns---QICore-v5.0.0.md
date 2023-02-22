@@ -85,6 +85,8 @@ define "Office Visit Encounters":
 
 #### Encounters by class
 
+_Reviewed 2023-02-16_
+
 The QICore profile also supports characterizing encounters by the `class` element, which is used to categorize encounters more broadly than the `type` element, using the [ActEncounterCode](https://terminology.hl7.org/3.1.0/ValueSet-v3-ActEncounterCode.html) value set. For example:
 
 ```cql
@@ -178,16 +180,50 @@ define "Active Diabetes Conditions":
 
 The [QICoreCommon](input/cql/QICoreCommon.cql) library defines `isProblemListItem()` and `isHealthConcern()` functions to facilitate identifying the category of a Condition, as well as an `isActive()` function to facilitate determining whether the Condition indicates the presence of a particular diagnosis for the patient. The `isActive()` function is equivalent to testing the `clinicalStatus` element for the `active`, `recurrence`, and `relapse` values.
 
-#### Conditions indicated during an encounter
+#### Encounters with a condition
 
-For encounter diagnoses, QICore defines the [ConditionEncounterDiagnosis]() profile to retrieve encounter diagnoses:
+_Reviewed 2023-02-21_
+
+For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
 
 ```cql
-define "Diabetes Conditions Indicated during an Encounter":
-  [ConditionEncounterDiagnosis: Diabetes] Condition
+define "Encounters with a Diabetes Condition":
+  "Completed Encounters During the Measurement Period" CompletedEncounter
+    where CompletedEncounter.encounterDiagnosis().code in "Diabetes"
 ```
 
 Note the absence of testing for the clinical status of the condition.
+
+#### History of a condition
+
+_Reviewed 2023-02-21_
+
+When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced. However, in QICore, because the two types of conditions are represented with different profiles, separate retrieve statements are used to gather both:
+
+```cql
+define "History of Diabetes":
+  [ConditionProblemsHealthConcerns: Diabetes]
+    union [ConditionEncounterDiagnosis: Diabetes]
+```
+
+Note that depending on measure intent, it may still be necessary to reference elements such as:
+
+1. Completion status of the associated encounter for encounter diagnoses
+2. Clinical status of problem list items and health concerns
+3. Verification status of problem list items and health concerns, especially `refuted` conditions
+
+For example:
+
+```cql
+define "History of Diabetes":
+  ([ConditionProblemsHealthConcerns: Diabetes] Condition
+    where Condition.isActive()
+      and Condition.verificationStatus is not null implies Condition.verificationStatus !~ "refuted"
+  ) union (
+    [ConditionEncounterDiagnosis: Diabetes] Condition
+      where Condition.getEncounter().status = 'finished'
+  )
+```
 
 #### Onset, abatement, and prevalence period
 
