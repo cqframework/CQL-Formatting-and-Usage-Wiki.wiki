@@ -116,6 +116,7 @@ define "Completed Encounters During the Measurement Period":
 ```
 
 #### Encounters with a certain length
+_Reviewed 2023-02-28_
 
 The [CQMCommon](input/cql/CQMCommon.cql) library defines a `lengthInDays()` function that calculates the difference in days between the start and end of a period. For example, to filter encounters by the duration of stay:
 
@@ -136,6 +137,7 @@ define "Non-Elective Inpatient Encounter Over 24 Hours":
 > NOTE: For ongoing encounters, the end of the period is often not specified, which will typically be interpreted in CQL as an ongoing period, resulting in large duration values.
 
 #### Hospitalization
+_Reviewed 2023-02-28_
 
 For inpatient encounters, measures and rules often need to consider total hospitalization period, including any immediately prior emergency department and/or observation status encounters. To facilitate this, the CQMCommon library defines a `hospitalizationWithObservation()` function that returns the total duration from admission to the emergency department or observation to the end of the inpatient encounter. For example:
 
