@@ -75,6 +75,7 @@ QICore defines an [Encounter](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureD
 > NOTE: For background information on accessing clinical information with CQL, see the [Retrieve](https://cql.hl7.org/02-authorsguide.html#retrieve) topic in the CQL specification.
 
 #### Office visit encounters
+_Reviewed 2023-02-28_
 
 By default, encounters in QICore are characterized by the `type` element, which is typically associated with a value set to limit the set of encounters returned to those with a code in the given value set. For example:
 
