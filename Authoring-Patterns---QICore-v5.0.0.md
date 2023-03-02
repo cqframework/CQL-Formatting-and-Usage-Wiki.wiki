@@ -219,8 +219,7 @@ For example:
 ```cql
 define "History of Diabetes":
   ([ConditionProblemsHealthConcerns: Diabetes] Condition
-    where Condition.isActive()
-      and Condition.verificationStatus is not null implies Condition.verificationStatus !~ "refuted"
+    where Condition.verificationStatus is not null implies Condition.verificationStatus !~ "refuted"
   ) union (
     [ConditionEncounterDiagnosis: Diabetes] Condition
       where Condition.getEncounter().status = 'finished'
