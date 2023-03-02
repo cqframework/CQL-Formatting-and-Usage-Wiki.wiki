@@ -227,7 +227,6 @@ define "History of Diabetes":
     where (Condition.isEncounterDiagnosis() and Condition.getEncounter().status = 'finished')
       or (
         (Condition.isProblemListItem() or Condition.isHealthConcern()) 
-          and Condition.isActive() 
           and Condition.verificationStatus is not null implies Condition.verificationStatus !~ "refuted"
     )
 ```
