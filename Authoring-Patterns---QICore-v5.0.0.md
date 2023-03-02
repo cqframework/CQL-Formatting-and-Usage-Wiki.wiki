@@ -182,6 +182,8 @@ define "Active Diabetes Conditions":
 
 The [QICoreCommon](input/cql/QICoreCommon.cql) library defines `isProblemListItem()` and `isHealthConcern()` functions to facilitate identifying the category of a Condition, as well as an `isActive()` function to facilitate determining whether the Condition indicates the presence of a particular diagnosis for the patient. The `isActive()` function is equivalent to testing the `clinicalStatus` element for the `active`, `recurrence`, and `relapse` values.
 
+> NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
+
 #### Encounters with a condition
 
 _Reviewed 2023-02-21_
