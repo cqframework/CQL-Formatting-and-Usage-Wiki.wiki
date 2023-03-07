@@ -369,7 +369,7 @@ Laboratory results in QICore use the [USCoreLaboratoryResultObservationProfile](
 ```cql
 // @profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
 define LaboratoryResult:
-  [USCoreLaboratoryResultObservationProfile] O
+  ["US Core Laboratory Result Observation Profile"] O
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
