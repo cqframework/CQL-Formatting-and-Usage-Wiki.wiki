@@ -34,6 +34,7 @@ The following sections provide specific examples of best practices for accessing
 QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
 
 #### Patient age
+_Reviewed 2023-03-07_
 
 Patient information includes the birth date, and CQL provides a built-in function to calculate the age of a patient, either current age (i.e. as of now), or _as of_ a particular date. In quality improvement artifacts, age is typically calculated _as of_ a particular date such as the start of the measurement period:
 
@@ -45,6 +46,7 @@ define "Patient Age Between 50 and 75":
 > NOTE: The [AgeInYearsAt](https://cql.hl7.org/09-b-cqlreference.html#ageat) function in CQL uses the data model (QICore in this case) to understand how to access the patient's birth date information.
 
 #### Patient gender
+_Reviewed 2023-03-07_
 
 Patient gender in FHIR is represented using codes from the [AdministrativeGender](https://hl7.org/fhir/R4/codesystem-administrative-gender.html) code system:
 
@@ -244,6 +246,7 @@ define "Active Diabetes Conditions Onset During the Measurement Period":
 ```
 
 #### Conditions present on admission
+_Reviewed 2023-03-07_
 
 The QICore Condition profile also defines a `diagnosisPresentOnAdmission` indicator to allow systems to indicate whether a particular diagnosis was present on admission for an encounter:
 
@@ -363,6 +366,7 @@ define SmokingStatus:
 ```
 
 #### Laboratory Result
+_Reviewed 2023-03-07_
 
 Laboratory results in QICore use the [USCoreLaboratoryResultObservationProfile](https://hl7.org/fhir/us/core/STU3.1.1/StructureDefinition-us-core-observation-lab.html). Laboratory results in QICore are characterized by the `code` element.
 
@@ -374,6 +378,7 @@ define LaboratoryResult:
 ```
 
 #### Other Observations
+_Reviewed 2023-03-07_
 
 In addition, QICore defines a general [Observation](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QICore are characterized by the `code` element, which is typically filtered to a particular value set:
 
@@ -401,6 +406,7 @@ define "Pap Test Refused":
 FHIR defines several medication-related resources that are profiled for use in the US by USCore, and then by QICore for use in quality improvement artifacts. For background on the FHIR medication resources, see the [Medications Module](https://hl7.org/fhir/medications-module.html) in the base FHIR specification. Additional guidance on how medication information is profiled within US Core can be found in the [Medication List Guidance](https://hl7.org/fhir/us/core/STU3.1.1/all-meds.html) topic in the US Core implementation guide.
 
 #### Medication ordered
+_Reviewed 2023-03-07_
 
 QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
@@ -420,6 +426,7 @@ define "Antithrombotic Therapy at Discharge":
 
 
 #### Medication not ordered
+_Reviewed 2023-03-07_
 
 QICore defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
@@ -435,6 +442,7 @@ define "Reason for Not Ordering Antithrombotic":
 > NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerform` to true, that element does not need to be tested in the expression.
 
 #### Medication administered
+_Reviewed 2023-03-07_
 
 QICore defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationadministration.html) profile to represent the administration of a medication to a patient. By default, MedicationAdministration resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
@@ -448,6 +456,7 @@ define "Low Dose Unfractionated Heparin Administration":
 > NOTE: Because the MedicationAdministration profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `completed` status indicates the only completed medication administrations should be returned.
 
 #### Medication not administered
+_Reviewed 2023-03-07_
 
 QICore defines the [MedicationAdministrationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotadministered.html) profile to represent documentation of the reason a medication administration did not occur. By default, MedicationAdministrationNotDone resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
@@ -461,6 +470,7 @@ define "Low Dose Unfractionated Heparin for VTE Prophylaxis Not Administered":
 > NOTE: Because the MedicationAdministrationNotDone profile fixes the value of `status` to `not-done`, that element does not need to be tested in the expression.
 
 #### Medication dispensed
+_Reviewed 2023-03-07_
 
 QICore defines the [MedicationDispense](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationdispense.html) profile to represent the fulfillment of a medication request, either in a hospital or community pharmacy. By default, MedicationDispense resources in QICore are charaacterized by the `medication` element, which can be represented as a code or a reference.
 
@@ -473,6 +483,7 @@ define "Dementia Medication Dispensed":
 > NOTE: Because the MedicationDispense profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to retrieve any positive dispensing event.
 
 #### Medication not dispensed
+_Reviewed 2023-03-07_
 
 QICore defines the [MedicationDispenseNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotdispensed.html) profile to represent documentation of the reason that a dispense did not occur. By default, MedicationDispenseNotDone resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
@@ -596,6 +607,7 @@ TODO
 FHIR defines the [AllergyIntolerance](http://hl7.org/fhir/allergyintolerance.html) resource to represent allergies and intolerances for a patient.
 
 #### Current allergies
+_Reviewed 2023-03-07_
 
 QICore defines the [AllergyIntolerance](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-allergyintolerance.html) profile to represent allergies and intolerances for a patient. By default, AllergyIntolerance resources in QICore are characterized by the `code` element.
 
