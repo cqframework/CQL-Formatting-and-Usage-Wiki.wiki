@@ -416,11 +416,13 @@ define "Antithrombotic Therapy at Discharge":
   ["MedicationRequest": medication in "Antithrombotic Therapy"] Antithrombotic
     where (Antithrombotic.isCommunity() or Antithrombotic.isDischarge())
       and Antithrombotic.status in { 'active', 'completed' }
-      and Antithrombotic.intent = 'order'
+      and Antithrombotic.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
       and Antithrombotic.doNotPerform is not true
 ```
 
 > NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate active or filled prescriptions for medications in the Antithrombotic Therapy value set.
+
+> NOTE: Because `intent` is a modifier element in MedicationRequest, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
 
 > NOTE: Because the MedicationRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
 
@@ -436,8 +438,10 @@ define "Reason for Not Ordering Antithrombotic":
     where (NoAntithromboticDischarge.reasonCode in "Medical Reason"
       or NoAntithromboticDischarge.reasonCode in "Patient Refusal")
       and (NoAntithromboticDischarge.isCommunity() or NoAntithromboticDischarge.isDischarge())
-      and NoAntithromboticDischarge.intent = 'order'
+      and NoAntithromboticDischarge.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
 ```
+
+> NOTE: Because `intent` is a modifier element in MedicationNotRequested, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
 
 > NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerform` to true, that element does not need to be tested in the expression.
 
@@ -540,10 +544,13 @@ QICore defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/STU4.1.1/Stru
 define "Intermittent Pneumatic Compression Devices Ordered":
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
     where DeviceOrdered.status in { 'active', 'completed', 'on-hold' }
+      and DeviceOrdered.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
       and DeviceOrdered.doNotPerform is not true
 ```
 
 > NOTE: Because the ServiceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a positive order.
+
+> NOTE: Because `intent` is a modifier element in ServiceRequest, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
 
 > NOTE: Because the ServiceRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
 
@@ -554,9 +561,11 @@ QICore defines the [ServiceNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1
 ```cql
 define "Intermittent Pneumatic Compression Devices Not Ordered":
   ["ServiceNotRequested": "Application of intermittent pneumatic compression devices (IPC)"] DeviceNotOrdered
-    where DeviceNotOrdered.reasonRefused in "Medical Reason"
-      or DeviceNotOrdered.reasonRefused in "Patient Refusal"
+    where DeviceNotOrdered.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
+      and (DeviceNotOrdered.reasonRefused in "Medical Reason" or DeviceNotOrdered.reasonRefused in "Patient Refusal")
 ```
+
+> NOTE: Because `intent` is a modifier element in ServiceRequest, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
 
 > NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` to `true`, that element does not need to be tested in the expression.
 
@@ -578,6 +587,8 @@ define "Device Indicating Frailty":
 
 > NOTE: Because the DeviceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case the `active`, `completed` and `on-hold` statuses are used to ensure a positive device order.
 
+> NOTE: Because `intent` is a modifier element in DeviceRequest, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
+
 > NOTE: Because the DeviceRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
 
 > NOTE: The 4.1.1 version of this profile does not define doNotPerform as an allowable extension, so the QICoreCommon library includes a `doNotPerform()` function that accesses the modifier extension if it is present in the instance.
@@ -589,9 +600,11 @@ QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1/
 ```cql
 define "Venous Foot Pumps Not Ordered":
   ["DeviceNotRequested": "Venous Foot Pumps (VFP)"] DeviceNotOrdered
-    where DeviceNotOrdered.doNotPerformReason in "Medical Reason"
-      or DeviceNotOrdered.doNotPerformReason in "Patient Refusal"
+    where DeviceNotOrdered.intent in { }
+      and (DeviceNotOrdered.doNotPerformReason in "Medical Reason" or DeviceNotOrdered.doNotPerformReason in "Patient Refusal")
 ```
+
+> NOTE: Because `intent` is a modifier element in DeviceNotRequested, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
 
 > NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.
 
