@@ -610,7 +610,7 @@ QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1/
 ```cql
 define "Venous Foot Pumps Not Ordered":
   ["DeviceNotRequested": "Venous Foot Pumps (VFP)"] DeviceNotOrdered
-    where DeviceNotOrdered.intent in { }
+    where DeviceNotOrdered.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
       and (DeviceNotOrdered.doNotPerformReason in "Medical Reason" or DeviceNotOrdered.doNotPerformReason in "Patient Refusal")
 ```
 
