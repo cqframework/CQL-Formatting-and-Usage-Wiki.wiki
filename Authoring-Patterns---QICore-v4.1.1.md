@@ -58,6 +58,7 @@ define "Patient Is Male":
 > NOTE: Terminology-valued elements in FHIR resources are _bound_ to _value sets_. The gender element is an example of a _required_ binding, which means that only the codes in the bound value set are allowed to be used. This allows the logic in this example to compare using the actual string `'male'`. In general, terminology-valued elements should be compared using terminology operators. For more information, see the [Using Terminology](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#use-of-terminologies) topic in the Quality Measure IG.
 
 #### Patient race and ethnicity
+_Reviewed 2023-03-14_
 
 US Core defines extensions for representing the race and ethnicity of a patient using the CDC's race and ethnicity codes. When authoring using QICore, these extensions can be accessed directly on the patient using the "slice name" of the extension:
 
@@ -268,6 +269,7 @@ QICore defines a variety of profiles for use in accessing observations for a pat
 In general, these profiles do not constrain the value of the `status` element, meaning that retrieves of these profiles will return observations in any status. As a modifier element, authors must consider the possible values of the observation status when determining how to filter the results of a retrieve of these profiles.
 
 #### Vital Signs
+_Reviewed 2023-03-09_
 
 When using QICore to access profiled resources, the result of the retrieve will only include resources that conform to that profile. This means that the retrieve is effectively a `filter by conformance`, meaning that the expression does not need to provide filters for values that are _fixed_ by the profile definition. When retrieving Respiratory rate, for example, this means that the expression does not need to test that the `code` of the Observation is the LOINC code for respiratory rate (9279-1), the retrieve will only result in observations that already have that code:
 
@@ -354,6 +356,7 @@ define PulseOximetry:
 ```
 
 #### Smoking Status
+_Reviewed 2023-03-14_
 
 QICore includes the USCore Smoking Status profile:
 
@@ -392,6 +395,7 @@ define "Pap Test with Results":
 > NOTE: As with the other observation profiles, the status of a QICore Observation must be considered in order to ensure that the results of the expression will match measure intent. This typically means that the status element will be used in the expression as in the prior example.
 
 #### Observations not done
+_Reviewed 2023-03-09_
 
 And finally, QICore defines an [ObservationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-observationnotdone.html) profile to support identifying observations that were not performed for a particular reason:
 
@@ -512,6 +516,7 @@ TODO
 FHIR defines several procedure-related resources to support representing the proposal, planning, ordering, and performance of services and procedures for a patient.
 
 #### Procedure performed
+_Reviewed 2023-03-09_
 
 QICore defines the [Procedure](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-procedure.html) profile to represent an in-progress or complete procedure for a patient. By default, Procedure resources in QICore are characterized by the `code` element.
 
@@ -524,6 +529,7 @@ define "Application of Intermittent Pneumatic Compression Devices":
 > NOTE: Because the Procedure profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression meets measure intent. In this case, `completed` status is used to indicate that only completed procedures should be returned.
 
 #### Procedure not done
+_Reviewed 2023-03-09_
 
 QICore defines the [ProcedureNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-procedurenotdone.html) profile to represent documentation of the reason a particular procedure, or class of procedures, was not performed. By default, ProcedureNotDone resources in QICore are characterized by the `code` element.
 
@@ -537,6 +543,7 @@ define "Intermittent Pneumatic Compression Devices Not Applied":
 > NOTE: Because the ProcedureNotDone profile fixes the value of the status element to `not-done`, that element does not need to be tested in the expression.
 
 #### Procedure ordered
+_Reviewed 2023-03-09_
 
 QICore defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-servicerequest.html) profile to represent the proposal, planning, or ordering of a particular service. By default, ServiceRequest resources in QICore are characterized by the `code` element.
 
@@ -555,6 +562,7 @@ define "Intermittent Pneumatic Compression Devices Ordered":
 > NOTE: Because the ServiceRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
 
 #### Procedure not ordered
+_Reviewed 2023-03-09_
 
 QICore defines the [ServiceNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-servicenotrequested.html) profile to represent documentation of the reason a particular service or class of services was not ordered. By default, ServiceNotRequested resources in QICore are characterized by the `code` element.
 
@@ -574,6 +582,7 @@ define "Intermittent Pneumatic Compression Devices Not Ordered":
 FHIR defines several resources related to the tracking and management of devices used by patients, including [Device](http://hl7.org/fhir/device.html) and [DeviceRequest](http://hl7.org/fhir/devicerequest.html).
 
 #### Device ordered
+_Reviewed 2023-03-14_
 
 QICore defines the [DeviceRequest](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-devicerequest.html) profile to represent proposals, planning, and ordering of devices for a patient. By default, DeviceRequest resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
 
@@ -594,6 +603,7 @@ define "Device Indicating Frailty":
 > NOTE: The 4.1.1 version of this profile does not define doNotPerform as an allowable extension, so the QICoreCommon library includes a `doNotPerform()` function that accesses the modifier extension if it is present in the instance.
 
 #### Device not ordered
+_Reviewed 2023-03-14_
 
 QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-devicenotrequested.html) profile to represent documentation of the reason for not ordering a particular device, or class of devices. By default, DeviceNotRequested resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
 
@@ -656,6 +666,7 @@ in an Immunization Information System. For immunizations as part of clinical wor
 medication resources should be used?
 
 #### Immunization performed
+_Reviewed 2023-03-09_
 
 QICore defines the [Immunization](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-immunization.html) profile to represent immunization information for a patient. By default, Immunization resources in QICore are characterized by the `vaccineCode` element.
 
@@ -668,6 +679,7 @@ define "Polio Immunizations":
 > NOTE: Because the Immunization profile does not fix the value of the `status` element, authors must consider all the possible values for the element to ensure the expression meets measure intent.
 
 #### Immunization not performed
+_Reviewed 2023-03-09_
 
 QICore defines the [ImmunizationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-immunizationnotdone.html) profile to represent documentation of the reason an immunization was not performed. By default, ImmunizationNotDone resources in QICore are characterized by the `vaccineCode` element.
 
@@ -690,6 +702,7 @@ TODO
 ### Communications
 
 #### Communication
+_Reviewed 2023-03-09_
 
 QICore defines the [Communication](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-communication.html) profile to represent communications with or about the patient. By default, Communication resources in QICore are characterized by the `reasonCode` element.
 
@@ -707,6 +720,7 @@ define "Macular Edema Absence Communicated":
 > NOTE: This expression uses a _direct-reference code_ of "Macular edema absent (situation)" (i.e. referencing a specific code from a code system, rather than a value set consisting of multiple codes). For more information on using direct-reference codes in CQL expressions, refer to the [Codes](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#codes) topic in the Quality Measure IG.
 
 #### Communication not done
+_Reviewed 2023-03-09_
 
 QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `reasonCode` element.
 
