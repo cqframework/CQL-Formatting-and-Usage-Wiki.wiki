@@ -5,7 +5,20 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Deep Dive - Operators and Functions
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/71)
-
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session71_CookingWithCQL_Final.mp4)
+     * 4:15 – Operators and Functions in CQL 
+     * 5:58 – Comparison Operators 
+     * 7:14 – Equality vs Equivalence 
+     * 9:06 – Arithmetic 
+     * 10:28 – Rounding and Exponents 
+     * 11:26 – String Manipulation 
+     * 14:14 – Date and Time Comparison 
+     * 15:07 – Date and Time Arithmetic 
+     * 16:50 – Calendar Durations vs UCUM Units 
+     * 17:10 – Duration and Difference 
+     * 18:15 – Conditionals 
+     * 20:24 – Operator Precedence 
+     * 24:16 – Types of UCUM – Basic, Extended, and Arbitrary 
 
 ## Cooking with CQL - Session 70 - 2023-01-26
 
