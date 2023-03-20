@@ -1,3 +1,5 @@
+
+[QICore4.1.1 mapping with required elements_March2023.docx](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/files/11021950/QICore4.1.1.mapping.with.required.elements_March2023.docx)
 # Authoring Patterns - QICore v4.1.1
 
 This page provides discussion and best-practice recommendations for authoring patterns for accessing patient information in FHIR and CQL. For general conventions and guidance regarding the use of FHIR and CQL, refer to the [Using CQL](https://hl7.org/fhir/us/cqfmeasures/using-cql.html) topic in the Quality Measure IG.
