@@ -435,7 +435,9 @@ define "Antithrombotic Therapy at Discharge":
 
 #### Medication not ordered
 
-NOTE: There is a known issue with the MedicationNotRequested profile in QICore STU 4.1.1 in that it incorrectly fixes the category to `community`. As a result, the MedicationNotRequested profile should not be used, instead, use the MedicationRequest profile and address the negated statements using filters:
+TODO: Review
+
+> NOTE: There is a known issue with the MedicationNotRequested profile in QICore STU 4.1.1 in that it incorrectly fixes the category to `community`. As a result, the MedicationNotRequested profile should not be used, instead, use the MedicationRequest profile and address the negated statements using filters:
 
 ```cql
 define "Reason for Not Ordering Antithrombotic":
@@ -450,7 +452,8 @@ define "Reason for Not Ordering Antithrombotic":
 ```
 
 #### Medication not ordered
-_Reviewed 2023-03-07_
+
+TODO: Review
 
 > NOTE: Due to an error in the MedicationNotRequested profile definition in QICore STU 4.1.1, this pattern can only be used if measure intent is only for medications not requested with a category of `community`. Although this pattern could potentially still be used if community medication requests meet measure intent, for consistency, best practice is to use the MedicationRequest pattern directly.
 
