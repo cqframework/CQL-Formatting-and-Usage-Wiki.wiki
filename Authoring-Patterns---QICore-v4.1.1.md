@@ -433,9 +433,26 @@ define "Antithrombotic Therapy at Discharge":
 
 > NOTE: Because the MedicationRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
 
+#### Medication not ordered
+
+NOTE: There is a known issue with the MedicationNotRequested profile in QICore STU 4.1.1 in that it incorrectly fixes the category to `community`. As a result, the MedicationNotRequested profile should not be used, instead, use the MedicationRequest profile and address the negated statements using filters:
+
+```cql
+define "Reason for Not Ordering Antithrombotic":
+  ["MedicationRequest": medication in "Antithrombotic Therapy"] Antithrombotic
+    where (Antithrombotic.isCommunity() or Antithrombotic.isDischarge())
+      and Antithrombotic.status = 'completed'
+      and Antithrombotic.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
+      and Antithrombotic.doNotPerform is true
+      and (Antithrombotic.reasonCode in "Medical Reason"
+        or Antithrombotic.reasonCode in "Patient Refusal"
+      )
+```
 
 #### Medication not ordered
 _Reviewed 2023-03-07_
+
+> NOTE: Due to an error in the MedicationNotRequested profile definition in QICore STU 4.1.1, this pattern can only be used if measure intent is only for medications not requested with a category of `community`. Although this pattern could potentially still be used if community medication requests meet measure intent, for consistency, best practice is to use the MedicationRequest pattern directly.
 
 QICore defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
