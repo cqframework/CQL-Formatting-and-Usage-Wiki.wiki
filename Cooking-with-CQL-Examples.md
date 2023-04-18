@@ -5,6 +5,18 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Deep Dive - Queries
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/72)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session72_CookingWithCQL_Final.mp4)
+     * 4:19 – Query intro and setup
+     * 5:09 – Retrieves  
+     * 9:30 – Query definition
+     * 10:40- Query Clauses
+     * 13:21 – With and Without clause
+     * 16:22 – Sort clause
+     * 18:08 – From clause
+     * 23:18 – Sub-clauses
+     * 28:53 – Let clause
+     * 33:07 – Singleton queries
+     * 38:36 – Questions and Answers
 
 ## Cooking with CQL - Session 71 - 2023-02-23
 
