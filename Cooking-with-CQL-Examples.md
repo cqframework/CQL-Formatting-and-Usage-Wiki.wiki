@@ -91,6 +91,19 @@ Agenda - Deep Dive on Types, Values, and Choices
 Negation in QI Core
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/67)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session67_CookingWithCQL_Final.mp4)
+     * 4:00 – Types of Negation  
+     * 5:18 – Documentation of Events Not Done (What, When, Why, Negation) 
+     * 7:26 – What did not occur element 
+     * 8:35 – Negation Modeled in QI Core 
+     * 10:49 – Two Main Types of Criteria for Negation  
+     * 11:36 – General Not Done 
+     * 14:59 – Q & A regarding General Not Done, value sets and reference codes  
+     * 24:40 – Specific Not Done (direct reference code) 
+     * 36:50 – Q & A regarding General Not done DeviceNotRequested 
+     * 37:44 – New Quality Improvement Artifact Approach: Enforcing a profile on a retrieve 
+     * 40:09 – Q & A regarding New Quality Improvement Artifact Approach  
+     * 49:33 – Q & A regarding Profile Informed Authoring release 
 * [Cooking with CQL Q&A](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/raw/master/Source/Cooking%20With%20CQL/Q%26A%20Summaries/Session%2067%202022-10-18%20Cooking%20with%20CQL%20QAs.docx)
      * D.code reference in "Venous Foot Pumps (VFP)"
      * Querying for Instances of negation using QI-Core
