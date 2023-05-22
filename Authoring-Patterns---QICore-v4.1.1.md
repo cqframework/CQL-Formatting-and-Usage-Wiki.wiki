@@ -37,7 +37,7 @@ The following sections provide specific examples of best practices for accessing
 QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
 
 #### Patient age
-_Reviewed 2023-03-07_
+_Reviewed 2023-05-06_
 
 Patient information includes the birth date, and CQL provides a built-in function to calculate the age of a patient, either current age (i.e. as of now), or _as of_ a particular date. In quality improvement artifacts, age is typically calculated _as of_ a particular date such as the start of the measurement period:
 
@@ -48,7 +48,7 @@ define "Patient Age Between 50 and 75":
 
 > NOTE: The [AgeInYearsAt](https://cql.hl7.org/09-b-cqlreference.html#ageat) function in CQL uses the data model (QICore in this case) to understand how to access the patient's birth date information.
 
-> NOTE: The `date from` clause shouldn't be required here, but when it is removed some edge test cases are failing as tracked by this issue: []()
+> NOTE: The `date from` clause shouldn't be required here, but when it is removed some edge test cases are failing as tracked by this issue: https://oncprojectracking.healthit.gov/support/browse/CQLIT-353[]()
 
 #### Patient gender
 _Reviewed 2023-03-07_
