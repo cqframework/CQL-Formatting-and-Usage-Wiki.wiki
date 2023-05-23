@@ -39,7 +39,7 @@ Patient information includes the birth date, and CQL provides a built-in functio
 
 ```cql
 define "Patient Age Between 50 and 75":
-  AgeInYearsAt(start of "Measurement Period") between 50 and 75
+  AgeInYearsAt(date from start of "Measurement Period") between 50 and 75
 ```
 
 > NOTE: The [AgeInYearsAt](https://cql.hl7.org/09-b-cqlreference.html#ageat) function in CQL uses the data model (QICore in this case) to understand how to access the patient's birth date information.
