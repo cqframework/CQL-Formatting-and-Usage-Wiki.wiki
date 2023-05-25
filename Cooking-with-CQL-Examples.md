@@ -11,6 +11,14 @@ Agenda - Fluent Functions
 Agenda - Troubleshooting CQL Expressions
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/73)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session73_CookingWithCQL_Final.mp4)
+     * 4:05 – Medication Request Example
+          * 7:45 – Inpatient Criteria Testing
+          * 12:41 – Qualifying Encounters
+          * 36:23 – Message Operator
+     * 45:53 – Announcement: Session 67 Recording is now available on GitHub
+     * 46:56 – General Questions
+
 
 ## Cooking with CQL - Session 72 - 2023-03-23
 
