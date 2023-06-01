@@ -734,7 +734,7 @@ define "Macular Edema Absence Communicated":
 > NOTE: This expression uses a _direct-reference code_ of "Macular edema absent (situation)" (i.e. referencing a specific code from a code system, rather than a value set consisting of multiple codes). For more information on using direct-reference codes in CQL expressions, refer to the [Codes](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#codes) topic in the Quality Measure IG.
 
 #### Communication not done
-_Reviewed 2023-03-09_
+_Updated 2023-06-01_
 
 QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `reasonCode` element.
 
@@ -749,20 +749,7 @@ define "Reason for Macular Edema Absent Not Communicated":
 
 > NOTE: Because the CommunicationNotDone profile fixes the value of the `status` element to `not-done`, this element does not need to be tested in the expression.
 
-> NOTE: The positive counterpart for this statement (Macular Edema Absence Communicated) uses a direct-reference code, and ideally the negative statement would as well. However, at this time, direct-reference codes cannot be used as the terminology target of a retrieve of a negation profile. Available workarounds for this issue are to either create a value set with the single required code as in the prior example, or to use the long-hand expression of the negation statement, as shown in the following example:
-
-```cql
-define "Reason for Macular Edema Absent Not Communicated (Explicit Test)":
-  ["CommunicationNotDone"] MacularEdemaAbsentNotCommunicated
-    with "Office Visit Encounters" EncounterDiabeticRetinopathy
-      such that MacularEdemaAbsentNotCommunicated.sent during EncounterDiabeticRetinopathy.period
-    where (MacularEdemaAbsentNotCommunicated.reasonCode ~ "Macular edema absent (situation)"
-        or "Macular edema absent (situation)" in MacularEdemaAbsentNotCommunicated.reasonCode
-      )
-      and (MacularEdemaAbsentNotCommunicated.statusReason in "Medical Reason"
-        or MacularEdemaAbsentNotCommunicated.statusReason in "Patient Refusal"
-      )
-```
+> NOTE: The positive counterpart for this statement (Macular Edema Absence Communicated) uses a direct-reference code, and ideally the negative statement would as well. However, at this time, direct-reference codes cannot be used as the terminology target of a retrieve of a negation profile. The workaround for this issue is to create a value set with the single required code and use the value set negation pattern.
 
 #### Communication ordered
 
