@@ -5,6 +5,15 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Fluent Functions
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/74)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session74_CookingWithCQL_Final.mp4)
+     * 4:20 - Deep Dive on Fluent Functions 
+     * 12:32 - Using Fluent Functions using expressions with common patterns
+     * 16:53 – US Core Tests in CQL 
+          * 18:54 – US Core Elements - Allergy and Intolerance Profile
+          * 31:00 – US Core Elements – Conditions
+          * 33:45 – US Core Elements – Laboratory Results
+          * 34:42 – US Core Elements – Medication Request 
+          * 41:08 – US Core Elements – Smoking Status
 
 ## Cooking with CQL - Session 73 - 2023-04-27
 
