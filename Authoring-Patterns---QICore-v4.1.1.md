@@ -198,14 +198,17 @@ The [QICoreCommon](input/cql/QICoreCommon.cql) library defines `isProblemListIte
 
 #### Encounters with a condition
 
-_Reviewed 2023-02-21_
+_Updated 2023-06-27_
 
 For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
 
 ```cql
 define "Encounters with a Diabetes Condition":
   "Completed Encounters During the Measurement Period" CompletedEncounter
-    where CompletedEncounter.encounterDiagnosis().code in "Diabetes"
+    where exists (
+      (CompletedEncounter.encounterDiagnosis()) EncounterDiagnosis 
+        where EncounterDiagnosis.code in "Diabetes"
+    )
 ```
 
 Note the absence of testing for the clinical status of the condition.
