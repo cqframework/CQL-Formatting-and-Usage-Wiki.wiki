@@ -37,7 +37,7 @@ The following sections provide specific examples of best practices for accessing
 QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
 
 #### Patient age
-_Updated 2023-07-07_
+_Reviewed 2023-07-11_
 
 Patient information includes the birth date, and CQL provides a built-in function to calculate the age of a patient, either current age (i.e. as of now), or _as of_ a particular date. In quality improvement artifacts, age is typically calculated _as of_ a particular date such as the start of the measurement period:
 
@@ -440,18 +440,9 @@ define "Antithrombotic Therapy at Discharge":
 
 #### Medication not ordered
 
-TODO: Review
+_Reviewed: 2023-07-11_
 
-> NOTE: There is a known issue with the MedicationNotRequested profile in QICore STU 4.1.1 in that it incorrectly fixes the category to `community`. There is no work around at this time in v4.1.1 but it has been resolved in the v5.0.0
-
-
-
-
-#### Medication not ordered
-
-TODO: Review
-
-> NOTE: Due to an error in the MedicationNotRequested profile definition in QICore STU 4.1.1, this pattern can only be used if measure intent is only for medications not requested with a category of `community`. Although this pattern could potentially still be used if community medication requests meet measure intent, there is no work around at this time in v4.1.1 but it has been resolved in the v5.0.0
+> NOTE: There is a known issue in the MedicationNotRequested profile definition in QICore STU 4.1.1 in that it incorrectly fixes the category to `community`. There is no current or planned work around in v4.1.1, as the issue has been resolved in QICore STU v5.0.0.
 
 QICore defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
