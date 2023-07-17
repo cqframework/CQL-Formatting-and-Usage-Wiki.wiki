@@ -5,6 +5,15 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Deep Dive - Intervals and Lists
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/75)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session75_CookingWithCQL_Final.mp4)
+     * 4:01 – Interval Values
+     * 14:07 – List Values
+     * 18:58 – Aggregates (List of Values)
+     * 20:30 – Lists of Strings 
+     * 21:05 – Lists of Lists 
+     * 22:15 – List of Intervals 
+     * 25:05 – CQL IT Tracker Questions 
+     * 30:59 – Question Regarding Search Paths
 
 ## Cooking with CQL - Session 74 - 2023-05-25
 
