@@ -438,7 +438,6 @@ _Reviewed 2023-03-07_
 
 QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
-
 ```cql
 define "Antithrombotic Therapy at Discharge":
   ["MedicationRequest": medication in "Antithrombotic Therapy"] Antithrombotic
@@ -448,11 +447,35 @@ define "Antithrombotic Therapy at Discharge":
       and Antithrombotic.doNotPerform is not true
 ```
 
+> NOTE: Because the retrieve uses terminology to filter access to resources, this pattern only returns MedicationRequests that have a medication element represented as a code. See the following section for a pattern to retrieve MedicationRequest resources that have a medication element represented as a reference.
+
 > NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate active or filled prescriptions for medications in the Antithrombotic Therapy value set.
 
 > NOTE: Because `intent` is a modifier element in MedicationRequest, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
 
 > NOTE: Because the MedicationRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
+
+#### Medication ordered (as a reference)
+_Updated 2023-07-25_
+
+Because the QICore MedicationRequest profile allows the `medication` element to be represented as either a code or a reference, to ensure retrieval on data from systems that represent medication using a reference, the following pattern can be used:
+
+```cql
+define "Antithrombotic Therapy at Discharge (by Reference)":
+  ["MedicationRequest"] Antithrombotic
+    where Antithrombotic.medication().code in "Antithrombotic Therapy" 
+      and (Antithrombotic.isCommunity() or Antithrombotic.isDischarge())
+      and Antithrombotic.status in { 'active', 'completed' }
+      and Antithrombotic.intent = 'order'
+
+define fluent function medication(medicationRequest MedicationRequest):
+  singleton from ([Medication: id = medicationRequest.medication.reference.getId()])
+
+define fluent function medicationAlternate(medicationRequest MedicationRequest):
+  singleton from ([Medication] M where M.id = medicationRequest.medication.reference.getId())
+```
+
+This pattern defines a `medication()` fluent function that resolves the reference, retrieving the Medication resource by its `id` element directly. There are two proposed implementations of this fluent function, this approach needs to be tested across engine implementations to ensure correct functioning.
 
 #### Medication not ordered
 
