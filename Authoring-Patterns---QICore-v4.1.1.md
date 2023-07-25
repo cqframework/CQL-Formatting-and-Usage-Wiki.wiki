@@ -1,8 +1,6 @@
 
 [Draft_QDM5.6 to QICore4.1.1_March2023.docx](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/files/11180923/Draft_QDM5.6.to.QICore4.1.1_March2023.docx)
 
-
-
 This page provides discussion and best-practice recommendations for authoring patterns for accessing patient information in FHIR and CQL. For general conventions and guidance regarding the use of FHIR and CQL, refer to the [Using CQL](https://hl7.org/fhir/us/cqfmeasures/using-cql.html) topic in the Quality Measure IG.
 
 Feedback on the patterns and discussion here can be provided by submitting a [New Issue](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/issues/new/choose) to this repository.
@@ -91,6 +89,24 @@ By default, encounters in QICore are characterized by the `type` element, which 
 define "Office Visit Encounters":
   [Encounter: "Office Visit"]
 ```
+
+#### Accessing Encounters with a Direct-reference code
+_Updated 2023-07-25_
+
+The `type` element of Encounters is plural (or multi-cardinality), meaning that a given Encounter may have multiple types associated with it. When using value sets such as the `"Office Visit"` example above, the retrieve resolves using the `List<Concept>` overload of the [`in(ValueSet)`](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (`~`)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison. 
+
+This issue is being reviewed and may result in a specification or tooling change to support this use case (see [Translator Issue 1181](https://github.com/cqframework/clinical_quality_language/issues/1181)). However, at this time there are two possible workarounds:
+
+1. Define a value set containing the required code and use that value set to perform the retrieve
+2. Use an equivalent `where` clause with an `exists` to retrieve the expected results, as shown in the below example:
+
+```cql
+define "Office Visit Encounters By Code":
+  [Encounter] E
+    where exists ((E.type) T where T ~ "Office Visit Code")
+```
+
+Note that this latter workaround will typically result in an unrestricted data requirement for Encounters.
 
 #### Encounters by class
 
