@@ -469,13 +469,10 @@ define "Antithrombotic Therapy at Discharge (by Reference)":
       and Antithrombotic.intent = 'order'
 
 define fluent function medication(medicationRequest MedicationRequest):
-  singleton from ([Medication: id = medicationRequest.medication.reference.getId()])
-
-define fluent function medicationAlternate(medicationRequest MedicationRequest):
   singleton from ([Medication] M where M.id = medicationRequest.medication.reference.getId())
 ```
 
-This pattern defines a `medication()` fluent function that resolves the reference, retrieving the Medication resource by its `id` element directly. There are two proposed implementations of this fluent function, this approach needs to be tested across engine implementations to ensure correct functioning.
+This pattern defines a `medication()` fluent function that resolves the reference, retrieving the Medication resource by its `id` element directly.
 
 #### Medication not ordered
 
