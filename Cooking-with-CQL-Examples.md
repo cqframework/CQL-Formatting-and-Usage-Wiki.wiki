@@ -1,5 +1,11 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 76 - 2023-07-27
+
+Agenda - Accessing Encounters with Direct-reference codes and MedicationRequests with Medication references
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/76)
+
 ## Cooking with CQL - Session 75 - 2023-06-22
 
 Agenda - Deep Dive - Intervals and Lists
