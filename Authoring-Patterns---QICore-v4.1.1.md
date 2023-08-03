@@ -461,6 +461,9 @@ _Updated 2023-07-25_
 Because the QICore MedicationRequest profile allows the `medication` element to be represented as either a code or a reference, to ensure retrieval on data from systems that represent medication using a reference, the following pattern can be used:
 
 ```cql
+define fluent function medication(medicationRequest MedicationRequest):
+  singleton from ([Medication] M where M.id = medicationRequest.medication.reference.getId())
+
 define fluent function medicationIs(medicationRequest MedicationRequest, valueSet ValueSet):
   medicationRequest.medication in valueSet
     or medicationRequest.medication().code in valueSet
