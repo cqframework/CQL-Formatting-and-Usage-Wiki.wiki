@@ -456,9 +456,9 @@ define "Antithrombotic Therapy at Discharge":
 > NOTE: Because the MedicationRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
 
 #### Medication ordered (as a reference)
-_Updated 2023-07-25_
+_Updated 2023-08-11_
 
-Because the QICore MedicationRequest profile allows the `medication` element to be represented as either a code or a reference, to ensure retrieval on data from systems that represent medication using a reference, the following pattern can be used:
+Because the QICore MedicationRequest profile allows the `medication` element to be represented as either a code or a reference, a different pattern is currently required to access medication data from systems that represent medication using a reference:
 
 ```cql
 define fluent function medication(medicationRequest MedicationRequest):
@@ -477,6 +477,8 @@ define "Antithrombotic Therapy at Discharge (combined)":
 ```
 
 This pattern defines a `medicationIs()` fluent function that resolves the reference, retrieving the Medication resource by its `id` element directly and then comparing the code of the referenced medication for the value set.
+
+> NOTE: The standards group is currently looking at whether a technical solution to this can be provided, such that the distinction between terminology and reference can be handled with a single pattern, rather than requiring that distinction to be addressed in authoring expressions directly. As such, this pattern is not recommended for use at this time; best practice is to continue to use the terminology filtering approach directly in the retrieve. This best practice recommendations applies to all the Medication-related patterns (MedicationRequest, MedicationNotRequested, MedicationAdministration, MedicationNotAdministered, MedicationDispense, and MedicationNotDispensed)
 
 #### Medication not ordered
 
