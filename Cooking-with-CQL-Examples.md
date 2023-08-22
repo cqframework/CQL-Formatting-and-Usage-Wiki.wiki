@@ -5,6 +5,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Accessing Encounters with Direct-reference codes and MedicationRequests with Medication references
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/76)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session76_CookingWithCQL_Final.mp4)
+     * 4:09 – Set up
+     * 5:02 – Direct Reference Code Encounters in QI-Core
+     * 10:40 – QI-Core Primary Code Path Discussion
+     * 18:50 – DRC approaches for QI-Core Encounter
+     * 40:12 – QI-Core Medication Request Medication Element
+     * Please refer to updated information on the [QI-Core 4.1.1 patterns page](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns---QICore-v4.1.1#medication-ordered-as-a-reference) for the latest guidance for medication requests.
 
 ## Cooking with CQL - Session 75 - 2023-06-22
 
