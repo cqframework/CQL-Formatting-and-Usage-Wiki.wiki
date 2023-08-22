@@ -262,13 +262,17 @@ define "History of Diabetes":
 
 #### Onset, abatement, and prevalence period
 
-The Condition resource defines onset and abatement elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QICore profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
+_Updated 2023-08-22_
+
+The Condition resource defines `onset` and `abatement` elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QICore profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
 
 ```cql
 define "Active Diabetes Conditions Onset During the Measurement Period":
   "Active Diabetes Conditions" Diabetes
     where Diabetes.prevalenceInterval() starts during "Measurement Period"
 ```
+
+The `prevalenceInterval` function takes a `Condition` resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is _active_ (i.e. has a `clinicalStatus` of `active`, `recurrence`, or `relapse`), then the ending boundary of the interval is _inclusive_ (i.e. closed). Otherwise, the ending boundary of the interval is _exclusive_ (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
 
 #### Conditions present on admission
 _Reviewed 2023-03-07_
