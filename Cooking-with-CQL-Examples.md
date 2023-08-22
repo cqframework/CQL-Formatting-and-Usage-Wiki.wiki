@@ -11,7 +11,8 @@ Agenda - Accessing Encounters with Direct-reference codes and MedicationRequests
      * 10:40 – QI-Core Primary Code Path Discussion
      * 18:50 – DRC approaches for QI-Core Encounter
      * 40:12 – QI-Core Medication Request Medication Element
-     * Please refer to updated information on the [QI-Core 4.1.1 patterns page](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns---QICore-v4.1.1#medication-ordered-as-a-reference) for the latest guidance for medication requests.
+
+_Please refer to updated information on the [QI-Core 4.1.1 patterns page](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns---QICore-v4.1.1#medication-ordered-as-a-reference) for the latest guidance for medication requests._
 
 ## Cooking with CQL - Session 75 - 2023-06-22
 
