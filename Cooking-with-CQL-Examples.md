@@ -5,6 +5,23 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Review of the VS Code CQL Plugin User Guide
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/77)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session77_CookingWithCQL_Final.mp4)
+     * 4:26 - VS Code CQL Plugin User Guide ([User Guide · cqframework/vscode-cql Wiki · GitHub](https://github.com/cqframework/vscode-cql/wiki/User-Guide))
+     * 4:35 - Installing Visual Studio (VS) Code
+([Link to install VS Code](https://code.visualstudio.com/))
+     * 5:03 – Installing CQFramework Clinical Quality Language Extension
+     * 7:01 - Features
+          * 8:43 – Executing CQL
+          * 10:59 - Viewing ELM
+          * 12:17 – CQL Project Structure
+     * 14:20 – CQL Options
+     * 15:30 - Cloning a Repository
+     * 19:11 – Making Changes to a Library
+     * 20:38 - Committing Changes to a Library
+     * 23:15 - Pulling Changes from the Repository
+     * 24:57 - Using Terminology
+     * 29:49 - Adding Test Data
+     * 33:16 - Running Test Cases
 
 ## Cooking with CQL - Session 76 - 2023-07-27
 
