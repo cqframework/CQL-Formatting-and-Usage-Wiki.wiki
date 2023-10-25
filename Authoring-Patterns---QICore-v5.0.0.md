@@ -184,36 +184,6 @@ The [QICoreCommon](input/cql/QICoreCommon.cql) library defines `isProblemListIte
 
 > NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
-#### conditions added outside guideline proposal 
-
-extention required
-
-```cql
-define function GetConditions(id System.Code):
-      [Condition: id] Cond
-        where Cond.isActive() and Cond.verificationStatus.coding C where C.code in {'unconfirmed'} 
-        sort by recordedDate desc
-```
-
-
-#### conditions proposed by guideline rules and approved by worker
-
-```cql
-define function GetConditions(id System.Code):
-      [Condition: id] Cond
-        where Cond.isActive() and Cond.verificationStatus.coding C where C.code in {'confirmed'} 
-        sort by recordedDate desc
-```
-
-#### conditions proposed by guideline rules and refuted by worker
-
-```cql
-define function GetConditions(id System.Code):
-      [Condition: id] Cond
-        where Cond.status.code = 'inactive' and Cond.verificationStatus.coding C where C.code in {'refuted'} 
-        sort by recordedDate desc
-```
-
 #### Encounters with a condition
 
 _Reviewed 2023-02-21_
