@@ -146,9 +146,9 @@ The Measure Calculation Tool (MCT) is an open-source implementation of measure c
 
 The open source Java measure engine, with data and terminology pre-cached, currently runs at about 1,000 operations per second for a breast-cancer screening measure, and there is a [benchmark test](https://github.com/cqframework/clinical-reasoning/blob/master/cqf-fhir-benchmark/src/main/java/org/opencds/cqf/fhir/benchmark/Measures.java) that validates this performance.
 
-## Smile Digital Health dQM Platform
+## Spark Clustering
 
-The Smile Digital Health dQM Platform, configured as a 400 core Spark cluster can run around a billion patient-measures an hour.
+By pipelining execution, using the parallelization approach described above, some implementations have achieved significant performance. For example, a commercial implementation configured as a 400 core Spark cluster can run around a billion patient-measures an hour.
 
 # Summary
 
