@@ -29,7 +29,7 @@ In this example, the retrieve is in square brackets (`[ ]`) and is asking for al
 
 A key aspect of data access in CQL is that it is _conceptual_ as opposed to _physical_, meaning that CQL describes _what_ data needs to be retrieved from a clinical system, not _how_ that data is to be retrieved. This is critical to ensuring that the logic is portable to different environments, allowing implementations to provide data in whatever way is most appropriate:
 
-![Conceptual vs Physical Data Access](conceptual-vs-physical-data-access.png)
+![Conceptual vs Physical Data Access](images/conceptual-vs-physical-data-access.png)
 
 In CQL, given this query, we say that the evaluation _requires_ Observations in the Smoking Status value set.
 
