@@ -161,7 +161,7 @@ Note that the faster performance for the 6 measures benchmark is because much of
 
 ## Spark Clustering
 
-By pipelining execution, using the parallelization approach, but the same core CQL and Clinical Reasoning engine components can be scaled even further using Spark clustering. Configured as a 400 core Spark cluster, the benchmark is around a billion patient-measures an hour.
+By pipelining execution, using the parallelization approach, but the same core CQL and Clinical Reasoning engine components can be scaled even further using Spark clustering. For the Smile Digital Health dQM Platform configured as a 400 core Spark cluster, the benchmark is around a billion patient-measures an hour.
 
 # Summary
 
