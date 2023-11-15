@@ -138,6 +138,10 @@ define "Active Aspirin Orders in the Past Year":
 
 As of the time of this writing, the following are some known benchmarks for CQL performance in both open source and commercial offerings:
 
+## CQL Engine
+
+The raw Java-based CQL engine throughput is around 5,000 operations per second on commodity hardware, and the regression suite for the engine includes a benchmark test that validates this performance.
+
 ## Measure Calculation Tool
 
 The Measure Calculation Tool (MCT) is an open-source implementation of measure calculation that makes use of the Java-based CQFramework CQL evaluation stack. On commodity hardware, the MCT can process about a patient-measure per second. For details see the [MCT Implementation Guide - Performance](https://build.fhir.org/ig/cqframework/mct-ig/test-plan.html#performance-tests)
@@ -146,10 +150,19 @@ The Measure Calculation Tool (MCT) is an open-source implementation of measure c
 
 The open source Java measure engine, with data and terminology pre-cached, currently runs at about 1,000 operations per second for a breast-cancer screening measure, and there is a [benchmark test](https://github.com/cqframework/clinical-reasoning/blob/master/cqf-fhir-benchmark/src/main/java/org/opencds/cqf/fhir/benchmark/Measures.java) that validates this performance.
 
+## Smile Digital Health dQM Platform
+
+A Smile CDR cluster setup with 10 nodes can process
+
+* 1 million patient measures in < 1 hour (~300 patient-measures/second)
+* 50,000 patients for 6 measures in < 5 minutes (~1000 patient-measures/second)
+
+Note that the faster performance for the 6 measures benchmark is because much of the patient data is shared across measures, so the performance improves for multiple measures due to data caching. This illustrates one of the core aspects of CQL (or indeed any data processing application), data architecture and transfer times are the most important aspect of getting to enterprise scale.
+
 ## Spark Clustering
 
-By pipelining execution, using the parallelization approach described above, some implementations have achieved significant performance. For example, a commercial implementation configured as a 400 core Spark cluster can run around a billion patient-measures an hour.
+By pipelining execution, using the parallelization approach, but the same core CQL and Clinical Reasoning engine components can be scaled even further using Spark clustering. Configured as a 400 core Spark cluster, the benchmark is around a billion patient-measures an hour.
 
 # Summary
 
-One of the primary design goals of Clinical Quality Language is to support the precise and unambiguous specification and sharing of clinical logic. To support implementation of this logic, several open source, as well as commercial engines exist to evaluate CQL in various settings throughout the healthcare space, from running CQL as part of the delivery of guideline-directed care in an Android application, through providing decision support as a service as part of a CDS Hooks integration, all the way up to enterprise-scale quality measure evaluation, the performance of CQL in any given environment is heavily dependent on how the data is accessed. The performance and optimization strategies outlined here are being used to successfully and performantly evalutae CQL in all these settings. 
+One of the primary design goals of Clinical Quality Language is to support the precise and unambiguous specification and sharing of clinical logic. To support implementation of this logic, several open source, as well as commercial engines exist to evaluate CQL in various settings throughout the healthcare space, from running CQL as part of the delivery of guideline-directed care in an Android application, through providing decision support as a service as part of a CDS Hooks integration, all the way up to enterprise-scale quality measure evaluation, the performance of CQL in any given environment is heavily dependent on how the data is accessed. The performance and optimization strategies outlined here are being used to successfully and performantly evaluate CQL in all these settings. 
