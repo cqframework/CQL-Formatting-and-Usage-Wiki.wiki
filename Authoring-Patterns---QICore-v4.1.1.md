@@ -28,6 +28,8 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 
 > NOTE: The information in this page specifically uses the [4.1.1](https://hl7.org/fhir/us/qicore/STU4.1.1/) version of QICore, which depends on the [3.1.1](https://hl7.org/fhir/us/core/STU3.1.1) version of USCore, and both of which are based on the [R4](https://hl7.org/fhir/R4) version 4.0.1 of FHIR. As of this writing (2023-01-26) QICore 5.0.0 is currently in ballot reconciliation and is expected to be published soon. A 5.0.0 version of this page will be produced once that publication is finalized.
 
+> NOTE: As with all FHIR implementation guides, the QICore profiles use the FHIR [_data types_](http://hl7.org/fhir/R4/datatypes.html) to define the types of values that are allowed to be used for elements in the profiles. For example, the Patient `birthDate` element is of type `date` to indicate that the allowed values are dates. For ease of use within CQL, the FHIR data types are mapped to the CQL system-defined types, as defined in the Quality Measure IG [FHIR Type Mapping](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#fhir-type-mapping) topic. Because of this mapping, the type of the `birthDate` element when accessed in CQL is the CQL system type `System.Date`.
+
 The following sections provide specific examples of best practices for accessing information in each of these high-level areas.
 
 ### Patient
@@ -73,6 +75,27 @@ define "Patient Race Includes Alaska Native":
 ```
 
 > NOTE: CQL uses the data model (QICore in this case) to understand how to access patient information using the `Patient` definition. This definition is available in `Patient` contexts.
+
+#### Patient deceased
+_Updated 2023-11-16_
+
+Some elements in QICore profiles allow for values to be represented in different ways. For example, the `deceased` element allows values of `Boolean` and `DateTime`. This means that the value of the `deceased` element for any particular patient may be either a Boolean (`true` or `false`) or a DateTime. In FHIR and CQL, these types of elements are called _choice_ types.
+
+> NOTE: Because the QICore model is using CQL system-defined types (see the [FHIR Type Mapping](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#fhir-type-mapping) topic), the spelling of the types uses the CQL type names (e.g. `Boolean` rather than `boolean`).
+
+When accessing choice types in CQL expressions, authors can typically just treat the element as the type they are interested in accessing. For example:
+
+```cql
+define "Patient Is Deceased":
+  Patient.deceased is true
+
+define "Patient Deceased During Measurement Period":
+  Patient.deceased during day of "Measurement Period"
+```
+
+In the first expression, the `deceased` element is treated as a Boolean, whereas in the second expression, the `deceased` element is treated as a DateTime.
+
+> NOTE: No conversions take place when accessing choice types, when using the "Patient Is Deceased" expression above, for example, if the Patient record has a DateTime value for the deceased element, the result of that expression will be `false`.
 
 ### Encounters
 
@@ -425,13 +448,26 @@ define "Pap Test with Results":
 #### Observations not done
 _Reviewed 2023-03-09_
 
-And finally, QICore defines an [ObservationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-observationnotdone.html) profile to support identifying observations that were not performed for a particular reason:
+QICore defines an [ObservationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-observationnotdone.html) profile to support identifying observations that were not performed for a particular reason:
 
 ```cql
 define "Pap Test Refused":
   ["ObservationNotDone": "Pap Test"] PapTest
     where PapTest.notDoneReason in "Patient Refusal"
 ```
+
+#### Observations with coded values
+_Updated 2023-11-16_
+
+```cql
+define "Has Criteria Indicating Frailty":
+  ([Observation: "Medical equipment used"]) FrailtyDeviceApplied
+    where FrailtyDeviceApplied.value as Concept in "Frailty Device"
+```
+
+> NOTE: The `as Concept` is required here because CQL allows the `InValueSet` operation to be invoked with both a Concept and a String, and the `value` element of an Observation allows both representations. This means that which overload should be invoked is ambiguous and so the `as Concept` is required in order to ensure the correct version of `InValueSet` is used.
+
+> NOTE: The spelling of `Concept` is used here rather than `CodeableConcept` because QICore uses CQL system-defined types, as defined by the [FHIR Type Mapping](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#fhir-type-mapping) topic.
 
 ### Medications
 
