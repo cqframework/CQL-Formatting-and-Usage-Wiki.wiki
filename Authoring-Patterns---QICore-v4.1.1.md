@@ -459,11 +459,15 @@ define "Pap Test Refused":
 #### Observations with coded values
 _Updated 2023-11-16_
 
+Observations in QICore have a `value` element that allows the value of the observation to be represented differently. Vital signs, for example, are typically represented as a Quantity, whereas survey and exam observation values are often represented with codes. The following example illustrates a request for Observations of "Medical equipment used" that have a value that is a code in the "Frailty Device" value set.
+
 ```cql
 define "Has Criteria Indicating Frailty":
   ([Observation: "Medical equipment used"]) FrailtyDeviceApplied
     where FrailtyDeviceApplied.value as Concept in "Frailty Device"
 ```
+
+As is common in QICore (and FHIR generally), coded values are represented with the CQL type Concept, which supports providing multiple, equivalent codings for a concept.
 
 > NOTE: The `as Concept` is required here because CQL allows the `InValueSet` operation to be invoked with both a Concept and a String, and the `value` element of an Observation allows both representations. This means that which overload should be invoked is ambiguous and so the `as Concept` is required in order to ensure the correct version of `InValueSet` is used.
 
