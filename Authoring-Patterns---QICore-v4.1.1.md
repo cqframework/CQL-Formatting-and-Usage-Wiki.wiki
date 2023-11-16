@@ -6,6 +6,7 @@ This page provides discussion and best-practice recommendations for authoring pa
 Feedback on the patterns and discussion here can be provided by submitting a [New Issue](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/issues/new/choose) to this repository.
 
 ## QICore Information Model Overview
+_Reviewed 2023-11-16_
 
 [HL7 Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/R4) is a platform specification for exchanging healthcare data. FHIR defines a core information model that can be profiled for use in a variety of applications across the healthcare industry. These profiles are defined in Implementation Guides that provide constraints on the ways that FHIR resources can be used in to support interoperability (i.e. the ability of both sides of an interaction to correctly interpret the information being exchanged).
 
@@ -77,7 +78,7 @@ define "Patient Race Includes Alaska Native":
 > NOTE: CQL uses the data model (QICore in this case) to understand how to access patient information using the `Patient` definition. This definition is available in `Patient` contexts.
 
 #### Patient deceased
-_Updated 2023-11-16_
+_Reviewed 2023-11-16_
 
 Some elements in QICore profiles allow for values to be represented in different ways. For example, the `deceased` element allows values of `Boolean` and `DateTime`. This means that the value of the `deceased` element for any particular patient may be either a Boolean (`true` or `false`) or a DateTime. In FHIR and CQL, these types of elements are called _choice_ types.
 
@@ -114,7 +115,7 @@ define "Office Visit Encounters":
 ```
 
 #### Accessing Encounters with a Direct-reference code
-_Updated 2023-07-25_
+_Reviewed 2023-07-25_
 
 The `type` element of Encounters is plural (or multi-cardinality), meaning that a given Encounter may have multiple types associated with it. When using value sets such as the `"Office Visit"` example above, the retrieve resolves using the `List<Concept>` overload of the [`in(ValueSet)`](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (`~`)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison. 
 
@@ -238,8 +239,7 @@ The [QICoreCommon](input/cql/QICoreCommon.cql) library defines `isProblemListIte
 > NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
 #### Encounters with a condition
-
-_Updated 2023-06-27_
+_Reviewed 2023-06-27_
 
 For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
 
@@ -284,8 +284,7 @@ define "History of Diabetes":
 ```
 
 #### Onset, abatement, and prevalence period
-
-_Updated 2023-08-22_
+_Reviewed 2023-08-22_
 
 The Condition resource defines `onset` and `abatement` elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QICore profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
 
@@ -457,7 +456,7 @@ define "Pap Test Refused":
 ```
 
 #### Observations with coded values
-_Updated 2023-11-16_
+_Reviewed 2023-11-16_
 
 Observations in QICore have a `value` element that allows the value of the observation to be represented differently. Vital signs, for example, are typically represented as a Quantity, whereas survey and exam observation values are often represented with codes. The following example illustrates a request for Observations of "Medical equipment used" that have a value that is a code in the "Frailty Device" value set.
 
@@ -500,7 +499,7 @@ define "Antithrombotic Therapy at Discharge":
 > NOTE: Because the MedicationRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
 
 #### Medication ordered (as a reference)
-_Updated 2023-08-11_
+_Reviewed 2023-08-11_
 
 Because the QICore MedicationRequest profile allows the `medication` element to be represented as either a code or a reference, a different pattern is currently required to access medication data from systems that represent medication using a reference:
 
@@ -816,7 +815,7 @@ define "Macular Edema Absence Communicated":
 > NOTE: This expression uses a _direct-reference code_ of "Macular edema absent (situation)" (i.e. referencing a specific code from a code system, rather than a value set consisting of multiple codes). For more information on using direct-reference codes in CQL expressions, refer to the [Codes](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#codes) topic in the Quality Measure IG.
 
 #### Communication not done
-_Updated 2023-06-01_
+_Reviewed 2023-06-01_
 
 QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `reasonCode` element.
 
