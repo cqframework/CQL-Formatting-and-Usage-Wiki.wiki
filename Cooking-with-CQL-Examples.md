@@ -1,5 +1,11 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 78 - 2023-11-30
+
+Agenda - Review examples of recently submitted issues
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/78)
+
 ## Cooking with CQL - Session 77 - 2023-09-28
 
 Agenda - Review of the VS Code CQL Plugin User Guide
