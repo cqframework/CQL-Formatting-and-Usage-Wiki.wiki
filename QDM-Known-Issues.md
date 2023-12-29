@@ -10,7 +10,7 @@
  
 
 ### QDM Procedure, Performed completion time (All QDM versions)
-Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022, Reviewed 12 July 2023
+Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022, Reviewed 12 July 2023, Reviewed 29 December 2023
 
 Reference: QDM Issue Tracker [QDM-210](https://oncprojectracking.healthit.gov/support/browse/QDM-210)
 
@@ -31,14 +31,14 @@ Feedback from vendors indicates that there is no clear, consistent manner in whi
 A QDM Procedure, Performed maps directly to a FHIR Procedure with .status = completed. However, there is no direct representation of outcome in QDM to align with the FHIR Procedure.outcome element. Moreover, there is no standard definition of what is meant by a successful outcome. The QDM User Group agreed that addressing procedure adequacy in an eCQM requires careful review of data feasibility, reliability and validity based on actual clinical documentation. Multiple discussions in HL7 Workgroups suggest that the most effective way to identify an effective procedure is to look for an observation that indicates a desired result. Using the colonoscopy example, a successful result can be expressed as (a) no cancer/suspicious lesions, (b) polyps/suspicious lesions identified, etc. To address procedure adequacy, measure developers should review what represents success with subject matter experts in the field addressed by the measure.
 
 ### Differentiating Elective Vs Emergent or Urgent Procedures (QDM 5.6)
-Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022, Updated 07 July 2023
+Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022, Updated 07 July 2023, Reviewed 29 December 2023
 
 QDM 5.6 retired the "Procedure, Performed" priority attributeReference: QDM Issue Tracker [QDM-212](https://oncprojectracking.healthit.gov/support/browse/QDM-212)
 Previous version, QDM 5.5 included Procedure, Performed attribute, "priority".  The QDM User Group reviewed workflow to determine the priority of a procedure (i.e., elective Vs. urgent) and determined that a consistent process to reference such information does not exist. A list of some of the factors considered:
 * The QDM Procedure, Performed attribute priority does not map easily to structures in an implemented EHR. 
 * HL7’s QI-Core / FHIR addresses the priority of a procedure based on the priority of the encounter during which it occurs, and the ServiceRequest (order) on which it is based, in a scheduling system or in a appointment system. 
 * The QI-Core/FHIR Procedure resource includes an element, Procedure.basedOn, allowing direct reference to the order element (ServiceRequest.priority) to specify the elective or urgent nature of a procedure. However, there is no current profile in QI-Core for Appointment or for Schedule. 
-Further, feedback from vendors and clinicians suggests:
+* Further, feedback from vendors and clinicians suggests:
 ** Procedures intended to occur during a hospital encounter but scheduled prior to the initiation of the encounter may be referenced in scheduling systems or as “orders” not accessible from the encounter record.
 ** Changes to an existing procedure order priority may occur via verbal communication, messaging, or possibly by a change to the original ServiceRequest.priority, an appointment or in a scheduling system but workflow is sufficiently variable that the information is inconsistently available.
 
@@ -46,7 +46,7 @@ Measure developers should carefully address clinical workflow and documentation 
 
 
 ### Negation Rationale Timing (5.6)
-Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022, Reviewed 12 July 2023
+Posted 15 March 2019, Updated 17 June 2021, Reviewed 20 June 2022, Reviewed 12 July 2023, Reviewed 29 December 2023
 
 JIRA Ticket [QDM-219](https://oncprojectracking.healthit.gov/support/browse/QDM-219) indicated confusion about the language regarding timing of Negation Rationale. 
 To clarify, the negation rationale attribute references a one-time documentation of a reason an activity is not performed. Hence, only author dateTime applies to Negation Rationale.
@@ -61,7 +61,7 @@ The syntax in the human readable HQMF is described in CQL examples and in the MA
 Note, that for converting QDM-based measures to FHIR measures, the QDM-to-QI-Core Mapping section of the [QI-Core Implementation Guide](http://hl7.org/fhir/us/qicore/qdm-to-qicore.html) includes specific guidance for modeling QDM's concept of negation rationale using FHIR.
 
 ### QDM Encounter, performed "diagnosis" attribute timing (QDM 5.6)
-Posted 15 March 2019, Reviewed 17 June 2021, 20 June 2022, Revised 12 July 2023
+Posted 15 March 2019, Reviewed 17 June 2021, 20 June 2022, Revised 12 July 2023, Reviewed 29 December 2023
 
 The Encounter, Performed diagnosis attribute is intended to capture ALL diagnoses, including the principal diagnosis, i.e., all diagnoses addressed during the encounter regardless of onset time and represented by the diagnosis (code) used in the expression. There is no dependency on the timing of the diagnosis in relation to the encounter.
 
@@ -95,7 +95,7 @@ Based on these considerations the User Group concluded that only way to address 
 Note that the QDM to [QI-Core Mapping Tables](http://hl7.org/fhir/us/qicore/qdm-to-qicore.html) also references active medication consistent with the US Core definition. US Core (and, by reference QI-Core) identifies medications on the active medication list using the MedicationRequest resource with a status = active and an intent = order (for physician orders) or intent = plan (for patient-reported medications).
 
 ### QDM Medication Dispense Timing (QDM 5.6)
-Posted 20 June 2022, Updated 12 July 2023
+Posted 20 June 2022, Updated 12 July 2023,  Reviewed 29 December 2023
 
 QDM v5.6 includes 3 timing attributes for “Medication, Dispense”. Since these attributes also apply to other QDM datatypes; the specific timings associated with _relevantDatetime_ and _relevantPeriod_ are defined in the description associated with each QDM datatype. 
 The QDM datatype “Medication, Dispense”, details the timing attributes as follows:
@@ -112,7 +112,7 @@ Cumulative Medication Duration guidance generally recommends using daysSupplied 
 * No further action required. The QDM 5.6 documentation provides this explanation. The addition to the QDM Known Issues provides additional visibility to the definitions as discussed in the QDM User Group on March 16, 2022.
 
 ### QDM Laboratory Test Performed Timing (QDM 5.6)
-Posted 21 November 2019, Updated 17 June 2021, Reviewed 20 June 2022, Reviewed 12 July 2023
+Posted 21 November 2019, Updated 17 June 2021, Reviewed 20 June 2022, Reviewed 12 July 2023, Reviewed 29 December 2023
 
 The QDM datatype Laboratory Test, Performed includes several time-related attributes:
 * Relevant dateTime – the time the laboratory test is performed when the laboratory test occurs at a single point in time.
@@ -141,7 +141,7 @@ Rationale for this change:
 * Laboratory Test, Performed author dateTime should only be used to reference the time for negation rationale, i.e., the time a physician enters a reason acceptable to the eCQM logic for not performing the laboratory test.
 
 ### QDM 5.6 Entities (QDM 5.6)
-Posted 03 September 2020, Updated 17 June 2021, Updated 20 December 2021 to indicate updates in QDM 5.6 and remaining challenges, Reviewed 20 June 2022, Revised 12 July 2023
+Posted 03 September 2020, Updated 17 June 2021, Updated 20 December 2021 to indicate updates in QDM 5.6 and remaining challenges, Reviewed 20 June 2022, Revised 12 July 2023, Reviewed 29 December 2023
 
 QDM 5.6 defines four entities:
 
