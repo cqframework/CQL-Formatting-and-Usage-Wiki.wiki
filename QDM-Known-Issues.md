@@ -73,7 +73,7 @@ QDM 5.6 (intended for 2023 and 2024 eCQM reporting) defines the Encounter, Perfo
 In QDM 5.6, to reference an encounter diagnosis, the expression must include the diagnosis code component. The PresentOnAdmissionIndicator and Rank are optional components. The other components are optional. The expression should only include the presentOnAdmissionIndicator code and, or the rank if it is necessary to reference present on admission or principal diagnosis. 
 
 ### QDM Medication Active Timing (QDM 5.6)
-Posted 21 November 2019, Updated 20 June 2022, Updated 12 July 2023
+Posted 21 November 2019, Updated 20 June 2022, Updated 12 July 2023, Reviewed 29 December 2023
 
 The QDM datatype Medication, Active includes several time-related attributes:
 * Relevant dateTime – the time the medication is active on the medication record if it was given or taken at a single point in time.
