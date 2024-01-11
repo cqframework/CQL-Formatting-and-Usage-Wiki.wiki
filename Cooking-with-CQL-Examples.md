@@ -5,6 +5,18 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Review examples of recently submitted issues
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/78)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4)
+     * 5:08 – PC-07 – Numerator reporting
+          * 6:18 – Background: Numerator
+          * 7:49 – Assessment
+          * 8:16 – Recommendations for Approaches
+          * 12:45 – Question: Operator Case Approach
+          * 15:45 – Questions: Is “EncounterCondition” considered a function?
+          * 17:01 – Discussion: Will multiple conditions and procedures be returned?
+          * 30:44 – Question: Are these supplemental data elements?
+          * 34:15 – Question: Return all encounter diagnoses that are not POA?
+          * 37:15 – Question: What does the return result look like?
+     * 43:20 – Discussion on CMS1218 Hospital Harm-Postoperative Respiratory Failure, Occurrence Issue with Numerator-Jira Ticket CQLIT-424
 
 ## Cooking with CQL - Session 77 - 2023-09-28
 
