@@ -11,8 +11,8 @@ Agenda - Review examples of recently submitted issues
           * [7:49](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=469) – Assessment
           * [8:16](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=496) – Recommendations for Approaches
           * [12:45](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=765) – Question: Operator Case Approach
-          * [15:45](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=945) – Questions: Is “EncounterCondition” considered a function?
-          * [17:01](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=1021) – Discussion: Will multiple conditions and procedures be returned?
+          * [15:41](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=941) – Questions: Is “EncounterCondition” considered a function?
+          * [16:58](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=1018) – Discussion: Will multiple conditions and procedures be returned?
           * [30:44](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=1844) – Question: Are these supplemental data elements?
           * [34:15](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=2055) – Question: Return all encounter diagnoses that are not POA?
           * [37:15](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=2235) – Question: What does the return result look like?
