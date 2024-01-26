@@ -253,7 +253,7 @@ define "Active Diabetes Conditions Onset During the Measurement Period":
   "Active Diabetes Conditions" Diabetes
     where Diabetes.prevalenceInterval() starts during "Measurement Period"
 ```
-
+The prevalenceInterval function takes a Condition resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is active (i.e. has a clinicalStatus of active, recurrence, or relapse), then the ending boundary of the interval is inclusive (i.e. closed). Otherwise, the ending boundary of the interval is exclusive (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
 #### Conditions present on admission
 
 The QICore condition profiles also define a `diagnosisPresentOnAdmission` indicator to allow systems to indicate whether a particular diagnosis was present on admission for an encounter:
