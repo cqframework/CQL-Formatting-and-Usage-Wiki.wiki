@@ -43,6 +43,7 @@ define "Patient Age Between 50 and 75":
 ```
 
 > NOTE: The [AgeInYearsAt](https://cql.hl7.org/09-b-cqlreference.html#ageat) function in CQL uses the data model (QICore in this case) to understand how to access the patient's birth date information.
+> NOTE: CQL supports age calculation functions using both Date and DateTime values. In both cases the function is shorthand for a date/datetime duration calculation. If the DateTime overloads are used, note that the timezone offset is considered and there may be edge cases that result in unexpected results, depending on how large the timezone offset is from the execution timestamp. To avoid these edge cases, best practice is to use the date from extractor as shown in the above pattern to ensure the Date calculation is used.
 
 #### Patient gender
 
@@ -82,7 +83,19 @@ By default, encounters in QICore are characterized by the `type` element, which 
 define "Office Visit Encounters":
   [Encounter: "Office Visit"]
 ```
+#### Accessing Encounters with a Direct-reference code
+Reviewed 2023-07-25
 
+The type element of Encounters is plural (or multi-cardinality), meaning that a given Encounter may have multiple types associated with it. When using value sets such as the "Office Visit" example above, the retrieve resolves using the List<Concept> overload of the [in(ValueSet)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (~)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison.
+
+This issue is being reviewed and may result in a specification or tooling change to support this use case (see [Translator Issue 1181](https://github.com/cqframework/clinical_quality_language/issues/1181)). However, at this time there are two possible workarounds:
+
+Define a value set containing the required code and use that value set to perform the retrieve
+Use an equivalent where clause with an exists to retrieve the expected results, as shown in the below example:
+define "Office Visit Encounters By Code":
+  [Encounter] E
+    where exists ((E.type) T where T ~ "Office Visit Code")
+Note that this latter workaround will typically result in an unrestricted data requirement for Encounters. For this reason, best-practice is to use the first workaround
 #### Encounters by class
 
 _Reviewed 2023-02-16_
@@ -94,7 +107,7 @@ define "Virtual Encounters":
   [Encounter: class ~ QICoreCommon."virtual"]
 ```
 
-Note that although QDM-based eCQMs have typically used a type-based approach to filtering encounters, because `class` is a required element in USCore, we propose using class to filter encounters first, unless measure intent needs to search for encounters by type across classes. Additional filtering may be required beyond the class to limit encounters based on specialty, for example:
+> Note that although QDM-based eCQMs have typically used a type-based approach to filtering encounters, because `class` is a required element in USCore, we propose using class to filter encounters first, unless measure intent needs to search for encounters by type across classes. Additional filtering may be required beyond the class to limit encounters based on specialty, for example:
 
 ```cql
 define "Opthalmology Encounter Codes":
