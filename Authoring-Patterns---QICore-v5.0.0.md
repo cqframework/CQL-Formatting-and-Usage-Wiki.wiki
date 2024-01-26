@@ -212,7 +212,7 @@ define "Encounters with a Diabetes Condition":
     )
 ```
 
-Note the absence of testing for the clinical status of the condition.
+Note the absence of testing for the clinical status of the condition as this checking is performed in the background of the function.
 
 #### History of a condition
 
