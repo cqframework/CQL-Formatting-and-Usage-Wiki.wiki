@@ -6,28 +6,28 @@ Agenda - Review FHIRHelpers and examples of recently submitted issues
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/79)
 * [Recording](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4)
-     * 4:14 – Agenda
-     * 4:56 – FHIR Helpers: Markdown file
-     * 5:40 – FHIR Helpers: FHIR and CQL
-     * 7:46 – FHIR Helpers: Library Declarations
-     * 8:11 – FHIR Helpers: ToInterval(FHIR.Period)
-     * 8:44 – FHIR Helpers: ToCalendarUnit
-     * 8:58 – FHIR Helpers: ToQuantity
-     * 10:00 – FHIR Helpers: ToQuantityIgnoringComparator
-     * 10:22 – FHIR Helpers: ToInterval(FHIR.Quantity)
-     * 10:46 – FHIR Helpers: ToRatio
-     * 10:53 – FHIR Helpers: ToInterval(FHIR.Range)
-     * 10:58 – FHIR Helpers: ToCode
-     * 11:07 – FHIR Helpers: ToConcept
-     * 11:23 – FHIR Helpers: ToValueSet
-     * 11:36 – FHIR Helpers: Conversion of Choice
-     * 12:38 – FHIR Helpers: Resolving References and FHIR Path Support
-     * 13:13 – FHIR Helpers: Slicing/Modifiers/Terminology Functions
-     * 13:40 – FHIR Helpers: ToString
-     * 15:31 – CQLIT-423: Day precision without expression containing 'date less than 1 day before date'
-     * 17:54 – CQLIT-422: Bonnie unexpected coverage 99% QDM NCQA
-     * 19:31 – CQLIT 421: Guidance in correcting the statement “Encounter with First Systolic Blood Pressure”
-     * 21:23  – Library ThreeConditions
+     * [4:14](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=254) – Agenda
+     * [4:56](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=296) – FHIR Helpers: Markdown file
+     * [5:40](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=340) – FHIR Helpers: FHIR and CQL
+     * [7:46](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=466) – FHIR Helpers: Library Declarations
+     * [8:11](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=491) – FHIR Helpers: ToInterval(FHIR.Period)
+     * [8:44](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=524) – FHIR Helpers: ToCalendarUnit
+     * [8:58](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=538) – FHIR Helpers: ToQuantity
+     * [10:00](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=600) – FHIR Helpers: ToQuantityIgnoringComparator
+     * [10:22](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=622) – FHIR Helpers: ToInterval(FHIR.Quantity)
+     * [10:46](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=646) – FHIR Helpers: ToRatio
+     * [10:53](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=653) – FHIR Helpers: ToInterval(FHIR.Range)
+     * [10:58](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=658) – FHIR Helpers: ToCode
+     * [11:07](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=667) – FHIR Helpers: ToConcept
+     * [11:23](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=683) – FHIR Helpers: ToValueSet
+     * [11:36](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=696) – FHIR Helpers: Conversion of Choice
+     * [12:38](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=758) – FHIR Helpers: Resolving References and FHIR Path Support
+     * [13:13](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=793) – FHIR Helpers: Slicing/Modifiers/Terminology Functions
+     * [13:40](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=820) – FHIR Helpers: ToString
+     * [15:31](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=931) – CQLIT-423: Day precision without expression containing 'date less than 1 day before date'
+     * [17:54](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=1074) – CQLIT-422: Bonnie unexpected coverage 99% QDM NCQA
+     * [19:31](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=1171) – CQLIT 421: Guidance in correcting the statement “Encounter with First Systolic Blood Pressure”
+     * [21:23](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4t=1283)  – Library ThreeConditions
 
 ## Cooking with CQL - Session 78 - 2023-11-30
 
