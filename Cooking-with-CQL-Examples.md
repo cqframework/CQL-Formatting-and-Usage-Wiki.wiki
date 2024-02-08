@@ -5,6 +5,29 @@ This page provides an index to the examples developed as part of the Cooking wit
 Agenda - Review FHIRHelpers and examples of recently submitted issues
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/79)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4)
+     * 4:14 – Agenda
+     * 4:56 – FHIR Helpers: Markdown file
+     * 5:40 – FHIR Helpers: FHIR and CQL
+     * 7:46 – FHIR Helpers: Library Declarations
+     * 8:11 – FHIR Helpers: ToInterval(FHIR.Period)
+     * 8:44 – FHIR Helpers: ToCalendarUnit
+     * 8:58 – FHIR Helpers: ToQuantity
+     * 10:00 – FHIR Helpers: ToQuantityIgnoringComparator
+     * 10:22 – FHIR Helpers: ToInterval(FHIR.Quantity)
+     * 10:46 – FHIR Helpers: ToRatio
+     * 10:53 – FHIR Helpers: ToInterval(FHIR.Range)
+     * 10:58 – FHIR Helpers: ToCode
+     * 11:07 – FHIR Helpers: ToConcept
+     * 11:23 – FHIR Helpers: ToValueSet
+     * 11:36 – FHIR Helpers: Conversion of Choice
+     * 12:38 – FHIR Helpers: Resolving References and FHIR Path Support
+     * 13:13 – FHIR Helpers: Slicing/Modifiers/Terminology Functions
+     * 13:40 – FHIR Helpers: ToString
+     * 15:31 – CQLIT-423: Day precision without expression containing 'date less than 1 day before date'
+     * 17:54 – CQLIT-422: Bonnie unexpected coverage 99% QDM NCQA
+     * 19:31 – CQLIT 421: Guidance in correcting the statement “Encounter with First Systolic Blood Pressure”
+     * 21:23  – Library ThreeConditions
 
 ## Cooking with CQL - Session 78 - 2023-11-30
 
