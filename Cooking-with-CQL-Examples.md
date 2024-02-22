@@ -1,5 +1,14 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 80 - 2024-02-22
+
+Agenda:
+* US Commons IG Review
+* Using CQL With FHIR IG Review
+* CQL Next Steps Review
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/80)
+
 ## Cooking with CQL - Session 79 - 2024-01-25
 
 Agenda - Review FHIRHelpers and examples of recently submitted issues
