@@ -3,9 +3,9 @@ This page provides an index to the examples developed as part of the Cooking wit
 ## Cooking with CQL - Session 80 - 2024-02-22
 
 Agenda:
-* US Commons IG Review
-* Using CQL With FHIR IG Review
-* CQL Next Steps Review
+1. US Commons IG Review
+2. Using CQL With FHIR IG Review
+3. CQL Next Steps Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/80)
 * [Recording](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4)
