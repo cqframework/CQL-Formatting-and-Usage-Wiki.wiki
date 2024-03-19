@@ -8,6 +8,25 @@ Agenda:
 * CQL Next Steps Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/80)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4)
+     * [5:25](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=325) – US Commons IG Review 
+          * [9:20](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=560) – USCoreElements Library 
+               * [11:21](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=681) – Examples for building out forms 
+                    * [11:32](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=692) – Humana Uniform Pharmacy Prior Authorization Request
+                    * [16:04](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=964) – Genetic Molecular Testing Prior Authorization Request
+                    * [17:27](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1047) – Medical Benefit Outpatient Drug Authorization Form
+               * [19:28](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1168) – Testing the Questionnaire Content
+                    * [19:51](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1191) – Unit Testing – Patient Examples for Use Cases
+                    * [20:42](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1242) – Integration Testing – Postman API Testing Tool
+     * [25:05](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1505) – Using CQL with FHIR IG 
+          * [27:24](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1644) – Conformance Criteria and Best Practice
+          * [28:47](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1727) – CQL-related Profiles
+          * [30:51](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1851) – CQL-related Operations 
+               * [30:55](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1855) – Library/$evaluate
+               * [31:52](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1912) – $cql
+               * [32:36](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1956) – CQL Evaluation Service
+          * [33:26](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=2006) – CQL ModelInfo
+     * [35:13](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=2113) – Proposed CQL Changes/CQL-Next
 
 ## Cooking with CQL - Session 79 - 2024-01-25
 
