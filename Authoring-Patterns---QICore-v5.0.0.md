@@ -8,7 +8,7 @@ Feedback on the patterns and discussion here can be provided by submitting a [Ne
 
 [HL7 Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/R4) is a platform specification for exchanging healthcare data. FHIR defines a core information model that can be profiled for use in a variety of applications across the healthcare industry. These profiles are defined in Implementation Guides that provide constraints on the ways that FHIR resources can be used in to support interoperability (i.e. the ability of both sides of an interaction to correctly interpret the information being exchanged).
 
-In the United States, the [US Core](http://hl7.org/fhir/us/core/STU5.0.1/) Implementation Guide defines a floor for that interoperability, enabling a broad range of clinical and administrative use cases. For quality improvement use cases, such as decision support and quality measurement, the [QI Core](https://hl7.org/fhir/us/qicore/STU5.0.0/) Implementation Guide extends US Core to support additional information used for quality improvement. For the most part, US Core covers the data required, but some use cases, such as documentation of events that did not occur, require additional profiles.
+In the United States, the [US Core](http://hl7.org/fhir/us/core/STU5.0.1/) Implementation Guide defines a floor for that interoperability, enabling a broad range of clinical and administrative use cases. For quality improvement use cases, such as decision support and quality measurement, the [QI Core](https://hl7.org/fhir/us/qicore/STU5/) Implementation Guide extends US Core to support additional information used for quality improvement. For the most part, US Core covers the data required, but some use cases, such as documentation of events that did not occur, require additional profiles.
 
 [Clinical Quality Language(CQL)](https://cql.hl7.org/N1) is high-level, domain-specific language focused on clinical quality and targeted at measure and decision support artifact authors.
 
@@ -25,13 +25,13 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 9. [Immunizations](#immunizations) - Information related to immunizations the patient has received or been recommended
 10. [Communication](#communications) - Information related to communications with or about the patient
 
-> NOTE: The information in this page specifically uses the [5.0.0](https://hl7.org/fhir/us/qicore/STU5.0.0/) version of QICore, which depends on the [5.0.1](https://hl7.org/fhir/us/core/STU5.0.1) version of USCore, and both of which are based on the [R4](https://hl7.org/fhir/R4) version 4.0.1 of FHIR.
+> NOTE: The information in this page specifically uses the [5.0.0](https://hl7.org/fhir/us/qicore/STU5/) version of QICore, which depends on the [5.0.1](https://hl7.org/fhir/us/core/STU5.0.1) version of USCore, and both of which are based on the [R4](https://hl7.org/fhir/R4) version 4.0.1 of FHIR.
 
 The following sections provide specific examples of best practices for accessing information in each of these high-level areas.
 
 ### Patient
 
-QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
+QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
 
 #### Patient age
 
@@ -71,7 +71,7 @@ define "Patient Race Includes Alaska Native":
 
 ### Encounters
 
-QICore defines an [Encounter](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-encounter.html) profile to model any encounter between a patient and any number of providers in any setting, including virtual.
+QICore defines an [Encounter](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-encounter.html) profile to model any encounter between a patient and any number of providers in any setting, including virtual.
 
 > NOTE: For background information on accessing clinical information with CQL, see the [Retrieve](https://cql.hl7.org/02-authorsguide.html#retrieve) topic in the CQL specification.
 
@@ -165,7 +165,7 @@ define "Encounter with Comfort Measures Performed during Hospitalization":
 
 ### Conditions
 
-QICore defines the [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns, and the [ConditionEncounterDiagnosis](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-condition-encounter-diagnosis.html) profile to represent diagnoses indicated as part of an encounter.
+QICore defines the [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns, and the [ConditionEncounterDiagnosis](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-encounter-diagnosis.html) profile to represent diagnoses indicated as part of an encounter.
 
 As an aside, whether expressions in general should use the various elements of a profile depends entirely on measure or rule intent. However, there are some general guidelines that should be followed to ensure correct expression and evaluation of CQL. 
 
@@ -173,7 +173,7 @@ To begin with, all elements in FHIR profiles have a _cardinality_ that determine
 
 > NOTE: Cardinality determines whether and how many values may appear for a given element, but the fact that an element is specified as required (e.g. 1..1) does not mean that expressions using that profile must use that element.
 
-In addition, elements in FHIR profiles may be marked _must support_, meaning that implementations are required to provide values for the element if they are present in the system. To ensure expression logic can be evaluated correctly, expressions must only use elements that are marked must support. For a complete discussion of this aspect, refer to the [MustSupport Flag](https://hl7.org/fhir/us/qicore/STU5.0.0/#mustsupport-flag) topic in the QICore Implementation Guide.
+In addition, elements in FHIR profiles may be marked _must support_, meaning that implementations are required to provide values for the element if they are present in the system. To ensure expression logic can be evaluated correctly, expressions must only use elements that are marked must support. For a complete discussion of this aspect, refer to the [MustSupport Flag](https://hl7.org/fhir/us/qicore/STU5/#mustsupport-flag) topic in the QICore Implementation Guide.
 
 And finally, elements in FHIR profiles may be marked as _modifier elements_, meaning that the value of the element may change the overall meaning of the resource. For example, the _clinicalStatus_ element of a Condition is a modifier element because the value determines whether the Condition overall represents the _presence_ or _absence_ of a condition. As a result, for each modifier element, authors must carefully consider whether each possible value would impact the intent of the expression.
 
@@ -387,7 +387,7 @@ define SmokingStatus:
 
 #### Laboratory Result
 
-Laboratory results in QICore use the [LaboratoryResultObservation](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-observation-lab.html) profile. By default, Laboratory results in QICore are characterized by the `code` element.
+Laboratory results in QICore use the [LaboratoryResultObservation](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-observation-lab.html) profile. By default, Laboratory results in QICore are characterized by the `code` element.
 
 ```cql
 define LaboratoryResultObservation:
@@ -427,7 +427,7 @@ define ObservationSurvey:
 
 #### Other Observations
 
-In addition, QICore defines a general [Observation](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QICore are characterized by the `code` element, which is typically filtered to a particular value set:
+In addition, QICore defines a general [Observation](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QICore are characterized by the `code` element, which is typically filtered to a particular value set:
 
 ```cql
 define "Pap Test with Results":
@@ -440,7 +440,7 @@ define "Pap Test with Results":
 
 #### Observations not done
 
-And finally, QICore defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-observationcancelled.html) profile to support identifying observations that were not performed for a particular reason:
+And finally, QICore defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-observationcancelled.html) profile to support identifying observations that were not performed for a particular reason:
 
 ```cql
 define "Pap Test Refused":
@@ -454,7 +454,7 @@ FHIR defines several medication-related resources that are profiled for use in t
 
 #### Medication ordered
 
-QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
+QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
 
 ```cql
@@ -471,7 +471,7 @@ define "Antithrombotic Therapy at Discharge":
 
 #### Medication not ordered
 
-QICore defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
+QICore defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
 ```cql
 define "Reason for Not Ordering Antithrombotic":
@@ -489,7 +489,7 @@ define "Reason for Not Ordering Antithrombotic":
 
 #### Medication administered
 
-QICore defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-medicationadministration.html) profile to represent the administration of a medication to a patient. By default, MedicationAdministration resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
+QICore defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-medicationadministration.html) profile to represent the administration of a medication to a patient. By default, MedicationAdministration resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
 ```cql
 define "Low Dose Unfractionated Heparin Administration":
@@ -502,7 +502,7 @@ define "Low Dose Unfractionated Heparin Administration":
 
 #### Medication not administered
 
-QICore defines the [MedicationAdministrationNotDone](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-medicationadministrationnotdone.html) profile to represent documentation of the reason a medication administration did not occur. By default, MedicationAdministrationNotDone resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
+QICore defines the [MedicationAdministrationNotDone](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-medicationadministrationnotdone.html) profile to represent documentation of the reason a medication administration did not occur. By default, MedicationAdministrationNotDone resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
 ```cql
 define "Low Dose Unfractionated Heparin for VTE Prophylaxis Not Administered":
@@ -515,7 +515,7 @@ define "Low Dose Unfractionated Heparin for VTE Prophylaxis Not Administered":
 
 #### Medication dispensed
 
-QICore defines the [MedicationDispense](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-medicationdispense.html) profile to represent the fulfillment of a medication request, either in a hospital or community pharmacy. By default, MedicationDispense resources in QICore are charaacterized by the `medication` element, which can be represented as a code or a reference.
+QICore defines the [MedicationDispense](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-medicationdispense.html) profile to represent the fulfillment of a medication request, either in a hospital or community pharmacy. By default, MedicationDispense resources in QICore are charaacterized by the `medication` element, which can be represented as a code or a reference.
 
 ```cql
 define "Dementia Medication Dispensed":
@@ -527,7 +527,7 @@ define "Dementia Medication Dispensed":
 
 #### Medication not dispensed
 
-QICore defines the [MedicationDispenseDeclined](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-medicationdispensedeclined.html) profile to represent documentation of the reason that a dispense did not occur. By default, MedicationDispenseDeclined resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
+QICore defines the [MedicationDispenseDeclined](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-medicationdispensedeclined.html) profile to represent documentation of the reason that a dispense did not occur. By default, MedicationDispenseDeclined resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
 ```cql
 define "Dementia Medication Not Dispensed":
@@ -551,7 +551,7 @@ FHIR defines several procedure-related resources to support representing the pro
 
 #### Procedure performed
 
-QICore defines the [Procedure](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-procedure.html) profile to represent an in-progress or complete procedure for a patient. By default, Procedure resources in QICore are characterized by the `code` element.
+QICore defines the [Procedure](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-procedure.html) profile to represent an in-progress or complete procedure for a patient. By default, Procedure resources in QICore are characterized by the `code` element.
 
 ```cql
 define "Application of Intermittent Pneumatic Compression Devices":
@@ -563,7 +563,7 @@ define "Application of Intermittent Pneumatic Compression Devices":
 
 #### Procedure not done
 
-QICore defines the [ProcedureNotDone](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-procedurenotdone.html) profile to represent documentation of the reason a particular procedure, or class of procedures, was not performed. By default, ProcedureNotDone resources in QICore are characterized by the `code` element.
+QICore defines the [ProcedureNotDone](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-procedurenotdone.html) profile to represent documentation of the reason a particular procedure, or class of procedures, was not performed. By default, ProcedureNotDone resources in QICore are characterized by the `code` element.
 
 ```cql
 define "Intermittent Pneumatic Compression Devices Not Applied":
@@ -576,7 +576,7 @@ define "Intermittent Pneumatic Compression Devices Not Applied":
 
 #### Procedure ordered
 
-QICore defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-servicerequest.html) profile to represent the proposal, planning, or ordering of a particular service. By default, ServiceRequest resources in QICore are characterized by the `code` element.
+QICore defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-servicerequest.html) profile to represent the proposal, planning, or ordering of a particular service. By default, ServiceRequest resources in QICore are characterized by the `code` element.
 
 ```cql
 define "Intermittent Pneumatic Compression Devices Ordered":
@@ -590,7 +590,7 @@ define "Intermittent Pneumatic Compression Devices Ordered":
 
 #### Procedure not ordered
 
-QICore defines the [ServiceNotRequested](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-servicenotrequested.html) profile to represent documentation of the reason a particular service or class of services was not ordered. By default, ServiceNotRequested resources in QICore are characterized by the `code` element.
+QICore defines the [ServiceNotRequested](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-servicenotrequested.html) profile to represent documentation of the reason a particular service or class of services was not ordered. By default, ServiceNotRequested resources in QICore are characterized by the `code` element.
 
 ```cql
 define "Intermittent Pneumatic Compression Devices Not Ordered":
@@ -610,7 +610,7 @@ FHIR defines several resources related to the tracking and management of devices
 
 #### Device ordered
 
-QICore defines the [DeviceRequest](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-devicerequest.html) profile to represent proposals, planning, and ordering of devices for a patient. By default, DeviceRequest resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
+QICore defines the [DeviceRequest](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-devicerequest.html) profile to represent proposals, planning, and ordering of devices for a patient. By default, DeviceRequest resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
 
 ```cql
 define "Device Indicating Frailty":
@@ -625,7 +625,7 @@ define "Device Indicating Frailty":
 
 #### Device not ordered
 
-QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-devicenotrequested.html) profile to represent documentation of the reason for not ordering a particular device, or class of devices. By default, DeviceNotRequested resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
+QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-devicenotrequested.html) profile to represent documentation of the reason for not ordering a particular device, or class of devices. By default, DeviceNotRequested resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
 
 ```cql
 define "Venous Foot Pumps Not Ordered":
@@ -650,7 +650,7 @@ FHIR defines the [AllergyIntolerance](http://hl7.org/fhir/allergyintolerance.htm
 
 #### Current allergies
 
-QICore defines the [AllergyIntolerance](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-allergyintolerance.html) profile to represent allergies and intolerances for a patient. By default, AllergyIntolerance resources in QICore are characterized by the `code` element.
+QICore defines the [AllergyIntolerance](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-allergyintolerance.html) profile to represent allergies and intolerances for a patient. By default, AllergyIntolerance resources in QICore are characterized by the `code` element.
 
 ```cql
 define "Statin Allergy Intolerance":
@@ -685,7 +685,7 @@ medication resources should be used?
 
 #### Immunization performed
 
-QICore defines the [Immunization](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-immunization.html) profile to represent immunization information for a patient. By default, Immunization resources in QICore are characterized by the `vaccineCode` element.
+QICore defines the [Immunization](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-immunization.html) profile to represent immunization information for a patient. By default, Immunization resources in QICore are characterized by the `vaccineCode` element.
 
 ```cql
 define "Polio Immunizations":
@@ -697,7 +697,7 @@ define "Polio Immunizations":
 
 #### Immunization not performed
 
-QICore defines the [ImmunizationNotDone](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-immunizationnotdone.html) profile to represent documentation of the reason an immunization was not performed. By default, ImmunizationNotDone resources in QICore are characterized by the `vaccineCode` element.
+QICore defines the [ImmunizationNotDone](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-immunizationnotdone.html) profile to represent documentation of the reason an immunization was not performed. By default, ImmunizationNotDone resources in QICore are characterized by the `vaccineCode` element.
 
 ```cql
 define "Reason for No Polio Immunization":
@@ -719,7 +719,7 @@ TODO
 
 #### Communication
 
-QICore defines the [Communication](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-communication.html) profile to represent communications with or about the patient. By default, Communication resources in QICore are characterized by the `topic` element.
+QICore defines the [Communication](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-communication.html) profile to represent communications with or about the patient. By default, Communication resources in QICore are characterized by the `topic` element.
 
 ```cql
 define "Macular Edema Absence Communicated":
@@ -735,7 +735,7 @@ define "Macular Edema Absence Communicated":
 
 #### Communication not done
 
-QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/STU5.0.0/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `topic` element.
+QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `topic` element.
 
 ```cql
 define "Reason for Macular Edema Absent Not Communicated":
