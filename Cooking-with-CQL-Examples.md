@@ -6,6 +6,31 @@ Agenda:
 1. Aggregate Functions in CQL
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/81)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4)
+     * [4:05](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=245) – Introduction to Aggregates in CQL
+     * [6:46](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=406) – Aggregate Capabilities
+          * [6:55](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=415) – Count
+          * [7:06](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=426) – AllTrue/AnyTrue
+          * [7:41](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=461) – Sum
+          * [7:57](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=477) – Min
+          * [8:16](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=496) – Max
+          * [8:27](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=507) – Average
+          * [9:02](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=542) – Median/Mode
+          * [9:45](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=585) – Product
+          * [10:02](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=602) – GeometricMean
+          * [10:10](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=610) – Standard Deviation/Variance/Population Deviation/Population Variance
+     * [10:50](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=650) – Review of Observation Resource in FHIR
+     * Questions regarding Aggregate Queries: 
+          * [12:33](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=753) – How many observations does this patient have?
+          * [13:55](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=835) – How many observations have an encounter?
+          * [14:06](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=846) – How many different kinds of observations does this patient have? 
+          * [14:50](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=890) – Question: How will a duplicate observation kind type be counted?
+          * [17:07](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1027) – How many of each kind of observation does this patient have? 
+          * [18:43](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1123) – Which kinds of observations have more than one observation?
+          * [20:12](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1212) – How many kinds of observations have more than one observation?
+          * [21:09](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1269) – For each kind of observation with more than one observation, what is the date and result of the most recent observation?
+     * [22:23](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1343) – Execute/Results – Aggregate Answers 
+
 
 ## Cooking with CQL - Session 80 - 2024-02-22
 
