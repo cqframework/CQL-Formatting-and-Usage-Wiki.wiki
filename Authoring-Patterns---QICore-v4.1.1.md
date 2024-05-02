@@ -477,7 +477,7 @@ As is common in QICore (and FHIR generally), coded values are represented with t
 FHIR defines several medication-related resources that are profiled for use in the US by USCore, and then by QICore for use in quality improvement artifacts. For background on the FHIR medication resources, see the [Medications Module](https://hl7.org/fhir/medications-module.html) in the base FHIR specification. Additional guidance on how medication information is profiled within US Core can be found in the [Medication List Guidance](https://hl7.org/fhir/us/core/STU3.1.1/all-meds.html) topic in the US Core implementation guide.
 
 #### Medication ordered
-_Reviewed 2023-03-07_
+_Updated 2024-05-02_
 
 QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
@@ -487,7 +487,6 @@ define "Antithrombotic Therapy at Discharge":
     where (Antithrombotic.isCommunity() or Antithrombotic.isDischarge())
       and Antithrombotic.status in { 'active', 'completed' }
       and Antithrombotic.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
-      and Antithrombotic.doNotPerform is not true
 ```
 
 > NOTE: Because the retrieve uses terminology to filter access to resources, this pattern only returns MedicationRequests that have a medication element represented as a code. See the following section for a pattern to retrieve MedicationRequest resources that have a medication element represented as a reference.
@@ -496,7 +495,7 @@ define "Antithrombotic Therapy at Discharge":
 
 > NOTE: Because `intent` is a modifier element in MedicationRequest, authors must consider all the possible values of the element to ensure the expression matches measure intent. The `intent` element can have values drawn from the [Request Intent](http://hl7.org/fhir/R4/valueset-request-intent.html) value set. In this case the query is asking for all orders, so the `order` code and all children are used.
 
-> NOTE: Because the MedicationRequest profile does not fix the value of the `doNotPerform` element, authors must consider the value of this element to ensure the expression matches measure intent. In this case, the `doNotPerform` element is tested to ensure it `is not true`. This phrasing is important in that it captures both the case that there is no value for the `doNotPerform` element, as well as when the value is specified as `false`.
+> NOTE: Because the MedicationRequest profile does fixes the value of the `doNotPerform` element to `false`, the expression does not need to test this element.
 
 #### Medication ordered (as a reference)
 _Reviewed 2023-08-11_
