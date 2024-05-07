@@ -34,7 +34,7 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 The following sections provide specific examples of best practices for accessing information in each of these high-level areas.
 
 ### Use of Terminologies
-_Updated 2024-05-07_
+_Reviewed 2024-05-07_
 
 FHIR supports various types of terminology-valued elements, including:
 
@@ -543,7 +543,7 @@ As is common in QICore (and FHIR generally), coded values are represented with t
 FHIR defines several medication-related resources that are profiled for use in the US by USCore, and then by QICore for use in quality improvement artifacts. For background on the FHIR medication resources, see the [Medications Module](https://hl7.org/fhir/medications-module.html) in the base FHIR specification. Additional guidance on how medication information is profiled within US Core can be found in the [Medication List Guidance](https://hl7.org/fhir/us/core/STU3.1.1/all-meds.html) topic in the US Core implementation guide.
 
 #### Medication ordered
-_Updated 2024-05-02_
+_Reviewed 2024-05-07_
 
 QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
 
