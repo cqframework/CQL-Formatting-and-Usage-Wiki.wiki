@@ -33,6 +33,69 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 
 The following sections provide specific examples of best practices for accessing information in each of these high-level areas.
 
+### Use of Terminologies
+_Updated 2024-05-07_
+
+FHIR supports various types of terminology-valued elements, including:
+
+* [code](http://hl7.org/fhir/datatypes.html#code)
+* [Coding](http://hl7.org/fhir/datatypes.html#Coding)
+* [CodeableConcept](http://hl7.org/fhir/datatypes.html#CodeableConcept)
+
+Within CQL, references to terminology code systems, value sets, codes, and concepts are directly supported, and all such usages are declared within CQL libraries, as described in the  [Terminology](https://cql.hl7.org/02-authorsguide.html#terminology) section of the CQL Author's Guide.
+
+When referencing terminology-valued elements within CQL, the following comparison operations are supported:
+
+* [Equal (`=`)](https://cql.hl7.org/09-b-cqlreference.html#equal-3)
+* [Equivalent (`~`)](https://cql.hl7.org/09-b-cqlreference.html#equivalent-3)
+* [In (`in`)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset)
+
+As a general rule, the equivalent (`~`) operator should be used whenever the terminology being compared is a direct-reference code, and the `in` operator should be used whenever the terminology being compared is a value set. The equal (`=`) operator should _only_ be used with code-valued elements that have a required binding.
+
+#### code
+
+In FHIR, code-valued elements are most often used with required bindings, meaning that the only values that can appear are established by the specification. Because of this, basic string comparison can be used, for example:
+
+```cql
+  where Encounter.status = 'finished'
+```
+
+#### CodeableConcept
+
+Most terminology-valued elements in FHIR are CodeableConcepts. If the terminology being compared is a value set, use the `in` operator:
+
+```cql
+  where Encounter.type in "Inpatient Encounter"
+```
+
+Note that the `in` operator works whether the element is singular (i.e. max cardinality of 1) or pluar (i.e. max cardinality > 1).
+
+If the terminology being compared is a direct-reference code, use the `~` operator:
+
+```cql
+  where Observation.code ~ "Blood Pressure"
+```
+
+Note that this comparison only works if the element is singular. For plural elements, each CodeableConcept must be tested using the ~ operator, so an exists is used:
+
+```cql
+  where exists (Condition.bodySite S where S ~ "Right (qualifier value)")
+```
+
+#### Coding
+
+Some terminology-valued elements in FHIR use the Coding type specifically. The same comparison patterns are used for elements of this type. For value sets, use `in`:
+
+```cql
+  where Encounter.class in "Inpatient Class"
+```
+
+And for direct-reference codes, use `~`:
+
+```cql
+  where Encounter.class ~ "Inpatient"
+```
+
 ### Patient
 
 QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
