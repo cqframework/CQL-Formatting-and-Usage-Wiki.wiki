@@ -644,7 +644,7 @@ QICore defines the [MedicationDispense](https://hl7.org/fhir/us/qicore/STU4.1.1/
 
 ```cql
 define "Dementia Medication Dispensed":
-  ["MedicationDispense": "Dementia Medications"] MedicationDispense
+  ["MedicationDispense": medication in "Dementia Medications"] MedicationDispense
     where MedicationDispense.status in { 'active', 'completed', 'on-hold' }
 ```
 
