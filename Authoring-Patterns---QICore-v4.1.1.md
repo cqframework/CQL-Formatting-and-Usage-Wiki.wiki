@@ -59,6 +59,9 @@ In FHIR, code-valued elements are most often used with required bindings, meanin
 ```cql
   where Encounter.status = 'finished'
 ```
+> NOTE: The comparison here is to the _code_ value, not the _display_
+
+> NOTE: Note also that there are edge-cases where the string-valued elements may contain terminology values. For more detail on this case, refer to the [Using CQL IG](https://build.fhir.org/ig/HL7/cql-ig/using-cql.html#string-based-membership-testing)
 
 #### CodeableConcept
 
@@ -68,7 +71,7 @@ Most terminology-valued elements in FHIR are CodeableConcepts. If the terminolog
   where Encounter.type in "Inpatient Encounter"
 ```
 
-Note that the `in` operator works whether the element is singular (i.e. max cardinality of 1) or pluar (i.e. max cardinality > 1).
+Note that the `in` operator works whether the element is singular (i.e. max cardinality of 1) or plural (i.e. max cardinality > 1).
 
 If the terminology being compared is a direct-reference code, use the `~` operator:
 
@@ -79,7 +82,7 @@ If the terminology being compared is a direct-reference code, use the `~` operat
 Note that this comparison only works if the element is singular. For plural elements, each CodeableConcept must be tested using the ~ operator, so an exists is used:
 
 ```cql
-  where exists (Condition.bodySite S where S ~ "Right (qualifier value)")
+  where exists (Condition.bodySite S where S ~ "Right Breast")
 ```
 
 #### Coding
