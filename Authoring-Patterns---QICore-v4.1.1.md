@@ -65,21 +65,21 @@ In FHIR, code-valued elements are most often used with required bindings, meanin
 
 #### CodeableConcept
 
-Most terminology-valued elements in FHIR are CodeableConcepts. If the terminology being compared is a value set, use the `in` operator:
+Most terminology-valued elements in FHIR are CodeableConcepts. If the terminology being compared is a value set (e.g. `valueset "Inpatient Encounter"`), use the `in` operator:
 
 ```cql
   where Encounter.type in "Inpatient Encounter"
 ```
 
-Note that the `in` operator works whether the element is singular (i.e. max cardinality of 1) or plural (i.e. max cardinality > 1).
+Note that the `in` operator works whether the element is single cardinality or multi-cardinality.
 
-If the terminology being compared is a direct-reference code, use the `~` operator:
+If the terminology being compared is a direct-reference code (e.g. `code "Blood Pressure"`), use the `~` operator:
 
 ```cql
   where Observation.code ~ "Blood Pressure"
 ```
 
-Note that this comparison only works if the element is singular. For plural elements, each CodeableConcept must be tested using the ~ operator, so an exists is used:
+Note that this comparison only works if the element is single-cardinality. For multi-cardinality elements with direct-reference code comparison (e.g. `code "Right Breast"`), each CodeableConcept must be tested using the ~ operator, so an exists is used:
 
 ```cql
   where exists (Condition.bodySite S where S ~ "Right Breast")
@@ -87,13 +87,13 @@ Note that this comparison only works if the element is singular. For plural elem
 
 #### Coding
 
-Some terminology-valued elements in FHIR use the Coding type specifically. The same comparison patterns are used for elements of this type. For value sets, use `in`:
+Some terminology-valued elements in FHIR use the Coding type specifically. The same comparison patterns are used for elements of this type. For value sets (e.g. `valueset "Inpatient Class"`), use `in`:
 
 ```cql
   where Encounter.class in "Inpatient Class"
 ```
 
-And for direct-reference codes, use `~`:
+And for direct-reference codes (e.g. `code "Inpatient"`), use `~`:
 
 ```cql
   where Encounter.class ~ "Inpatient"
@@ -183,7 +183,7 @@ define "Office Visit Encounters":
 #### Accessing Encounters with a Direct-reference code
 _Reviewed 2023-07-25_
 
-The `type` element of Encounters is plural (or multi-cardinality), meaning that a given Encounter may have multiple types associated with it. When using value sets such as the `"Office Visit"` example above, the retrieve resolves using the `List<Concept>` overload of the [`in(ValueSet)`](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (`~`)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison. 
+The `type` element of Encounters is multi-cardinality, meaning that a given Encounter may have multiple types associated with it. When using value sets such as the `"Office Visit"` example above, the retrieve resolves using the `List<Concept>` overload of the [`in(ValueSet)`](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (`~`)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison. 
 
 This issue is being reviewed and may result in a specification or tooling change to support this use case (see [Translator Issue 1181](https://github.com/cqframework/clinical_quality_language/issues/1181)). However, at this time there are two possible workarounds:
 
