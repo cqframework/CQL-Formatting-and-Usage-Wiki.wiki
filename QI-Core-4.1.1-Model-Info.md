@@ -1,0 +1,52 @@
+This page documents Model Info for QICore 4.1.1
+
+| Profile | Primary Code Path |
+|----|----|
+| [AdverseEvent](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-adverseevent) | event |
+| [AllergyIntolerance](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-allergyintolerance) | code |
+| [BodyStructure](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-bodystructure) | location |
+| [CarePlan](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-careplan) | category |
+| [CareTeam](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-careteam) | category |
+| [Claim](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-claim) | type |
+| [Communication](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-communication) | reasonCode |
+| [CommunicationNotDone](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-communicationnotdone) | reasonCode |
+| [CommunicationRequest](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-communicationrequest) | category |
+| [Condition](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-condition) | code |
+| [Coverage](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-coverage) | type |
+| [Device](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-device) | type |
+| [DeviceNotRequested](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-devicenotrequested) | code |
+| [DeviceRequest](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-devicerequest) | code |
+| [DeviceUseStatement](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-deviceusestatement) | device.type |
+| [DiagnosticReportLab](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-diagnosticreport-lab) | code |
+| [DiagnosticReportNote](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-diagnosticreport-note) | code |
+| [Encounter](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-encounter) | type |
+| [FamilyMemberHistory](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-familymemberhistory) | relationship |
+| [Flag](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-flag) | code |
+| [Goal](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-goal) | category |
+| [ImagingStudy](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-imagingstudy) | procedureCode |
+| [Immunization](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-immunization) | vaccineCode |
+| [ImmunizationEvaluation](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-immunizationevaluation) | targetDisease |
+| [ImmunizationNotDone](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-immunizationnotdone) | vaccineCode |
+| [ImmunizationRecommendation](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-immunizationrec) | recommendation.vaccineCode |
+| [Location](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-location) | type |
+| [Medication](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medication) | code |
+| [MedicationAdministration](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationadministration) | medication |
+| [MedicationNotAdministered](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotadministered) | medication |
+| [MedicationDispense](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationdispense) | medication |
+| [MedicationNotDispensed](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotdispensed) | medication |
+| [MedicationNotRequested](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-mednotrequested) | medication |
+| [MedicationRequest](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationrequest) | medication |
+| [MedicationStatement](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-medicationstatement) | medication |
+| [Observation](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-observation) | code |
+| [ObservationNotDone](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-observationnotdone) | code |
+| [Organization](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-organization) | type |
+| [PractitionerRole](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-practitionerrole) | code |
+| [Procedure](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-procedure) | code |
+| [ProcedureNotDone](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-procedurenotdone) | code |
+| [RelatedPerson](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-relatedperson) | relationship |
+| [ServiceNotRequested](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-servicenotrequested) | code |
+| [ServiceRequest](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-servicerequest) | code |
+| [Specimen](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-specimen) | type |
+| [Substance](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-substance) | code |
+| [Task](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-task) | code |
+| [TaskNotDone](http://hl7.org/fhir/us/qicore/STU4.1.1/StructureDefinition-qicore-tasknotdone) | code |
