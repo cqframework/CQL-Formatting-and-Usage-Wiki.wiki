@@ -27,6 +27,8 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 9. [Immunizations](#immunizations) - Information related to immunizations the patient has received or been recommended
 10. [Communication](#communications) - Information related to communications with or about the patient
 
+In addition to the patterns on this page, an index of the [QICore 4.1.1](QI-Core-4.1.1-Model-Info) model info is available that documents the primary code paths for each QICore profile.
+
 > NOTE: The information in this page specifically uses the [4.1.1](https://hl7.org/fhir/us/qicore/STU4.1.1/) version of QICore, which depends on the [3.1.1](https://hl7.org/fhir/us/core/STU3.1.1) version of USCore, and both of which are based on the [R4](https://hl7.org/fhir/R4) version 4.0.1 of FHIR. As of this writing (2023-01-26) QICore 5.0.0 is currently in ballot reconciliation and is expected to be published soon. A 5.0.0 version of this page will be produced once that publication is finalized.
 
 > NOTE: As with all FHIR implementation guides, the QICore profiles use the FHIR [_data types_](http://hl7.org/fhir/R4/datatypes.html) to define the types of values that are allowed to be used for elements in the profiles. For example, the Patient `birthDate` element is of type `date` to indicate that the allowed values are dates. For ease of use within CQL, the FHIR data types are mapped to the CQL system-defined types, as defined in the Quality Measure IG [FHIR Type Mapping](https://hl7.org/fhir/us/cqfmeasures/using-cql.html#fhir-type-mapping) topic. Because of this mapping, the type of the `birthDate` element when accessed in CQL is the CQL system type `System.Date`.
