@@ -8,6 +8,33 @@ Agenda:
 3. HIV Measure - Community Question
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4)
+     * [4:49](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=289) – Question on representation of Stopping ART at Facility during the Measurement Period
+          * [7:47](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=467) – TestOnART examples
+     * [12:00](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=720) – Question on HIV Assay Decision Logic
+          * [12:19](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=739) – TestHIVAssay
+               * [12:22](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=742) – triggeredBy example
+               * [14:00](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=840) – Well Known Documentation Tags (link) example
+               * [15:43](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=943) – Identifier Conventions (link) example
+               * [17:01](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1021) – Formatting Conventions (link) example
+               * [18:08](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1088) – FHIR References examples
+                    * [20:16](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1216) – Fluent functions in FHIR References
+                         * [22:10](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1330) – Question regarding Fluent Functions having the same name indicating it would be overloaded
+                         * [22:26](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1346) – Question regarding Fluent Function being included in FHIRCommon library
+               * [26:04](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1564) – Terminology for determining Assay 1 test
+               * [27:09](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1629) – ValueSet Usage
+               * [29:08](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1748) – Additional Filtering
+               * [31:01](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1861) – Patient Age
+               * [32:06](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1926) – Terminology Followup Question – Is there a way I can define that Custom valueset that contains a List of specific codes within CQL or does it need to be an actual valueset I have already defined outside CQL?
+               * [34:05](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2045) – Updated Queries
+          * [36:57](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2217) – Question/Discussion on HIV Measure Logic related to enumerating the number of HIV tests vs. the number of people tested
+               * [39:16](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2356) – Context features of CQL (link)
+               * [40:01](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2401) – Retrieve Context of CQL (link)
+               * [42:28](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2548) – TestHIVMeasure example – Define “Resulted HIV Test”
+                    * [42:49](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2569) – First Measure - Number of HIV Tests
+                    * [44:09](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2649) – Second Measure – Percentage of patients that were tested
+               * [45:21](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2721) – Question – Where do you define “Active HIV Diagnosis”?
+               * [46:23](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2783) – Question - Why wouldn’t you define “Active HIV Diagnosis” with a condition right away to make sure it’s applicable to the measurement period?
 
 ## Cooking with CQL - Session 81 - 2024-03-28
 
