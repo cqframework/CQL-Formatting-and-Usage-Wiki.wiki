@@ -1,5 +1,17 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 83 - 2024-05-30
+
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/83/_Agenda.md):
+1. CQLIT-447 - Medication Ordered pattern and doNotPerform
+2. CQLIT-448 - Condition bodysite
+3. CQLIT-449 - Medication-related resources primary code path usage in retrieves
+4. CQLIT-450 - QICore Primary Code Path
+5. CQLIT-460 - Overlaps before clarification
+6. Quantity Comparison Question
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
+
 ## Cooking with CQL - Session 82 - 2024-04-25
 
 Agenda:
