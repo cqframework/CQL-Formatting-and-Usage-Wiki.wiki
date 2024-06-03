@@ -5,6 +5,8 @@
 
 [Authoring Patterns - QICore v5.0.0](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns---QICore-v5.0.0)
 
+[Authoring Patterns - QICore v6.0.0] (https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns-QICore-v6.0.0)
+
 [Authoring Measures in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Measures-in-CQL)
 
 [Composite Measure Development](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Composite-Measure-Development)
