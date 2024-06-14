@@ -28,7 +28,7 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 
 The following sections provide specific examples of best practices for accessing information in each of these high-level areas.
 
-### Patient (COPY only - needs review and updating)
+### Patient (Review note for 6/18 - no changes noted from 5.0)
 
 QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
 
@@ -68,7 +68,7 @@ define "Patient Race Includes Alaska Native":
 
 > NOTE: CQL uses the data model (QICore in this case) to understand how to access patient information using the `Patient` definition. This definition is available in `Patient` contexts.
 
-### Encounters
+### Encounters (Review note for 6/18 - no changes noted from 5.0)
 
 QICore defines an [Encounter](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-encounter.html) profile to model any encounter between a patient and any number of providers in any setting, including virtual.
 
