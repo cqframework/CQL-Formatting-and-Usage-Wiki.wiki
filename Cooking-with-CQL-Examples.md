@@ -11,6 +11,17 @@ This page provides an index to the examples developed as part of the Cooking wit
 6. Quantity Comparison Question
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4)
+     * [4:38](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=278) - Medication Ordered pattern and doNotPerform
+     * [6:48](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=408) - CQLIT-448 - Condition bodysite
+     * [11:50](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=710) - CQLIT-449 - Medication-related resources primary code path usage in retrieve?
+          * [14:49](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=889) – Question: What are the markdown files?
+          * [16:04](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=964) – Question: Do we need a ‘medication in’ for best practice for the Medication administration profile retrieve
+     * [19:15](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1155) - CQLIT-450 - QICore Primary Code Path
+     * [21:49](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1309) - CQLIT-460 - Overlaps before clarification
+          * [25:36](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1536) – Question: Where would we find the updated information to the specification regarding overlaps operator and the comparison of two interval values using a complete set of operations?
+     * [29:01](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1741) - Quantity Comparison Question
+
 
 ## Cooking with CQL - Session 82 - 2024-04-25
 
