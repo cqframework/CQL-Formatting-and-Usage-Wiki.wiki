@@ -161,7 +161,8 @@ define "Encounter with Comfort Measures Performed during Hospitalization":
     with "Comfort Measures Performed" ComfortMeasure
       such that start of ComfortMeasure.performed.toInterval() during Encounter.hospitalizationWithObservation()
 ```
-Conditions (copied from 5.0 but still needs review)
+####Conditions (copied from 5.0 but still needs review)
+
 QICore defines the [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns, and the [ConditionEncounterDiagnosis](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-encounter-diagnosis.html) profile to represent diagnoses indicated as part of an encounter.
 
 As an aside, whether expressions in general should use the various elements of a profile depends entirely on measure or rule intent. However, there are some general guidelines that should be followed to ensure correct expression and evaluation of CQL.
@@ -176,7 +177,7 @@ And finally, elements in FHIR profiles may be marked as modifier elements, meani
 
 To summarize, cardinality determines whether data will be present at all, must support determines whether the element can be used in an expression, and modifier elements must always be considered to determine the impact of possible values of the element on the result of the expression. End of aside.
 
-Active conditions
+####Active conditions
 By default, Condition resources are characterized by the code element which is typically associated with a value set of diagnosis codes.
 
 Many clinical systems make a distinction between the active conditions for a patient (i.e. the problem list or health concerns) and the diagnoses associated with an encounter. Problem list items and health concerns are typically documented with additional information about the condition such as prevalence period and clinical status, while encounter diagnoses typically have less information, usually only the diagnosis code as part of the encounter information. Within FHIR, both these types of data are represented using the Condition resource. The category element is used to indicate which kind of data the Condition represents, a problem list item, a health concern, or an encounter diagnosis, and the ConditionHealthProblems and ConditionEncounterDiagnosis profiles separate conditions by these ctaegories.
