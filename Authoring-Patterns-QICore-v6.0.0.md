@@ -47,7 +47,7 @@ As a general rule, the equivalent (~) operator should be used whenever the termi
 ## code
 In FHIR, code-valued elements are most often used with required bindings, meaning that the only values that can appear are established by the specification. Because of this, basic string comparison can be used, for example:
 
-  where Encounter.status = 'finished'
+    where Encounter.status = 'finished'
 NOTE: The comparison here is to the code value, not the display
 
 NOTE: Note also that there are edge-cases where the string-valued elements may contain terminology values. For more detail on this case, refer to the [Using CQL IG](https://build.fhir.org/ig/HL7/cql-ig/using-cql.html#string-based-membership-testing)
@@ -55,22 +55,22 @@ NOTE: Note also that there are edge-cases where the string-valued elements may c
 ## CodeableConcept
 Most terminology-valued elements in FHIR are CodeableConcepts. If the terminology being compared is a value set (e.g. valueset "Inpatient Encounter"), use the in operator:
 
-  where Encounter.type in "Inpatient Encounter"
+    where Encounter.type in "Inpatient Encounter"
 Note that the in operator works whether the element is single cardinality or multi-cardinality.
 
 If the terminology being compared is a direct-reference code (e.g. code "Blood Pressure"), use the ~ operator:
 
-  where Observation.code ~ "Blood Pressure"
+    where Observation.code ~ "Blood Pressure"
 Note that this comparison only works if the element is single-cardinality. For multi-cardinality elements with direct-reference code comparison (e.g. code "Right Breast"), each CodeableConcept must be tested using the ~ operator, so an exists is used:
 
-  where exists (Condition.bodySite S where S ~ "Right Breast")
+    where exists (Condition.bodySite S where S ~ "Right Breast")
 ## Coding
 Some terminology-valued elements in FHIR use the Coding type specifically. The same comparison patterns are used for elements of this type. For value sets (e.g. valueset "Inpatient Class"), use in:
 
     where Encounter.class in "Inpatient Class"
 And for direct-reference codes (e.g. code "Inpatient"), use ~:
 
-  where Encounter.class ~ "Inpatient"
+    where Encounter.class ~ "Inpatient"
 
 
 ### Patient (Reviewed 6/18/24)
