@@ -73,7 +73,7 @@ And for direct-reference codes (e.g. code "Inpatient"), use ~:
   where Encounter.class ~ "Inpatient"
 
 
-### Patient (Review note for 6/18 - no changes noted from 5.0)
+### Patient (Reviewed 6/18/24)
 
 QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
 
@@ -113,7 +113,7 @@ define "Patient Race Includes Alaska Native":
 
 > NOTE: CQL uses the data model (QICore in this case) to understand how to access patient information using the `Patient` definition. This definition is available in `Patient` contexts.
 
-### Encounters (Review note for 6/18 - no changes noted from 5.0)
+### Encounters (Reviewed 6/18/24)
 
 QICore defines an [Encounter](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-encounter.html) profile to model any encounter between a patient and any number of providers in any setting, including virtual.
 
@@ -130,7 +130,7 @@ define "Office Visit Encounters":
 #### Accessing Encounters with a Direct-reference code
 Reviewed 2023-07-25
 
-The type element of Encounters is plural (or multi-cardinality), meaning that a given Encounter may have multiple types associated with it. When using value sets such as the "Office Visit" example above, the retrieve resolves using the List<Concept> overload of the [in(ValueSet)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (~)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison.
+The type element of Encounters is plural meaning that a given Encounter may have multiple types associated with it. When using value sets such as the "Office Visit" example above, the retrieve resolves using the List<Concept> overload of the [in(ValueSet)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (~)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison.
 
 This issue is being reviewed and may result in a specification or tooling change to support this use case (see [Translator Issue 1181](https://github.com/cqframework/clinical_quality_language/issues/1181)). However, at this time there are two possible workarounds:
 
