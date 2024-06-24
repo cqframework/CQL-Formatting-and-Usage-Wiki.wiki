@@ -67,7 +67,7 @@ Note that this comparison only works if the element is single-cardinality. For m
 ## Coding
 Some terminology-valued elements in FHIR use the Coding type specifically. The same comparison patterns are used for elements of this type. For value sets (e.g. valueset "Inpatient Class"), use in:
 
-  where Encounter.class in "Inpatient Class"
+    where Encounter.class in "Inpatient Class"
 And for direct-reference codes (e.g. code "Inpatient"), use ~:
 
   where Encounter.class ~ "Inpatient"
