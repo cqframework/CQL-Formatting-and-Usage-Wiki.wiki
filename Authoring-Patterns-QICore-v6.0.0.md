@@ -136,12 +136,15 @@ The type element of Encounters is plural meaning that a given Encounter may have
 
 This issue is being reviewed and may result in a specification or tooling change to support this use case (see [Translator Issue 1181](https://github.com/cqframework/clinical_quality_language/issues/1181)). However, at this time there are two possible workarounds:
 
-Define a value set containing the required code and use that value set to perform the retrieve
-Use an equivalent where clause with an exists to retrieve the expected results, as shown in the below example:
+1. Define a value set containing the required code and use that value set to perform the retrieve
+2. Use an equivalent where clause with an exists to retrieve the expected results, as shown in the below example:
+
 define "Office Visit Encounters By Code":
   [Encounter] E
     where exists ((E.type) T where T ~ "Office Visit Code")
-Note that this latter workaround will typically result in an unrestricted data requirement for Encounters. For this reason, best-practice is to use the first workaround
+
+Note that this latter workaround will typically result in an unrestricted data requirement for Encounters. For this reason, best-practice is to use the first workaround.
+
 #### Encounters by class
 
 _Reviewed 2023-02-16_
