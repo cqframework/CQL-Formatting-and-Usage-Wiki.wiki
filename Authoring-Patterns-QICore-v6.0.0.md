@@ -143,6 +143,7 @@ define "Office Visit Encounters By Code":
   [Encounter] E
     where exists ((E.type) T where T ~ "Office Visit Code")
 
+
 Note that this latter workaround will typically result in an unrestricted data requirement for Encounters. For this reason, best-practice is to use the first workaround.
 
 #### Encounters by class
