@@ -32,16 +32,16 @@ The following sections provide specific examples of best practices for accessing
 
 FHIR supports various types of terminology-valued elements, including:
 
-[code](http://hl7.org/fhir/datatypes.html#code)
-[Coding](http://hl7.org/fhir/datatypes.html#Coding)
-[CodeableConcept](http://hl7.org/fhir/datatypes.html#CodeableConcept)
+* [code](http://hl7.org/fhir/datatypes.html#code)
+* [Coding](http://hl7.org/fhir/datatypes.html#Coding)
+* [CodeableConcept](http://hl7.org/fhir/datatypes.html#CodeableConcept)
 Within CQL, references to terminology code systems, value sets, codes, and concepts are directly supported, and all such usages are declared within CQL libraries, as described in the [Terminology](https://cql.hl7.org/02-authorsguide.html#terminology) section of the CQL Author's Guide.
 
 When referencing terminology-valued elements within CQL, the following comparison operations are supported:
 
-[Equal (=)](https://cql.hl7.org/09-b-cqlreference.html#equal-3)
-[Equivalent (~)](https://cql.hl7.org/09-b-cqlreference.html#equivalent-3)
-[In (in)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset)
+* [Equal (=)](https://cql.hl7.org/09-b-cqlreference.html#equal-3)
+* [Equivalent (~)](https://cql.hl7.org/09-b-cqlreference.html#equivalent-3)
+* [In (in)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset)
 As a general rule, the equivalent (~) operator should be used whenever the terminology being compared is a direct-reference code, and the in operator should be used whenever the terminology being compared is a value set. The equal (=) operator should only be used with code-valued elements that have a required binding.
 
 ## code
