@@ -116,13 +116,15 @@ define "Patient Race Includes Alaska Native":
 
 > NOTE: CQL uses the data model (QICore in this case) to understand how to access patient information using the `Patient` definition. This definition is available in `Patient` contexts.
 
-### Encounters (Reviewed 6/18/24)
+### Encounters
+Reviewed 2024-06-18
 
 QICore defines an [Encounter](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-encounter.html) profile to model any encounter between a patient and any number of providers in any setting, including virtual.
 
 > NOTE: For background information on accessing clinical information with CQL, see the [Retrieve](https://cql.hl7.org/02-authorsguide.html#retrieve) topic in the CQL specification.
 
 #### Office visit encounters
+_Reviewed 2024-06-18_
 
 By default, encounters in QICore are characterized by the `type` element, which is typically associated with a value set to limit the set of encounters returned to those that a code in the given value set. For example:
 
@@ -131,7 +133,7 @@ define "Office Visit Encounters":
   [Encounter: "Office Visit"]
 ```
 #### Accessing Encounters with a Direct-reference code
-Reviewed 2023-07-25
+Reviewed 2024-06-18
 
 The type element of Encounters is plural meaning that a given Encounter may have multiple types associated with it. When using value sets such as the "Office Visit" example above, the retrieve resolves using the List<Concept> overload of the [in(ValueSet)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (~)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison.
 
@@ -140,16 +142,16 @@ This issue is being reviewed and may result in a specification or tooling change
 1. Define a value set containing the required code and use that value set to perform the retrieve
 2. Use an equivalent where clause with an exists to retrieve the expected results, as shown in the below example:
 
+```cql
 define "Office Visit Encounters By Code":
   [Encounter] E
     where exists ((E.type) T where T ~ "Office Visit Code")
-
+```
 
 Note that this latter workaround will typically result in an unrestricted data requirement for Encounters. For this reason, best-practice is to use the first workaround.
 
 #### Encounters by class
-
-_Reviewed 2023-02-16_
+_Reviewed 2024-06-18_
 
 The QICore profile also supports characterizing encounters by the `class` element, which is used to categorize encounters more broadly than the `type` element, using the [ActEncounterCode](https://terminology.hl7.org/3.1.0/ValueSet-v3-ActEncounterCode.html) value set. For example:
 
@@ -167,8 +169,7 @@ define "Opthalmology Encounter Codes":
 ```
 
 #### Completed encounters in a period
-
-_Reviewed 2023-02-21_
+_Reviewed 2024-06-18_
 
 Encounters often need to be filtered based on `status` and `period`, for example:
 
@@ -180,6 +181,7 @@ define "Completed Encounters During the Measurement Period":
 ```
 
 #### Encounters with a certain length
+_Reviewed 2024-06-18_
 
 The [CQMCommon](input/cql/CQMCommon.cql) library defines a `lengthInDays()` function that calculates the difference in days between the start and end of a period. For example, to filter encounters by the duration of stay:
 
@@ -200,6 +202,7 @@ define "Non-Elective Inpatient Encounter Over 24 Hours":
 > NOTE: For ongoing encounters, the end of the period is often not specified, which will typically be interpreted in CQL as an ongoing period, resulting in large duration values.
 
 #### Hospitalization
+_Reviewed 2024-06-18_
 
 For inpatient encounters, measures and rules often need to consider total hospitalization period, including any immediately prior emergency department and/or observation status encounters. To facilitate this, the CQMCommon library defines a `hospitalizationWithObservation()` function that returns the total duration from admission to the emergency department or observation to the end of the inpatient encounter. For example:
 
@@ -214,8 +217,11 @@ define "Encounter with Comfort Measures Performed during Hospitalization":
       such that start of ComfortMeasure.performed.toInterval() during Encounter.hospitalizationWithObservation()
 ```
 ### Conditions 
+_Reviewed 2024-06-25_
 
-**Change from 4.1.1**: QICore STU 6 defines the [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns, and the [ConditionEncounterDiagnosis](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-encounter-diagnosis.html) profile to represent diagnoses indicated as part of an encounter.
+**Change from 4.1.1**: QICore STU 6 defines two profiles:
+* [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns  
+* [ConditionEncounterDiagnosis](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-encounter-diagnosis.html) profile to represent diagnoses indicated as part of an encounter.
 
 As an aside, whether expressions in general should use the various elements of a profile depends entirely on measure or rule intent. However, there are some general guidelines that should be followed to ensure correct expression and evaluation of CQL.
 
@@ -253,12 +259,14 @@ Reviewed 2024-06-25
 
 For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
 
-`define "Encounters with a Diabetes Condition":`
+```cql
+define "Encounters with a Diabetes Condition":`
   `"Completed Encounters During the Measurement Period" CompletedEncounter`
     `where exists (`
       `(CompletedEncounter.encounterDiagnosis()) EncounterDiagnosis `
         `where EncounterDiagnosis.code in "Diabetes"`
-    `)`
+    `)
+```
 
 Note the absence of testing for the clinical status of the condition as this checking is performed in the background of the function.
 
@@ -267,9 +275,11 @@ Reviewed 2024-06-25
 
 **Change from 4.1.1** When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced. However, in QICore, because the two types of conditions are represented with different profiles, separate retrieve statements are used to gather both:
 
-`define "History of Diabetes":`
+```cql
+define "History of Diabetes":`
   `[ConditionProblemsHealthConcerns: Diabetes]`
-    `union [ConditionEncounterDiagnosis: Diabetes]`
+    `union [ConditionEncounterDiagnosis: Diabetes]
+```
 
 Note that depending on measure intent, it may still be necessary to reference elements such as:
 
@@ -278,45 +288,52 @@ Note that depending on measure intent, it may still be necessary to reference el
 * Verification status of problem list items and health concerns, especially refuted conditions
 
 For example:
-
-`define "History of Diabetes":`
+```cql
+define "History of Diabetes":`
   `([ConditionProblemsHealthConcerns: Diabetes] Condition`
     `where Condition.verificationStatus is not null implies Condition.verificationStatus !~ "refuted"`
   `) union (`
     `[ConditionEncounterDiagnosis: Diabetes] Condition`
       `where Condition.getEncounter().status = 'finished'`
-  `)`
+  `)
+```
 
 ## Onset, abatement, and prevalence period
 (Reviewed 2024-06-25)
 The Condition profiles define `onset` and `abatement` elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QICore profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
 
-`define "Active Diabetes Conditions Onset During the Measurement Period":`
+```cql
+define "Active Diabetes Conditions Onset During the Measurement Period":`
   `"Active Diabetes Conditions" Diabetes`
-    `where Diabetes.prevalenceInterval() starts during "Measurement Period"`
+    `where Diabetes.prevalenceInterval() starts during "Measurement Period"
+```
 
-The prevalenceInterval function takes a Condition resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is active (i.e. has a clinicalStatus of active, recurrence, or relapse), then the ending boundary of the interval is inclusive (i.e. closed). Otherwise, the ending boundary of the interval is exclusive (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
+The `prevalenceInterval` function takes a Condition resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is active (i.e. has a clinicalStatus of active, recurrence, or relapse), then the ending boundary of the interval is inclusive (i.e. closed). Otherwise, the ending boundary of the interval is exclusive (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
 
 ## Conditions present on admission
 Reviewed 2024-06-25
 
 The QICore condition profiles also define a diagnosisPresentOnAdmission indicator to allow systems to indicate whether a particular diagnosis was present on admission for an encounter:
 
-`define "Encounter With Diabetes Diagnosis Present on Admission":`
+```cql
+define "Encounter With Diabetes Diagnosis Present on Admission":`
   `"Non-Elective Inpatient Encounter Less Than 120 Days" IPEncounter`
     `where exists (IPEncounter.diagnosis D`
       `where D.condition.getCondition().code in "Diabetes"`
         `and D.diagnosisPresentOnAdmission in "Present on Admission or Clinically Undetermined"`
-    `)`
+    `)
+```
 
 Note that this expression is using the condition reference from the Encounter to retrieve the specific encounter diagnosis. This is done using the `getCondition()` function defined in QICoreCommon, as opposed to retrieving the Condition resources directly as in the previous examples.
 
 # Observations 
 Reviewed 2024-06-25
 
-QICore defines a variety of profiles for use in accessing observations for a patient. Specifically, QICore includes the vital signs profiles defined in USCore such as blood pressure, body height and weight, and BMI, as well as several social determinants observations like occupation and sexual orientation. In addition, US Core includes two new profiles around pregnancy status [http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)and pregnancy intent [http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html).
+QICore defines a variety of profiles for use in accessing observations for a patient. Specifically, QICore includes the vital signs profiles defined in USCore such as blood pressure, body height and weight, and BMI, as well as several social determinants observations like occupation and sexual orientation. In addition, US Core includes two new profiles around pregnancy:
+* Pregnancy status [http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
+* pregnancy intent [http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html).
 
-New profiles (since 4.1.1 and 5.0)added include:
+New QI Core profiles added (since 4.1.1 and 5.0) include:
 * QI Core Simple Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html)
 
 * QICore Non Patient Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html)
@@ -329,51 +346,65 @@ Reviewed 2024-06-25
 
 When using QICore to access profiled resources, the result of the retrieve will only include resources that conform to that profile. This means that the retrieve is effectively a filter by conformance, meaning that the expression does not need to provide filters for values that are fixed by the profile definition. When retrieving Respiratory rate, for example, this means that the expression does not need to test that the code of the Observation is the LOINC code for respiratory rate (9279-1), the retrieve will only result in observations that already have that code:
 
-`// Respiratory rate - 9279-1`
+```cql
+// Respiratory rate - 9279-1`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-respiratory-rate.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-respiratory-rate.html)`
 `define RespiratoryRate:`
   `["observation-resprate"] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
 As a rule of thumb, if a profile definition defines a fixed value constraint for an element, then the expression does not need to use that element.
 
-`// Heart rate - 8867-4`
+```cql
+// Heart rate - 8867-4`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-heart-rate.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-heart-rate.html)`
 `define HeartRate:`
   `[USCoreHeartRateProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
-
-`// Body temperature - 8310-5`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
+```cql
+// Body temperature - 8310-5`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-body-temperature.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-body-temperature.html)`
 `define BodyTemperature:`
   `[USCoreBodyTemperatureProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
-`// Body height - 8302-2`
+```cql
+// Body height - 8302-2`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-body-height.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-body-height.html)`
 `define BodyHeight:`
   `[USCoreBodyHeightProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
-`// Head circumference - 9843-4`
+```cql
+// Head circumference - 9843-4`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-head-occipital-frontal-circumference-percentile.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-head-occipital-frontal-circumference-percentile.html)`
 `define HeadCircumference:`
   `[USCoreHeadCircumferenceProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
-`// Body weight - 29463-7`
+```cql
+// Body weight - 29463-7`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-body-weight.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-body-weight.html)`
 `define BodyWeight:`
   `[USCoreBodyWeightProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
-`// Body mass index - 39156-5`
+```cql
+// Body mass index - 39156-5`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-bmi.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-bmi.html)`
 `define BodyMassIndex:`
   `[USCoreBMIProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
-`// Blood pressure systolic and diastolic - 85354-9`
+```cql
+// Blood pressure systolic and diastolic - 85354-9`
 `// Systolic blood pressure - 8480-6`
 `// Diastolic blood pressure - 8462-4`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-blood-pressure.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-blood-pressure.html)`
@@ -381,25 +412,32 @@ As a rule of thumb, if a profile definition defines a fixed value constraint for
   `[USCoreBloodPressureProfile] BP`
     `where BP.status in { 'final', 'amended', 'corrected' }`
       `and BP.systolic.value < 140 'mm[Hg]'`
-      `and BP.diastolic.value < 90 'mm[Hg]'`
+      `and BP.diastolic.value < 90 'mm[Hg]'
+```
 
-`// USCore Pediatric BMI for Age - 59576-9`
+```cql
+// USCore Pediatric BMI for Age - 59576-9`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-pediatric-bmi-for-age.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-pediatric-bmi-for-age.html)`
 `define PediatricBMIForAge:`
   `[USCorePediatricBMIforAgeObservationProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
-`// USCore Pediatric Weight for Height - 77606-2`
+```cql
+// USCore Pediatric Weight for Height - 77606-2`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-pediatric-weight-for-height.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-pediatric-weight-for-height.html)`
 `define PediatricWeightForHeight:`
   `[USCorePediatricWeightForHeightObservationProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
-`// USCore Pulse Oximetry - 59408-5`
+```cql
+// USCore Pulse Oximetry - 59408-5`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-pulse-oximetry.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-pulse-oximetry.html)`
 `define PulseOximetry:`
   `[USCorePulseOximetryProfile] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
 Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
@@ -417,29 +455,35 @@ Reviewed 2024-06-25
 
 QICore includes the USCore Smoking Status profile:
 
-`// USCore Smoking Status`
+```cql
+// USCore Smoking Status`
 `// @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-smokingstatus.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-smokingstatus.html)`
 `define SmokingStatus:`
   `["USCoreSmokingStatusProfile"] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
 ### Laboratory Result
 Reviewed 2024-06-25
 
 Laboratory results in QICore use the [LaboratoryResultObservation] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-lab.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-lab.html) profile. By default, Laboratory results in QICore are characterized by the code element.
 
-`define LaboratoryResultObservation:`
+```cql
+define LaboratoryResultObservation:`
   `[LaboratoryResultObservation] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
 ### Clinical Test Result
 Reviewed 2024-06-25
 
 Clinical test results **(including imaging results)** in QICore use the [ObservationClinicalResult] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-clinical-result.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-clinical-result.html) profile. By default, clinical test results in QICore are characterized by the code element.
 
-`define ObservationClinicalResult:`
+```cql
+define ObservationClinicalResult:`
   `[ObservationClinicalResult] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
 
 ### Surveys and assessment
@@ -447,19 +491,23 @@ Reviewed 2024-06-25
 
 **New from 4.1.1** Surveys and assessments in QICore use the [ObservationSscreeningAssessment] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) profile. By default, survey observations in QICore are characterized by the code element.
 
-`define ObservationAssessemt:`
+```cql
+define ObservationAssessemt:`
   `[ObservationAssessment] O`
-    `where O.status in { 'final', 'amended', 'corrected' }`
+    `where O.status in { 'final', 'amended', 'corrected' }
+```
 
 ## Simple Observations (NEW)
 Reviewed 2024-06-25
 
 In addition, QICore defines a Simple Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QICore are characterized by the code element, which is typically filtered to a particular value set:
 
-`define "Pap Test with Results":`
+```cql
+define "Pap Test with Results":`
   `[Observation: "Pap Test"] PapTest`
     `where PapTest.value is not null`
-      `and PapTest.status in { 'final', 'amended', 'corrected', 'preliminary' }`
+      `and PapTest.status in { 'final', 'amended', 'corrected', 'preliminary' }
+```
 
 NOTE: As with the other observation profiles, the status of a QICore Observation must be considered in order to ensure that the results of the expression will match measure intent. This typically means that the status element will be used in the expression as in the prior example.
 
@@ -468,15 +516,19 @@ Reviewed 2024-06-25
 
 QICore defines an [ObservationCancelled] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile to support identifying observations that were not performed for a particular reason:
 
-`define "Pap Test Refused":`
+```cql
+define "Pap Test Refused":`
   `["ObservationCancelled": "Pap Test"] PapTest`
-    `where PapTest.notDoneReason in "Patient Refusal"`
+    `where PapTest.notDoneReason in "Patient Refusal"
+```
 
 ### Observations Non Patient (NEW)
 Reviewed 2024-06-25
 
 QICore defines an [ObservationNonPatient] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html) profile for evaluating resource use and availability rather than focusing on patients:
 
-`define "Hemodialysis machine availability":`
+```cql
+define "Hemodialysis machine availability":`
   `["ObservationNonPatient": "Hemodialysis"] Hemo`
     FINISH EXAMPLE
+```
