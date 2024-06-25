@@ -75,7 +75,8 @@ And for direct-reference codes (e.g. code "Inpatient"), use ~:
     where Encounter.class ~ "Inpatient"
 
 
-### Patient (Reviewed 6/18/24)
+### Patient 
+_Reviewed 2024-06-18_
 
 QICore defines a [QICore Patient](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-patient.html) profile that extends the USCore patient.
 
@@ -222,7 +223,7 @@ To begin with, all elements in FHIR profiles have a cardinality that determines 
 
 NOTE: Cardinality determines whether and how many values may appear for a given element, but the fact that an element is specified as required (e.g. 1..1) does not mean that expressions using that profile must use that element.
 
-In addition, elements in FHIR profiles may be marked must support, meaning that implementations are required to provide values for the element if they are present in the system. To ensure expression logic can be evaluated correctly, expressions must only use elements that are marked must support. For a complete discussion of this aspect, refer to the [MustSupport Flag](https://hl7.org/fhir/us/qicore/STU5/#mustsupport-flag) topic in the QICore Implementation Guide.
+In addition, elements in FHIR profiles may be marked must support, meaning that implementations are required to provide values for the element if they are present in the system. To ensure expression logic can be evaluated correctly, expressions must only use elements that are marked must support. For a complete discussion of this aspect, refer to the [MustSupport Flag](https://hl7.org/fhir/us/qicore/STU6/#mustsupport-flag) topic in the QICore Implementation Guide.
 
 And finally, elements in FHIR profiles may be marked as modifier elements, meaning that the value of the element may change the overall meaning of the resource. For example, the clinicalStatus element of a Condition is a modifier element because the value determines whether the Condition overall represents the presence or absence of a condition. As a result, for each modifier element, authors must carefully consider whether each possible value would impact the intent of the expression.
 
@@ -237,9 +238,11 @@ Many clinical systems make a distinction between the active conditions for a pat
 
 Depending on measure intent, different approaches may be needed to access condition data. In particular, clinical status and prevalence period would only be expected to be present on problem list items and health concerns:
 
-`define "Active Diabetes Conditions":`
+```cql
+define "Active Diabetes Conditions":`
   `[ConditionProblemsHealthConcerns: Diabetes] Condition`
-    `where Condition.isActive()`
+    `where Condition.isActive()
+```
 
 The [QICoreCommon]([https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/input/cql/QICoreCommon.cql](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/input/cql/QICoreCommon.cql)) library defines `isProblemListItem()` and `isHealthConcern()` functions to facilitate identifying the category of a Condition, as well as an `isActive()` function to facilitate determining whether the Condition indicates the presence of a particular diagnosis for the patient. The `isActive()` function is equivalent to testing the clinicalStatus element for the active, recurrence, and relapse values.
 
