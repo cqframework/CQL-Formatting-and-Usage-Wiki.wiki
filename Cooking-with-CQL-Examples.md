@@ -1,5 +1,18 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 84 - 2024-06-27
+
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/84/_Agenda.md):
+1. Comment Period on Public Draft FHIR-based eCQMs for EH
+2. CMS Connectathon
+3. CQL Cheat Sheet
+4. Deep Dive on Sub-Queries
+5. Allergy/Intolerance Category Filter
+6. Aggregates with Empty Lists
+7. Aggregate Clause Question
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
+
 ## Cooking with CQL - Session 83 - 2024-05-30
 
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/83/_Agenda.md):
