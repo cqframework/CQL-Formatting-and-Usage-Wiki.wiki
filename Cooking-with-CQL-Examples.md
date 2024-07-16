@@ -12,6 +12,14 @@ This page provides an index to the examples developed as part of the Cooking wit
 7. Aggregate Clause Question
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4)
+     * [4:24](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=264) - Announcements
+     * [7:46](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=466) - Differences in QDM Export File Structure from MAT to MADiE
+     * [12:28](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=748) - CQL Cheat Sheet
+     * [13:10](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=790) - Deep Dive on Sub-Queries
+     * [22:36](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=1356) - Allergy/Intolerance Category Filter
+     * [24:54](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=1494) - Aggregates with Empty Lists
+     * [27:16](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=1636) - Aggregate Clause Question
 
 ## Cooking with CQL - Session 83 - 2024-05-30
 
