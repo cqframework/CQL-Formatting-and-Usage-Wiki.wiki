@@ -532,3 +532,135 @@ define "Hemodialysis machine availability":`
   `["ObservationNonPatient": "Hemodialysis"] Hemo`
     FINISH EXAMPLE
 ```
+# Medications
+FHIR defines several medication-related resources that are profiled for use in the US by USCore, and then by QICore for use in quality improvement artifacts. For background on the FHIR medication resources, see the [Medication module](https://hl7.org/fhir/medications-module.html) in the base FHIR specification. Additional guidance on how medication information is profiled within US Core can be found in the [Medication list guidance](https://hl7.org/fhir/us/core/STU6.1/medication-list.html) topic in the US Core implementation guide.  In comparison to STU 4.1.1, there are no new medication profiles added to STU6 of QI Core.
+## Medication ordered
+QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
+```
+define "Antithrombotic Therapy at Discharge":
+  ["MedicationRequest": medication in "Antithrombotic Therapy"] Antithrombotic
+    where (Antithrombotic.isCommunity() or Antithrombotic.isDischarge())
+      and Antithrombotic.status in { 'active', 'completed' }
+      and Antithrombotic.intent = 'order'
+```
+
+NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate active or filled prescriptions for medications in the Antithrombotic Therapy value set.
+NOTE: Because the MedicationRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression.
+
+## Medication not ordered
+QICore defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
+
+```
+define "Reason for Not Ordering Antithrombotic":
+  ["MedicationNotRequested": "Antithrombotic Therapy"] NoAntithromboticDischarge
+    where (NoAntithromboticDischarge.reasonCode in "Medical Reason"
+      or NoAntithromboticDischarge.reasonCode in "Patient Refusal")
+      and (NoAntithromboticDischarge.isCommunity() or NoAntithromboticDischarge.isDischarge())
+      and NoAntithromboticDischarge.status in { 'active', 'completed' }
+      and NoAntithromboticDischarge.intent = 'order'
+```
+
+NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate no active or filled prescriptions for medications in the Antithrombotic Therapy value set.
+NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerform` to true, that element does not need to be tested in the expression.
+
+## Medication administered
+QICore defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministration.html) profile to represent the administration of a medication to a patient. By default, MedicationAdministration resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
+
+```
+define "Low Dose Unfractionated Heparin Administration":
+  ["MedicationAdministration": medication in "Low Dose Unfractionated Heparin for VTE Prophylaxis"] VTEMedication
+    where VTEMedication.status = 'completed'
+      and VTEMedication.category ~ QICoreCommon."Inpatient"
+```
+
+NOTE: Because the MedicationAdministration profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `completed` status indicates the only completed medication administrations should be returned.
+
+## Medication not administered
+QICore defines the [MedicationAdministrationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministrationnotdone.html) profile to represent documentation of the reason a medication administration did not occur. By default, MedicationAdministrationNotDone resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
+
+```
+define "Low Dose Unfractionated Heparin for VTE Prophylaxis Not Administered":
+  ["MedicationAdministrationNotDone": "Low Dose Unfractionated Heparin for VTE Prophylaxis"] VTEMedication
+    where VTEMedication.category ~ QICoreCommon."Inpatient"
+      and (VTEMedication.reasonCode in "Medical Reason" or VTEMedication.reasonCode in "Patient Refusal")
+```
+
+NOTE: Because the MedicationAdministrationNotDone profile fixes the value of `status` to not-done, that element does not need to be tested in the expression.
+
+`Medication dispensed`
+QICore defines the [MedicationDispense](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationdispense.html) profile to represent the fulfillment of a medication request, either in a hospital or community pharmacy. By default, MedicationDispense resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
+
+```
+define "Dementia Medication Dispensed":
+  ["MedicationDispense": "Dementia Medications"] MedicationDispense
+    where MedicationDispense.status in { 'active', 'completed', 'on-hold' }
+```
+
+NOTE: Because the MedicationDispense profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to retrieve any positive dispensing event.
+
+## Medication not dispensed
+QICore defines the [MedicationDispenseDeclined](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationdispensedeclined.html) profile to represent documentation of the reason that a dispense did not occur. By default, MedicationDispenseDeclined resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
+
+```
+define "Dementia Medication Not Dispensed":
+    ["MedicationDispenseNotDone": "Dementia Medications"] MedicationDispense
+      where MedicationDispense.statusReason in "Medical Reason"
+        or MedicationDispense.statusReason in "Patient Refusal"
+```
+
+NOTE: Because the MedicationDispenseDeclined profile fixes the value of the `status` element to `declined`, that element does not need to be tested in the expression.
+
+## Medication in use
+_**TODO**_
+
+# Procedures
+FHIR defines several procedure-related resources to support representing the proposal, planning, ordering, and performance of services and procedures for a patient. In comparison to STU 4.1.1, there are no new procedure profiles added to STU6 of QI Core.
+
+## Procedure performed
+QICore defines the [Procedure](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-procedure.html) profile to represent an in-progress or complete procedure for a patient. By default, Procedure resources in QICore are characterized by the `code` element.
+
+```
+define "Application of Intermittent Pneumatic Compression Devices":
+  ["Procedure": "Application of Intermittent Pneumatic Compression Devices (IPC)"] DeviceApplied
+    where DeviceApplied.status = 'completed'
+```
+
+NOTE: Because the Procedure profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression meets measure intent. In this case, `completed` status is used to indicate that only completed procedures should be returned.
+
+## Procedure not done
+QICore defines the [ProcedureNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-procedurenotdone.html) profile to represent documentation of the reason a particular procedure, or class of procedures, was not performed. By default, ProcedureNotDone resources in QICore are characterized by the `code` element.
+
+```
+define "Intermittent Pneumatic Compression Devices Not Applied":
+  [ProcedureNotDone: "Application of Intermittent Pneumatic Compression Devices (IPC)"] DeviceNotApplied
+    where DeviceNotApplied.statusReason in "Medical Reason" 
+      or DeviceNotApplied.statusReason in "Patient Refusal"
+```
+
+NOTE: Because the ProcedureNotDone profile fixes the value of the `status` element to `not-done`, that element does not need to be tested in the expression.
+
+Procedure ordered
+QICore defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicerequest.html) profile to represent the proposal, planning, or ordering of a particular service. By default, ServiceRequest resources in QICore are characterized by the `code` element.
+
+```
+define "Intermittent Pneumatic Compression Devices Ordered":
+  ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
+    where DeviceOrdered.status in { 'active', 'completed', 'on-hold' }
+```
+
+NOTE: Because the ServiceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a positive order.
+NOTE: Because the ServiceRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression.
+
+## Procedure not ordered
+QICore defines the [ServiceNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicenotrequested.html) profile to represent documentation of the reason a particular service or class of services was not ordered. By default, ServiceNotRequested resources in QICore are characterized by the `code` element.
+
+```
+define "Intermittent Pneumatic Compression Devices Not Ordered":
+  ["ServiceNotRequested": "Application of intermittent pneumatic compression devices (IPC)"] DeviceNotOrdered
+    where (DeviceNotOrdered.reasonRefused in "Medical Reason"
+      or DeviceNotOrdered.reasonRefused in "Patient Refusal")
+      and DeviceNotOrdered.status in { 'active', 'completed', 'on-hold' }
+```
+
+NOTE: Because the ServiceNotRequested profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a valid order statement.
+NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` to true, that element does not need to be tested in the expression.
