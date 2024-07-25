@@ -1,5 +1,15 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 85 - 2024-07-25
+
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/85/_Agenda.md):
+1. Equality, Equivalence, and Nulls in CQL
+2. Consecutive SPO2 Readings
+3. Terminology in CQL
+4. Medication Daily Dose
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/85)
+
 ## Cooking with CQL - Session 84 - 2024-06-27
 
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/84/_Agenda.md):
@@ -11,7 +21,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 6. Aggregates with Empty Lists
 7. Aggregate Clause Question
 
-* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/84)
 * [Recording](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4)
      * [4:24](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=264) - Announcements
      * [7:46](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=466) - Differences in QDM Export File Structure from MAT to MADiE
@@ -31,7 +41,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 5. CQLIT-460 - Overlaps before clarification
 6. Quantity Comparison Question
 
-* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/83)
 * [Recording](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4)
      * [4:38](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=278) - Medication Ordered pattern and doNotPerform
      * [6:48](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=408) - CQLIT-448 - Condition bodysite
