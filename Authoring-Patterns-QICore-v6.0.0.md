@@ -17,9 +17,9 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 2. [Encounters](#encounters) - Encounters between a patient and healthcare providers, typically taking place at a facility or virtually
 3. [Observations](#observations) - Facts about the patient such as lab results, vital signs, social history, etc.
 4. [Conditions](#conditions) - Conditions the patient has (or does not have)
-5. [Allergies](#allergies) - Allergies and intolerances the patient has (or does not have)
-6. [Medications](#medications) - Information related to medications the patient is prescribed and/or using
-7. [Procedures](#procedures) - Information related to procedures ordered and/or performed for the patient
+5. [Medications](#medications) - Information related to medications the patient is prescribed and/or using
+6. [Procedures](#procedures) - Information related to procedures ordered and/or performed for the patient
+7. [Allergies](#allergies) - Allergies and intolerances the patient has (or does not have)
 8. [Devices](#devices) - Information related to devices the patient is using and/or has been prescribed
 9. [Immunizations](#immunizations) - Information related to immunizations the patient has received or been recommended
 10. [Communication](#communications) - Information related to communications with or about the patient
@@ -117,14 +117,14 @@ define "Patient Race Includes Alaska Native":
 > NOTE: CQL uses the data model (QICore in this case) to understand how to access patient information using the `Patient` definition. This definition is available in `Patient` contexts.
 
 ### Encounters
-Reviewed 2024-06-18
+Reviewed 2024-06-18 - Updates to be made and reviewed again with group based on discussions
 
 QICore defines an [Encounter](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-encounter.html) profile to model any encounter between a patient and any number of providers in any setting, including virtual.
 
 > NOTE: For background information on accessing clinical information with CQL, see the [Retrieve](https://cql.hl7.org/02-authorsguide.html#retrieve) topic in the CQL specification.
 
 #### Office visit encounters
-_Reviewed 2024-06-18_
+
 
 By default, encounters in QICore are characterized by the `type` element, which is typically associated with a value set to limit the set of encounters returned to those that a code in the given value set. For example:
 
@@ -133,7 +133,7 @@ define "Office Visit Encounters":
   [Encounter: "Office Visit"]
 ```
 #### Accessing Encounters with a Direct-reference code
-Reviewed 2024-06-18
+
 
 The type element of Encounters is plural meaning that a given Encounter may have multiple types associated with it. When using value sets such as the "Office Visit" example above, the retrieve resolves using the List<Concept> overload of the [in(ValueSet)](https://cql.hl7.org/09-b-cqlreference.html#in-valueset) operator in CQL. However, when attempting to use a direct-reference code, there is no overload of the [Equivalent (~)](https://cql.hl7.org/09-b-cqlreference.html#equivalent) operator to support the comparison.
 
@@ -151,7 +151,7 @@ define "Office Visit Encounters By Code":
 Note that this latter workaround will typically result in an unrestricted data requirement for Encounters. For this reason, best-practice is to use the first workaround.
 
 #### Encounters by class
-_Reviewed 2024-06-18_
+
 
 The QICore profile also supports characterizing encounters by the `class` element, which is used to categorize encounters more broadly than the `type` element, using the [ActEncounterCode](https://terminology.hl7.org/3.1.0/ValueSet-v3-ActEncounterCode.html) value set. For example:
 
@@ -169,7 +169,7 @@ define "Opthalmology Encounter Codes":
 ```
 
 #### Completed encounters in a period
-_Reviewed 2024-06-18_
+
 
 Encounters often need to be filtered based on `status` and `period`, for example:
 
@@ -181,7 +181,7 @@ define "Completed Encounters During the Measurement Period":
 ```
 
 #### Encounters with a certain length
-_Reviewed 2024-06-18_
+
 
 The [CQMCommon](input/cql/CQMCommon.cql) library defines a `lengthInDays()` function that calculates the difference in days between the start and end of a period. For example, to filter encounters by the duration of stay:
 
@@ -202,7 +202,7 @@ define "Non-Elective Inpatient Encounter Over 24 Hours":
 > NOTE: For ongoing encounters, the end of the period is often not specified, which will typically be interpreted in CQL as an ongoing period, resulting in large duration values.
 
 #### Hospitalization
-_Reviewed 2024-06-18_
+
 
 For inpatient encounters, measures and rules often need to consider total hospitalization period, including any immediately prior emergency department and/or observation status encounters. To facilitate this, the CQMCommon library defines a `hospitalizationWithObservation()` function that returns the total duration from admission to the emergency department or observation to the end of the inpatient encounter. For example:
 
@@ -217,7 +217,7 @@ define "Encounter with Comfort Measures Performed during Hospitalization":
       such that start of ComfortMeasure.performed.toInterval() during Encounter.hospitalizationWithObservation()
 ```
 ### Conditions 
-_Reviewed 2024-06-25_
+_Reviewed 2024-06-25_ - Updates will be made based on discussion and reviewed with group
 
 **Change from 4.1.1**: QICore STU 6 defines two profiles:
 * [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns  
@@ -236,7 +236,7 @@ And finally, elements in FHIR profiles may be marked as modifier elements, meani
 To summarize, cardinality determines whether data will be present at all, must support determines whether the element can be used in an expression, and modifier elements must always be considered to determine the impact of possible values of the element on the result of the expression. End of aside.
 
 ## Active conditions
-Reviewed 2024-06-25
+
 
 By default, Condition resources are characterized by the code element which is typically associated with a value set of diagnosis codes.
 
@@ -255,7 +255,7 @@ The [QICoreCommon]([https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki
 NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
 ## Encounters with a condition
-Reviewed 2024-06-25
+
 
 For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
 
@@ -271,7 +271,7 @@ define "Encounters with a Diabetes Condition":`
 Note the absence of testing for the clinical status of the condition as this checking is performed in the background of the function.
 
 ## History of a condition
-Reviewed 2024-06-25
+
 
 **Change from 4.1.1** When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced. However, in QICore, because the two types of conditions are represented with different profiles, separate retrieve statements are used to gather both:
 
@@ -299,7 +299,7 @@ define "History of Diabetes":`
 ```
 
 ## Onset, abatement, and prevalence period
-(Reviewed 2024-06-25)
+
 The Condition profiles define `onset` and `abatement` elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QICore profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
 
 ```cql
@@ -311,7 +311,7 @@ define "Active Diabetes Conditions Onset During the Measurement Period":`
 The `prevalenceInterval` function takes a Condition resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is active (i.e. has a clinicalStatus of active, recurrence, or relapse), then the ending boundary of the interval is inclusive (i.e. closed). Otherwise, the ending boundary of the interval is exclusive (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
 
 ## Conditions present on admission
-Reviewed 2024-06-25
+
 
 The QICore condition profiles also define a diagnosisPresentOnAdmission indicator to allow systems to indicate whether a particular diagnosis was present on admission for an encounter:
 
@@ -533,6 +533,7 @@ define "Hemodialysis machine availability":`
     FINISH EXAMPLE
 ```
 # Medications
+(Reviewed 2024-08-06)
 FHIR defines several medication-related resources that are profiled for use in the US by USCore, and then by QICore for use in quality improvement artifacts. For background on the FHIR medication resources, see the [Medication module](https://hl7.org/fhir/medications-module.html) in the base FHIR specification. Additional guidance on how medication information is profiled within US Core can be found in the [Medication list guidance](https://hl7.org/fhir/us/core/STU6.1/medication-list.html) topic in the US Core implementation guide.  In comparison to STU 4.1.1, there are no new medication profiles added to STU6 of QI Core.
 ## Medication ordered
 QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QICore are characterized by the `medication` element which can be represented as a code or a reference.
@@ -611,9 +612,25 @@ define "Dementia Medication Not Dispensed":
 NOTE: Because the MedicationDispenseDeclined profile fixes the value of the `status` element to `declined`, that element does not need to be tested in the expression.
 
 ## Medication in use
-_**TODO**_
+
+_
+Two examples needed:
+1. Medication in use - a med request with a status of active 
+define "Antithrombotic Therapy Active":
+  ["MedicationRequest": medication in "Antithrombotic Therapy"] Antithrombotic
+    where Antithrombotic.status in {'active'}
+2. Self administered OTCs - intent = plan and reporter = patient
+define "Niacin OTC at home":
+  ["MedicationRequest": medication in "Niacin"] Niacin
+    where (Niacin.isCommunity())
+      and Niacin.status in { 'active' }
+      and Niacin.intent = plan
+      and Niacin.reporter = patient
+
+
 
 # Procedures
+(Reviewed 2024-08-06)
 FHIR defines several procedure-related resources to support representing the proposal, planning, ordering, and performance of services and procedures for a patient. In comparison to STU 4.1.1, there are no new procedure profiles added to STU6 of QI Core.
 
 ## Procedure performed
@@ -664,3 +681,172 @@ define "Intermittent Pneumatic Compression Devices Not Ordered":
 
 NOTE: Because the ServiceNotRequested profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a valid order statement.
 NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` to true, that element does not need to be tested in the expression.
+
+### Devices
+
+FHIR defines several resources related to the tracking and management of devices used by patients, including [Device](http://hl7.org/fhir/device.html) and [DeviceRequest](http://hl7.org/fhir/devicerequest.html).  In comparison to STU 4.1.1, there are no new device profiles added to STU6 of QI Core.
+
+#### Device ordered
+
+QICore defines the [DeviceRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-devicerequest.html) profile to represent proposals, planning, and ordering of devices for a patient. By default, DeviceRequest resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
+
+```cql
+define "Device Indicating Frailty":
+  [DeviceRequest: "Frailty Device"] FrailtyDeviceOrder
+    where FrailtyDeviceOrder.status in { 'active', 'on-hold', 'completed' }
+      and FrailtyDeviceOrder.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
+```
+
+> NOTE: Because the DeviceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case the `active`, `completed` and `on-hold` statuses are used to ensure a positive device order.
+
+> NOTE: Because the DeviceRequest profile fixes the value of the `doNotPerform` element to `false` if it is present, that element does not need to be tested in the expression.
+
+#### Device not ordered
+
+QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-devicenotrequested.html) profile to represent documentation of the reason for not ordering a particular device, or class of devices. By default, DeviceNotRequested resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
+
+```cql
+define "Venous Foot Pumps Not Ordered":
+  ["DeviceNotRequested": "Venous Foot Pumps (VFP)"] DeviceNotOrdered
+    where (DeviceNotOrdered.doNotPerformReason in "Medical Reason"
+      or DeviceNotOrdered.doNotPerformReason in "Patient Refusal")
+      and DeviceNotOrdered.status in { 'active', 'on-hold', 'completed' }
+```
+
+> NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.
+
+#### Device in use
+
+TODO
+define "Venous Foot Pumps in use":
+  ["DeviceRequested": "Venous Foot Pumps (VFP)"] DeviceInUse
+    where DeviceInUse.status in {'active'}
+
+```cql
+```
+
+### Allergies
+
+FHIR defines the [AllergyIntolerance](http://hl7.org/fhir/allergyintolerance.html) resource to represent allergies and intolerances for a patient.  In comparison to STU 4.1.1, there are no new allergy/ intolerance profiles added to STU6 of QI Core.
+
+#### Current allergies
+
+QICore defines the [AllergyIntolerance](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-allergyintolerance.html) profile to represent allergies and intolerances for a patient. By default, AllergyIntolerance resources in QICore are characterized by the `code` element.
+
+```cql
+define "Statin Allergy Intolerance":
+  ["AllergyIntolerance": "Statin Allergen"] StatinAllergyIntolerance
+    where StatinAllergyIntolerance.clinicalStatus is null 
+      or StatinAllergyIntolerance.clinicalStatus ~ QICoreCommon."allergy-active"
+```
+
+> NOTE: Because the AllergyIntolerance profile does not constrain the values of the `clinicalStatus` or `verificationStatus` elements of the resource, authors must consider the possible values of these elements to ensure the expression matches measure intent. In this case, the `clinicalStatus`, if present, must be `"allergy-active"`.
+
+#### No known allergies
+
+TODO - Potential question for QDI user group to determine how it is current captured?
+
+```cql
+```
+
+#### No evidence of a particular allergy
+
+TODO - Potential question for QDI user group to determine how it is current captured?
+
+```cql
+```
+
+### Immunizations
+
+FHIR defines several immunization-related resources to track and manage the immunization information for a patient, including [Immunization](http://hl7.org/fhir/immunization.html) and [ImmunizationRecommendation](http://hl7.org/fhir/immunizationrecommendation.html).  In comparison to STU 4.1.1, there are no new immunization profiles added to STU6 of QI Core.
+
+> NOTE: The Immunization resources are reflective of immunization information as recorded
+in an Immunization Information System. For immunizations as part of clinical workflow, the 
+medication resources should be used?
+
+#### Immunization performed
+
+QICore defines the [Immunization](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-immunization.html) profile to represent immunization information for a patient. By default, Immunization resources in QICore are characterized by the `vaccineCode` element.
+
+```cql
+define "Polio Immunizations":
+  ["Immunization": "Inactivated Polio Vaccine (IPV)"] PolioVaccination
+    where PolioVaccination.status = 'completed'
+```
+
+> NOTE: Because the Immunization profile does not fix the value of the `status` element, authors must consider all the possible values for the element to ensure the expression meets measure intent.
+
+#### Immunization not performed
+
+QICore defines the [ImmunizationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-immunizationnotdone.html) profile to represent documentation of the reason an immunization was not performed. By default, ImmunizationNotDone resources in QICore are characterized by the `vaccineCode` element.
+
+```cql
+define "Reason for No Polio Immunization":
+  ["ImmunizationNotDone": "Inactivated Polio Vaccine (IPV)"] PolioVaccination
+    where PolioVaccination.statusReason in "Medical Reason"
+      or PolioVaccination.statusReason in "Patient Refusal"
+```
+
+> NOTE: Because the ImmunizationNotDone profile fixes the value of the `status` element to `not-done`, this element does not need to be tested in the expression.
+
+#### Immunization recommended
+
+TODO
+
+```cql
+```
+
+### Communications
+
+#### Communication
+
+QICore defines the [Communication](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-communication.html) profile to represent communications with or about the patient. By default, Communication resources in QICore are characterized by the `topic` element. In comparison to STU 4.1.1, there are no new communication profiles added to STU6 of QI Core.
+
+```cql
+define "Macular Edema Absence Communicated":
+  ["Communication": "Macular edema absent (situation)"] MacularEdemaAbsentCommunicated
+    with "Office Visit Encounters" EncounterDiabeticRetinopathy
+      such that MacularEdemaAbsentCommunicated.sent after start of EncounterDiabeticRetinopathy.period
+    where MacularEdemaAbsentCommunication.status = 'completed'
+```
+
+> NOTE: Because the Communication profile does not fix the value of the `status` element, authors must consider all the possible values for the element to ensure the expression meets measure intent.
+
+> NOTE: This expression uses a _direct-reference code_ of "Macular edema absent (situation)" (i.e. referencing a specific code from a code system, rather than a value set consisting of multiple codes). For more information on using direct-reference codes in CQL expressions, refer to the [Codes](https://hl7.org/fhir/uv/cql/using-cql.html#codes) topic in the Using CQL with FHIR IG.
+
+#### Communication not done
+
+QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `topic` element.
+
+```cql
+define "Reason for Macular Edema Absent Not Communicated":
+  ["CommunicationNotDone": "Macular Edema Absent Findings"] MacularEdemaAbsentNotCommunicated
+    with "Office Visit Encounters" EncounterDiabeticRetinopathy
+      such that MacularEdemaAbsentNotCommunicated.sent during EncounterDiabeticRetinopathy.period
+    where MacularEdemaAbsentNotCommunicated.statusReason in "Medical Reason"
+        or MacularEdemaAbsentNotCommunicated.statusReason in "Patient Refusal"
+```
+
+> NOTE: Because the CommunicationNotDone profile fixes the value of the `status` element to `not-done`, this element does not need to be tested in the expression.
+
+> NOTE: The positive counterpart for this statement (Macular Edema Absence Communicated) uses a direct-reference code, and ideally the negative statement would as well. However, at this time, direct-reference codes cannot be used as the terminology target of a retrieve of a negation profile. Available workarounds for this issue are to either create a value set with the single required code as in the prior example, or to use the long-hand expression of the negation statement, as shown in the following example:
+
+```cql
+define "Reason for Macular Edema Absent Not Communicated (Explicit Test)":
+  ["CommunicationNotDone"] MacularEdemaAbsentNotCommunicated
+    with "Office Visit Encounters" EncounterDiabeticRetinopathy
+      such that MacularEdemaAbsentNotCommunicated.sent during EncounterDiabeticRetinopathy.period
+    where (MacularEdemaAbsentNotCommunicated.topic ~ "Macular edema absent (situation)"
+        or "Macular edema absent (situation)" in MacularEdemaAbsentNotCommunicated.topic
+      )
+      and (MacularEdemaAbsentNotCommunicated.statusReason in "Medical Reason"
+        or MacularEdemaAbsentNotCommunicated.statusReason in "Patient Refusal"
+      )
+```
+
+#### Communication ordered
+
+To do - is this still a desired example?
+```cql
+```
+
