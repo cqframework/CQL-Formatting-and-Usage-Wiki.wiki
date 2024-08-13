@@ -716,13 +716,11 @@ define "Venous Foot Pumps Not Ordered":
 > NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.
 
 #### Device in use
-
-TODO
+TO DO
+```cql
 define "Venous Foot Pumps in use":
   ["DeviceRequested": "Venous Foot Pumps (VFP)"] DeviceInUse
     where DeviceInUse.status in {'active'}
-
-```cql
 ```
 
 ### Allergies
@@ -744,14 +742,14 @@ define "Statin Allergy Intolerance":
 
 #### No known allergies
 
-TODO - Potential question for QDI user group to determine how it is current captured?
+TO DO - Potential question for QDI user group to determine how it is current captured?
 
 ```cql
 ```
 
 #### No evidence of a particular allergy
 
-TODO - Potential question for QDI user group to determine how it is current captured?
+TO DO - Potential question for QDI user group to determine how it is current captured?
 
 ```cql
 ```
@@ -791,7 +789,7 @@ define "Reason for No Polio Immunization":
 
 #### Immunization recommended
 
-TODO
+TO DO
 
 ```cql
 ```
