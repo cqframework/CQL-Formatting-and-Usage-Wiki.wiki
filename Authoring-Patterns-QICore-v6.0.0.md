@@ -19,8 +19,8 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 4. [Conditions](#conditions) - Conditions the patient has (or does not have)
 5. [Medications](#medications) - Information related to medications the patient is prescribed and/or using
 6. [Procedures](#procedures) - Information related to procedures ordered and/or performed for the patient
-7. [Allergies](#allergies) - Allergies and intolerances the patient has (or does not have)
-8. [Devices](#devices) - Information related to devices the patient is using and/or has been prescribed
+7. [Devices](#devices) - Information related to devices the patient is using and/or has been prescribed
+8. [Allergies](#allergies) - Allergies and intolerances the patient has (or does not have)
 9. [Immunizations](#immunizations) - Information related to immunizations the patient has received or been recommended
 10. [Communication](#communications) - Information related to communications with or about the patient
 
