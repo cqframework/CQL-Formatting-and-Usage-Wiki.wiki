@@ -9,6 +9,11 @@ This page provides an index to the examples developed as part of the Cooking wit
 4. Medication Daily Dose
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/85)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4)
+     * [4:03](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=243) - Equality, Equivalence, and Nulls in CQL
+     * [12:05](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=725) - Consecutive SPO2 Readings
+     * [17:08](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=1028) - Terminology in CQL
+     * [22:33](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=1353) - Medication Daily Dose
 
 ## Cooking with CQL - Session 84 - 2024-06-27
 
