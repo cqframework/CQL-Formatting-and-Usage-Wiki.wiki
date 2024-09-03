@@ -684,7 +684,7 @@ NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` 
 
 ### Devices
 
-FHIR defines several resources related to the tracking and management of devices used by patients, including [Device](http://hl7.org/fhir/device.html) and [DeviceRequest](http://hl7.org/fhir/devicerequest.html).  In comparison to STU 4.1.1, there are no new device profiles added to STU6 of QI Core.
+FHIR defines several resources related to the tracking and management of devices used by patients, including [Device](http://hl7.org/fhir/device.html) and [DeviceRequest](http://hl7.org/fhir/devicerequest.html).  It is important to note that the types of devices modelled by these profiles are those that are considered personal use by the patient (examples include frailty devices like canes, glucometers or CPAP machines). In comparison to STU 4.1.1, there are no new device profiles added to STU6 of QI Core.
 
 #### Device ordered
 
@@ -706,21 +706,21 @@ define "Device Indicating Frailty":
 QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-devicenotrequested.html) profile to represent documentation of the reason for not ordering a particular device, or class of devices. By default, DeviceNotRequested resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
 
 ```cql
-define "Venous Foot Pumps Not Ordered":
-  ["DeviceNotRequested": "Venous Foot Pumps (VFP)"] DeviceNotOrdered
-    where (DeviceNotOrdered.doNotPerformReason in "Medical Reason"
-      or DeviceNotOrdered.doNotPerformReason in "Patient Refusal")
-      and DeviceNotOrdered.status in { 'active', 'on-hold', 'completed' }
+define "CPAP not requested":
+  ["DeviceNotRequested": "CPAP"] CPAPNotRequested
+    where CPAPNotRequested.status in {'active'}
+    and CPAPNotRequested.intent in {'plan', 'proposal'}
 ```
 
 > NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.
 
 #### Device in use
-TO DO
+For those cases where measurement is looking to capture the use of a device, the Device profile should be used.
+
 ```cql
-define "Venous Foot Pumps in use":
-  ["DeviceRequested": "Venous Foot Pumps (VFP)"] DeviceInUse
-    where DeviceInUse.status in {'active'}
+define "CPAP in use":
+  ["Device": "CPAP"] CPAPInUse
+    where CPAPInUse.status in {'active'}
 ```
 
 ### Allergies
@@ -742,17 +742,14 @@ define "Statin Allergy Intolerance":
 
 #### No known allergies
 
-TO DO - Potential question for QDI user group to determine how it is current captured?
-
+US Core guidance for allergies (https://hl7.org/fhir/us/core/STU6.1/AllergyIntolerance-example.html) states that if a patient has been asked, but has indicated they have no known allergies, this would be represented as:
 ```cql
+define "No Known Allergies":
+AllergyIntolerance.code = “716186003” (No known allergy (situation))
+
+AllergyIntolerance.verificationStatus = “confirmed”
 ```
 
-#### No evidence of a particular allergy
-
-TO DO - Potential question for QDI user group to determine how it is current captured?
-
-```cql
-```
 
 ### Immunizations
 
@@ -787,25 +784,22 @@ define "Reason for No Polio Immunization":
 
 > NOTE: Because the ImmunizationNotDone profile fixes the value of the `status` element to `not-done`, this element does not need to be tested in the expression.
 
-#### Immunization recommended
 
-TO DO
-
-```cql
-```
-
-### Communications
+### Communication
 
 #### Communication
 
-QICore defines the [Communication](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-communication.html) profile to represent communications with or about the patient. By default, Communication resources in QICore are characterized by the `topic` element. In comparison to STU 4.1.1, there are no new communication profiles added to STU6 of QI Core.
+QICore defines the [Communication](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-communication.html) profile to represent communications with or about the patient. It is important to note that the definition of the profile is "A record of information transmitted from a sender to a receiver".  Measure developers looking to model clinical concepts like patient education should use the Procedure profile as that represents "An action that is being or was performed on a patient".
+
+By default, Communication resources in QICore are characterized by the `topic` element. In comparison to STU 4.1.1, there are no new communication profiles added to STU6 of QI Core.
 
 ```cql
 define "Macular Edema Absence Communicated":
-  ["Communication": "Macular edema absent (situation)"] MacularEdemaAbsentCommunicated
-    with "Office Visit Encounters" EncounterDiabeticRetinopathy
+   ["Communication": "Macular edema absent (situation)"] MacularEdemaAbsentCommunicated
+    with "Diabetic Retinopathy Encounter" EncounterDiabeticRetinopathy
       such that MacularEdemaAbsentCommunicated.sent after start of EncounterDiabeticRetinopathy.period
-    where MacularEdemaAbsentCommunication.status = 'completed'
+        and MacularEdemaAbsentCommunicated.sent during day of "Measurement Period"
+    where MacularEdemaAbsentCommunicated.status = 'completed'
 ```
 
 > NOTE: Because the Communication profile does not fix the value of the `status` element, authors must consider all the possible values for the element to ensure the expression meets measure intent.
@@ -818,11 +812,13 @@ QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/Structu
 
 ```cql
 define "Reason for Macular Edema Absent Not Communicated":
-  ["CommunicationNotDone": "Macular Edema Absent Findings"] MacularEdemaAbsentNotCommunicated
-    with "Office Visit Encounters" EncounterDiabeticRetinopathy
+define "Medical or Patient Reason for Not Communicating Absence of Macular Edema":
+  [CommunicationNotDone: "Macular edema absent (situation)"] MacularEdemaAbsentNotCommunicated
+    with "Diabetic Retinopathy Encounter" EncounterDiabeticRetinopathy
       such that MacularEdemaAbsentNotCommunicated.sent during EncounterDiabeticRetinopathy.period
-    where MacularEdemaAbsentNotCommunicated.statusReason in "Medical Reason"
-        or MacularEdemaAbsentNotCommunicated.statusReason in "Patient Refusal"
+    where ( MacularEdemaAbsentNotCommunicated.statusReason in "Medical Reason"
+        or MacularEdemaAbsentNotCommunicated.statusReason in "Patient Reason"
+    )
 ```
 
 > NOTE: Because the CommunicationNotDone profile fixes the value of the `status` element to `not-done`, this element does not need to be tested in the expression.
@@ -842,9 +838,5 @@ define "Reason for Macular Edema Absent Not Communicated (Explicit Test)":
       )
 ```
 
-#### Communication ordered
 
-To do - is this still a desired example?
-```cql
-```
 
