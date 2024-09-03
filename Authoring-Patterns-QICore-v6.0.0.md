@@ -745,9 +745,8 @@ define "Statin Allergy Intolerance":
 US Core guidance for allergies (https://hl7.org/fhir/us/core/STU6.1/AllergyIntolerance-example.html) states that if a patient has been asked, but has indicated they have no known allergies, this would be represented as:
 ```cql
 define "No Known Allergies":
-AllergyIntolerance.code = “716186003” (No known allergy (situation))
-
-AllergyIntolerance.verificationStatus = “confirmed”
+ ["AllergyIntolerance": "No known allergy (situation)"]NKDA
+    where NKDA.verificationStatus = “confirmed”
 ```
 
 
@@ -794,12 +793,10 @@ QICore defines the [Communication](https://hl7.org/fhir/us/qicore/StructureDefin
 By default, Communication resources in QICore are characterized by the `topic` element. In comparison to STU 4.1.1, there are no new communication profiles added to STU6 of QI Core.
 
 ```cql
-define "Macular Edema Absence Communicated":
-   ["Communication": "Macular edema absent (situation)"] MacularEdemaAbsentCommunicated
-    with "Diabetic Retinopathy Encounter" EncounterDiabeticRetinopathy
-      such that MacularEdemaAbsentCommunicated.sent after start of EncounterDiabeticRetinopathy.period
-        and MacularEdemaAbsentCommunicated.sent during day of "Measurement Period"
-    where MacularEdemaAbsentCommunicated.status = 'completed'
+define "Lab results communicated":
+   ["Communication": "Serum pregnancy test negative (finding)"] NegPregTest
+       where NegPregTest.topic = 'report-labs'
+       where NegPregTest.status = 'completed'
 ```
 
 > NOTE: Because the Communication profile does not fix the value of the `status` element, authors must consider all the possible values for the element to ensure the expression meets measure intent.
@@ -811,32 +808,15 @@ define "Macular Edema Absence Communicated":
 QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `topic` element.
 
 ```cql
-define "Reason for Macular Edema Absent Not Communicated":
-define "Medical or Patient Reason for Not Communicating Absence of Macular Edema":
-  [CommunicationNotDone: "Macular edema absent (situation)"] MacularEdemaAbsentNotCommunicated
-    with "Diabetic Retinopathy Encounter" EncounterDiabeticRetinopathy
-      such that MacularEdemaAbsentNotCommunicated.sent during EncounterDiabeticRetinopathy.period
-    where ( MacularEdemaAbsentNotCommunicated.statusReason in "Medical Reason"
-        or MacularEdemaAbsentNotCommunicated.statusReason in "Patient Reason"
-    )
+define "Lab results not communicated":
+   ["CommunicationNotDone": "Serum pregnancy test negative (finding)"] NegPregTest
+       where NegPregTest.topic = 'report-labs'
 ```
 
 > NOTE: Because the CommunicationNotDone profile fixes the value of the `status` element to `not-done`, this element does not need to be tested in the expression.
 
-> NOTE: The positive counterpart for this statement (Macular Edema Absence Communicated) uses a direct-reference code, and ideally the negative statement would as well. However, at this time, direct-reference codes cannot be used as the terminology target of a retrieve of a negation profile. Available workarounds for this issue are to either create a value set with the single required code as in the prior example, or to use the long-hand expression of the negation statement, as shown in the following example:
+> NOTE: At this time, direct-reference codes cannot be used as the terminology target of a retrieve of a negation profile. Available workarounds for this issue are to either create a value set with the single required code or to use the long-hand expression of the negation statement.
 
-```cql
-define "Reason for Macular Edema Absent Not Communicated (Explicit Test)":
-  ["CommunicationNotDone"] MacularEdemaAbsentNotCommunicated
-    with "Office Visit Encounters" EncounterDiabeticRetinopathy
-      such that MacularEdemaAbsentNotCommunicated.sent during EncounterDiabeticRetinopathy.period
-    where (MacularEdemaAbsentNotCommunicated.topic ~ "Macular edema absent (situation)"
-        or "Macular edema absent (situation)" in MacularEdemaAbsentNotCommunicated.topic
-      )
-      and (MacularEdemaAbsentNotCommunicated.statusReason in "Medical Reason"
-        or MacularEdemaAbsentNotCommunicated.statusReason in "Patient Refusal"
-      )
-```
 
 
 
