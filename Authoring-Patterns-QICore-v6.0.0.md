@@ -612,21 +612,23 @@ define "Dementia Medication Not Dispensed":
 NOTE: Because the MedicationDispenseDeclined profile fixes the value of the `status` element to `declined`, that element does not need to be tested in the expression.
 
 ## Medication in use
+In addition to medications ordered at discharge or administered in the hospital setting, measure developers may also want to look for medications that are currently in use by a patient outside the hospital setting or those medications not prescribed by a provider (commonly referred to as OTC or over the counter).
 
-_
-Two examples needed:
-1. Medication in use - a med request with a status of active 
+###Medication in use 
+```
 define "Antithrombotic Therapy Active":
-  ["MedicationRequest": medication in "Antithrombotic Therapy"] Antithrombotic
+  ["MedicationRequest": "Antithrombotic Therapy"] Antithrombotic
     where Antithrombotic.status in {'active'}
-2. Self administered OTCs - intent = plan and reporter = patient
+```
+###Self administered OTCs
+```
 define "Niacin OTC at home":
-  ["MedicationRequest": medication in "Niacin"] Niacin
+  ["MedicationRequest": "NiacinOTC"] Niacin
     where (Niacin.isCommunity())
       and Niacin.status in { 'active' }
       and Niacin.intent = plan
       and Niacin.reporter = patient
-
+```
 
 
 # Procedures
