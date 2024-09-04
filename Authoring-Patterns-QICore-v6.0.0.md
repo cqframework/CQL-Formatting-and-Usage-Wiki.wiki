@@ -538,9 +538,11 @@ Reviewed 2024-06-25
 QICore defines an [ObservationNonPatient] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html) profile for evaluating resource use and availability rather than focusing on patients:
 
 ```cql
-define "Hemodialysis machine availability":
+define "Hemodialysis machine available":
   ["ObservationNonPatient": "Hemodialysis"] Hemo
-    FINISH EXAMPLE
+    where Hemo.status= 'final'
+    and Hemo.value = 'Equipment available (finding)'
+
 ```
 # Medications
 (Reviewed 2024-08-06)
