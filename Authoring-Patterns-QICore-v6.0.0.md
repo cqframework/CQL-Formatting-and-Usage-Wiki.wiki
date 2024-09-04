@@ -614,20 +614,20 @@ NOTE: Because the MedicationDispenseDeclined profile fixes the value of the `sta
 ## Medication in use
 In addition to medications ordered at discharge or administered in the hospital setting, measure developers may also want to look for medications that are currently in use by a patient outside the hospital setting or those medications not prescribed by a provider (commonly referred to as OTC or over the counter).
 
-###Medication in use 
+### Medication in use 
 ```
 define "Antithrombotic Therapy Active":
   ["MedicationRequest": "Antithrombotic Therapy"] Antithrombotic
-    where Antithrombotic.status in {'active'}
+    where Antithrombotic.status = 'active'
 ```
-###Self administered OTCs
+### Self administered OTCs
 ```
 define "Niacin OTC at home":
   ["MedicationRequest": "NiacinOTC"] Niacin
     where (Niacin.isCommunity())
-      and Niacin.status in { 'active' }
-      and Niacin.intent = plan
-      and Niacin.reporter = patient
+      and Niacin.status = 'active'
+      and Niacin.intent = 'plan'
+      and Niacin.reporter = 'patient'
 ```
 
 
