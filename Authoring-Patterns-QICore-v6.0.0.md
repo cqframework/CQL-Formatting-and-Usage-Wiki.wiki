@@ -442,13 +442,23 @@ define PulseOximetry:
 Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
 ### New US Core profiles referenced in QI Core:
-Pregnancy Status [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html) This profile sets minimum expectations for the Observation resource to record, search, and fetch the “state or condition of being pregnant”.
+Pregnancy Status [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html) This profile sets minimum expectations for the Observation resource to record, search, and fetch the “state or condition of being pregnant”. For measure developers looking to capture a pregnancy status, the following pattern can be used:
 
-NEED EXAMPLE
+```
+define "Currently pregnant":
+[USCorePregnancyStatusProfile] PregStatus
+where PregStatus.status = 'final'
+and PregStatus.value = 'Pregnant'
+```
 
 Pregnancy Intent [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html) this profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
 
-NEED EXAMPLE
+```
+define "Pregnancy Intent":
+[USCorePregnancyIntentProfile] PregIntent
+where PregIntent.status = 'final'
+and PregIntent.value = 'No desire to become pregnant (finding)'
+```
 
 ### Smoking Status
 Reviewed 2024-06-25
