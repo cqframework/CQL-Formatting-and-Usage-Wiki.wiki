@@ -709,7 +709,7 @@ QICore defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/Structure
 define "CPAP not requested":
   ["DeviceNotRequested": "CPAP"] CPAPNotRequested
     where CPAPNotRequested.status in {'active'}
-    and CPAPNotRequested.intent in {'plan', 'proposal'}
+    and CPAPNotRequested.intent in {'plan', 'proposal', 'order'}
 ```
 
 > NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.
@@ -745,8 +745,8 @@ define "Statin Allergy Intolerance":
 US Core guidance for allergies (https://hl7.org/fhir/us/core/STU6.1/AllergyIntolerance-example.html) states that if a patient has been asked, but has indicated they have no known allergies, this would be represented as:
 ```cql
 define "No Known Allergies":
- ["AllergyIntolerance": "No known allergy (situation)"]NKDA
-    where NKDA.verificationStatus = “confirmed”
+ ["AllergyIntolerance": "No known allergy (situation)"] NKA
+    where NKA.verificationStatus = "confirmed"
 ```
 
 
@@ -794,9 +794,11 @@ By default, Communication resources in QICore are characterized by the `topic` e
 
 ```cql
 define "Lab results communicated":
-   ["Communication": "Serum pregnancy test negative (finding)"] NegPregTest
-       where NegPregTest.topic = 'report-labs'
-       where NegPregTest.status = 'completed'
+   ["Communication": "report-labs"] LabReport
+       where LabReport.topic = 'report-labs'
+       and LabReport.status = 'completed'
+       and LabReport.reasonCode = 'Serum pregnancy test negative (finding)'
+
 ```
 
 > NOTE: Because the Communication profile does not fix the value of the `status` element, authors must consider all the possible values for the element to ensure the expression meets measure intent.
@@ -808,9 +810,11 @@ define "Lab results communicated":
 QICore defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-communicationnotdone.html) to represent documentation of the reason a communication was not done. By default, CommunicationNotDone resources in QICore are characterized by the `topic` element.
 
 ```cql
-define "Lab results not communicated":
-   ["CommunicationNotDone": "Serum pregnancy test negative (finding)"] NegPregTest
-       where NegPregTest.topic = 'report-labs'
+define "Medication Not Available":
+["Communication": "progress update"] ProgressUpdate 
+    where ProgressUpdate.topic = 'progress-update'
+    and ProgressUpdate.status = 'completed'
+    and ProgressUpdate.reasonCode = 'Medication not available from manufacturer (finding)'
 ```
 
 > NOTE: Because the CommunicationNotDone profile fixes the value of the `status` element to `not-done`, this element does not need to be tested in the expression.
