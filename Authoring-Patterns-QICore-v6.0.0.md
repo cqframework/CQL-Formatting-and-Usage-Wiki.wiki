@@ -441,8 +441,8 @@ define PulseOximetry:
 
 Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
-### New US Core profiles referenced in QI Core:
-Pregnancy Status [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html) This profile sets minimum expectations for the Observation resource to record, search, and fetch the “state or condition of being pregnant”. For measure developers looking to capture a pregnancy status, the following pattern can be used:
+### New US Core profiles referenced in QI-Core:
+## Pregnancy Status [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html) This profile sets minimum expectations for the Observation resource to record, search, and fetch the “state or condition of being pregnant”. For measure developers looking to capture a pregnancy status, the following pattern can be used:
 
 ```
 define "Currently pregnant":
@@ -451,7 +451,7 @@ where PregStatus.status = 'final'
 and PregStatus.value = 'Pregnant'
 ```
 
-Pregnancy Intent [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html) this profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
+## Pregnancy Intent [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html) this profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
 
 ```
 define "Pregnancy Intent":
@@ -624,7 +624,7 @@ define "Dementia Medication Not Dispensed":
 NOTE: Because the MedicationDispenseDeclined profile fixes the value of the `status` element to `declined`, that element does not need to be tested in the expression.
 
 ## Medication in use
-In addition to medications ordered at discharge or administered in the hospital setting, measure developers may also want to look for medications that are currently in use by a patient outside the hospital setting or those medications not prescribed by a provider (commonly referred to as OTC or over the counter).
+In addition to medications ordered at discharge or administered in the hospital setting, measure developers may also want to look for medications that are currently in use by a patient outside the hospital setting or those medications not prescribed by a provider (commonly referred to as OTC or over the counter).  Two examples are shown below:
 
 ### Medication in use 
 ```
@@ -641,7 +641,7 @@ define "Niacin OTC at home":
       and Niacin.intent = 'plan'
       and Niacin.reporter = 'patient'
 ```
-
+Note that 'Niacin.isCommunity' reflects the MedicationRequest category which indicates the setting in which the medication is taken (or is expected to be taken) is community.
 
 # Procedures
 (Reviewed 2024-08-06)
