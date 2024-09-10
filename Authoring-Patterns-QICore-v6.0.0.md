@@ -235,8 +235,8 @@ _Reviewed 2024-06-25_ - Updates will be made based on discussion and reviewed wi
 * [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns  
 * [ConditionEncounterDiagnosis](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-encounter-diagnosis.html) profile to represent diagnoses indicated as part of an encounter.
 
-**Change from 4.1.1**: QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  This concept should be modeled using the Claim profile and is discussed in the Conditions present on admission section below.
-Measure developers need to consider their measure intent when building measure logic to look for conditions.  If the measure intent is looking to capture conditions that were present on admission or a principal diagnosis, the Claim profile is now used to access that billing related content.  Please reference the Condition present on admission section for patterns related to those concepts.
+**Change from 4.1.1**: QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  This concept should be modeled using the Claim profile and is discussed in the [Conditions present on admission](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns-QICore-v6.0.0#conditions-present-on-admission) section below .
+Measure developers need to consider their measure intent when building measure logic to look for conditions.  If the measure intent is looking to capture conditions that were present on admission or a principal diagnosis, the Claim profile is now used to access that billing related content.  Please reference the [Conditions present on admission](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns-QICore-v6.0.0#conditions-present-on-admission) section for patterns related to those concepts.
 
 ## Active conditions
 
@@ -263,7 +263,7 @@ To determine a condition existed during the encounter, measure developers should
 2.	Encounter.reasonReference = ConditionProblemHealthConcern or ConditionEncounterDiagnosis
 3.	Claim.diagnosis
 
-This is a change from 4.1.1 where measure developers used the Encounter.diagnosis= value set pattern.  Measure developers should note that not all EHRs will have both Encounter.reasonCode and Encounter.reasonReference and patterns are developed below to look for that information both ways to account for differences in HER implementation. The following example combines the approaches from 1 and 2 above:
+This is a change from 4.1.1 where measure developers used the Encounter.diagnosis= value set pattern.  Measure developers should note that not all EHRs will have both Encounter.reasonCode and Encounter.reasonReference and patterns are developed below to look for that information both ways to account for differences in EHR implementation. The following example combines the approaches from 1 and 2 above:
 
 ```
 define "Encounters with a Diabetes Condition":
