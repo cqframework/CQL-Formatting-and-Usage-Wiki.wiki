@@ -28,6 +28,18 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 
 The following sections provide specific examples of best practices for accessing information in each of these high-level areas.
 
+## Intro to Playing with FHIR
+As an aside, whether expressions in general should use the various elements of a profile depends entirely on measure or rule intent. However, there are some general guidelines that should be followed to ensure correct expression and evaluation of CQL.
+
+To begin with, all elements in FHIR profiles have a cardinality that determines whether and how many values may appear in that element. Cardinality is expressed as a range, typically from 0 or 1 to 1 or *. A cardinality of 0..1 means the element is optional. A cardinality of 1..1 means the element is required. A cardinality of 0..* means the element may appear any number of times, and a cardinality of 1..* means the element must appear at least once, but may appear multiple times. Although other cardinalities are possible, those described above are the most common.
+
+NOTE: Cardinality determines whether and how many values may appear for a given element, but the fact that an element is specified as required (e.g. 1..1) does not mean that expressions using that profile must use that element.
+
+In addition, elements in FHIR profiles may be marked must support, meaning that implementations are required to provide values for the element if they are present in the system. To ensure expression logic can be evaluated correctly, expressions must only use elements that are marked must support. For a complete discussion of this aspect, refer to the [MustSupport Flag](https://hl7.org/fhir/us/qicore/STU6/#mustsupport-flag) topic in the QICore Implementation Guide.
+
+And finally, elements in FHIR profiles may be marked as modifier elements, meaning that the value of the element may change the overall meaning of the resource. For example, the clinicalStatus element of a Condition is a modifier element because the value determines whether the Condition overall represents the presence or absence of a condition. As a result, for each modifier element, authors must carefully consider whether each possible value would impact the intent of the expression.
+
+To summarize, cardinality determines whether data will be present at all, must support determines whether the element can be used in an expression, and modifier elements must always be considered to determine the impact of possible values of the element on the result of the expression. End of aside.
 ## Use of Terminologies
 
 FHIR supports various types of terminology-valued elements, including:
@@ -223,20 +235,10 @@ _Reviewed 2024-06-25_ - Updates will be made based on discussion and reviewed wi
 * [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns  
 * [ConditionEncounterDiagnosis](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-encounter-diagnosis.html) profile to represent diagnoses indicated as part of an encounter.
 
-As an aside, whether expressions in general should use the various elements of a profile depends entirely on measure or rule intent. However, there are some general guidelines that should be followed to ensure correct expression and evaluation of CQL.
-
-To begin with, all elements in FHIR profiles have a cardinality that determines whether and how many values may appear in that element. Cardinality is expressed as a range, typically from 0 or 1 to 1 or *. A cardinality of 0..1 means the element is optional. A cardinality of 1..1 means the element is required. A cardinality of 0..* means the element may appear any number of times, and a cardinality of 1..* means the element must appear at least once, but may appear multiple times. Although other cardinalities are possible, those described above are the most common.
-
-NOTE: Cardinality determines whether and how many values may appear for a given element, but the fact that an element is specified as required (e.g. 1..1) does not mean that expressions using that profile must use that element.
-
-In addition, elements in FHIR profiles may be marked must support, meaning that implementations are required to provide values for the element if they are present in the system. To ensure expression logic can be evaluated correctly, expressions must only use elements that are marked must support. For a complete discussion of this aspect, refer to the [MustSupport Flag](https://hl7.org/fhir/us/qicore/STU6/#mustsupport-flag) topic in the QICore Implementation Guide.
-
-And finally, elements in FHIR profiles may be marked as modifier elements, meaning that the value of the element may change the overall meaning of the resource. For example, the clinicalStatus element of a Condition is a modifier element because the value determines whether the Condition overall represents the presence or absence of a condition. As a result, for each modifier element, authors must carefully consider whether each possible value would impact the intent of the expression.
-
-To summarize, cardinality determines whether data will be present at all, must support determines whether the element can be used in an expression, and modifier elements must always be considered to determine the impact of possible values of the element on the result of the expression. End of aside.
+**Change from 4.1.1**: QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  This concept should be modeled using the Claim profile and is discussed in the Conditions present on admission section below.
+Measure developers need to consider their measure intent when building measure logic to look for conditions.  If the measure intent is looking to capture conditions that were present on admission or a principal diagnosis, the Claim profile is now used to access that billing related content.  Please reference the Condition present on admission section for patterns related to those concepts.
 
 ## Active conditions
-
 
 By default, Condition resources are characterized by the code element which is typically associated with a value set of diagnosis codes.
 
@@ -255,23 +257,25 @@ The [QICoreCommon]([https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki
 NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
 ## Encounters with a condition
+New to STU 6.0 
+To determine a condition existed during the encounter, measure developers should use one of the following approaches:
+1.	Encounter.reasonCode = direct reference code or value set (of the Condition)
+2.	Encounter.reasonReference = ConditionProblemHealthConcern or ConditionEncounterDiagnosis
+3.	Claim.diagnosis
 
+This is a change from 4.1.1 where measure developers used the Encounter.diagnosis= value set pattern.  Measure developers should note that not all EHRs will have both Encounter.reasonCode and Encounter.reasonReference and patterns are developed below to look for that information both ways to account for differences in HER implementation. The following example combines the approaches from 1 and 2 above:
 
-For encounter diagnoses, CQMCommon defines an `encounterDiagnosis()` function to facilitate identifying encounter diagnoses:
-
-```cql
+```
 define "Encounters with a Diabetes Condition":
   "Completed Encounters During the Measurement Period" CompletedEncounter
-    where exists (
-      (CompletedEncounter.encounterDiagnosis()) EncounterDiagnosis 
-        where EncounterDiagnosis.code in "Diabetes"
-    )
+    where CompletedEncounter.reasonCode in "Diabetes"
+    or CompletedEncounter.reasonReference = [ConditionEncounterDiagnosis: "Diabetes"]
 ```
 
-Note the absence of testing for the clinical status of the condition as this checking is performed in the background of the function.
+It is also important for measure developers to consider that if their clinical use case requires the use of prevalence period (i.e., onset to abatement time for a condition) or even just onset time, that will require the use of option 2 – the Encounter.reasonReference – format.  This is due to the fact that only referenced profiles provide ability to indicate onset and/or abatement times.
+
 
 ## History of a condition
-
 
 **Change from 4.1.1** When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced. However, in QICore, because the two types of conditions are represented with different profiles, separate retrieve statements are used to gather both:
 
@@ -311,20 +315,13 @@ define "Active Diabetes Conditions Onset During the Measurement Period":
 The `prevalenceInterval` function takes a Condition resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is active (i.e. has a clinicalStatus of active, recurrence, or relapse), then the ending boundary of the interval is inclusive (i.e. closed). Otherwise, the ending boundary of the interval is exclusive (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
 
 ## Conditions present on admission
-
-
-The QICore condition profiles also define a diagnosisPresentOnAdmission indicator to allow systems to indicate whether a particular diagnosis was present on admission for an encounter:
+QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should be use the QI Core Claim profile.
 
 ```cql
-define "Encounter With Diabetes Diagnosis Present on Admission":
-  "Non-Elective Inpatient Encounter Less Than 120 Days" IPEncounter
-    where exists (IPEncounter.diagnosis D
-      where D.condition.getCondition().code in "Diabetes"
-        and D.diagnosisPresentOnAdmission in "Present on Admission or Clinically Undetermined"
-    )
+
 ```
 
-Note that this expression is using the condition reference from the Encounter to retrieve the specific encounter diagnosis. This is done using the `getCondition()` function defined in QICoreCommon, as opposed to retrieving the Condition resources directly as in the previous examples.
+
 
 # Observations 
 Reviewed 2024-06-25
