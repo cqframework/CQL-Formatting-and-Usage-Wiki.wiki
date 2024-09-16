@@ -248,7 +248,7 @@ Depending on measure intent, different approaches may be needed to access condit
 
 ```cql
 define "Active Diabetes Conditions":
-  [ConditionProblemsHealthConcerns: Diabetes] Condition
+  [ConditionProblemsHealthConcerns: "Diabetes"] Condition
     where Condition.isActive()
 ```
 
@@ -281,8 +281,8 @@ It is also important for measure developers to consider that if their clinical u
 
 ```cql
 define "History of Diabetes":
-  [ConditionProblemsHealthConcerns: Diabetes]
-    union [ConditionEncounterDiagnosis: Diabetes]
+  [ConditionProblemsHealthConcerns: "Diabetes"]
+    union [ConditionEncounterDiagnosis: "Diabetes"]
 ```
 
 Note that depending on measure intent, it may still be necessary to reference elements such as:
@@ -294,10 +294,10 @@ Note that depending on measure intent, it may still be necessary to reference el
 For example:
 ```cql
 define "History of Diabetes":
-  ([ConditionProblemsHealthConcerns: Diabetes] Condition
+  ([ConditionProblemsHealthConcerns: "Diabetes"] Condition
     where Condition.verificationStatus is not null implies Condition.verificationStatus !~ "refuted"
   ) union (
-    [ConditionEncounterDiagnosis: Diabetes] Condition
+    [ConditionEncounterDiagnosis: "Diabetes"] Condition
       where Condition.getEncounter().status = 'finished'
   )
 ```
@@ -347,7 +347,7 @@ When using QI-Core to access profiled resources, the result of the retrieve will
 // Respiratory rate - 9279-1
 // @profile: [https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-respiratory-rate.html](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-respiratory-rate.html)
 define RespiratoryRate:
-  ["observation-resprate"] O
+  ["USCoreRespiratoryRateProfile"] O
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
@@ -443,7 +443,7 @@ Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
 ```
 define "Currently pregnant":
-[USCorePregnancyStatusProfile] PregStatus
+["USCorePregnancyStatusProfile"] PregStatus
 where PregStatus.status = 'final'
 and PregStatus.value = 'Pregnant'
 ```
@@ -452,7 +452,7 @@ and PregStatus.value = 'Pregnant'
 
 ```
 define "Pregnancy Intent":
-[USCorePregnancyIntentProfile] PregIntent
+["USCorePregnancyIntentProfile"] PregIntent
 where PregIntent.status = 'final'
 and PregIntent.value = 'No desire to become pregnant (finding)'
 ```
@@ -477,7 +477,7 @@ Laboratory results in QI-Core use the [LaboratoryResultObservation] [https://hl7
 
 ```cql
 define LaboratoryResultObservation:
-  [LaboratoryResultObservation] O
+  ["LaboratoryResultObservation"] O
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
@@ -488,7 +488,7 @@ Clinical test results **(including imaging results)** in QI-Core use the [Observ
 
 ```cql
 define ObservationClinicalResult:
-  [ObservationClinicalResult] O
+  ["ObservationClinicalResult"] O
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
@@ -496,11 +496,11 @@ define ObservationClinicalResult:
 ### Surveys and assessment
 Reviewed 2024-06-25
 
-**New from 4.1.1** Surveys and assessments in QI-Core use the [ObservationSscreeningAssessment] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) profile. By default, survey observations in QI-Core are characterized by the code element.
+**New from 4.1.1** Surveys and assessments in QI-Core use the [ObservationScreeningAssessment] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) profile. By default, survey observations in QI-Core are characterized by the code element.
 
 ```cql
 define ObservationAssessemt:
-  [ObservationAssessment] O
+  ["ObservationScreeningAssessment"] O
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
@@ -511,7 +511,7 @@ In addition, QI-Core defines a Simple Observation [https://hl7.org/fhir/us/qicor
 
 ```cql
 define "Pap Test with Results":
-  [Observation: "Pap Test"] PapTest
+  ["SimpleObservation": "Pap Test"] PapTest
     where PapTest.value is not null
       and PapTest.status in { 'final', 'amended', 'corrected', 'preliminary' }
 ```
@@ -613,7 +613,7 @@ QI-Core defines the [MedicationDispenseDeclined](https://hl7.org/fhir/us/qicore/
 
 ```
 define "Dementia Medication Not Dispensed":
-    ["MedicationDispenseNotDone": "Dementia Medications"] MedicationDispense
+    ["MedicationDispenseDeclined": "Dementia Medications"] MedicationDispense
       where MedicationDispense.statusReason in "Medical Reason"
         or MedicationDispense.statusReason in "Patient Refusal"
 ```
@@ -822,7 +822,7 @@ QI-Core defines the [CommunicationNotDone](https://hl7.org/fhir/us/qicore/Struct
 
 ```cql
 define "Medication Not Available":
-["Communication": "progress update"] ProgressUpdate 
+["CommunicationNotDone": "progress update"] ProgressUpdate 
     where ProgressUpdate.topic = 'progress-update'
     and ProgressUpdate.status = 'completed'
     and ProgressUpdate.reasonCode = 'Medication not available from manufacturer (finding)'
