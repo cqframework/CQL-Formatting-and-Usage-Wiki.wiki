@@ -6,6 +6,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 1. Deep Dive on Stratifiers
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/86)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4)
+     * [1:17](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=77) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
+     * [4:32](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=263) - Stratifiers within CQM specifications in FHIR
+     * [11:10](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=670) - Stratifying by Principal Diagnosis
+     * [14:03](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=843) - Example – Stratifying by Gender
+     * [22:45](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=1365) - Example - Stratifying by Age Group and Gender
+
 
 ## Cooking with CQL - Session 85 - 2024-07-25
 
