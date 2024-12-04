@@ -7,6 +7,21 @@ This page provides an index to the examples developed as part of the Cooking wit
 2. Identifying Acute Kidney Injury
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/87)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4)
+     * [1:18](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL-FHIR Background as Evolving eCQM Standards
+     * [3:57](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=237) - CQL Errata Updated Publication Information
+     * [4:40](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=280) - Measure Acute Kidney Injury (issues & proposed updates to logic for CMS-832 using QDM 5.6)
+          * [9:40](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=580) - Question regarding High/Low Creatinine test within the “Encounter with 1.5 Times Serum Creatinine Increase” expression
+          * [12:50](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=770) - Question regarding comparing the HighCreatinineTest.result.value to the function within the “Encounter with 2 Times Serum Creatinine Increase” expression
+          * [14:57](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=897) - Analysis of actual test data between Inpatient Hospitalization Days and Serum Creatinine Values: two scenarios identifying issues (Powerpoint)
+               * [18:39](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1119) - Scenario 2 - discussion and questions regarding meaning of test data.
+          * [23:37](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1417) - Review of issues using scenarios 1-3
+          * [25:25](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1525) - Proposed Updates to address the issues 
+          * [28:16](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1696) - Question – Is it pulling one or multiple serum creatinine values?
+          * [29:12](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1752) - Question – Do you need a sort by if using “EarliestOf” function?
+          * [34:58](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=2098) - Question – On Powerpoint scenario 2, could there be an overlapping of days for validation?
+          * [39:32](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=2372) - Other Considerations
+          * [43:51](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=2631) - Question – If referencing two different data types, (i.e., medication order and medication active), can you call a function using the entire data element name or do you have to use an alias name?
 
 ## Cooking with CQL - Session 86 - 2024-09-19
 
