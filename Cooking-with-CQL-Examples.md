@@ -1,5 +1,16 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 88 - 2024-12012
+
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88/_Agenda.md):
+1. Connectathon Reminder
+2. Using CQL With FHIR Ballot
+3. Activity Extent
+4. Negation in FHIR
+5. Claim Diagnosis
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88)
+
 ## Cooking with CQL - Session 87 - 2024-10-24
 
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/87/_Agenda.md):
