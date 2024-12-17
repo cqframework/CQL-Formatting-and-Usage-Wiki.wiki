@@ -336,7 +336,7 @@ define "Active Diabetes Conditions Onset During the Measurement Period":
 
 The `prevalenceInterval` function takes a Condition resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is active (i.e. has a clinicalStatus of active, recurrence, or relapse), then the ending boundary of the interval is inclusive (i.e. closed). Otherwise, the ending boundary of the interval is exclusive (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
 
-## Conditions present on admission
+## Conditions present on admission and principal diagnoses
 QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should be use the QI Core Claim profile.
 
 ```cql
@@ -350,7 +350,7 @@ define "Condition Present on admission":
         and Claim.diagnosis.onAdmission = 'Y' (or any other codes from the value set that might be appropriate for the measure intent)
 
 ```
-In addition, to express the concept of a condition that is the principal diagnosis, measure developers should be use the QI Core Claim profile and be sure to use the claim.diagnosis.sequence = ‘1’ check as noted below: 
+In addition, to express the concept of a condition that is the principal diagnosis, measure developers should use the QI Core Claim profile and be sure to use the claim.diagnosis.sequence = ‘1’ check as noted below: 
 
 ```cql
 define "Condition Principal Diagnosis":
