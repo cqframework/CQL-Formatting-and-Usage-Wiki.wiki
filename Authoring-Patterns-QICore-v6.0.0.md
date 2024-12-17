@@ -86,7 +86,7 @@ In FHIR, code-valued elements are most often used with required bindings, meanin
     where Encounter.status = 'finished'
 NOTE: The comparison here is to the code value, not the display
 
-NOTE: Note also that there are edge-cases where the string-valued elements may contain terminology values. For more detail on this case, refer to the [Using CQL IG](https://build.fhir.org/ig/HL7/cql-ig/using-cql.html#string-based-membership-testing)
+NOTE: Note also that there are edge-cases where the string-valued elements may contain terminology values. For more detail on this case, refer to the [Using CQL with FHIR IG](https://hl7.org/fhir/uv/cql/using-cql.html#code-systems)
 
 ## CodeableConcept
 Most terminology-valued elements in FHIR are CodeableConcepts. If the terminology being compared is a value set (e.g. valueset "Inpatient Encounter"), use the in operator:
@@ -197,9 +197,9 @@ define "Virtual Encounters":
 > Note that although QDM-based eCQMs have typically used a type-based approach to filtering encounters, because `class` is a required element in USCore, we propose using class to filter encounters first, unless measure intent needs to search for encounters by type across classes. Additional filtering may be required beyond the class to limit encounters based on specialty, for example:
 
 ```cql
-define "Opthalmology Encounter Codes":
+define "Ophthalmology Encounter Codes":
   [Encounter: class in "Inpatient Encounter Classes"] InpatientEncounter
-    where InpatientEncounter.type in "Opthalmology Encounter Codes"
+    where InpatientEncounter.type in "Ophthalmology Encounter Codes"
 ```
 
 #### Completed encounters in a period
@@ -543,12 +543,14 @@ NOTE: As with the other observation profiles, the status of a QI-Core Observatio
 ## Observations cancelled (not done)
 Reviewed 2024-06-25
 
-QI-Core defines an [ObservationCancelled] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile to support identifying observations that were not performed for a particular reason:
-
+QI-Core defines an [ObservationCancelled] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicate that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://build.fhir.org/ig/HL7/fhir-qi-core/branches/__default/StructureDefinition-qicore-taskrejected.html) with [focus](https://build.fhir.org/ig/HL7/fhir-qi-core/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](file:///C:/Users/42596/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/1092HCFW/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
 ```cql
-define "Pap Test Refused":
-  ["ObservationCancelled": "Pap Test"] PapTest
-    where PapTest.notDoneReason in "Patient Refusal"
+define "Pap Test Rejected for Reason":
+  ["ServiceRequest": "Pap Test"] PapTestRequest
+    with ["TaskRejected": Fulfill] Rejection
+      such that Rejection.focus.references(PapTestRequest)
+        and Rejection.statusReason in "Negation Reason Codes"
+    where PapTestRequest.status = "active"
 ```
 
 ### Observations Non Patient (NEW)
@@ -557,10 +559,11 @@ Reviewed 2024-06-25
 QI-Core defines an [ObservationNonPatient] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html) profile for evaluating resource use and availability rather than focusing on patients:
 
 ```cql
-define "Hemodialysis machine available":
+
+define "Hemodialysis machine availability":
   ["ObservationNonPatient": "Hemodialysis"] Hemo
-    where Hemo.status= 'final'
-    and Hemo.value = 'Equipment available (finding)'
+    Where Hemo.subject ~ "Device Hemodialysis machine, device (physical object)"
+      And Hemo.value ~ "Equipment available"
 
 ```
 # Medications
@@ -580,10 +583,12 @@ NOTE: Because the `status` element is a modifier that is not constrained by the 
 NOTE: Because the MedicationRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression.
 
 ## Medication not ordered
-QI-Core defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference.
+QI-Core defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference. Note that the MedicationNotRequested.doNotPerform fulfills the use case asking that the medication order not be processed. To fulfill the use case for which the user rejects a proposal to order a medication requires the TaskRejected profile
 
+
+1. _Search for medication not ordered for a reason:_
 ```
-define "Reason for Not Ordering Antithrombotic":
+define "Antithrombotics Prohibited for Reason":
   ["MedicationNotRequested": "Antithrombotic Therapy"] NoAntithromboticDischarge
     where (NoAntithromboticDischarge.reasonCode in "Medical Reason"
       or NoAntithromboticDischarge.reasonCode in "Patient Refusal")
@@ -592,8 +597,37 @@ define "Reason for Not Ordering Antithrombotic":
       and NoAntithromboticDischarge.intent = 'order'
 ```
 
-NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate no active or filled prescriptions for medications in the Antithrombotic Therapy value set.
+NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate no active or filled prescriptions for medications in the Antithrombotic Therapy value set.  
 NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerform` to true, that element does not need to be tested in the expression.
+
+2. _Search for evidence that the proposal to order the medication was rejected:_
+```
+define "Antithrombotics Rejected for Reason"
+  ["MedicationRequest": "Antithrombotic Therapy"] AntithromboticsDischarge
+    with ["TaskRejected": Fulfill] TaskRejected
+      such that TaskRejected.statusReason in "Medical Reason"
+        or TaskRejected.statusReason in "Patient Refusal"
+    where AntithromboticsDischarge.status = "active"
+```
+
+3. _Union the not ordered for reason and the rejected proposal options:_
+```
+define "Exclusion Criteria":
+  exists "Antithrombotics Prohibited for Reason"
+  or exists "Antithrombotics Rejected for Reason"
+```
+
+NOTE: A measure could also express a full set of exclusions for a medication by including the concepts of MedicationAdministrationNotDone and MedicationDispenseDeclined as:
+
+```
+define "Exclusion Criteria":
+  exists "Antithrombotics Prohibited for Reason"
+  or exists "Antithrombotics Rejected for Reason"
+  or exists "Antithrombotics Not Administered for Reason" (using MedicationAdministeredNotDone)
+  or exists "Antithrombotics Not Dispensed for Reason" (using MedicationDispenseDeclined)
+```
+
+
 
 ## Medication administered
 QI-Core defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministration.html) profile to represent the administration of a medication to a patient. By default, MedicationAdministration resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
