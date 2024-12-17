@@ -34,11 +34,11 @@ These patterns address three use cases for indicating something did not happen f
 1. **Events not done for a reason**  
      a.&nbsp;&nbsp; *I don’t administer aspirin for a reason (e.g., MedicationAdministrationNotDone)*  
      b.&nbsp;&nbsp; *I don’t give an immunization for a reason (e.g., ImmunizationNotDone)*  
-    Used with: CommunicationNotDone, ImmunizationNotDone, MedicationAdministrationNotDone, MedicationDispenseDeclined, ProcedureNotDone
-2. **Requests not to do something for a reason**
-     a.&nbsp;&nbsp; *I don’t order aspirin because the patient is allergic (e.g., MedicationRequest)*
+    Used with: CommunicationNotDone, ImmunizationNotDone, MedicationAdministrationNotDone, MedicationDispenseDeclined, ProcedureNotDone  
+2. **Requests not to do something for a reason**  
+     a.&nbsp;&nbsp; *I don’t order aspirin because the patient is allergic (e.g., MedicationRequest)*  
      b.&nbsp;&nbsp; *I don’t order mammography because the patient has had bilateral mastectomies (e.g., ServiceRequest)*  
-    Used with: DeviceNotRequested, MedicationNotRequested, ServiceNotRequested
+    Used with: DeviceNotRequested, MedicationNotRequested, ServiceNotRequested  
 
     Note that each of these profiles includes the element doNotPerform which is a boolean element fixed to true (i.e., a request not to perform the request).  The converse, positive instances for these profiles are DeviceRequest, MedicationRequest, and ServiceRequest, respectively.  
   
@@ -264,7 +264,7 @@ Measure developers need to consider their measure intent when building measure l
 
 By default, Condition resources are characterized by the code element which is typically associated with a value set of diagnosis codes.
 
-Many clinical systems make a distinction between the active conditions for a patient (i.e. the problem list or health concerns) and the diagnoses associated with an encounter. Problem list items and health concerns are typically documented with additional information about the condition such as prevalence period and clinical status, while encounter diagnoses typically have less information, usually only the diagnosis code as part of the encounter information. Within FHIR, both these types of data are represented using the Condition resource. The category element is used to indicate which kind of data the Condition represents, a problem list item, a health concern, or an encounter diagnosis, and the ConditionHealthProblems and ConditionEncounterDiagnosis profiles separate conditions by these ctaegories.
+Many clinical systems make a distinction between the active conditions for a patient (i.e. the problem list or health concerns) and the diagnoses associated with an encounter. Problem list items and health concerns are typically documented with additional information about the condition such as prevalence period and clinical status, while encounter diagnoses typically have less information, usually only the diagnosis code as part of the encounter information. Within FHIR, both these types of data are represented using the Condition resource. The category element is used to indicate which kind of data the Condition represents, a problem list item, a health concern, or an encounter diagnosis, and the ConditionProblemsHealthProblems and ConditionEncounterDiagnosis profiles separate conditions by these categories.
 
 Depending on measure intent, different approaches may be needed to access condition data. In particular, clinical status and prevalence period would only be expected to be present on problem list items and health concerns:
 
@@ -355,7 +355,7 @@ QI-Core defines a variety of profiles for use in accessing observations for a pa
 New QI-Core profiles added (since 4.1.1 and 5.0) include:
 * QI-Core Simple Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html)
 
-* QI-Core Non Patient Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html)
+* QI-Core Non-Patient Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html)
 
 
 In general, these profiles do not constrain the value of the status element, meaning that retrieves of these profiles will return observations in any status. As a modifier element, authors must consider the possible values of the observation status when determining how to filter the results of a retrieve of these profiles.
@@ -553,7 +553,7 @@ define "Pap Test Rejected for Reason":
     where PapTestRequest.status = "active"
 ```
 
-### Observations Non Patient (NEW)
+### Observations Non-Patient (NEW)
 Reviewed 2024-06-25
 
 QI-Core defines an [ObservationNonPatient] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html) profile for evaluating resource use and availability rather than focusing on patients:
@@ -642,7 +642,7 @@ define "Low Dose Unfractionated Heparin Administration":
 NOTE: Because the MedicationAdministration profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `completed` status indicates the only completed medication administrations should be returned.
 
 ## Medication not administered
-QI-Core defines the [MedicationAdministrationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministrationnotdone.html) profile to represent documentation of the reason a medication administration did not occur. By default, MedicationAdministrationNotDone resources in QI-Core are characterized by the `medication` element, which can be represented as a code or a reference.
+QI-Core defines the [MedicationAdministrationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministrationnotdone.html) profile to represent documentation of the reason a medication administration did not occur. By default, MedicationAdministrationNotDone resources in QI-Core are characterized by the `medication` element, which can be represented as a code or a reference. Note that the MedicationAdministrationNotDone fulfills the use case indicating the user documented a reason for not administering the medication. 
 
 ```
 define "Low Dose Unfractionated Heparin for VTE Prophylaxis Not Administered":
@@ -653,7 +653,7 @@ define "Low Dose Unfractionated Heparin for VTE Prophylaxis Not Administered":
 
 NOTE: Because the MedicationAdministrationNotDone profile fixes the value of `status` to not-done, that element does not need to be tested in the expression.
 
-`Medication dispensed`
+## Medication dispensed  
 QI-Core defines the [MedicationDispense](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationdispense.html) profile to represent the fulfillment of a medication request, either in a hospital or community pharmacy. By default, MedicationDispense resources in QI-Core are characterized by the `medication` element, which can be represented as a code or a reference.
 
 ```
@@ -685,7 +685,7 @@ define "Antithrombotic Therapy Active":
   ["MedicationRequest": "Antithrombotic Therapy"] Antithrombotic
     where Antithrombotic.status = 'active'
 ```
-### Self administered OTCs
+### Self-administered OTCs
 ```
 define "Niacin OTC at home":
   ["MedicationRequest": "NiacinOTC"] Niacin
@@ -723,7 +723,7 @@ define "Intermittent Pneumatic Compression Devices Not Applied":
 
 NOTE: Because the ProcedureNotDone profile fixes the value of the `status` element to `not-done`, that element does not need to be tested in the expression.
 
-Procedure ordered
+## Procedure ordered
 QI-Core defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicerequest.html) profile to represent the proposal, planning, or ordering of a particular service. By default, ServiceRequest resources in QI-Core are characterized by the `code` element.
 
 ```
@@ -731,11 +731,16 @@ define "Intermittent Pneumatic Compression Devices Ordered":
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
     where DeviceOrdered.status in { 'active', 'completed', 'on-hold' }
 ```
+NOTE: ServiceRequest is the appropriate profile to retrieve information about orders for non-patient use devices such as the example intermittent pneumatic compression devices (IPC). If the order was for a patient-use device, the appropriate profile would be DeviceRequest.  
 
-NOTE: Because the ServiceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a positive order.
-NOTE: Because the ServiceRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression.
+NOTE: Because the ServiceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a positive order.  
+
+NOTE: Because the ServiceRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression. However, since real-world applications may not populate the value for doNotPerform unless it is true, the expression should include indication that doNotPerform is not null.  
 
 ## Procedure not ordered
+
+1. _Search for procedure not ordered for a reason:_  
+
 QI-Core defines the [ServiceNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicenotrequested.html) profile to represent documentation of the reason a particular service or class of services was not ordered. By default, ServiceNotRequested resources in QI-Core are characterized by the `code` element.
 
 ```
@@ -749,6 +754,18 @@ define "Intermittent Pneumatic Compression Devices Not Ordered":
 NOTE: Because the ServiceNotRequested profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a valid order statement.
 NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` to true, that element does not need to be tested in the expression.
 
+
+2. _Search for evidence that the proposal to order the procedure was rejected_  
+
+```
+define "Application of intermittent pneumatic compression devices (IPC) Order Rejected for Reason":
+  ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
+    with ["TaskRejected": Fulfill] TaskRejected
+      such that TaskRejected.statusReason in "Medical Reason"
+        or TaskRejected.statusReason in "Patient Refusal"
+    where DeviceOrdered.status = "active"
+
+```
 ### Devices
 
 FHIR defines several resources related to the tracking and management of devices used by patients, including [Device](http://hl7.org/fhir/device.html) and [DeviceRequest](http://hl7.org/fhir/devicerequest.html).  It is important to note that the types of devices modelled by these profiles are those that are considered personal use by the patient (examples include frailty devices like canes, glucometers or CPAP machines). In comparison to STU 4.1.1, there are no new device profiles added to STU6 of QI-Core.
@@ -766,9 +783,11 @@ define "Device Indicating Frailty":
 
 > NOTE: Because the DeviceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case the `active`, `completed` and `on-hold` statuses are used to ensure a positive device order.
 
-> NOTE: Because the DeviceRequest profile fixes the value of the `doNotPerform` element to `false` if it is present, that element does not need to be tested in the expression.
+> NOTE: Because the DeviceRequest profile fixes the value of the `doNotPerform` element to `false` if it is present, that element does not need to be tested in the expression. However, since real-world applications may not populate the value for doNotPerform unless it is true, the expression should include indication that doNotPerform is not null.
 
 #### Device not ordered
+
+1. _Search for patient-use device not ordered for a reason:_  
 
 QI-Core defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-devicenotrequested.html) profile to represent documentation of the reason for not ordering a particular device, or class of devices. By default, DeviceNotRequested resources in QI-Core are characterized by the `code` element, which can be represented as a code or a reference.
 
@@ -776,10 +795,21 @@ QI-Core defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/Structur
 define "CPAP not requested":
   ["DeviceNotRequested": "CPAP"] CPAPNotRequested
     where CPAPNotRequested.status in {'active'}
-    and CPAPNotRequested.intent in {'plan', 'proposal', 'order'}
+      and CPAPNotRequested.intent = 'order'
 ```
 
-> NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.
+> NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.  
+
+2. _Search for evidence that the proposal to order the patient-use device was rejected:_  
+
+```cql
+define "CPAP Order Rejected for Reason":
+  ["DeviceRequest": "CPAP"] DeviceOrdered
+    with ["TaskRejected": Fulfill] TaskRejected
+      such that TaskRejected.statusReason in "Medical Reason"
+        or TaskRejected.statusReason in "Patient Refusal"
+    where DeviceOrdered.status = "active"
+```
 
 #### Device in use
 For those cases where measurement is looking to capture the use of a device, the Device profile should be used.
@@ -823,7 +853,7 @@ FHIR defines several immunization-related resources to track and manage the immu
 
 > NOTE: The Immunization resources are reflective of immunization information as recorded
 in an Immunization Information System. For immunizations as part of clinical workflow, the 
-medication resources should be used?
+medication resources should be used.
 
 #### Immunization performed
 
@@ -870,7 +900,7 @@ define "Lab results communicated":
 
 > NOTE: Because the Communication profile does not fix the value of the `status` element, authors must consider all the possible values for the element to ensure the expression meets measure intent.
 
-> NOTE: This expression uses a _direct-reference code_ of "Macular edema absent (situation)" (i.e. referencing a specific code from a code system, rather than a value set consisting of multiple codes). For more information on using direct-reference codes in CQL expressions, refer to the [Codes](https://hl7.org/fhir/uv/cql/using-cql.html#codes) topic in the Using CQL with FHIR IG.
+> NOTE: For the LabReport.reasonCode, this expression uses a direct-reference code of "Serum pregnancy test negative (finding)" (i.e. referencing a specific code from a code system, rather than a value set consisting of multiple codes).  For more information on using direct-reference codes in CQL expressions, refer to the [Codes](https://hl7.org/fhir/uv/cql/using-cql.html#codes) topic in the Using CQL with FHIR IG.
 
 #### Communication not done
 
