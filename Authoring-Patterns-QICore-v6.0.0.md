@@ -349,13 +349,13 @@ QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmiss
 Reviewed 2024-06-25
 
 QI-Core defines a variety of profiles for use in accessing observations for a patient. Specifically, QI-Core includes the vital signs profiles defined in US Core such as blood pressure, body height and weight, and BMI, as well as several social determinants observations like occupation and sexual orientation. In addition, US Core includes two new profiles around pregnancy:
-* Pregnancy status [http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
-* pregnancy intent [http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html).
+* [Pregnancy status](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
+* [Pregnancy intent](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)  
 
 New QI-Core profiles added (since 4.1.1 and 5.0) include:
-* QI-Core Simple Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html)
+* [QI-Core Simple Observation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html)  
 
-* QI-Core Non-Patient Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html)
+* [QI-Core Non-Patient Observation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html)  
 
 
 In general, these profiles do not constrain the value of the status element, meaning that retrieves of these profiles will return observations in any status. As a modifier element, authors must consider the possible values of the observation status when determining how to filter the results of a retrieve of these profiles.
@@ -460,8 +460,8 @@ define PulseOximetry:
 
 Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
-### New US Core profiles referenced in QI-Core:  
-#### [Pregnancy Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
+## New US Core profiles referenced in QI-Core:  
+### [Pregnancy Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
 This profile sets minimum expectations for the Observation resource to record, search, and fetch the “state or condition of being pregnant”. For measure developers looking to capture a pregnancy status, the following pattern can be used:
 
 ```
@@ -471,7 +471,7 @@ where PregStatus.status = 'final'
 and PregStatus.value = 'Pregnant'
 ```
 
-#### [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
+### [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
 This profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
 
 ```
@@ -481,10 +481,10 @@ where PregIntent.status = 'final'
 and PregIntent.value = 'No desire to become pregnant (finding)'
 ```
 
-### Smoking Status
+### [Smoking Status](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-smokingstatus.html)
 Reviewed 2024-06-25
 
-QI-Core includes the USCore Smoking Status profile:
+QI-Core includes the USCore [Smoking Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-smokingstatus.html) profile:
 
 ```cql
 // USCore Smoking Status
@@ -494,10 +494,10 @@ define SmokingStatus:
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
-### Laboratory Result
+### [Laboratory Result](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab.html)
 Reviewed 2024-06-25
 
-Laboratory results in QI-Core use the [LaboratoryResultObservation] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-lab.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-lab.html) profile. By default, Laboratory results in QI-Core are characterized by the code element.
+Laboratory results in QI-Core use the [LaboratoryResultObservation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-lab.html) profile. By default, Laboratory results in QI-Core are characterized by the code element.
 
 ```cql
 define LaboratoryResultObservation:
@@ -505,10 +505,10 @@ define LaboratoryResultObservation:
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
-### Clinical Test Result
+### [Clinical Test Result](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-clinical-test.html)
 Reviewed 2024-06-25
 
-Clinical test results **(including imaging results)** in QI-Core use the [ObservationClinicalResult] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-clinical-result.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-clinical-result.html) profile. By default, clinical test results in QI-Core are characterized by the code element.
+Clinical test results **(including imaging results)** in QI-Core use the [ObservationClinicalResult](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-clinical-result.html) profile. By default, clinical test results in QI-Core are characterized by the code element.
 
 ```cql
 define ObservationClinicalResult:
@@ -517,10 +517,10 @@ define ObservationClinicalResult:
 ```
 
 
-### Surveys and assessment
+### [Surveys and assessment](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) 
 Reviewed 2024-06-25
 
-**New from 4.1.1** Surveys and assessments in QI-Core use the [ObservationScreeningAssessment] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) profile. By default, survey observations in QI-Core are characterized by the code element.
+**New from 4.1.1** Surveys and assessments in QI-Core use the [ObservationScreeningAssessment](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) profile. By default, survey observations in QI-Core are characterized by the code element.
 
 ```cql
 define ObservationAssessemt:
@@ -531,7 +531,7 @@ define ObservationAssessemt:
 ## Simple Observations (NEW)
 Reviewed 2024-06-25
 
-In addition, QI-Core defines a Simple Observation [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QI-Core are characterized by the code element, which is typically filtered to a particular value set:
+In addition, QI-Core defines a [Simple Observation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QI-Core are characterized by the code element, which is typically filtered to a particular value set:
 
 ```cql
 define "Pap Test with Results":
@@ -545,7 +545,7 @@ NOTE: As with the other observation profiles, the status of a QI-Core Observatio
 ## Observations cancelled (not done)
 Reviewed 2024-06-25
 
-QI-Core defines an [ObservationCancelled] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicate that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://build.fhir.org/ig/HL7/fhir-qi-core/branches/__default/StructureDefinition-qicore-taskrejected.html) with [focus](https://build.fhir.org/ig/HL7/fhir-qi-core/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](file:///C:/Users/42596/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/1092HCFW/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
+QI-Core defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicate that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://build.fhir.org/ig/HL7/fhir-qi-core/branches/__default/StructureDefinition-qicore-taskrejected.html) with [focus](https://build.fhir.org/ig/HL7/fhir-qi-core/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](file:///C:/Users/42596/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/1092HCFW/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
 ```cql
 define "Pap Test Rejected for Reason":
   ["ServiceRequest": "Pap Test"] PapTestRequest
@@ -558,7 +558,7 @@ define "Pap Test Rejected for Reason":
 ### Observations Non-Patient (NEW)
 Reviewed 2024-06-25
 
-QI-Core defines an [ObservationNonPatient] [https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html) profile for evaluating resource use and availability rather than focusing on patients:
+QI-Core defines an [ObservationNonPatient](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html) profile for evaluating resource use and availability rather than focusing on patients:
 
 ```cql
 
@@ -841,7 +841,7 @@ define "Statin Allergy Intolerance":
 
 #### No known allergies
 
-US Core guidance for allergies (https://hl7.org/fhir/us/core/STU6.1/AllergyIntolerance-example.html) states that if a patient has been asked, but has indicated they have no known allergies, this would be represented as:
+US Core guidance for [allergies](https://hl7.org/fhir/us/core/STU6.1/AllergyIntolerance-example.html) states that if a patient has been asked, but has indicated they have no known allergies, this would be represented as:
 ```cql
 define "No Known Allergies":
  ["AllergyIntolerance": "No known allergy (situation)"] NKA
