@@ -340,10 +340,30 @@ The `prevalenceInterval` function takes a Condition resource and returns the int
 QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should be use the QI Core Claim profile.
 
 ```cql
+define "Condition Present on admission":
+  [Encounter: Inpatient] Inpatient
+    with [Claim: reference to inpatient encounter] Claim
+      such that Claim.item.encounter (is a reference to encounter)
+        and Claim.status = 'active'
+        and Claim.use = 'claim'
+        and Claim.type = 'institutional'
+        and Claim.diagnosis.onAdmission = 'Y' (or any other codes from the value set that might be appropriate for the measure intent)
 
 ```
+In addition, to express the concept of a condition that is the principal diagnosis, measure developers should be use the QI Core Claim profile and be sure to use the claim.diagnosis.sequence = ‘1’ check as noted below: 
 
+```cql
+define "Condition Principal Diagnosis":
+  [Encounter: Inpatient] Inpatient
+    with [Claim: reference to inpatient encounter] Claim
+      such that Claim.item.encounter (is a reference to encounter)
+        and Claim.status = 'active'
+        and Claim.use = 'claim'
+        and Claim.type = 'institutional'
+        and Claim.diagnosis.sequence = '1'
+        and Claim.diagnosis.type = 'principal'
 
+```
 
 # Observations 
 Reviewed 2024-06-25
@@ -354,7 +374,6 @@ QI-Core defines a variety of profiles for use in accessing observations for a pa
 
 New QI-Core profiles added (since 4.1.1 and 5.0) include:
 * [QI-Core Simple Observation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html)  
-
 * [QI-Core Non-Patient Observation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html)  
 
 
