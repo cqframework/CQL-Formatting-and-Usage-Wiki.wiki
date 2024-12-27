@@ -217,7 +217,7 @@ define "Completed Encounters During the Measurement Period":
 #### Encounters with a certain length
 
 
-The [CQMCommon](input/cql/CQMCommon.cql) library defines a `lengthInDays()` function that calculates the difference in days between the start and end of a period. For example, to filter encounters by the duration of stay:
+The CQMCommon library defines a `lengthInDays()` function that calculates the difference in days between the start and end of a period. For example, to filter encounters by the duration of stay:
 
 ```cql
 define "Non-Elective Inpatient Encounter Less Than 120 Days":
@@ -609,7 +609,7 @@ QI-Core defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/Stru
 
 1. _Search for medication not ordered for a reason:_
 ```
-define "Antithrombotics Prohibited for Reason":
+define "Antithrombotics Rejected for Reason":
   ["MedicationNotRequested": "Antithrombotic Therapy"] NoAntithromboticDischarge
     where (NoAntithromboticDischarge.reasonCode in "Medical Reason"
       or NoAntithromboticDischarge.reasonCode in "Patient Refusal")
@@ -623,7 +623,7 @@ NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerfor
 
 2. _Search for evidence that the proposal to order the medication was rejected:_
 ```
-define "Antithrombotics Rejected for Reason"
+define "Antithrombotics Prohibited for Reason"
   ["MedicationRequest": "Antithrombotic Therapy"] AntithromboticsDischarge
     with ["TaskRejected": Fulfill] TaskRejected
       such that TaskRejected.statusReason in "Medical Reason"
@@ -756,7 +756,7 @@ NOTE: ServiceRequest is the appropriate profile to retrieve information about or
 
 NOTE: Because the ServiceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a positive order.  
 
-NOTE: Because the ServiceRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression. However, since real-world applications may not populate the value for doNotPerform unless it is true, the expression should include indication that doNotPerform is not null.  
+NOTE: Because the ServiceRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression. However, since real-world applications may not populate the value for doNotPerform unless it is _true_, the expression should include indication that doNotPerform is not null.  
 
 ## Procedure not ordered
 
@@ -765,11 +765,11 @@ NOTE: Because the ServiceRequest profile fixes the value of the `doNotPerform` e
 QI-Core defines the [ServiceNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicenotrequested.html) profile to represent documentation of the reason a particular service or class of services was not ordered. By default, ServiceNotRequested resources in QI-Core are characterized by the `code` element.
 
 ```
-define "Intermittent Pneumatic Compression Devices Not Ordered":
-  ["ServiceNotRequested": "Application of intermittent pneumatic compression devices (IPC)"] DeviceNotOrdered
-    where (DeviceNotOrdered.reasonRefused in "Medical Reason"
-      or DeviceNotOrdered.reasonRefused in "Patient Refusal")
-      and DeviceNotOrdered.status in { 'active', 'completed', 'on-hold' }
+define "Intermittent Pneumatic Compression Devices Prohibited":
+  ["ServiceNotRequested": "Application of intermittent pneumatic compression devices (IPC)"] DeviceProhibited
+    where (DeviceProhibited.reasonRefused in "Medical Reason"
+      or DeviceProhibited.reasonRefused in "Patient Refusal")
+      and DeviceProhibited.status in { 'active', 'completed', 'on-hold' }
 ```
 
 NOTE: Because the ServiceNotRequested profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to ensure a valid order statement.
@@ -782,6 +782,7 @@ NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` 
 define "Application of intermittent pneumatic compression devices (IPC) Order Rejected for Reason":
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
     with ["TaskRejected": Fulfill] TaskRejected
+    where TaskRejected.focus = [DeviceOrdered]
       such that TaskRejected.statusReason in "Medical Reason"
         or TaskRejected.statusReason in "Patient Refusal"
     where DeviceOrdered.status = "active"
@@ -813,10 +814,10 @@ define "Device Indicating Frailty":
 QI-Core defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-devicenotrequested.html) profile to represent documentation of the reason for not ordering a particular device, or class of devices. By default, DeviceNotRequested resources in QI-Core are characterized by the `code` element, which can be represented as a code or a reference.
 
 ```cql
-define "CPAP not requested":
-  ["DeviceNotRequested": "CPAP"] CPAPNotRequested
-    where CPAPNotRequested.status in {'active'}
-      and CPAPNotRequested.intent = 'order'
+define "CPAP Prohibited":
+  ["DeviceNotRequested": "CPAP"] CPAPProhibited
+    where CPAPProhibited.status in {'active'}
+      and CPAPProhibited.intent = 'order'
 ```
 
 > NOTE: Because the DeviceNotRequested profile fixes the value of `doNotPerform` to true, this element does not need to be tested in the expression.  
@@ -827,9 +828,11 @@ define "CPAP not requested":
 define "CPAP Order Rejected for Reason":
   ["DeviceRequest": "CPAP"] DeviceOrdered
     with ["TaskRejected": Fulfill] TaskRejected
-      such that TaskRejected.statusReason in "Medical Reason"
-        or TaskRejected.statusReason in "Patient Refusal"
+      where TaskRejected.focus = DeviceOrdered
+        such that TaskRejected.statusReason in "Medical Reason"
+          or TaskRejected.statusReason in "Patient Refusal"
     where DeviceOrdered.status = "active"
+
 ```
 
 #### Device in use
