@@ -339,29 +339,41 @@ The `prevalenceInterval` function takes a Condition resource and returns the int
 ## Conditions present on admission and principal diagnoses
 QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should be use the QI Core Claim profile.
 
+### Present on Admission
+
 ```cql
-define "Condition Present on admission":
-  [Encounter: Inpatient] Inpatient
-    with [Claim: reference to inpatient encounter] Claim
-      such that Claim.item.encounter (is a reference to encounter)
-        and Claim.status = 'active'
-        and Claim.use = 'claim'
-        and Claim.type = 'institutional'
-        and Claim.diagnosis.onAdmission = 'Y' (or any other codes from the value set that might be appropriate for the measure intent)
+define "Encounter With Asthma Present On Admission":
+  [Encounter] E
+    let
+      claim: ("Patient Claim" C where exists (C.item I where I.encounter.references(E))),
+      claimItem: (claim.item I where I.encounter.references(E))
+      claimDiagnosis: (claim.diagnosis D where D.sequence in claimItem.diagnosisSequence)
+    where claimDiagnosis.diagnosis in "Asthma"
+      and claimDiagnosis.onAdmission ~ "POA-Y"
 
 ```
-In addition, to express the concept of a condition that is the principal diagnosis, measure developers should use the QI Core Claim profile and be sure to use the claim.diagnosis.sequence = ‘1’ check as noted below: 
+Note that the "POA-Y" code is defined as:
 
 ```cql
-define "Condition Principal Diagnosis":
-  [Encounter: Inpatient] Inpatient
-    with [Claim: reference to inpatient encounter] Claim
-      such that Claim.item.encounter (is a reference to encounter)
-        and Claim.status = 'active'
-        and Claim.use = 'claim'
-        and Claim.type = 'institutional'
-        and Claim.diagnosis.sequence = '1'
-        and Claim.diagnosis.type = 'principal'
+codesystem "Present On Admission Indicators": 'https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding'
+
+code "POA-Y": 'Y' from "Present On Admission Indicators"
+code "POA-N": 'N' from "Present On Admission Indicators"
+code "POA-W": 'W' from "Present On Admission Indicators"
+code "POA-1": '1' from "Present On Admission Indicators"
+
+```
+
+### Principal Diagnosis
+```cql
+define "Encounter With Principal Diagnosis of Asthma":
+  [Encounter] E
+    let
+      claim: ("Patient Claim" C where exists (C.item I where I.encounter.references(E))),
+      claimItem: (claim.item I where I.encounter.references(E))
+      claimDiagnosis: (claim.diagnosis D where D.sequence in claimItem.diagnosisSequence)
+    where claimDiagnosis.diagnosis in "Asthma"
+      and claimDiagnosis.type.includesCode("Principal Diagnosis")
 
 ```
 
