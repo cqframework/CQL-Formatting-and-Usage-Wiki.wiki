@@ -616,12 +616,12 @@ NOTE: Because the `status` element is a modifier that is not constrained by the 
 NOTE: Because the MedicationRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression.
 
 ## Medication not ordered
-QI-Core defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference. Note that the MedicationNotRequested.doNotPerform fulfills the use case asking that the medication order not be processed. To fulfill the use case for which the user rejects a proposal to order a medication requires the TaskRejected profile
+QI-Core defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference. Note that the profile includes _MedicationNotRequested.doNotPerform, fixed value = true_ to fulfill the use case asking that the medication order not occur (i.e. the Medication is prohibited). To fulfill the use case for which the user rejects a proposal to order a medication requires the TaskRejected profile
 
 
-1. _Search for medication not ordered for a reason:_
+1. _Search for medication prohibited (not ordered) for a reason:_
 ```
-define "Antithrombotics Rejected for Reason":
+define "Antithrombotics Prohibited for Reason":
   ["MedicationNotRequested": "Antithrombotic Therapy"] NoAntithromboticDischarge
     where (NoAntithromboticDischarge.reasonCode in "Medical Reason"
       or NoAntithromboticDischarge.reasonCode in "Patient Refusal")
@@ -635,7 +635,7 @@ NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerfor
 
 2. _Search for evidence that the proposal to order the medication was rejected:_
 ```
-define "Antithrombotics Prohibited for Reason"
+define "Antithrombotics Rejected for Reason"
   ["MedicationRequest": "Antithrombotic Therapy"] AntithromboticsDischarge
     with ["TaskRejected": Fulfill] TaskRejected
       such that TaskRejected.statusReason in "Medical Reason"
