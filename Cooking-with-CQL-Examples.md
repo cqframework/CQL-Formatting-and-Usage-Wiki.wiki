@@ -1,6 +1,6 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
-## Cooking with CQL - Session 88 - 2024-12012
+## Cooking with CQL - Session 88 - 2024-12-12
 
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88/_Agenda.md):
 1. Connectathon Reminder
@@ -10,6 +10,15 @@ This page provides an index to the examples developed as part of the Cooking wit
 5. Claim Diagnosis
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4)
+     * [1:18](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
+     * [4:19](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=259) - FHIR Connectathon Reminder Information (Jan 14-16, 2025)
+     * [4:54](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=294) - Using CQL With FHIR Ballot
+     * [5:41](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=341) - Activity Extent with examples
+     * [10:17](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=617) - Negation in FHIR & Use Cases
+     * [17:13](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=1033) - Claim Diagnoses (change between QI-Core 4 & QI-Core 6) 
+          * [24:07](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=1447) - Question – What is the rationale needed for the claim diagnoses variable to constrain the WHERE statement sequence?
+          * [38:49](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=2329) - Question - Clarify the measure intent to capture the profile called condition encounter diagnoses. Has the model for claims diagnoses and encounter diagnoses changed?
 
 ## Cooking with CQL - Session 87 - 2024-10-24
 
