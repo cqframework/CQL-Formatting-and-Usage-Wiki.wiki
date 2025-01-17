@@ -42,7 +42,7 @@ These patterns address three use cases for indicating something did not happen f
 
     Note that each of these profiles includes the element doNotPerform which is a boolean element fixed to true (i.e., a request not to perform the request).  The converse, positive instances for these profiles are DeviceRequest, MedicationRequest, and ServiceRequest, respectively.  
   
-    Each of these positive instances also include the doNotPerform Boolean element fixed to false. The doNotPerform element does not appear in the respective patterns since the profiles fix the value.  The CQL expression resulting from use of the positive instances includes a doNotPerform = true or null, because a system may not populate a value for doNotPerfom unless it is true.
+    Each of these positive instances also include the doNotPerform Boolean element fixed to false. The doNotPerform element does not appear in the respective patterns since the profiles fix the value.  The CQL expression resulting from use of the positive instances includes a doNotPerform = false or null, because a system may not populate a value for doNotPerfom unless it is true.
 
 3. **Rejection of proposals to do something (not expressly covered by previous documentation)**  
      a.&nbsp;&nbsp; *I reject the proposal to order aspirin because the patient is allergic (e.g., TaskRejected, focus = MedicationRequest)*  
