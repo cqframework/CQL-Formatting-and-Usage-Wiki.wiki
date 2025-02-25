@@ -10,7 +10,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 6. MADiE Presentation -Drafting QI-Core 6 measures from QI-Core 4 
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88)
-* [Recording]
+* [Recording](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4)
 
 ## Cooking with CQL - Session 88 - 2024-12-12
 
