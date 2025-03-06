@@ -353,6 +353,7 @@ code "POA-Y": 'Y' from "Present On Admission Indicators"
 code "POA-N": 'N' from "Present On Admission Indicators"
 code "POA-W": 'W' from "Present On Admission Indicators"
 code "POA-1": '1' from "Present On Admission Indicators"
+code "POA-U": 'U' from "Present On Admission Indicators"
 
 ```
 
