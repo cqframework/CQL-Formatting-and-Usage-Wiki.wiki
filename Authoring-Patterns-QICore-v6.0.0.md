@@ -630,10 +630,11 @@ NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerfor
 ```
 define "Antithrombotics Rejected for Reason"
   ["MedicationRequest": "Antithrombotic Therapy"] AntithromboticsDischarge
-    with ["TaskRejected": Fulfill] TaskRejected
+    with ["TaskRejected"] TaskRejected
+    where TaskRejected.focus references AntithromboticsDischarge
       such that TaskRejected.statusReason in "Medical Reason"
         or TaskRejected.statusReason in "Patient Refusal"
-    where AntithromboticsDischarge.status = "active"
+    where AntithromboticsDischarge.status = "active" and TaskRejected.code ~ "Fulfill"
 ```
 
 3. _Union the not ordered for reason and the rejected proposal options:_
@@ -786,11 +787,11 @@ NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` 
 ```
 define "Application of intermittent pneumatic compression devices (IPC) Order Rejected for Reason":
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
-    with ["TaskRejected": Fulfill] TaskRejected
-    where TaskRejected.focus = [DeviceOrdered]
+    with ["TaskRejected"] TaskRejected
+    where TaskRejected.focus references DeviceOrdered
       such that TaskRejected.statusReason in "Medical Reason"
         or TaskRejected.statusReason in "Patient Refusal"
-    where DeviceOrdered.status = "active"
+    where DeviceOrdered.status = "active" and TaskRejected.code ~ "Fulfill"
 
 ```
 ### Devices
