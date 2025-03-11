@@ -11,6 +11,12 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88)
 * [Recording](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4)
+     * [1:18](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
+     * [3:48](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=228) - QI-Core 6 Uplift Presentation
+     * [10:31](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=638) - MADiE Measure Creation with QI-Core 6.0.0
+     * [12:22](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=742) - CQL Uplift
+     * [23:03](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=1383) - Test Case Uplift
+     * [42:15](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=2535) - MADiE Presentation -Drafting QI-Core 6 measures from QI-Core 4
 
 ## Cooking with CQL - Session 88 - 2024-12-12
 
