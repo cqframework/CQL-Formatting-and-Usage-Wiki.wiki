@@ -290,7 +290,7 @@ Alternatively, measure developers can use the CQMCommon library version 4 fluent
 ```
 define "Encounters with a Diabetes Condition": 
    "Completed Encounters During the Measurement Period" CompletedEncounter
-      where **encounterDiagnosis**(CompletedEncounter).diagnosis.code in "Diabetes"
+      where encounterDiagnosis(CompletedEncounter).diagnosis.code in "Diabetes"
 ```
 
 It is also important for measure developers to consider that if their clinical use case requires the use of prevalence period (i.e., onset to abatement time for a condition) or even just onset time, that will require the use of option 2 – the Encounter.reasonReference – format.  This is due to the fact that only referenced profiles provide ability to indicate onset and/or abatement times.
@@ -637,7 +637,7 @@ NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerfor
 ```
 define "Antithrombotics Rejected for Reason":
   ["MedicationRequest": "Antithrombotic Therapy"] AntithromboticsDischarge
-    with ["Task": "TaskRejected"] TaskRejected
+    with ["TaskRejected":"Fullfill"] TaskRejected
       such that TaskRejected.focus.references(AntithromboticsDischarge)
         and (TaskRejected.statusReason in {"Medical Reason", "Patient Refusal"})
     where AntithromboticsDischarge.status = 'active'
