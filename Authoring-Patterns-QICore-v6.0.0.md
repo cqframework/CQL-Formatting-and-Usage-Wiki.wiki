@@ -285,6 +285,13 @@ define "Encounters with a Diabetes Condition":
           where CompletedEncounter.reasonReference.references(DiabetesCondition)
       )
 ```
+Alternatively, measure developers can use the CQMCommon library version 4 fluent function encounterDiagnosis to write the same logic as:
+
+```
+define "Encounters with a Diabetes Condition": 
+   "Completed Encounters During the Measurement Period" CompletedEncounter
+      where **encounterDiagnosis**(CompletedEncounter).diagnosis.code in "Diabetes"
+```
 
 It is also important for measure developers to consider that if their clinical use case requires the use of prevalence period (i.e., onset to abatement time for a condition) or even just onset time, that will require the use of option 2 – the Encounter.reasonReference – format.  This is due to the fact that only referenced profiles provide ability to indicate onset and/or abatement times.
 
@@ -628,13 +635,13 @@ NOTE: Because the MedicationNotRequested profile fixes the value of `doNotPerfor
 
 2. _Search for evidence that the proposal to order the medication was rejected:_
 ```
-define "Antithrombotics Rejected for Reason"
+define "Antithrombotics Rejected for Reason":
   ["MedicationRequest": "Antithrombotic Therapy"] AntithromboticsDischarge
-    with ["TaskRejected"] TaskRejected
-    where TaskRejected.focus references AntithromboticsDischarge
-      such that TaskRejected.statusReason in "Medical Reason"
-        or TaskRejected.statusReason in "Patient Refusal"
-    where AntithromboticsDischarge.status = "active" and TaskRejected.code ~ "Fulfill"
+    with ["Task": "TaskRejected"] TaskRejected
+      such that TaskRejected.focus.references(AntithromboticsDischarge)
+        and (TaskRejected.statusReason in {"Medical Reason", "Patient Refusal"})
+    where AntithromboticsDischarge.status = 'active'
+      and TaskRejected.code = 'Fulfill'
 ```
 
 3. _Union the not ordered for reason and the rejected proposal options:_
@@ -787,11 +794,11 @@ NOTE: Because the ServiceNotRequested profile fixes the value of `doNotPerform` 
 ```
 define "Application of intermittent pneumatic compression devices (IPC) Order Rejected for Reason":
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
-    with ["TaskRejected"] TaskRejected
-    where TaskRejected.focus references DeviceOrdered
-      such that TaskRejected.statusReason in "Medical Reason"
-        or TaskRejected.statusReason in "Patient Refusal"
-    where DeviceOrdered.status = "active" and TaskRejected.code ~ "Fulfill"
+    with ["TaskRejected": "Fulfill"] TaskRejected
+      such that TaskRejected.focus.references(DeviceOrdered)
+    where DeviceOrdered.status = 'active'
+      and TaskRejected.statusReason in {'Medical Reason', 'Patient Refusal'}
+      and TaskRejected.code = 'Fulfill'
 
 ```
 ### Devices
