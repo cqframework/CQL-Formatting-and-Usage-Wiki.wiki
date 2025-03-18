@@ -349,8 +349,20 @@ define "Encounter With Asthma Present On Admission":
       claimDiagnosis: (claim.diagnosis D where D.sequence in claimItem.diagnosisSequence)
     where claimDiagnosis.diagnosis in "Asthma"
       and claimDiagnosis.onAdmission ~ "POA-Y"
-
 ```
+
+Alternatively, this can be expressed by making use of the `claimDiagnosis` fluent function:
+
+```cql
+define "Encounter With Asthma Present On Admission":
+  [Encounter] E
+    where exists (
+      (E.claimDiagnosis()) D
+        where D.diagnosis in "Asthma"
+          and D.onAdmission ~ "POA-Y"
+    )
+```
+
 Note that the "POA-Y" code is defined as:
 
 ```cql
@@ -361,10 +373,10 @@ code "POA-N": 'N' from "Present On Admission Indicators"
 code "POA-W": 'W' from "Present On Admission Indicators"
 code "POA-1": '1' from "Present On Admission Indicators"
 code "POA-U": 'U' from "Present On Admission Indicators"
-
 ```
 
 ### Principal Diagnosis
+
 ```cql
 define "Encounter With Principal Diagnosis of Asthma":
   [Encounter] E
@@ -374,7 +386,18 @@ define "Encounter With Principal Diagnosis of Asthma":
       claimDiagnosis: (claim.diagnosis D where D.sequence in claimItem.diagnosisSequence)
     where claimDiagnosis.diagnosis in "Asthma"
       and claimDiagnosis.type.includesCode("Principal Diagnosis")
+```
 
+Alternatively, this can be expressed by making use of the `claimDiagnosis` fluent function:
+
+```cql
+define "Encounter With Principal Diagnosis of Asthma":
+  [Encounter] E
+    where exists (
+      (E.claimDiagnosis()) D
+        where D.diagnosis in "Asthma"
+          and D.type.includesCode("Principal Diagnosis")
+    )
 ```
 
 # Observations 
