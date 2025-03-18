@@ -639,7 +639,8 @@ define "Antithrombotics Rejected for Reason":
   ["MedicationRequest": "Antithrombotic Therapy"] AntithromboticsDischarge
     with ["TaskRejected":"Fullfill"] TaskRejected
       such that TaskRejected.focus.references(AntithromboticsDischarge)
-        and (TaskRejected.statusReason in {"Medical Reason", "Patient Refusal"})
+        and (TaskRejected.statusReason in "Medical Reason"
+          or TaskRejected.statusReason in "Patient Refusal")
     where AntithromboticsDischarge.status = 'active'
       and TaskRejected.code = 'Fulfill'
 ```
@@ -797,9 +798,10 @@ define "Application of intermittent pneumatic compression devices (IPC) Order Re
     with ["TaskRejected": "Fulfill"] TaskRejected
       such that TaskRejected.focus.references(DeviceOrdered)
     where DeviceOrdered.status = 'active'
-      and TaskRejected.statusReason in {'Medical Reason', 'Patient Refusal'}
       and TaskRejected.code = 'Fulfill'
-
+      and (TaskRejected.statusReason in "Medical Reason"
+        or TaskRejected.statusReason in "Patient Refusal"
+      )
 ```
 ### Devices
 
@@ -829,7 +831,7 @@ QI-Core defines the [DeviceNotRequested](https://hl7.org/fhir/us/qicore/Structur
 ```cql
 define "CPAP Prohibited":
   ["DeviceNotRequested": "CPAP"] CPAPProhibited
-    where CPAPProhibited.status in {'active'}
+    where CPAPProhibited.status = 'active'
       and CPAPProhibited.intent = 'order'
 ```
 
@@ -854,7 +856,7 @@ For those cases where measurement is looking to capture the use of a device, the
 ```cql
 define "CPAP in use":
   ["Device": "CPAP"] CPAPInUse
-    where CPAPInUse.status in {'active'}
+    where CPAPInUse.status = 'active'
 ```
 
 ### Allergies
