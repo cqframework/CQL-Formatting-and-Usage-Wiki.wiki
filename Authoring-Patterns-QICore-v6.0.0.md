@@ -797,11 +797,11 @@ define "Application of intermittent pneumatic compression devices (IPC) Order Re
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
     with ["TaskRejected": "Fulfill"] TaskRejected
       such that TaskRejected.focus.references(DeviceOrdered)
+        and TaskRejected.code = 'Fulfill'
+        and (TaskRejected.statusReason in "Medical Reason"
+          or TaskRejected.statusReason in "Patient Refusal"
+        )
     where DeviceOrdered.status = 'active'
-      and TaskRejected.code = 'Fulfill'
-      and (TaskRejected.statusReason in "Medical Reason"
-        or TaskRejected.statusReason in "Patient Refusal"
-      )
 ```
 ### Devices
 
@@ -843,14 +843,15 @@ define "CPAP Prohibited":
 define "CPAP Order Rejected for Reason":
   ["DeviceRequest": "CPAP"] DeviceOrdered
     with ["TaskRejected": Fulfill] TaskRejected
-      where TaskRejected.focus = DeviceOrdered
-        such that TaskRejected.statusReason in "Medical Reason"
+      such that TaskRejected.focus.references(DeviceOrdered)
+        and (TaskRejected.statusReason in "Medical Reason"
           or TaskRejected.statusReason in "Patient Refusal"
+        )
     where DeviceOrdered.status = "active"
-
 ```
 
 #### Device in use
+
 For those cases where measurement is looking to capture the use of a device, the Device profile should be used.
 
 ```cql
