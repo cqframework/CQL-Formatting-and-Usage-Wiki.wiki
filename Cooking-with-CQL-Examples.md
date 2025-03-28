@@ -1,8 +1,13 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
+
 ## Cooking with CQL - Session 90 - 2025-3-27 
-[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89/_Agenda.md):
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/90/_Agenda.md):
+1. CQL Errata (Publication)
+2. Common CQL Assets for FHIR, US-Based (Upcoming Ballot)
+3. Claim Diagnosis and Principal Procedure
+4. Reprise QICore 6 Change Review
 
-
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89)
 
 ## Cooking with CQL - Session 89 - 2025-1-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89/_Agenda.md):
@@ -13,7 +18,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 5. Test Case Uplift 
 6. MADiE Presentation -Drafting QI-Core 6 measures from QI-Core 4 
 
-* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88)
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89)
 * [Recording](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4)
      * [1:18](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
      * [3:48](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=228) - QI-Core 6 Uplift Presentation
