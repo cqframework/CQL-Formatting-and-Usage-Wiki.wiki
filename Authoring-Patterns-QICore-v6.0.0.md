@@ -28,7 +28,7 @@ To simplify the expression of logic in quality improvement artifacts, CQL can be
 
 The following sections provide specific examples of best practices for accessing information in each of these high-level areas.
 
-## Changes to expressing something that didn’t happen for a reason
+### Changes to expressing something that didn’t happen for a reason
 These patterns address three use cases for indicating something did not happen for a reason:
 
 1. **Events not done for a reason**  
@@ -50,7 +50,7 @@ These patterns address three use cases for indicating something did not happen f
     Used with: TaskRejected with focus = DeviceRequest, MedicationRequest, or ServiceRequest
 ****
 
-## Intro to Playing with FHIR
+### Using CQL with FHIR
 As an aside, whether expressions in general should use the various elements of a profile depends entirely on measure or rule intent. However, there are some general guidelines that should be followed to ensure correct expression and evaluation of CQL.
 
 To begin with, all elements in FHIR profiles have a cardinality that determines whether and how many values may appear in that element. Cardinality is expressed as a range, typically from 0 or 1 to 1 or *. A cardinality of 0..1 means the element is optional. A cardinality of 1..1 means the element is required. A cardinality of 0..* means the element may appear any number of times, and a cardinality of 1..* means the element must appear at least once, but may appear multiple times. Although other cardinalities are possible, those described above are the most common.
@@ -62,7 +62,8 @@ In addition, elements in FHIR profiles may be marked must support, meaning that 
 And finally, elements in FHIR profiles may be marked as modifier elements, meaning that the value of the element may change the overall meaning of the resource. For example, the clinicalStatus element of a Condition is a modifier element because the value determines whether the Condition overall represents the presence or absence of a condition. As a result, for each modifier element, authors must carefully consider whether each possible value would impact the intent of the expression.
 
 To summarize, cardinality determines whether data will be present at all, must support determines whether the element can be used in an expression, and modifier elements must always be considered to determine the impact of possible values of the element on the result of the expression. End of aside.
-## Use of Terminologies
+
+### Use of Terminologies
 
 FHIR supports various types of terminology-valued elements, including:
 
@@ -80,7 +81,7 @@ When referencing terminology-valued elements within CQL, the following compariso
 
 As a general rule, the equivalent (~) operator should be used whenever the terminology being compared is a direct-reference code, and the in operator should be used whenever the terminology being compared is a value set. The equal (=) operator should only be used with code-valued elements that have a required binding.
 
-## code
+#### code
 In FHIR, code-valued elements are most often used with required bindings, meaning that the only values that can appear are established by the specification. Because of this, basic string comparison can be used, for example:
 
     where Encounter.status = 'finished'
@@ -88,7 +89,7 @@ NOTE: The comparison here is to the code value, not the display
 
 NOTE: Note also that there are edge-cases where the string-valued elements may contain terminology values. For more detail on this case, refer to the [Using CQL with FHIR IG](https://hl7.org/fhir/uv/cql/using-cql.html#code-systems)
 
-## CodeableConcept
+#### CodeableConcept
 Most terminology-valued elements in FHIR are CodeableConcepts. If the terminology being compared is a value set (e.g. valueset "Inpatient Encounter"), use the in operator:
 
     where Encounter.type in "Inpatient Encounter"
@@ -100,7 +101,7 @@ If the terminology being compared is a direct-reference code (e.g. code "Blood P
 Note that this comparison only works if the element is single-cardinality. For multi-cardinality elements with direct-reference code comparison (e.g. code "Right Breast"), each CodeableConcept must be tested using the ~ operator, so an exists is used:
 
     where exists (Condition.bodySite S where S ~ "Right Breast")
-## Coding
+#### Coding
 Some terminology-valued elements in FHIR use the Coding type specifically. The same comparison patterns are used for elements of this type. For value sets (e.g. valueset "Inpatient Class"), use in:
 
     where Encounter.class in "Inpatient Class"
@@ -193,7 +194,6 @@ define "Ophthalmology Encounter Codes":
 
 #### Completed encounters in a period
 
-
 Encounters often need to be filtered based on `status` and `period`, for example:
 
 ```cql
@@ -204,7 +204,6 @@ define "Completed Encounters During the Measurement Period":
 ```
 
 #### Encounters with a certain length
-
 
 The CQMCommon library defines a `lengthInDays()` function that calculates the difference in days between the start and end of a period. For example, to filter encounters by the duration of stay:
 
@@ -226,7 +225,6 @@ define "Non-Elective Inpatient Encounter Over 24 Hours":
 
 #### Hospitalization
 
-
 For inpatient encounters, measures and rules often need to consider total hospitalization period, including any immediately prior emergency department and/or observation status encounters. To facilitate this, the CQMCommon library defines a `hospitalizationWithObservation()` function that returns the total duration from admission to the emergency department or observation to the end of the inpatient encounter. For example:
 
 ```cql
@@ -239,8 +237,9 @@ define "Encounter with Comfort Measures Performed during Hospitalization":
     with "Comfort Measures Performed" ComfortMeasure
       such that start of ComfortMeasure.performed.toInterval() during Encounter.hospitalizationWithObservation()
 ```
+
 ### Conditions 
-_Reviewed 2024-06-25_ - Updates will be made based on discussion and reviewed with group
+_Updated 2025-01-04_
 
 **Change from 4.1.1**: QI-Core STU 6 defines two profiles:
 * [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns  
@@ -249,7 +248,8 @@ _Reviewed 2024-06-25_ - Updates will be made based on discussion and reviewed wi
 **Change from 4.1.1**: QI-Core STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  This concept should be modeled using the Claim profile and is discussed in the [Conditions present on admission](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns-QICore-v6.0.0#conditions-present-on-admission) section below .
 Measure developers need to consider their measure intent when building measure logic to look for conditions.  If the measure intent is looking to capture conditions that were present on admission or a principal diagnosis, the Claim profile is now used to access that billing related content.  Please reference the [Conditions present on admission](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns-QICore-v6.0.0#conditions-present-on-admission) section for patterns related to those concepts.
 
-## Active conditions
+#### Active conditions
+_Updated 2025-01-04_
 
 By default, Condition resources are characterized by the code element which is typically associated with a value set of diagnosis codes.
 
@@ -267,16 +267,18 @@ The [QICoreCommon]([https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki
 
 NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
-## Encounters with a condition
+#### Encounters with a condition
+_Updated 2025-01-04_
+
 New to STU 6.0 
 To determine a condition existed during the encounter, measure developers should use one of the following approaches:
 1.	Encounter.reasonCode = direct reference code or value set (of the Condition)
-2.	Encounter.reasonReference = ConditionProblemHealthConcern or ConditionEncounterDiagnosis
+2.	Encounter.reasonReference references ConditionProblemsHealthConcern or ConditionEncounterDiagnosis
 3.	Claim.diagnosis
 
 This is a change from 4.1.1 where measure developers used the Encounter.diagnosis= value set pattern.  Measure developers should note that not all EHRs will have both Encounter.reasonCode and Encounter.reasonReference and patterns are developed below to look for that information both ways to account for differences in EHR implementation. The following example combines the approaches from 1 and 2 above:
 
-```
+```cql
 define "Encounters with a Diabetes Condition":
   "Completed Encounters During the Measurement Period" CompletedEncounter
     where CompletedEncounter.reasonCode in "Diabetes"
@@ -287,16 +289,17 @@ define "Encounters with a Diabetes Condition":
 ```
 Alternatively, measure developers can use the CQMCommon library version 4 fluent function encounterDiagnosis to write the same logic as:
 
-```
+```cql
 define "Encounters with a Diabetes Condition": 
    "Completed Encounters During the Measurement Period" CompletedEncounter
-      where encounterDiagnosis(CompletedEncounter).diagnosis.code in "Diabetes"
+      where CompletedEncounter.reasonCode in "Diabetes"
+        or encounterDiagnosis(CompletedEncounter).code in "Diabetes"
 ```
 
-It is also important for measure developers to consider that if their clinical use case requires the use of prevalence period (i.e., onset to abatement time for a condition) or even just onset time, that will require the use of option 2 – the Encounter.reasonReference – format.  This is due to the fact that only referenced profiles provide ability to indicate onset and/or abatement times.
+It is also important for measure developers to consider that if their clinical use case requires the use of prevalence period (i.e., onset to abatement time for a condition) or even just onset time, that will require the use of option 2 – the Encounter.reasonReference to a ConditionProblemsHealthConcerns, because onset and/or abatement times are only available in the Condition resource.
 
-
-## History of a condition
+#### History of a condition
+_Updated 2025-01-04_
 
 **Change from 4.1.1** When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced. However, in QI-Core, because the two types of conditions are represented with different profiles, separate retrieve statements are used to gather both:
 
@@ -323,9 +326,10 @@ define "History of Diabetes":
   )
 ```
 
-## Onset, abatement, and prevalence period
+#### Onset, abatement, and prevalence period
+_Updated 2025-01-04_
 
-The Condition profiles define `onset` and `abatement` elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QI-Core profile for Condition constrains those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
+The Condition profiles define `onset` and `abatement` elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QI-Core profiles for Condition constrain those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
 
 ```cql
 define "Active Diabetes Conditions Onset During the Measurement Period":
@@ -335,10 +339,11 @@ define "Active Diabetes Conditions Onset During the Measurement Period":
 
 The `prevalenceInterval` function takes a Condition resource and returns the interval from the start of the onset to the end of the abatement. If the Condition is active (i.e. has a clinicalStatus of active, recurrence, or relapse), then the ending boundary of the interval is inclusive (i.e. closed). Otherwise, the ending boundary of the interval is exclusive (i.e. open). When looking for whether a condition was active at some point, use the prevalenceInterval function rather than looking at the status element only.
 
-## Conditions present on admission and principal diagnoses
-QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should be use the QI Core Claim profile.
+#### Conditions present on admission and principal diagnoses
+QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should use the QI Core Claim profile.
 
-### Present on Admission
+##### Present on Admission
+_Updated 2025-01-04_
 
 ```cql
 define "Encounter With Asthma Present On Admission":
@@ -375,7 +380,22 @@ code "POA-1": '1' from "Present On Admission Indicators"
 code "POA-U": 'U' from "Present On Admission Indicators"
 ```
 
-### Principal Diagnosis
+Note also that the above examples assume the `diagnosis` element is represented as a code rather than a reference. To account for both possibilities, use the isDiagnosisPresentOnAdmission fluent function:
+
+```cql
+define fluent function isDiagnosisPresentOnAdmission(encounter Encounter, diagnosisValueSet ValueSet, poaValueSet ValueSet):
+  exists (
+    (encounter.claimDiagnosis()) CD
+      where CD.onAdmission in poaValueSet
+        and (
+          CD.diagnosis in diagnosisValueSet
+            or CD.diagnosis.getCondition().code in diagnosisValueSet
+        )
+  )
+```
+
+##### Principal Diagnosis
+_Updated 2025-01-04_
 
 ```cql
 define "Encounter With Principal Diagnosis of Asthma":
@@ -400,7 +420,19 @@ define "Encounter With Principal Diagnosis of Asthma":
     )
 ```
 
-# Observations 
+Note that the above assume the `diagnosis` element of the claim diagnosis is represented as a code, as opposed to a reference. To account for both possibilities, use the `hasPrincipalDiagnosisOf` fluent function:
+
+```cql
+define fluent function hasPrincipalDiagnosisOf(encounter Encounter, valueSet ValueSet):
+  encounter E
+    let
+      PD: singleton from ((E.claimDiagnosis()) D where D.type.includesCode("Principal Diagnosis")),
+      CD: singleton from (([ConditionEncounterDiagnosis] union [ConditionProblemsHealthConcerns]) C where PD.diagnosis.references(C.id))
+	return PD.diagnosis in valueSet
+	  or CD.code in valueSet
+```
+
+### Observations 
 Reviewed 2024-06-25
 
 QI-Core defines a variety of profiles for use in accessing observations for a patient. Specifically, QI-Core includes the vital signs profiles defined in US Core such as blood pressure, body height and weight, and BMI. In addition, US Core includes two new profiles around pregnancy:
@@ -414,7 +446,7 @@ New QI-Core profiles added (since 4.1.1 and 5.0) include:
 
 In general, these profiles do not constrain the value of the status element, meaning that retrieves of these profiles will return observations in any status. As a modifier element, authors must consider the possible values of the observation status when determining how to filter the results of a retrieve of these profiles.
 
-## Vital Signs
+#### Vital Signs
 Reviewed 2024-06-25
 
 When using QI-Core to access profiled resources, the result of the retrieve will only include resources that conform to that profile. This means that the retrieve is effectively a filter by conformance, meaning that the expression does not need to provide filters for values that are fixed by the profile definition. When retrieving Respiratory rate, for example, this means that the expression does not need to test that the code of the Observation is the LOINC code for respiratory rate (9279-1), the retrieve will only result in observations that already have that code:
@@ -525,7 +557,7 @@ where PregStatus.status = 'final'
 and PregStatus.value = 'Pregnant'
 ```
 
-### [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
+##### [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
 This profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
 
 ```
@@ -535,7 +567,7 @@ where PregIntent.status = 'final'
 and PregIntent.value = 'No desire to become pregnant (finding)'
 ```
 
-### [Smoking Status](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-smokingstatus.html)
+##### [Smoking Status](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-smokingstatus.html)
 Reviewed 2024-06-25
 
 QI-Core includes the USCore [Smoking Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-smokingstatus.html) profile:
@@ -548,7 +580,7 @@ define SmokingStatus:
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
-### [Laboratory Result](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab.html)
+##### [Laboratory Result](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab.html)
 Reviewed 2024-06-25
 
 Laboratory results in QI-Core use the [LaboratoryResultObservation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-lab.html) profile. By default, Laboratory results in QI-Core are characterized by the code element.
@@ -559,7 +591,7 @@ define LaboratoryResultObservation:
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
-### [Clinical Test Result](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-clinical-test.html)
+##### [Clinical Test Result](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-clinical-test.html)
 Reviewed 2024-06-25
 
 Clinical test results **(including imaging results)** in QI-Core use the [ObservationClinicalResult](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-clinical-result.html) profile. By default, clinical test results in QI-Core are characterized by the code element.
@@ -571,7 +603,7 @@ define ObservationClinicalResult:
 ```
 
 
-### [Surveys and assessment](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) 
+##### [Surveys and assessment](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) 
 Reviewed 2024-06-25
 
 **New from 4.1.1** Surveys and assessments in QI-Core use the [ObservationScreeningAssessment](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observation-screening-assessment.html) profile. By default, survey observations in QI-Core are characterized by the code element.
@@ -582,7 +614,7 @@ define ObservationAssessemt:
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
-## Simple Observations (NEW)
+#### Simple Observations (NEW)
 Reviewed 2024-06-25
 
 In addition, QI-Core defines a [Simple Observation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QI-Core are characterized by the code element, which is typically filtered to a particular value set:
@@ -596,7 +628,7 @@ define "Pap Test with Results":
 
 NOTE: As with the other observation profiles, the status of a QI-Core Observation must be considered in order to ensure that the results of the expression will match measure intent. This typically means that the status element will be used in the expression as in the prior example.
 
-## Observations cancelled (not done)
+#### Observations cancelled (not done)
 Reviewed 2024-06-25
 
 QI-Core defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicate that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://build.fhir.org/ig/HL7/fhir-qi-core/branches/__default/StructureDefinition-qicore-taskrejected.html) with [focus](https://build.fhir.org/ig/HL7/fhir-qi-core/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](file:///C:/Users/42596/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/1092HCFW/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
@@ -609,7 +641,7 @@ define "Pap Test Rejected for Reason":
     where PapTestRequest.status = "active"
 ```
 
-### Observations Non-Patient (NEW)
+##### Observations Non-Patient (NEW)
 Reviewed 2024-06-25
 
 QI-Core defines an [ObservationNonPatient](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-nonpatient-observation.html) profile for evaluating resource use and availability rather than focusing on patients:
@@ -622,7 +654,7 @@ define "Hemodialysis machine availability":
       And Hemo.value ~ "Equipment available"
 
 ```
-# Medications
+### Medications
 (Reviewed 2024-08-06)
 FHIR defines several medication-related resources that are profiled for use in the US by US Core, and then by QI-Core for use in quality improvement artifacts. For background on the FHIR medication resources, see the [Medication module](https://hl7.org/fhir/medications-module.html) in the base FHIR specification. Additional guidance on how medication information is profiled within US Core can be found in the [Medication list guidance](https://hl7.org/fhir/us/core/STU6.1/medication-list.html) topic in the US Core implementation guide.  In comparison to STU 4.1.1, there are no new medication profiles added to STU6 of QI-Core.
 ## Medication ordered
@@ -638,7 +670,7 @@ define "Antithrombotic Therapy at Discharge":
 NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate active or filled prescriptions for medications in the Antithrombotic Therapy value set.
 NOTE: Because the MedicationRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression.
 
-## Medication not ordered
+#### Medication not ordered
 QI-Core defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference. Note that the profile includes _MedicationNotRequested.doNotPerform, fixed value = true_ to fulfill the use case asking that the medication order not occur (i.e. the Medication is prohibited). To fulfill the use case for which the user rejects a proposal to order a medication requires the TaskRejected profile
 
 
@@ -687,7 +719,7 @@ define "Exclusion Criteria":
 
 
 
-## Medication administered
+#### Medication administered
 QI-Core defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministration.html) profile to represent the administration of a medication to a patient. By default, MedicationAdministration resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
 ```
@@ -699,7 +731,7 @@ define "Low Dose Unfractionated Heparin Administration":
 
 NOTE: Because the MedicationAdministration profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `completed` status indicates the only completed medication administrations should be returned.
 
-## Medication not administered
+#### Medication not administered
 QI-Core defines the [MedicationAdministrationNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministrationnotdone.html) profile to represent documentation of the reason a medication administration did not occur. By default, MedicationAdministrationNotDone resources in QI-Core are characterized by the `medication` element, which can be represented as a code or a reference. Note that the MedicationAdministrationNotDone fulfills the use case indicating the user documented a reason for not administering the medication. 
 
 ```
@@ -711,7 +743,7 @@ define "Low Dose Unfractionated Heparin for VTE Prophylaxis Not Administered":
 
 NOTE: Because the MedicationAdministrationNotDone profile fixes the value of `status` to not-done, that element does not need to be tested in the expression.
 
-## Medication dispensed  
+#### Medication dispensed  
 QI-Core defines the [MedicationDispense](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationdispense.html) profile to represent the fulfillment of a medication request, either in a hospital or community pharmacy. By default, MedicationDispense resources in QI-Core are characterized by the `medication` element, which can be represented as a code or a reference.
 
 ```
@@ -722,7 +754,7 @@ define "Dementia Medication Dispensed":
 
 NOTE: Because the MedicationDispense profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case, the `active`, `completed`, and `on-hold` statuses are used to retrieve any positive dispensing event.
 
-## Medication not dispensed
+#### Medication not dispensed
 QI-Core defines the [MedicationDispenseDeclined](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationdispensedeclined.html) profile to represent documentation of the reason that a dispense did not occur. By default, MedicationDispenseDeclined resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
 
 ```
@@ -734,16 +766,16 @@ define "Dementia Medication Not Dispensed":
 
 NOTE: Because the MedicationDispenseDeclined profile fixes the value of the `status` element to `declined`, that element does not need to be tested in the expression.
 
-## Medication in use
+#### Medication in use
 In addition to medications ordered at discharge or administered in the hospital setting, measure developers may also want to look for medications that are currently in use by a patient outside the hospital setting or those medications not prescribed by a provider (commonly referred to as OTC or over the counter).  Two examples are shown below:
 
-### Medication in use 
+##### Medication in use 
 ```
 define "Antithrombotic Therapy Active":
   ["MedicationRequest": "Antithrombotic Therapy"] Antithrombotic
     where Antithrombotic.status = 'active'
 ```
-### Self-administered OTCs
+##### Self-administered OTCs
 ```
 define "Niacin OTC at home":
   ["MedicationRequest": "NiacinOTC"] Niacin
@@ -754,11 +786,11 @@ define "Niacin OTC at home":
 ```
 Note that 'Niacin.isCommunity' reflects the MedicationRequest category which indicates the setting in which the medication is taken (or is expected to be taken) is community.
 
-# Procedures
+### Procedures
 (Reviewed 2024-08-06)
 FHIR defines several procedure-related resources to support representing the proposal, planning, ordering, and performance of services and procedures for a patient. In comparison to STU 4.1.1, there are no new procedure profiles added to STU6 of QI-Core.
 
-## Procedure performed
+#### Procedure performed
 QI-Core defines the [Procedure](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-procedure.html) profile to represent an in-progress or complete procedure for a patient. By default, Procedure resources in QI-Core are characterized by the `code` element.
 
 ```
@@ -769,7 +801,7 @@ define "Application of Intermittent Pneumatic Compression Devices":
 
 NOTE: Because the Procedure profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression meets measure intent. In this case, `completed` status is used to indicate that only completed procedures should be returned.
 
-## Procedure not done
+#### Procedure not done
 QI-Core defines the [ProcedureNotDone](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-procedurenotdone.html) profile to represent documentation of the reason a particular procedure, or class of procedures, was not performed. By default, ProcedureNotDone resources in QI-Core are characterized by the `code` element.
 
 ```
@@ -781,7 +813,7 @@ define "Intermittent Pneumatic Compression Devices Not Applied":
 
 NOTE: Because the ProcedureNotDone profile fixes the value of the `status` element to `not-done`, that element does not need to be tested in the expression.
 
-## Procedure ordered
+#### Procedure ordered
 QI-Core defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicerequest.html) profile to represent the proposal, planning, or ordering of a particular service. By default, ServiceRequest resources in QI-Core are characterized by the `code` element.
 
 ```
@@ -795,7 +827,7 @@ NOTE: Because the ServiceRequest profile does not fix the value of the `status` 
 
 NOTE: Because the ServiceRequest profile fixes the value of the `doNotPerform` element to false if it is present, that element does not need to be tested in the expression. However, since real-world applications may not populate the value for doNotPerform unless it is _true_, the expression should include indication that doNotPerform is not null.  
 
-## Procedure not ordered
+#### Procedure not ordered
 
 1. _Search for procedure not ordered for a reason:_  
 
