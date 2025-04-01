@@ -342,6 +342,8 @@ The `prevalenceInterval` function takes a Condition resource and returns the int
 #### Conditions present on admission and principal diagnoses
 QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should use the QI Core Claim profile.
 
+> NOTE: Due to a known issue with cql-execution and functions that use parameters of type ValueSet, the patterns making use of `claimDiagnosis`, `principalDiagnosis`, and `principalProcedure` should be used until the MADiE development environment is updated to make use of a version of cql-execution that supports functions with parameters of type ValueSet.
+
 ##### Present on Admission
 _Updated 2025-01-04_
 
@@ -397,6 +399,9 @@ define fluent function isDiagnosisPresentOnAdmission(encounter Encounter, diagno
   )
 ```
 
+> NOTE: The isDiagnosisPresentOnAdmission function makes use of parameters with a type of ValueSet. Due to a known issue with cql-execution, this function should not be used until the MADiE environment has been update to use a version of cql-execution that can handle these types of parameters.
+
+
 ##### Principal Diagnosis
 _Updated 2025-01-04_
 
@@ -414,22 +419,19 @@ define "Encounter With Principal Diagnosis of Asthma":
       )
 ```
 
-Alternatively, this can be expressed by making use of the `claimDiagnosis` fluent function:
+Alternatively, this can be expressed by making use of the `principalDiagnosis` fluent function:
 
 ```cql
 define "Encounter With Principal Diagnosis of Asthma":
   [Encounter] E
     where exists (
-      (E.claimDiagnosis()) D
-        where D.type.includesCode("Principal Diagnosis")
-          and (
-            D.diagnosis in "Asthma"
-              or D.diagnosis.getCondition().code in "Asthma" 
-          )
+      (E.principalDiagnosis()) D
+        where D.diagnosis in "Asthma"
+          or D.diagnosis.getCondition().code in "Asthma" 
     )
 ```
 
-Note that the above assume the `diagnosis` element of the claim diagnosis is represented as a code, as opposed to a reference. To account for both possibilities, use the `hasPrincipalDiagnosisOf` fluent function:
+Note that the above can be further simplified by using the `hasPrincipalDiagnosisOf` fluent function:
 
 ```cql
 define fluent function hasPrincipalDiagnosisOf(encounter Encounter, valueSet ValueSet):
@@ -440,6 +442,8 @@ define fluent function hasPrincipalDiagnosisOf(encounter Encounter, valueSet Val
 	return PD.diagnosis in valueSet
 	  or CD.code in valueSet
 ```
+
+> NOTE: The hasPrincipalDiagnosisOf function makes use of parameters with a type of ValueSet. Due to a known issue with cql-execution, this function should not be used until the MADiE environment has been update to use a version of cql-execution that can handle these types of parameters.
 
 ### Observations 
 Reviewed 2024-06-25
