@@ -363,8 +363,11 @@ define "Encounter With Asthma Present On Admission":
   [Encounter] E
     where exists (
       (E.claimDiagnosis()) D
-        where D.diagnosis in "Asthma"
-          and D.onAdmission ~ "POA-Y"
+        where D.onAdmission ~ "POA-Y"
+          and (
+            D.diagnosis in "Asthma"
+              or D.diagnosis.getCondition().code in "Asthma" 
+          )
     )
 ```
 
@@ -404,8 +407,11 @@ define "Encounter With Principal Diagnosis of Asthma":
       claim: ("Patient Claim" C where exists (C.item I where I.encounter.references(E))),
       claimItem: (claim.item I where I.encounter.references(E))
       claimDiagnosis: (claim.diagnosis D where D.sequence in claimItem.diagnosisSequence)
-    where claimDiagnosis.diagnosis in "Asthma"
-      and claimDiagnosis.type.includesCode("Principal Diagnosis")
+    where claimDiagnosis.type.includesCode("Principal Diagnosis")
+      and (
+        claimDiagnosis.diagnosis in "Asthma"
+          or claimDiagnosis.diagnosis.getCondition().code in "Asthma" 
+      )
 ```
 
 Alternatively, this can be expressed by making use of the `claimDiagnosis` fluent function:
@@ -415,8 +421,11 @@ define "Encounter With Principal Diagnosis of Asthma":
   [Encounter] E
     where exists (
       (E.claimDiagnosis()) D
-        where D.diagnosis in "Asthma"
-          and D.type.includesCode("Principal Diagnosis")
+        where D.type.includesCode("Principal Diagnosis")
+          and (
+            D.diagnosis in "Asthma"
+              or D.diagnosis.getCondition().code in "Asthma" 
+          )
     )
 ```
 
