@@ -239,7 +239,7 @@ define "Encounter with Comfort Measures Performed during Hospitalization":
 ```
 
 ### Conditions 
-_Updated 2025-01-04_
+_Reviewed 2025-04-01_
 
 **Change from 4.1.1**: QI-Core STU 6 defines two profiles:
 * [ConditionProblemsHealthConcerns](https://hl7.org/fhir/us/qicore/STU5/StructureDefinition-qicore-condition-problems-health-concerns.html) profile to represent information about patient problems and health concerns  
@@ -249,7 +249,7 @@ _Updated 2025-01-04_
 Measure developers need to consider their measure intent when building measure logic to look for conditions.  If the measure intent is looking to capture conditions that were present on admission or a principal diagnosis, the Claim profile is now used to access that billing related content.  Please reference the [Conditions present on admission](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns-QICore-v6.0.0#conditions-present-on-admission) section for patterns related to those concepts.
 
 #### Active conditions
-_Updated 2025-01-04_
+_Reviewed 2025-04-01_
 
 By default, Condition resources are characterized by the code element which is typically associated with a value set of diagnosis codes.
 
@@ -268,7 +268,7 @@ The [QICoreCommon]([https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki
 NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
 #### Encounters with a condition
-_Updated 2025-01-04_
+_Reviewed 2025-04-01_
 
 New to STU 6.0 
 To determine a condition existed during the encounter, measure developers should use one of the following approaches:
@@ -299,7 +299,7 @@ define "Encounters with a Diabetes Condition":
 It is also important for measure developers to consider that if their clinical use case requires the use of prevalence period (i.e., onset to abatement time for a condition) or even just onset time, that will require the use of option 2 – the Encounter.reasonReference to a ConditionProblemsHealthConcerns, because onset and/or abatement times are only available in the Condition resource.
 
 #### History of a condition
-_Updated 2025-01-04_
+_Reviewed 2025-04-01_
 
 **Change from 4.1.1** When looking for history of a condition, clinical status and whether or not the condition is documented as a problem list, health concern, or encounter diagnosis are typically less relevant, so those elements are not typically referenced. However, in QI-Core, because the two types of conditions are represented with different profiles, separate retrieve statements are used to gather both:
 
@@ -327,7 +327,7 @@ define "History of Diabetes":
 ```
 
 #### Onset, abatement, and prevalence period
-_Updated 2025-01-04_
+_Reviewed 2025-04-01_
 
 The Condition profiles define `onset` and `abatement` elements that specify the prevalence period of the condition. The elements can be specified as choices of various types to allow systems flexibility in the way that information is represented. The QI-Core profiles for Condition constrain those choices to only those that support actual computation of a prevalence period, and the QICoreCommon library defines `abatementInterval` and `prevalenceInterval` functions to facilitate accessing this information:
 
@@ -345,7 +345,7 @@ QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmiss
 > NOTE: Due to a known issue with cql-execution and functions that use parameters of type ValueSet, the patterns making use of `claimDiagnosis`, `principalDiagnosis`, and `principalProcedure` should be used until the MADiE development environment is updated to make use of a version of cql-execution that supports functions with parameters of type ValueSet.
 
 ##### Present on Admission
-_Updated 2025-01-04_
+_Reviewed 2025-04-01_
 
 ```cql
 define "Encounter With Asthma Present On Admission":
@@ -403,7 +403,7 @@ define fluent function isDiagnosisPresentOnAdmission(encounter Encounter, diagno
 
 
 ##### Principal Diagnosis
-_Updated 2025-01-04_
+_Reviewed 2025-04-01_
 
 ```cql
 define "Encounter With Principal Diagnosis of Asthma":
