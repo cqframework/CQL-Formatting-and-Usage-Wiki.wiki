@@ -293,7 +293,7 @@ Alternatively, measure developers can use the CQMCommon library version 4 fluent
 define "Encounters with a Diabetes Condition": 
    "Completed Encounters During the Measurement Period" CompletedEncounter
       where CompletedEncounter.reasonCode in "Diabetes"
-        or encounterDiagnosis(CompletedEncounter).code in "Diabetes"
+        or CompletedEncounter.encounterDiagnosis().code in "Diabetes"
 ```
 
 It is also important for measure developers to consider that if their clinical use case requires the use of prevalence period (i.e., onset to abatement time for a condition) or even just onset time, that will require the use of option 2 – the Encounter.reasonReference to a ConditionProblemsHealthConcerns, because onset and/or abatement times are only available in the Condition resource.
