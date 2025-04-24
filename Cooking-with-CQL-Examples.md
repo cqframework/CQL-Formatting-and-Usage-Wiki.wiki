@@ -16,6 +16,11 @@ This page provides an index to the examples developed as part of the Cooking wit
 4. Reprise QICore 6 Change Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/90)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4)
+     * [4:20](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=260) - CQL Errata
+     * [5:22](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=322) - Common CQL Assets for FHIR, US-based (Upcoming Ballot)
+     * [6:55](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=415) - Claim Diagnosis and Principal Procedure
+     * [45:45](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=2745) - Reprise QI-Core 6.0.0 Change Review
 
 ## Cooking with CQL - Session 89 - 2025-1-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89/_Agenda.md):
