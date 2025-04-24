@@ -1,5 +1,13 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 91 - 2025-04-24
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91/_Agenda.md):
+1. Reminder: CQL Common Assets for FHIR (US-Based) is currently in Ballot (https://hl7.org/fhir/us/cql/2025May/)
+1. CQL Cheat Sheet: https://bit.ly/cql-cheat-sheet 
+1. CQL 2.0 Feature Review
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91)
+
 ## Cooking with CQL - Session 90 - 2025-3-27 
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/90/_Agenda.md):
 1. CQL Errata (Publication)
@@ -7,7 +15,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 3. Claim Diagnosis and Principal Procedure
 4. Reprise QICore 6 Change Review
 
-* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89)
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/90)
 
 ## Cooking with CQL - Session 89 - 2025-1-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89/_Agenda.md):
