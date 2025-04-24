@@ -3,7 +3,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 ## Cooking with CQL - Session 91 - 2025-04-24
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91/_Agenda.md):
 1. Reminder: CQL Common Assets for FHIR (US-Based) is currently in Ballot (https://hl7.org/fhir/us/cql/2025May/)
-1. CQL Cheat Sheet: https://bit.ly/cql-cheat-sheet 
+1. [CQL Cheat Sheet](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/CheatSheet/CQL%20Cheat%20Sheet.pdf)
 1. CQL 2.0 Feature Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91)
