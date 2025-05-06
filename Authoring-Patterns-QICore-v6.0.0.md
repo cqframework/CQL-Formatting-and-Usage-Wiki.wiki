@@ -250,7 +250,7 @@ _Reviewed 2025-04-01_
 Measure developers need to consider their measure intent when building measure logic to look for conditions.  If the measure intent is looking to capture conditions that were present on admission or a principal diagnosis, the Claim profile is now used to access that billing related content.  Please reference the [Conditions present on admission](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns-QICore-v6.0.0#conditions-present-on-admission) section for patterns related to those concepts.
 
 #### Active conditions
-_Updated 2025-05-06_
+_Reviewed 2025-05-06_
 
 By default, Condition resources are characterized by the code element which is typically associated with a value set of diagnosis codes.
 
@@ -271,7 +271,7 @@ NOTE: The isActive function makes use of the `clinicalStatus` element of the Con
 NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
 #### Encounters with a condition
-_Updated 2025-05-01_
+_Reviewed 2025-05-06_
 
 New to STU 6.0 
 To determine a condition existed during the encounter, measure developers should use one of the following approaches:
