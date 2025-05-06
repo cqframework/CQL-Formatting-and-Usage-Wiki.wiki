@@ -271,7 +271,7 @@ NOTE: The isActive function makes use of the `clinicalStatus` element of the Con
 NOTE: If measure intent is such that condition information should be considered whether it is problem list, health concern, or encounter diagnosis, the category check can be omitted.
 
 #### Encounters with a condition
-_Reviewed 2025-04-01_
+_Updated 2025-05-01_
 
 New to STU 6.0 
 To determine a condition existed during the encounter, measure developers should use one of the following approaches:
