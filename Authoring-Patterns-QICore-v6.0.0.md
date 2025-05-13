@@ -290,7 +290,7 @@ define "Encounters with a Diabetes Condition":
           where CompletedEncounter.reasonReference.references(DiabetesCondition)
       )
 ```
-Alternatively, measure developers can use the CQMCommon library version 4 fluent function encounterDiagnosis to write the same logic as:
+Alternatively, measure developers can use the CQMCommon library fluent function encounterDiagnosis to write the same logic as:
 
 ```cql
 define "Encounters with a Diabetes Condition": 
@@ -345,7 +345,6 @@ The `prevalenceInterval` function takes a Condition resource and returns the int
 #### Conditions present on admission and principal diagnoses
 QICore STU6 no longer supports the use of the Encounter.diagnosisPresentOnAdmission element.  To express the concept of a condition present on admission, measure developers should use the QI Core Claim profile.
 
-> NOTE: Due to a known issue with cql-execution and functions that use parameters of type ValueSet, the patterns making use of `claimDiagnosis`, `principalDiagnosis`, and `principalProcedure` should be used until the MADiE development environment is updated to make use of a version of cql-execution that supports functions with parameters of type ValueSet.
 
 ##### Present on Admission
 _Reviewed 2025-04-01_
@@ -361,7 +360,7 @@ define "Encounter With Asthma Present On Admission":
       and claimDiagnosis.onAdmission ~ "POA-Y"
 ```
 
-Alternatively, this can be expressed by making use of the `claimDiagnosis` fluent function:
+Alternatively, this can be expressed by making use of the `claimDiagnosis` fluent function found in the CQMCommon library:
 
 ```cql
 define "Encounter With Asthma Present On Admission":
@@ -402,9 +401,6 @@ define fluent function isDiagnosisPresentOnAdmission(encounter Encounter, diagno
   )
 ```
 
-> NOTE: The isDiagnosisPresentOnAdmission function makes use of parameters with a type of ValueSet. Due to a known issue with cql-execution, this function should not be used until the MADiE environment has been update to use a version of cql-execution that can handle these types of parameters.
-
-
 ##### Principal Diagnosis
 _Reviewed 2025-04-01_
 
@@ -422,7 +418,7 @@ define "Encounter With Principal Diagnosis of Asthma":
       )
 ```
 
-Alternatively, this can be expressed by making use of the `principalDiagnosis` fluent function:
+Alternatively, this can be expressed by making use of the `principalDiagnosis` fluent function found in the CQM Common library:
 
 ```cql
 define "Encounter With Principal Diagnosis of Asthma":
@@ -445,8 +441,6 @@ define fluent function hasPrincipalDiagnosisOf(encounter Encounter, valueSet Val
 	return PD.diagnosis in valueSet
 	  or CD.code in valueSet
 ```
-
-> NOTE: The hasPrincipalDiagnosisOf function makes use of parameters with a type of ValueSet. Due to a known issue with cql-execution, this function should not be used until the MADiE environment has been update to use a version of cql-execution that can handle these types of parameters.
 
 ### Observations 
 Reviewed 2024-06-25
