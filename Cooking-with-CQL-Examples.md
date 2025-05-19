@@ -7,6 +7,29 @@ This page provides an index to the examples developed as part of the Cooking wit
 1. CQL 2.0 Feature Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4)
+     * [3:41](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=260) - Reminder: CQL Common Assets for FHIR (US based) – Ballot
+     * [4:57](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=297) - CQL Cheat Sheet
+     * [5:40](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=340) - CQL 2.0 Feature Review Overview
+          * [8:19](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=499) - Normative Candidates
+               * [8:46](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=526) - Comment Tags
+               * [10:18](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=618) - Aggregate Clause
+               * [10:55](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=655) - Fluent Functions
+               * [11:14](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=674) - Data Types
+               * [12:30](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=750) - Media Types
+          * [13:40](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=820) - New Features for Trial Use
+               * [13:49](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=829) - Conformance
+               * [16:20](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=980) - Formalized Error Reporting
+               * [19:25](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1165) - Formalized JSON Serialization
+               * [21:27](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1287) - FHIRPath Updates
+               * [23:45](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1425) - Language Features
+                    * [23:50](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1430) - Default Comparison Precision
+                    * [25:59](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1559) - Additional Terminology Operators
+                    * [30:18](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1818) - Support Type Declarations
+                    * [35:56](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2156) - Improved Library Organization and Usage
+               * [39:00](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2340) - Improved Implementer Support
+                    * [39:05](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2345) - Simplifying ELM
+                    * [40:08](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2408) - Standard Libraries
 
 ## Cooking with CQL - Session 90 - 2025-3-27 
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/90/_Agenda.md):
