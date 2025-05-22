@@ -1,5 +1,13 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 92 - 2025-05-22
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/92/_Agenda.md):
+1. Derived Model Info Support
+2. USCore 7.0.0 and QICore 7.0.0
+3. FHIRCommon, USCoreCommon, QICoreCommon
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/92)
+
 ## Cooking with CQL - Session 91 - 2025-04-24
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91/_Agenda.md):
 1. Reminder: CQL Common Assets for FHIR (US-Based) is currently in Ballot (https://hl7.org/fhir/us/cql/2025May/)
