@@ -940,7 +940,9 @@ define "Statin Allergy Intolerance":
       or StatinAllergyIntolerance.clinicalStatus ~ QICoreCommon."allergy-active"
 ```
 
-> NOTE: Because the AllergyIntolerance profile does not constrain the values of the `clinicalStatus` or `verificationStatus` elements of the resource, authors must consider the possible values of these elements to ensure the expression matches measure intent. In this case, the `clinicalStatus`, if present, must be `"allergy-active"`.
+> NOTE: Because the AllergyIntolerance profile does not constrain the values of the `clinicalStatus` or `verificationStatus` elements of the resource, authors must consider the possible values of these elements to ensure the expression matches measure intent. In this case, the `clinicalStatus`, if present, must be `"allergy-active"`. 
+
+In retrospective cases, the logic will be evaluated on data that exists at the time of evaluation. This means that while a given condition may have been active during the measurement period, it might no longer be active when the measure is run. As such, work is on going as of May 2025 to develop a more reliable way to determine whether an allergy was active at some point in time. 
 
 #### No known allergies
 
