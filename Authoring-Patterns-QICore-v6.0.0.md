@@ -714,7 +714,7 @@ FHIR defines several medication-related resources that are profiled for use in t
 QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference.
 ```
 define "Antithrombotic Therapy at Discharge":
-  ["MedicationRequest": medication in "Antithrombotic Therapy"] Antithrombotic
+  ["MedicationRequest": in "Antithrombotic Therapy"] Antithrombotic
     where (Antithrombotic.isCommunity() or Antithrombotic.isDischarge())
       and Antithrombotic.status in { 'active', 'completed' }
       and Antithrombotic.intent = 'order'
@@ -777,7 +777,7 @@ QI-Core defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/St
 
 ```
 define "Low Dose Unfractionated Heparin Administration":
-  ["MedicationAdministration": medication in "Low Dose Unfractionated Heparin for VTE Prophylaxis"] VTEMedication
+  ["MedicationAdministration": in "Low Dose Unfractionated Heparin for VTE Prophylaxis"] VTEMedication
     where VTEMedication.status = 'completed'
       and VTEMedication.category ~ QICoreCommon."Inpatient"
 ```
