@@ -7,6 +7,17 @@ This page provides an index to the examples developed as part of the Cooking wit
 3. FHIRCommon, USCoreCommon, QICoreCommon
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/92)
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4)
+     * [3:30](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=210) - Derived Model Info Support 
+     * [12:07](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=727) - QI-Core 7.0 and US Core 7.0 Update 
+          * [12:43](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=763) - Narrative Summaries 
+          * [13:58](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=838) - QI Elements 
+          * [14:43](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=883) - Negation Profiles 
+          * [18:02](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1082) - Derived Model Info 
+     * [23:55](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1435) - Common Libraries – FHIRCommon, USCoreCommon, QICoreCommon 
+          * [29:01](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1741) - FHIRCommon Changes 
+          * [31:54](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1914) - USCoreCommon Changes 
+          * [32:40](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1960) - QICoreCommon Changes 
 
 ## Cooking with CQL - Session 91 - 2025-04-24
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91/_Agenda.md):
