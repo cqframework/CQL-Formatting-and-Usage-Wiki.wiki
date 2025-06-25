@@ -601,24 +601,49 @@ Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
 ## New US Core profiles referenced in QI-Core:  
 ### [Pregnancy Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
-This profile sets minimum expectations for the Observation resource to record, search, and fetch the “state or condition of being pregnant”. For measure developers looking to capture a pregnancy status, the following pattern can be used:
+QICore 6.0.0 allows for the presence of pregnancy to be represented in multiple profile resources. While the US Core profile USCoreObservationPregnancyStatusProfile allows for the representation of pregnancy as an Observation, QICore 6.0.0 allows for pregnancy to be represented in a Condition resource - specifically in the ConditionEncounterDiagnosis or ConditionProblemsHealthConcerns profiles.
+
+To determine if an individual is pregnant, the following approach may be used to consider all three approaches: 
 
 ```
-define "Currently pregnant":
-["USCorePregnancyStatusProfile"] PregStatus
-where PregStatus.status = 'final'
-and PregStatus.value = 'Pregnant'
+valueset "Pregancy Condition Codes" 'TBD'
+codesystem "SNOMEDCT": 'http://snomed.info/sct'
+code "Pregnant": '77386006' from "SNOMEDCT" display 'Pregnant (finding)'
+ 
+
+
+define "Has Positive Pregnancy Observation":
+  exists ([USCoreObservationPregnancyStatusProfile] PregStatus
+    where PregStatus.status = 'final'
+      and PregStatus.value ~ "Pregnant" 
+      and PregStatus.effective during "Measurement Period")
+     
+      
+define "Positive Pregnancy Condition":
+   [ConditionEncounterDiagnosis] PregCondition
+    where 
+      PregCondition.code in "Pregancy Condition Codes" 
+      
+
+define "Positive Pregnancy Concern":
+   [ConditionProblemsHealthConcerns] PregConcern
+    where PregConcern.code in "Pregancy Condition Codes"
+          and PregConcern.clinicalStatus ~  "active"
+          and PregConcern.verificationStatus ~ "confirmed"
+          and PregConcern.prevalenceInterval() starts during "Measurement Period"
+        
+
+define isPregnant:
+  "Has Positive Pregnancy Observation" 
+   or exists ("Positive Pregnancy Condition" union "Positive Pregnancy Concern")
 ```
+Note that the examples above assume the existence of a ValueSet "Pregnancy Condition Codes" containing codes pertaining to pregnancy conditions.
+
+If a use case requires the use of prevalence period (onset and/or abatement time for a condition), it will require the use of ConditionProblemsHealthConcerns or ConditionEncounterDiagnosis profiles because onset and/or abatement times are only available in the Condition resource.
 
 ##### [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
 This profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
 
-```
-define "Pregnancy Intent":
-["USCorePregnancyIntentProfile"] PregIntent
-where PregIntent.status = 'final'
-and PregIntent.value = 'No desire to become pregnant (finding)'
-```
 
 ##### [Smoking Status](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-smokingstatus.html)
 Reviewed 2024-06-25
