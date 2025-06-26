@@ -1,5 +1,12 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqm@icf.com.
 
+## Cooking with CQL - Session 93 - 2025-06-26
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/93/_Agenda.md):
+1. CMS Connectathon Outreach
+1. CAUTI: https://www.cdc.gov/nhsn/pdfs/pscmanual/7psccauticurrent.pdf
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/93)
+
 ## Cooking with CQL - Session 92 - 2025-05-22
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/92/_Agenda.md):
 1. Derived Model Info Support
