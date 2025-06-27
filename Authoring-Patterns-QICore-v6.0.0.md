@@ -599,8 +599,8 @@ define PulseOximetry:
 
 Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
-## New US Core profiles referenced in QI-Core:  
-### [Pregnancy Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
+  
+#### [Pregnancy Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
 QICore 6.0.0 allows for the presence of pregnancy to be represented in multiple profile resources. While the US Core profile USCoreObservationPregnancyStatusProfile allows for the representation of pregnancy as an Observation, QICore 6.0.0 allows for pregnancy to be represented in a Condition resource - specifically in the ConditionEncounterDiagnosis or ConditionProblemsHealthConcerns profiles.
 
 To determine if an individual is pregnant, the following approach may be used to consider all three approaches: 
@@ -612,20 +612,20 @@ code "Pregnant": '77386006' from "SNOMEDCT" display 'Pregnant (finding)'
  
 
 
-define "Has Positive Pregnancy Observation":
-  exists ([USCoreObservationPregnancyStatusProfile] PregStatus
+define "Positive Pregnancy Observation":
+  [USCoreObservationPregnancyStatusProfile] PregStatus
     where PregStatus.status = 'final'
       and PregStatus.value ~ "Pregnant" 
-      and PregStatus.effective during "Measurement Period")
+      and PregStatus.effective during "Measurement Period"
      
       
-define "Positive Pregnancy Condition":
+define "Pregnancy Encounter Diagnosis":
    [ConditionEncounterDiagnosis] PregCondition
     where 
       PregCondition.code in "Pregancy Condition Codes" 
       
 
-define "Positive Pregnancy Concern":
+define "Pregnancy Condition":
    [ConditionProblemsHealthConcerns] PregConcern
     where PregConcern.code in "Pregancy Condition Codes"
           and PregConcern.clinicalStatus ~  "active"
@@ -633,11 +633,12 @@ define "Positive Pregnancy Concern":
           and PregConcern.prevalenceInterval() starts during "Measurement Period"
         
 
-define isPregnant:
-  "Has Positive Pregnancy Observation" 
-   or exists ("Positive Pregnancy Condition" union "Positive Pregnancy Concern")
+define IsPregnant:
+  exists "Positive Pregnancy Observation" 
+  or exists "Pregnancy Condition"
+  or exists "Pregnancy Encounter Diagnosis"
 ```
-Note that the examples above assume the existence of a ValueSet "Pregnancy Condition Codes" containing codes pertaining to pregnancy conditions.
+Note that the examples above assume the existence of a ValueSet "Pregnancy Condition Codes" containing codes pertaining to conditions while pregnant.
 
 If a use case requires the use of prevalence period (onset and/or abatement time for a condition), it will require the use of ConditionProblemsHealthConcerns or ConditionEncounterDiagnosis profiles because onset and/or abatement times are only available in the Condition resource.
 
