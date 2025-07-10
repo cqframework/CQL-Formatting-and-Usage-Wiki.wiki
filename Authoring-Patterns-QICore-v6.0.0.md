@@ -703,6 +703,7 @@ define "Pap Test with Results":
   ["SimpleObservation": "Pap Test"] PapTest
     where PapTest.value is not null
       and PapTest.status in { 'final', 'amended', 'corrected', 'preliminary' }
+      and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(PapTest) and TaskReject.code ~ "fulfill")
 ```
 
 NOTE: As with the other observation profiles, the status of a QI-Core Observation must be considered in order to ensure that the results of the expression will match measure intent. This typically means that the status element will be used in the expression as in the prior example.
@@ -762,6 +763,7 @@ define "Antithrombotics Prohibited for Reason":
       and (NoAntithromboticDischarge.isCommunity() or NoAntithromboticDischarge.isDischarge())
       and NoAntithromboticDischarge.status in { 'active', 'completed' }
       and NoAntithromboticDischarge.intent = 'order'
+      and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(Antithrombotic) and TaskReject.code ~ "fulfill")
 ```
 
 NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate no active or filled prescriptions for medications in the Antithrombotic Therapy value set.  
@@ -899,6 +901,7 @@ QI-Core defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/StructureDef
 define "Intermittent Pneumatic Compression Devices Ordered":
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
     where DeviceOrdered.status in { 'active', 'completed', 'on-hold' }
+          and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(DeviceOrdered) and TaskReject.code ~ "fulfill")          
 ```
 NOTE: ServiceRequest is the appropriate profile to retrieve information about orders for non-patient use devices such as the example intermittent pneumatic compression devices (IPC). If the order was for a patient-use device, the appropriate profile would be DeviceRequest.  
 
@@ -950,6 +953,7 @@ define "Device Indicating Frailty":
   [DeviceRequest: "Frailty Device"] FrailtyDeviceOrder
     where FrailtyDeviceOrder.status in { 'active', 'on-hold', 'completed' }
       and FrailtyDeviceOrder.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
+      and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(FrailtyDeviceOrder) and TaskReject.code ~ "fulfill")
 ```
 
 > NOTE: Because the DeviceRequest profile does not fix the value of the `status` element, authors must consider all the possible values of the element to ensure the expression matches measure intent. In this case the `active`, `completed` and `on-hold` statuses are used to ensure a positive device order.
