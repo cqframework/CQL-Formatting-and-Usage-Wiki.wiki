@@ -745,6 +745,7 @@ define "Antithrombotic Therapy at Discharge":
     where (Antithrombotic.isCommunity() or Antithrombotic.isDischarge())
       and Antithrombotic.status in { 'active', 'completed' }
       and Antithrombotic.intent = 'order'
+      and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(Antithrombotic) and TaskReject.code ~ "fulfill")
 ```
 
 NOTE: Because the `status` element is a modifier that is not constrained by the profile to a specific value or value set, authors must consider all the possible values of the status to ensure the expression matches measure intent. In this case the statuses of `active` and `completed` indicate active or filled prescriptions for medications in the Antithrombotic Therapy value set.
