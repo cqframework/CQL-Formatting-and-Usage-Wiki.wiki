@@ -600,8 +600,10 @@ define PulseOximetry:
 Note that Oxygen Saturation is now part of the pulse oximetry profile.
 
   
-#### [Pregnancy Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html)
-QICore 6.0.0 allows for the presence of pregnancy to be represented in multiple profile resources. While the US Core profile USCoreObservationPregnancyStatusProfile allows for the representation of pregnancy as an Observation, QICore 6.0.0 allows for pregnancy to be represented in a Condition resource - specifically in the ConditionEncounterDiagnosis or ConditionProblemsHealthConcerns profiles.
+#### Pregnancy Status
+_Reviewed 2025-07-22_
+
+QICore 6.0.0 allows for the presence of pregnancy to be represented in multiple profile resources. The US Core profile [Pregnancy Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancystatus.html) allows for the representation of pregnancy as an Observation. Pregnancy may also be represented as a Condition in QICore 6.0.0 allows using the ConditionEncounterDiagnosis or ConditionProblemsHealthConcerns profiles.
 
 To determine if an individual is pregnant, the following approach may be used to consider all three approaches: 
 
@@ -610,35 +612,32 @@ valueset "Pregancy Condition Codes" 'TBD'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 code "Pregnant": '77386006' from "SNOMEDCT" display 'Pregnant (finding)'
  
-
-
 define "Positive Pregnancy Observation":
-  [USCoreObservationPregnancyStatusProfile] PregStatus
-    where PregStatus.status = 'final'
-      and PregStatus.value ~ "Pregnant" 
-      and PregStatus.effective during "Measurement Period"
-     
+  [USCoreObservationPregnancyStatusProfile] PregnancyStatus
+    where PregnancyStatus.status = 'final'
+      and PregnancyStatus.value ~ "Pregnant" 
+      and PregnancyStatus.effective during "Measurement Period"
       
 define "Pregnancy Encounter Diagnosis":
-   [ConditionEncounterDiagnosis] PregCondition
-    where 
-      PregCondition.code in "Pregancy Condition Codes" 
+  [ConditionEncounterDiagnosis] EncounterDiagnosis
+    with "Inpatient Encounter" Encounter such that EncounterDiagnosis.prevalenceInterval() overlaps Encounter.period
+    where EncounterDiagnosis.code in "Pregancy Condition Codes" 
       
-
 define "Pregnancy Condition":
-   [ConditionProblemsHealthConcerns] PregConcern
-    where PregConcern.code in "Pregancy Condition Codes"
-          and PregConcern.clinicalStatus ~  "active"
-          and PregConcern.verificationStatus ~ "confirmed"
-          and PregConcern.prevalenceInterval() starts during "Measurement Period"
-        
+  [ConditionProblemsHealthConcerns] Condition
+    where Condition.code in "Pregancy Condition Codes"
+      and Condition.clinicalStatus ~  "active"
+      and Condition.verificationStatus ~ "confirmed"
+      and Condition.prevalenceInterval() starts during "Measurement Period"
 
 define IsPregnant:
   exists "Positive Pregnancy Observation" 
-  or exists "Pregnancy Condition"
-  or exists "Pregnancy Encounter Diagnosis"
+    or exists "Pregnancy Condition"
+    or exists "Pregnancy Encounter Diagnosis"
 ```
 Note that the examples above assume the existence of a ValueSet "Pregnancy Condition Codes" containing codes pertaining to conditions while pregnant.
+
+In addition, the "Pregnancy Encounter Diagnosis" criteria is assuming the existence of an "Inpatient Encounter" expression that constraints the encounter diagnoses to the measurement period.
 
 If a use case requires the use of prevalence period (onset and/or abatement time for a condition), it will require the use of ConditionProblemsHealthConcerns or ConditionEncounterDiagnosis profiles because onset and/or abatement times are only available in the Condition resource.
 
