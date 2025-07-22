@@ -620,7 +620,7 @@ define "Positive Pregnancy Observation":
       
 define "Pregnancy Encounter Diagnosis":
   [ConditionEncounterDiagnosis] EncounterDiagnosis
-    with "Inpatient Encounter" Encounter
+    with "Encounters" Encounter
       such that EncounterDiagnosis.encounter.references(Encounter)
     where EncounterDiagnosis.code in "Pregancy Condition Codes" 
       
@@ -638,7 +638,7 @@ define IsPregnant:
 ```
 Note that the examples above assume the existence of a ValueSet "Pregnancy Condition Codes" containing codes pertaining to conditions while pregnant.
 
-In addition, the "Pregnancy Encounter Diagnosis" criteria is assuming the existence of an "Inpatient Encounter" expression that constraints the encounter diagnoses to the measurement period.
+In addition, the "Pregnancy Encounter Diagnosis" criteria is assuming the existence of an "Encounters" expression that constraints the encounter diagnoses to measure intent as well as the measurement period.
 
 If a use case requires the use of prevalence period (onset and/or abatement time for a condition), it will require the use of ConditionProblemsHealthConcerns or ConditionEncounterDiagnosis profiles because onset and/or abatement times are only available in the Condition resource.
 
