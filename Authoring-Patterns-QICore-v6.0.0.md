@@ -608,7 +608,8 @@ QICore 6.0.0 allows for the presence of pregnancy to be represented in multiple 
 To determine if an individual is pregnant, the following approach may be used to consider all three approaches: 
 
 ```
-valueset "Pregancy Condition Codes" 'TBD'
+valueset "Pregancy Condition Codes": 'TBD'
+valueset "Pregnancy Test Codes": 'TBD'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 code "Pregnant": '77386006' from "SNOMEDCT" display 'Pregnant (finding)'
  
@@ -616,7 +617,13 @@ define "Positive Pregnancy Observation":
   [USCoreObservationPregnancyStatusProfile] PregnancyStatus
     where PregnancyStatus.status = 'final'
       and PregnancyStatus.value ~ "Pregnant" 
-      and PregnancyStatus.effective during "Measurement Period"
+      and PregnancyStatus.effective.toInterval() during "Measurement Period"
+
+define "Positive Pregnancy Test Result":
+  ["Laboratory Result Observation": "Pregnancy Test Codes"] PregnancyTest
+    where PregnancyTest.status = 'final'
+      and PregnancyTest.value ~ "Positive"
+      and PregnancyTest.effective.toInterval() during "Measurement Period"
       
 define "Pregnancy Encounter Diagnosis":
   [ConditionEncounterDiagnosis] EncounterDiagnosis
