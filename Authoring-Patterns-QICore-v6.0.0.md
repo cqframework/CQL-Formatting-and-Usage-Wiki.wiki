@@ -612,6 +612,7 @@ valueset "Pregancy Condition Codes": 'TBD'
 valueset "Pregnancy Test Codes": 'TBD'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 code "Pregnant": '77386006' from "SNOMEDCT" display 'Pregnant (finding)'
+code "Positive": 'positive' from "Interpretation Codes"
  
 define "Positive Pregnancy Observation":
   [USCoreObservationPregnancyStatusProfile] PregnancyStatus
@@ -640,6 +641,7 @@ define "Pregnancy Condition":
 
 define IsPregnant:
   exists "Positive Pregnancy Observation" 
+    or exists "Positive Pregnancy Test"
     or exists "Pregnancy Condition"
     or exists "Pregnancy Encounter Diagnosis"
 ```
