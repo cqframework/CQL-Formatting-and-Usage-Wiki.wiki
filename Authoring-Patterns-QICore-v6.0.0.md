@@ -705,7 +705,7 @@ define ObservationAssessemt:
 ```
 
 #### Simple Observations (NEW)
-Reviewed 2024-06-25
+_Reviewed 2025-07-22_
 
 In addition, QI-Core defines a [Simple Observation](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-simple-observation.html) profile for use when accessing observations that are not covered by the specific profiles defined in FHIR and US Core. Observations in QI-Core are characterized by the code element, which is typically filtered to a particular value set:
 
@@ -714,15 +714,15 @@ define "Pap Test with Results":
   ["SimpleObservation": "Pap Test"] PapTest
     where PapTest.value is not null
       and PapTest.status in { 'final', 'amended', 'corrected', 'preliminary' }
-      and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(PapTest) and TaskReject.code ~ "fulfill")
 ```
 
 NOTE: As with the other observation profiles, the status of a QI-Core Observation must be considered in order to ensure that the results of the expression will match measure intent. This typically means that the status element will be used in the expression as in the prior example.
 
 #### Observations cancelled (not done)
-Reviewed 2024-06-25
+_Reviewed 2025-07-22_
 
-QI-Core defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicate that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://build.fhir.org/ig/HL7/fhir-qi-core/branches/__default/StructureDefinition-qicore-taskrejected.html) with [focus](https://build.fhir.org/ig/HL7/fhir-qi-core/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](file:///C:/Users/42596/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/1092HCFW/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
+QI-Core defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicate that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-taskrejected.html) with [focus](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
+
 ```cql
 define "Pap Test Rejected for Reason":
   ["ServiceRequest": "Pap Test"] PapTestRequest
@@ -745,10 +745,13 @@ define "Hemodialysis machine availability":
       And Hemo.value ~ "Equipment available"
 
 ```
+
 ### Medications
-(Reviewed 2024-08-06)
+_Reviewed 2025-07-22_
+
 FHIR defines several medication-related resources that are profiled for use in the US by US Core, and then by QI-Core for use in quality improvement artifacts. For background on the FHIR medication resources, see the [Medication module](https://hl7.org/fhir/medications-module.html) in the base FHIR specification. Additional guidance on how medication information is profiled within US Core can be found in the [Medication list guidance](https://hl7.org/fhir/us/core/STU6.1/medication-list.html) topic in the US Core implementation guide.  In comparison to STU 4.1.1, there are no new medication profiles added to STU6 of QI-Core.
-## Medication ordered
+
+#### Medication ordered
 QICore defines the [MedicationRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationrequest.html) profile to represent medication proposals, plans, and orders, as well as self-reported medications. The following example illustrates an order for Antithrombotic Therapy to be taken by the patient once discharged. MedicationRequest resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference.
 ```
 define "Antithrombotic Therapy at Discharge":
@@ -764,7 +767,6 @@ NOTE: Because the MedicationRequest profile fixes the value of the `doNotPerform
 
 #### Medication not ordered
 QI-Core defines the [MedicationNotRequested](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationnotrequested.html) profile to represent documentation of the reason for not ordering a particular medication or class of medications. By default, MedicationNotRequested resources in QI-Core are characterized by the `medication` element which can be represented as a code or a reference. Note that the profile includes _MedicationNotRequested.doNotPerform, fixed value = true_ to fulfill the use case asking that the medication order not occur (i.e. the Medication is prohibited). To fulfill the use case for which the user rejects a proposal to order a medication requires the TaskRejected profile
-
 
 1. _Search for medication prohibited (not ordered) for a reason:_
 ```
@@ -809,8 +811,6 @@ define "Exclusion Criteria":
   or exists "Antithrombotics Not Administered for Reason" (using MedicationAdministeredNotDone)
   or exists "Antithrombotics Not Dispensed for Reason" (using MedicationDispenseDeclined)
 ```
-
-
 
 #### Medication administered
 QI-Core defines the [MedicationAdministration](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-medicationadministration.html) profile to represent the administration of a medication to a patient. By default, MedicationAdministration resources in QICore are characterized by the `medication` element, which can be represented as a code or a reference.
@@ -907,13 +907,15 @@ define "Intermittent Pneumatic Compression Devices Not Applied":
 NOTE: Because the ProcedureNotDone profile fixes the value of the `status` element to `not-done`, that element does not need to be tested in the expression.
 
 #### Procedure ordered
+_Reviewed 2025-07-22_
+
 QI-Core defines the [ServiceRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-servicerequest.html) profile to represent the proposal, planning, or ordering of a particular service. By default, ServiceRequest resources in QI-Core are characterized by the `code` element.
 
 ```
 define "Intermittent Pneumatic Compression Devices Ordered":
   ["ServiceRequest": "Application of intermittent pneumatic compression devices (IPC)"] DeviceOrdered
     where DeviceOrdered.status in { 'active', 'completed', 'on-hold' }
-          and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(DeviceOrdered) and TaskReject.code ~ "fulfill")          
+      and not exists (["TaskRejected"] TaskReject where TaskReject.focus.references(DeviceOrdered) and TaskReject.code ~ "fulfill")          
 ```
 NOTE: ServiceRequest is the appropriate profile to retrieve information about orders for non-patient use devices such as the example intermittent pneumatic compression devices (IPC). If the order was for a patient-use device, the appropriate profile would be DeviceRequest.  
 
@@ -957,6 +959,7 @@ define "Application of intermittent pneumatic compression devices (IPC) Order Re
 FHIR defines several resources related to the tracking and management of devices used by patients, including [Device](http://hl7.org/fhir/device.html) and [DeviceRequest](http://hl7.org/fhir/devicerequest.html).  It is important to note that the types of devices modelled by these profiles are those that are considered personal use by the patient (examples include frailty devices like canes, glucometers or CPAP machines). In comparison to STU 4.1.1, there are no new device profiles added to STU6 of QI-Core.
 
 #### Device ordered
+_Reviewed 2025-07-22_
 
 QI-Core defines the [DeviceRequest](https://hl7.org/fhir/us/qicore/StructureDefinition-qicore-devicerequest.html) profile to represent proposals, planning, and ordering of devices for a patient. By default, DeviceRequest resources in QICore are characterized by the `code` element, which can be represented as a code or a reference.
 
