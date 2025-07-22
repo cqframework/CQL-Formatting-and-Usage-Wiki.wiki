@@ -620,7 +620,8 @@ define "Positive Pregnancy Observation":
       
 define "Pregnancy Encounter Diagnosis":
   [ConditionEncounterDiagnosis] EncounterDiagnosis
-    with "Inpatient Encounter" Encounter such that EncounterDiagnosis.prevalenceInterval() overlaps Encounter.period
+    with "Inpatient Encounter" Encounter
+      such that EncounterDiagnosis.encounter.references(Encounter)
     where EncounterDiagnosis.code in "Pregancy Condition Codes" 
       
 define "Pregnancy Condition":
@@ -641,9 +642,11 @@ In addition, the "Pregnancy Encounter Diagnosis" criteria is assuming the existe
 
 If a use case requires the use of prevalence period (onset and/or abatement time for a condition), it will require the use of ConditionProblemsHealthConcerns or ConditionEncounterDiagnosis profiles because onset and/or abatement times are only available in the Condition resource.
 
-##### [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
-This profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
+##### Pregnancy Intent
+_Reviewed 2025-07-22_
 
+The [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
+This profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
 
 ##### [Smoking Status](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-smokingstatus.html)
 Reviewed 2024-06-25
