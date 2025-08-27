@@ -24,11 +24,11 @@ This page provides an index to the examples developed as part of the Cooking wit
 1. CAUTI: https://www.cdc.gov/nhsn/pdfs/pscmanual/7psccauticurrent.pdf
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/93)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session%2093_CookingWithCQL_Final.mp4)
-     * [4:07](https://cooking-with-cql.s3.amazonaws.com/Session%2093_CookingWithCQL_Final.mp4#t=247) - CMS Connectathon Outreach 
-     * [8:44](https://cooking-with-cql.s3.amazonaws.com/Session%2093_CookingWithCQL_Final.mp4#t=524) - Catheter-Associated Urinary Tract Infection - CAUTI: https://www.cdc.gov/nhsn/pdfs/pscmanual/7psccauticurrent.pdf 
-          * [12:09](https://cooking-with-cql.s3.amazonaws.com/Session%2093_CookingWithCQL_Final.mp4#t=729) - CAUTI Rates 
-          * [35:50](https://cooking-with-cql.s3.amazonaws.com/Session%2093_CookingWithCQL_Final.mp4#t=2150) - CAUTI Standardized Infection Rates (SIR) 
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2093_CookingWithCQL_Final.mp4)
+     * [4:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2093_CookingWithCQL_Final.mp4#t=247) - CMS Connectathon Outreach 
+     * [8:44](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2093_CookingWithCQL_Final.mp4#t=524) - Catheter-Associated Urinary Tract Infection - CAUTI: https://www.cdc.gov/nhsn/pdfs/pscmanual/7psccauticurrent.pdf 
+          * [12:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2093_CookingWithCQL_Final.mp4#t=729) - CAUTI Rates 
+          * [35:50](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2093_CookingWithCQL_Final.mp4#t=2150) - CAUTI Standardized Infection Rates (SIR) 
 
 ## Cooking with CQL - Session 92 - 2025-05-22
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/92/_Agenda.md):
