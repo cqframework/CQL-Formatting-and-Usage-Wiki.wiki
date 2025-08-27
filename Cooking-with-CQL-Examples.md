@@ -10,13 +10,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 1. Estimated Denominator Measures
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/94)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4)
-     * [3:45](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=225) - CMS Connectathon Report
-     * [4:33](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=273) - CQL R2 Ballot Review
-     * [23:51](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=1431) - Measure Narrative Review
-     * [36:25](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=2185) - Reference.type Caveat
-     * [43:14](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=2594) - Timezone testing
-     * [53:26](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=3206) - Estimated Denominator Measures 
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4)
+     * [3:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=225) - CMS Connectathon Report
+     * [4:33](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=273) - CQL R2 Ballot Review
+     * [23:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=1431) - Measure Narrative Review
+     * [36:25](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=2185) - Reference.type Caveat
+     * [43:14](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=2594) - Timezone testing
+     * [53:26](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=3206) - Estimated Denominator Measures 
 
 ## Cooking with CQL - Session 93 - 2025-06-26
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/93/_Agenda.md):
@@ -37,17 +37,17 @@ This page provides an index to the examples developed as part of the Cooking wit
 3. FHIRCommon, USCoreCommon, QICoreCommon
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/92)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4)
-     * [3:30](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=210) - Derived Model Info Support 
-     * [12:07](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=727) - QI-Core 7.0 and US Core 7.0 Update 
-          * [12:43](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=763) - Narrative Summaries 
-          * [13:58](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=838) - QI Elements 
-          * [14:43](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=883) - Negation Profiles 
-          * [18:02](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1082) - Derived Model Info 
-     * [23:55](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1435) - Common Libraries – FHIRCommon, USCoreCommon, QICoreCommon 
-          * [29:01](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1741) - FHIRCommon Changes 
-          * [31:54](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1914) - USCoreCommon Changes 
-          * [32:40](https://cooking-with-cql.s3.amazonaws.com/Session92_CookingWithCQL_Final.mp4#t=1960) - QICoreCommon Changes 
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4)
+     * [3:30](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=210) - Derived Model Info Support 
+     * [12:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=727) - QI-Core 7.0 and US Core 7.0 Update 
+          * [12:43](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=763) - Narrative Summaries 
+          * [13:58](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=838) - QI Elements 
+          * [14:43](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=883) - Negation Profiles 
+          * [18:02](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=1082) - Derived Model Info 
+     * [23:55](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=1435) - Common Libraries – FHIRCommon, USCoreCommon, QICoreCommon 
+          * [29:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=1741) - FHIRCommon Changes 
+          * [31:54](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=1914) - USCoreCommon Changes 
+          * [32:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session92_CookingWithCQL_Final.mp4#t=1960) - QICoreCommon Changes 
 
 ## Cooking with CQL - Session 91 - 2025-04-24
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91/_Agenda.md):
@@ -56,29 +56,29 @@ This page provides an index to the examples developed as part of the Cooking wit
 1. CQL 2.0 Feature Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/91)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4)
-     * [3:41](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=260) - Reminder: CQL Common Assets for FHIR (US based) – Ballot
-     * [4:57](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=297) - CQL Cheat Sheet
-     * [5:40](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=340) - CQL 2.0 Feature Review Overview
-          * [8:19](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=499) - Normative Candidates
-               * [8:46](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=526) - Comment Tags
-               * [10:18](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=618) - Aggregate Clause
-               * [10:55](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=655) - Fluent Functions
-               * [11:14](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=674) - Data Types
-               * [12:30](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=750) - Media Types
-          * [13:40](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=820) - New Features for Trial Use
-               * [13:49](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=829) - Conformance
-               * [16:20](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=980) - Formalized Error Reporting
-               * [19:25](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1165) - Formalized JSON Serialization
-               * [21:27](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1287) - FHIRPath Updates
-               * [23:45](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1425) - Language Features
-                    * [23:50](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1430) - Default Comparison Precision
-                    * [25:59](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1559) - Additional Terminology Operators
-                    * [30:18](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=1818) - Support Type Declarations
-                    * [35:56](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2156) - Improved Library Organization and Usage
-               * [39:00](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2340) - Improved Implementer Support
-                    * [39:05](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2345) - Simplifying ELM
-                    * [40:08](https://cooking-with-cql.s3.amazonaws.com/Session91_CookingWithCQL_Final.mp4#t=2408) - Standard Libraries
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4)
+     * [3:41](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=260) - Reminder: CQL Common Assets for FHIR (US based) – Ballot
+     * [4:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=297) - CQL Cheat Sheet
+     * [5:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=340) - CQL 2.0 Feature Review Overview
+          * [8:19](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=499) - Normative Candidates
+               * [8:46](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=526) - Comment Tags
+               * [10:18](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=618) - Aggregate Clause
+               * [10:55](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=655) - Fluent Functions
+               * [11:14](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=674) - Data Types
+               * [12:30](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=750) - Media Types
+          * [13:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=820) - New Features for Trial Use
+               * [13:49](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=829) - Conformance
+               * [16:20](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=980) - Formalized Error Reporting
+               * [19:25](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=1165) - Formalized JSON Serialization
+               * [21:27](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=1287) - FHIRPath Updates
+               * [23:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=1425) - Language Features
+                    * [23:50](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=1430) - Default Comparison Precision
+                    * [25:59](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=1559) - Additional Terminology Operators
+                    * [30:18](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=1818) - Support Type Declarations
+                    * [35:56](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=2156) - Improved Library Organization and Usage
+               * [39:00](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=2340) - Improved Implementer Support
+                    * [39:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=2345) - Simplifying ELM
+                    * [40:08](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session91_CookingWithCQL_Final.mp4#t=2408) - Standard Libraries
 
 ## Cooking with CQL - Session 90 - 2025-3-27 
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/90/_Agenda.md):
@@ -88,11 +88,11 @@ This page provides an index to the examples developed as part of the Cooking wit
 4. Reprise QICore 6 Change Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/90)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4)
-     * [4:20](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=260) - CQL Errata
-     * [5:22](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=322) - Common CQL Assets for FHIR, US-based (Upcoming Ballot)
-     * [6:55](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=415) - Claim Diagnosis and Principal Procedure
-     * [45:45](https://cooking-with-cql.s3.amazonaws.com/Session90_CookingWithCQL_Final.mp4#t=2745) - Reprise QI-Core 6.0.0 Change Review
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session90_CookingWithCQL_Final.mp4)
+     * [4:20](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session90_CookingWithCQL_Final.mp4#t=260) - CQL Errata
+     * [5:22](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session90_CookingWithCQL_Final.mp4#t=322) - Common CQL Assets for FHIR, US-based (Upcoming Ballot)
+     * [6:55](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session90_CookingWithCQL_Final.mp4#t=415) - Claim Diagnosis and Principal Procedure
+     * [45:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session90_CookingWithCQL_Final.mp4#t=2745) - Reprise QI-Core 6.0.0 Change Review
 
 ## Cooking with CQL - Session 89 - 2025-1-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89/_Agenda.md):
@@ -104,13 +104,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 6. MADiE Presentation -Drafting QI-Core 6 measures from QI-Core 4 
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/89)
-* [Recording](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4)
-     * [1:18](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
-     * [3:48](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=228) - QI-Core 6 Uplift Presentation
-     * [10:31](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=638) - MADiE Measure Creation with QI-Core 6.0.0
-     * [12:22](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=742) - CQL Uplift
-     * [23:03](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=1383) - Test Case Uplift
-     * [42:15](https://cooking-with-cql.s3.us-east-1.amazonaws.com/Session+89_CookingWithCQL_Final.mp4#t=2535) - MADiE Presentation -Drafting QI-Core 6 measures from QI-Core 4
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session+89_CookingWithCQL_Final.mp4)
+     * [1:18](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session+89_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
+     * [3:48](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session+89_CookingWithCQL_Final.mp4#t=228) - QI-Core 6 Uplift Presentation
+     * [10:31](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session+89_CookingWithCQL_Final.mp4#t=638) - MADiE Measure Creation with QI-Core 6.0.0
+     * [12:22](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session+89_CookingWithCQL_Final.mp4#t=742) - CQL Uplift
+     * [23:03](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session+89_CookingWithCQL_Final.mp4#t=1383) - Test Case Uplift
+     * [42:15](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session+89_CookingWithCQL_Final.mp4#t=2535) - MADiE Presentation -Drafting QI-Core 6 measures from QI-Core 4
 
 ## Cooking with CQL - Session 88 - 2024-12-12
 
@@ -122,15 +122,15 @@ This page provides an index to the examples developed as part of the Cooking wit
 5. Claim Diagnosis
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/88)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4)
-     * [1:18](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
-     * [4:19](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=259) - FHIR Connectathon Reminder Information (Jan 14-16, 2025)
-     * [4:54](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=294) - Using CQL With FHIR Ballot
-     * [5:41](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=341) - Activity Extent with examples
-     * [10:17](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=617) - Negation in FHIR & Use Cases
-     * [17:13](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=1033) - Claim Diagnoses (change between QI-Core 4 & QI-Core 6) 
-          * [24:07](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=1447) - Question – What is the rationale needed for the claim diagnoses variable to constrain the WHERE statement sequence?
-          * [38:49](https://cooking-with-cql.s3.amazonaws.com/Session88_CookingWithCQL_Final.mp4#t=2329) - Question - Clarify the measure intent to capture the profile called condition encounter diagnoses. Has the model for claims diagnoses and encounter diagnoses changed?
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4)
+     * [1:18](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
+     * [4:19](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=259) - FHIR Connectathon Reminder Information (Jan 14-16, 2025)
+     * [4:54](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=294) - Using CQL With FHIR Ballot
+     * [5:41](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=341) - Activity Extent with examples
+     * [10:17](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=617) - Negation in FHIR & Use Cases
+     * [17:13](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=1033) - Claim Diagnoses (change between QI-Core 4 & QI-Core 6) 
+          * [24:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=1447) - Question – What is the rationale needed for the claim diagnoses variable to constrain the WHERE statement sequence?
+          * [38:49](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session88_CookingWithCQL_Final.mp4#t=2329) - Question - Clarify the measure intent to capture the profile called condition encounter diagnoses. Has the model for claims diagnoses and encounter diagnoses changed?
 
 ## Cooking with CQL - Session 87 - 2024-10-24
 
@@ -139,21 +139,21 @@ This page provides an index to the examples developed as part of the Cooking wit
 2. Identifying Acute Kidney Injury
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/87)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4)
-     * [1:18](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL-FHIR Background as Evolving eCQM Standards
-     * [3:57](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=237) - CQL Errata Updated Publication Information
-     * [4:40](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=280) - Measure Acute Kidney Injury (issues & proposed updates to logic for CMS-832 using QDM 5.6)
-          * [9:40](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=580) - Question regarding High/Low Creatinine test within the “Encounter with 1.5 Times Serum Creatinine Increase” expression
-          * [12:50](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=770) - Question regarding comparing the HighCreatinineTest.result.value to the function within the “Encounter with 2 Times Serum Creatinine Increase” expression
-          * [14:57](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=897) - Analysis of actual test data between Inpatient Hospitalization Days and Serum Creatinine Values: two scenarios identifying issues (Powerpoint)
-               * [18:39](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1119) - Scenario 2 - discussion and questions regarding meaning of test data.
-          * [23:37](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1417) - Review of issues using scenarios 1-3
-          * [25:25](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1525) - Proposed Updates to address the issues 
-          * [28:16](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1696) - Question – Is it pulling one or multiple serum creatinine values?
-          * [29:12](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=1752) - Question – Do you need a sort by if using “EarliestOf” function?
-          * [34:58](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=2098) - Question – On Powerpoint scenario 2, could there be an overlapping of days for validation?
-          * [39:32](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=2372) - Other Considerations
-          * [43:51](https://cooking-with-cql.s3.amazonaws.com/Session%2087_CookingWithCQL_Final.mp4#t=2631) - Question – If referencing two different data types, (i.e., medication order and medication active), can you call a function using the entire data element name or do you have to use an alias name?
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4)
+     * [1:18](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=78) - Introduction and CQL-FHIR Background as Evolving eCQM Standards
+     * [3:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=237) - CQL Errata Updated Publication Information
+     * [4:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=280) - Measure Acute Kidney Injury (issues & proposed updates to logic for CMS-832 using QDM 5.6)
+          * [9:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=580) - Question regarding High/Low Creatinine test within the “Encounter with 1.5 Times Serum Creatinine Increase” expression
+          * [12:50](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=770) - Question regarding comparing the HighCreatinineTest.result.value to the function within the “Encounter with 2 Times Serum Creatinine Increase” expression
+          * [14:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=897) - Analysis of actual test data between Inpatient Hospitalization Days and Serum Creatinine Values: two scenarios identifying issues (Powerpoint)
+               * [18:39](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=1119) - Scenario 2 - discussion and questions regarding meaning of test data.
+          * [23:37](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=1417) - Review of issues using scenarios 1-3
+          * [25:25](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=1525) - Proposed Updates to address the issues 
+          * [28:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=1696) - Question – Is it pulling one or multiple serum creatinine values?
+          * [29:12](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=1752) - Question – Do you need a sort by if using “EarliestOf” function?
+          * [34:58](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=2098) - Question – On Powerpoint scenario 2, could there be an overlapping of days for validation?
+          * [39:32](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=2372) - Other Considerations
+          * [43:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2087_CookingWithCQL_Final.mp4#t=2631) - Question – If referencing two different data types, (i.e., medication order and medication active), can you call a function using the entire data element name or do you have to use an alias name?
 
 ## Cooking with CQL - Session 86 - 2024-09-19
 
@@ -161,12 +161,12 @@ This page provides an index to the examples developed as part of the Cooking wit
 1. Deep Dive on Stratifiers
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/86)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4)
-     * [1:17](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=77) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
-     * [4:32](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=263) - Stratifiers within CQM specifications in FHIR
-     * [11:10](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=670) - Stratifying by Principal Diagnosis
-     * [14:03](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=843) - Example – Stratifying by Gender
-     * [22:45](https://cooking-with-cql.s3.amazonaws.com/Session86_CookingWithCQL_Final.mp4#t=1365) - Example - Stratifying by Age Group and Gender
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session86_CookingWithCQL_Final.mp4)
+     * [1:17](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session86_CookingWithCQL_Final.mp4#t=77) - Introduction and CQL/FHIR Background as Evolving eCQM Standards
+     * [4:32](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session86_CookingWithCQL_Final.mp4#t=263) - Stratifiers within CQM specifications in FHIR
+     * [11:10](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session86_CookingWithCQL_Final.mp4#t=670) - Stratifying by Principal Diagnosis
+     * [14:03](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session86_CookingWithCQL_Final.mp4#t=843) - Example – Stratifying by Gender
+     * [22:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session86_CookingWithCQL_Final.mp4#t=1365) - Example - Stratifying by Age Group and Gender
 
 
 ## Cooking with CQL - Session 85 - 2024-07-25
@@ -178,11 +178,11 @@ This page provides an index to the examples developed as part of the Cooking wit
 4. Medication Daily Dose
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/85)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4)
-     * [4:03](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=243) - Equality, Equivalence, and Nulls in CQL
-     * [12:05](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=725) - Consecutive SPO2 Readings
-     * [17:08](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=1028) - Terminology in CQL
-     * [22:33](https://cooking-with-cql.s3.amazonaws.com/Session85_CookingWithCQL_Final.mp4#t=1353) - Medication Daily Dose
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session85_CookingWithCQL_Final.mp4)
+     * [4:03](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session85_CookingWithCQL_Final.mp4#t=243) - Equality, Equivalence, and Nulls in CQL
+     * [12:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session85_CookingWithCQL_Final.mp4#t=725) - Consecutive SPO2 Readings
+     * [17:08](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session85_CookingWithCQL_Final.mp4#t=1028) - Terminology in CQL
+     * [22:33](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session85_CookingWithCQL_Final.mp4#t=1353) - Medication Daily Dose
 
 ## Cooking with CQL - Session 84 - 2024-06-27
 
@@ -196,14 +196,14 @@ This page provides an index to the examples developed as part of the Cooking wit
 7. Aggregate Clause Question
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/84)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4)
-     * [4:24](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=264) - Announcements
-     * [7:46](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=466) - Differences in QDM Export File Structure from MAT to MADiE
-     * [12:28](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=748) - CQL Cheat Sheet
-     * [13:10](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=790) - Deep Dive on Sub-Queries
-     * [22:36](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=1356) - Allergy/Intolerance Category Filter
-     * [24:54](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=1494) - Aggregates with Empty Lists
-     * [27:16](https://cooking-with-cql.s3.amazonaws.com/Session84_CookingWithCQL_Final.mp4#t=1636) - Aggregate Clause Question
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4)
+     * [4:24](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4#t=264) - Announcements
+     * [7:46](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4#t=466) - Differences in QDM Export File Structure from MAT to MADiE
+     * [12:28](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4#t=748) - CQL Cheat Sheet
+     * [13:10](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4#t=790) - Deep Dive on Sub-Queries
+     * [22:36](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4#t=1356) - Allergy/Intolerance Category Filter
+     * [24:54](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4#t=1494) - Aggregates with Empty Lists
+     * [27:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session84_CookingWithCQL_Final.mp4#t=1636) - Aggregate Clause Question
 
 ## Cooking with CQL - Session 83 - 2024-05-30
 
@@ -216,16 +216,16 @@ This page provides an index to the examples developed as part of the Cooking wit
 6. Quantity Comparison Question
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/83)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4)
-     * [4:38](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=278) - Medication Ordered pattern and doNotPerform
-     * [6:48](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=408) - CQLIT-448 - Condition bodysite
-     * [11:50](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=710) - CQLIT-449 - Medication-related resources primary code path usage in retrieve?
-          * [14:49](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=889) – Question: What are the markdown files?
-          * [16:04](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=964) – Question: Do we need a ‘medication in’ for best practice for the Medication administration profile retrieve
-     * [19:15](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1155) - CQLIT-450 - QICore Primary Code Path
-     * [21:49](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1309) - CQLIT-460 - Overlaps before clarification
-          * [25:36](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1536) – Question: Where would we find the updated information to the specification regarding overlaps operator and the comparison of two interval values using a complete set of operations?
-     * [29:01](https://cooking-with-cql.s3.amazonaws.com/Session83_CookingWithCQL_Final.mp4#t=1741) - Quantity Comparison Question
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4)
+     * [4:38](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=278) - Medication Ordered pattern and doNotPerform
+     * [6:48](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=408) - CQLIT-448 - Condition bodysite
+     * [11:50](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=710) - CQLIT-449 - Medication-related resources primary code path usage in retrieve?
+          * [14:49](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=889) – Question: What are the markdown files?
+          * [16:04](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=964) – Question: Do we need a ‘medication in’ for best practice for the Medication administration profile retrieve
+     * [19:15](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=1155) - CQLIT-450 - QICore Primary Code Path
+     * [21:49](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=1309) - CQLIT-460 - Overlaps before clarification
+          * [25:36](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=1536) – Question: Where would we find the updated information to the specification regarding overlaps operator and the comparison of two interval values using a complete set of operations?
+     * [29:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session83_CookingWithCQL_Final.mp4#t=1741) - Quantity Comparison Question
 
 
 ## Cooking with CQL - Session 82 - 2024-04-25
@@ -236,33 +236,33 @@ Agenda:
 3. HIV Measure - Community Question
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/82)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4)
-     * [4:49](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=289) – Question on representation of Stopping ART at Facility during the Measurement Period
-          * [7:47](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=467) – TestOnART examples
-     * [12:00](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=720) – Question on HIV Assay Decision Logic
-          * [12:19](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=739) – TestHIVAssay
-               * [12:22](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=742) – triggeredBy example
-               * [14:00](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=840) – Well Known Documentation Tags (link) example
-               * [15:43](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=943) – Identifier Conventions (link) example
-               * [17:01](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1021) – Formatting Conventions (link) example
-               * [18:08](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1088) – FHIR References examples
-                    * [20:16](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1216) – Fluent functions in FHIR References
-                         * [22:10](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1330) – Question regarding Fluent Functions having the same name indicating it would be overloaded
-                         * [22:26](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1346) – Question regarding Fluent Function being included in FHIRCommon library
-               * [26:04](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1564) – Terminology for determining Assay 1 test
-               * [27:09](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1629) – ValueSet Usage
-               * [29:08](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1748) – Additional Filtering
-               * [31:01](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1861) – Patient Age
-               * [32:06](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=1926) – Terminology Followup Question – Is there a way I can define that Custom valueset that contains a List of specific codes within CQL or does it need to be an actual valueset I have already defined outside CQL?
-               * [34:05](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2045) – Updated Queries
-          * [36:57](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2217) – Question/Discussion on HIV Measure Logic related to enumerating the number of HIV tests vs. the number of people tested
-               * [39:16](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2356) – Context features of CQL (link)
-               * [40:01](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2401) – Retrieve Context of CQL (link)
-               * [42:28](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2548) – TestHIVMeasure example – Define “Resulted HIV Test”
-                    * [42:49](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2569) – First Measure - Number of HIV Tests
-                    * [44:09](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2649) – Second Measure – Percentage of patients that were tested
-               * [45:21](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2721) – Question – Where do you define “Active HIV Diagnosis”?
-               * [46:23](https://cooking-with-cql.s3.amazonaws.com/Session82_CookingWithCQL_Final.mp4#t=2783) – Question - Why wouldn’t you define “Active HIV Diagnosis” with a condition right away to make sure it’s applicable to the measurement period?
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4)
+     * [4:49](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=289) – Question on representation of Stopping ART at Facility during the Measurement Period
+          * [7:47](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=467) – TestOnART examples
+     * [12:00](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=720) – Question on HIV Assay Decision Logic
+          * [12:19](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=739) – TestHIVAssay
+               * [12:22](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=742) – triggeredBy example
+               * [14:00](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=840) – Well Known Documentation Tags (link) example
+               * [15:43](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=943) – Identifier Conventions (link) example
+               * [17:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1021) – Formatting Conventions (link) example
+               * [18:08](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1088) – FHIR References examples
+                    * [20:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1216) – Fluent functions in FHIR References
+                         * [22:10](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1330) – Question regarding Fluent Functions having the same name indicating it would be overloaded
+                         * [22:26](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1346) – Question regarding Fluent Function being included in FHIRCommon library
+               * [26:04](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1564) – Terminology for determining Assay 1 test
+               * [27:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1629) – ValueSet Usage
+               * [29:08](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1748) – Additional Filtering
+               * [31:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1861) – Patient Age
+               * [32:06](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=1926) – Terminology Followup Question – Is there a way I can define that Custom valueset that contains a List of specific codes within CQL or does it need to be an actual valueset I have already defined outside CQL?
+               * [34:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2045) – Updated Queries
+          * [36:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2217) – Question/Discussion on HIV Measure Logic related to enumerating the number of HIV tests vs. the number of people tested
+               * [39:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2356) – Context features of CQL (link)
+               * [40:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2401) – Retrieve Context of CQL (link)
+               * [42:28](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2548) – TestHIVMeasure example – Define “Resulted HIV Test”
+                    * [42:49](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2569) – First Measure - Number of HIV Tests
+                    * [44:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2649) – Second Measure – Percentage of patients that were tested
+               * [45:21](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2721) – Question – Where do you define “Active HIV Diagnosis”?
+               * [46:23](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session82_CookingWithCQL_Final.mp4#t=2783) – Question - Why wouldn’t you define “Active HIV Diagnosis” with a condition right away to make sure it’s applicable to the measurement period?
 
 ## Cooking with CQL - Session 81 - 2024-03-28
 
@@ -270,30 +270,30 @@ Agenda:
 1. Aggregate Functions in CQL
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/81)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4)
-     * [4:05](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=245) – Introduction to Aggregates in CQL
-     * [6:46](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=406) – Aggregate Capabilities
-          * [6:55](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=415) – Count
-          * [7:06](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=426) – AllTrue/AnyTrue
-          * [7:41](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=461) – Sum
-          * [7:57](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=477) – Min
-          * [8:16](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=496) – Max
-          * [8:27](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=507) – Average
-          * [9:02](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=542) – Median/Mode
-          * [9:45](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=585) – Product
-          * [10:02](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=602) – GeometricMean
-          * [10:10](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=610) – Standard Deviation/Variance/Population Deviation/Population Variance
-     * [10:50](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=650) – Review of Observation Resource in FHIR
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4)
+     * [4:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=245) – Introduction to Aggregates in CQL
+     * [6:46](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=406) – Aggregate Capabilities
+          * [6:55](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=415) – Count
+          * [7:06](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=426) – AllTrue/AnyTrue
+          * [7:41](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=461) – Sum
+          * [7:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=477) – Min
+          * [8:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=496) – Max
+          * [8:27](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=507) – Average
+          * [9:02](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=542) – Median/Mode
+          * [9:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=585) – Product
+          * [10:02](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=602) – GeometricMean
+          * [10:10](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=610) – Standard Deviation/Variance/Population Deviation/Population Variance
+     * [10:50](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=650) – Review of Observation Resource in FHIR
      * Questions regarding Aggregate Queries: 
-          * [12:33](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=753) – How many observations does this patient have?
-          * [13:55](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=835) – How many observations have an encounter?
-          * [14:06](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=846) – How many different kinds of observations does this patient have? 
-          * [14:50](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=890) – Question: How will a duplicate observation kind type be counted?
-          * [17:07](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1027) – How many of each kind of observation does this patient have? 
-          * [18:43](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1123) – Which kinds of observations have more than one observation?
-          * [20:12](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1212) – How many kinds of observations have more than one observation?
-          * [21:09](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1269) – For each kind of observation with more than one observation, what is the date and result of the most recent observation?
-     * [22:23](https://cooking-with-cql.s3.amazonaws.com/Session81_CookingWithCQL_Final.mp4#t=1343) – Execute/Results – Aggregate Answers 
+          * [12:33](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=753) – How many observations does this patient have?
+          * [13:55](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=835) – How many observations have an encounter?
+          * [14:06](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=846) – How many different kinds of observations does this patient have? 
+          * [14:50](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=890) – Question: How will a duplicate observation kind type be counted?
+          * [17:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=1027) – How many of each kind of observation does this patient have? 
+          * [18:43](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=1123) – Which kinds of observations have more than one observation?
+          * [20:12](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=1212) – How many kinds of observations have more than one observation?
+          * [21:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=1269) – For each kind of observation with more than one observation, what is the date and result of the most recent observation?
+     * [22:23](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session81_CookingWithCQL_Final.mp4#t=1343) – Execute/Results – Aggregate Answers 
 
 
 ## Cooking with CQL - Session 80 - 2024-02-22
@@ -304,79 +304,79 @@ Agenda:
 3. CQL Next Steps Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/80)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4)
-     * [5:25](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=325) – US Commons IG Review 
-          * [9:20](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=560) – USCoreElements Library 
-               * [11:21](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=681) – Examples for building out forms 
-                    * [11:32](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=692) – Humana Uniform Pharmacy Prior Authorization Request
-                    * [16:04](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=964) – Genetic Molecular Testing Prior Authorization Request
-                    * [17:27](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1047) – Medical Benefit Outpatient Drug Authorization Form
-               * [19:28](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1168) – Testing the Questionnaire Content
-                    * [19:51](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1191) – Unit Testing – Patient Examples for Use Cases
-                    * [20:42](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1242) – Integration Testing – Postman API Testing Tool
-     * [25:05](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1505) – Using CQL with FHIR IG 
-          * [27:24](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1644) – Conformance Criteria and Best Practice
-          * [28:47](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1727) – CQL-related Profiles
-          * [30:51](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1851) – CQL-related Operations 
-               * [30:55](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1855) – Library/$evaluate
-               * [31:52](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1912) – $cql
-               * [32:36](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=1956) – CQL Evaluation Service
-          * [33:26](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=2006) – CQL ModelInfo
-     * [35:13](https://cooking-with-cql.s3.amazonaws.com/Session80_CookingWithCQL_Final.mp4#t=2113) – Proposed CQL Changes/CQL-Next
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4)
+     * [5:25](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=325) – US Commons IG Review 
+          * [9:20](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=560) – USCoreElements Library 
+               * [11:21](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=681) – Examples for building out forms 
+                    * [11:32](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=692) – Humana Uniform Pharmacy Prior Authorization Request
+                    * [16:04](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=964) – Genetic Molecular Testing Prior Authorization Request
+                    * [17:27](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1047) – Medical Benefit Outpatient Drug Authorization Form
+               * [19:28](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1168) – Testing the Questionnaire Content
+                    * [19:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1191) – Unit Testing – Patient Examples for Use Cases
+                    * [20:42](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1242) – Integration Testing – Postman API Testing Tool
+     * [25:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1505) – Using CQL with FHIR IG 
+          * [27:24](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1644) – Conformance Criteria and Best Practice
+          * [28:47](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1727) – CQL-related Profiles
+          * [30:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1851) – CQL-related Operations 
+               * [30:55](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1855) – Library/$evaluate
+               * [31:52](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1912) – $cql
+               * [32:36](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=1956) – CQL Evaluation Service
+          * [33:26](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=2006) – CQL ModelInfo
+     * [35:13](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session80_CookingWithCQL_Final.mp4#t=2113) – Proposed CQL Changes/CQL-Next
 
 ## Cooking with CQL - Session 79 - 2024-01-25
 
 Agenda - Review FHIRHelpers and examples of recently submitted issues
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/79)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4)
-     * [4:14](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=254) – Agenda
-     * [4:56](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=296) – FHIR Helpers: Markdown file
-     * [5:40](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=340) – FHIR Helpers: FHIR and CQL
-     * [7:46](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=466) – FHIR Helpers: Library Declarations
-     * [8:11](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=491) – FHIR Helpers: ToInterval(FHIR.Period)
-     * [8:44](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=524) – FHIR Helpers: ToCalendarUnit
-     * [8:58](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=538) – FHIR Helpers: ToQuantity
-     * [10:00](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=600) – FHIR Helpers: ToQuantityIgnoringComparator
-     * [10:22](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=622) – FHIR Helpers: ToInterval(FHIR.Quantity)
-     * [10:46](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=646) – FHIR Helpers: ToRatio
-     * [10:53](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=653) – FHIR Helpers: ToInterval(FHIR.Range)
-     * [10:58](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=658) – FHIR Helpers: ToCode
-     * [11:07](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=667) – FHIR Helpers: ToConcept
-     * [11:23](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=683) – FHIR Helpers: ToValueSet
-     * [11:36](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=696) – FHIR Helpers: Conversion of Choice
-     * [12:38](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=758) – FHIR Helpers: Resolving References and FHIR Path Support
-     * [13:13](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=793) – FHIR Helpers: Slicing/Modifiers/Terminology Functions
-     * [13:40](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=820) – FHIR Helpers: ToString
-     * [15:31](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=931) – CQLIT-423: Day precision without expression containing 'date less than 1 day before date'
-     * [17:54](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=1074) – CQLIT-422: Bonnie unexpected coverage 99% QDM NCQA
-     * [19:31](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=1171) – CQLIT 421: Guidance in correcting the statement “Encounter with First Systolic Blood Pressure”
-     * [21:23](https://cooking-with-cql.s3.amazonaws.com/Session79_CookingWithCQL_Final.mp4#t=1283)  – Library ThreeConditions
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4)
+     * [4:14](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=254) – Agenda
+     * [4:56](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=296) – FHIR Helpers: Markdown file
+     * [5:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=340) – FHIR Helpers: FHIR and CQL
+     * [7:46](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=466) – FHIR Helpers: Library Declarations
+     * [8:11](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=491) – FHIR Helpers: ToInterval(FHIR.Period)
+     * [8:44](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=524) – FHIR Helpers: ToCalendarUnit
+     * [8:58](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=538) – FHIR Helpers: ToQuantity
+     * [10:00](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=600) – FHIR Helpers: ToQuantityIgnoringComparator
+     * [10:22](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=622) – FHIR Helpers: ToInterval(FHIR.Quantity)
+     * [10:46](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=646) – FHIR Helpers: ToRatio
+     * [10:53](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=653) – FHIR Helpers: ToInterval(FHIR.Range)
+     * [10:58](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=658) – FHIR Helpers: ToCode
+     * [11:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=667) – FHIR Helpers: ToConcept
+     * [11:23](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=683) – FHIR Helpers: ToValueSet
+     * [11:36](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=696) – FHIR Helpers: Conversion of Choice
+     * [12:38](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=758) – FHIR Helpers: Resolving References and FHIR Path Support
+     * [13:13](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=793) – FHIR Helpers: Slicing/Modifiers/Terminology Functions
+     * [13:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=820) – FHIR Helpers: ToString
+     * [15:31](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=931) – CQLIT-423: Day precision without expression containing 'date less than 1 day before date'
+     * [17:54](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=1074) – CQLIT-422: Bonnie unexpected coverage 99% QDM NCQA
+     * [19:31](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=1171) – CQLIT 421: Guidance in correcting the statement “Encounter with First Systolic Blood Pressure”
+     * [21:23](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session79_CookingWithCQL_Final.mp4#t=1283)  – Library ThreeConditions
 
 ## Cooking with CQL - Session 78 - 2023-11-30
 
 Agenda - Review examples of recently submitted issues
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/78)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4)
-     * [5:08](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=308) – PC-07 – Numerator reporting
-          * [6:18](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=368) – Background: Numerator
-          * [7:49](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=469) – Assessment
-          * [8:16](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=496) – Recommendations for Approaches
-          * [12:45](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=765) – Question: Operator Case Approach
-          * [15:41](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=941) – Questions: Is “EncounterCondition” considered a function?
-          * [16:58](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=1018) – Discussion: Will multiple conditions and procedures be returned?
-          * [30:44](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=1844) – Question: Are these supplemental data elements?
-          * [34:15](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=2055) – Question: Return all encounter diagnoses that are not POA?
-          * [37:15](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=2235) – Question: What does the return result look like?
-     * [43:20](https://cooking-with-cql.s3.amazonaws.com/Session78_CookingWithCQL_Final.mp4#t=2600) – Discussion on CMS1218 Hospital Harm-Postoperative Respiratory Failure, Occurrence Issue with Numerator-Jira Ticket CQLIT-424
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4)
+     * [5:08](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=308) – PC-07 – Numerator reporting
+          * [6:18](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=368) – Background: Numerator
+          * [7:49](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=469) – Assessment
+          * [8:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=496) – Recommendations for Approaches
+          * [12:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=765) – Question: Operator Case Approach
+          * [15:41](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=941) – Questions: Is “EncounterCondition” considered a function?
+          * [16:58](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=1018) – Discussion: Will multiple conditions and procedures be returned?
+          * [30:44](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=1844) – Question: Are these supplemental data elements?
+          * [34:15](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=2055) – Question: Return all encounter diagnoses that are not POA?
+          * [37:15](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=2235) – Question: What does the return result look like?
+     * [43:20](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session78_CookingWithCQL_Final.mp4#t=2600) – Discussion on CMS1218 Hospital Harm-Postoperative Respiratory Failure, Occurrence Issue with Numerator-Jira Ticket CQLIT-424
 
 ## Cooking with CQL - Session 77 - 2023-09-28
 
 Agenda - Review of the VS Code CQL Plugin User Guide
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/77)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session77_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session77_CookingWithCQL_Final.mp4)
      * 4:26 - VS Code CQL Plugin User Guide ([User Guide · cqframework/vscode-cql Wiki · GitHub](https://github.com/cqframework/vscode-cql/wiki/User-Guide))
      * 4:35 - Installing Visual Studio (VS) Code
 ([Link to install VS Code](https://code.visualstudio.com/))
@@ -399,7 +399,7 @@ Agenda - Review of the VS Code CQL Plugin User Guide
 Agenda - Accessing Encounters with Direct-reference codes and MedicationRequests with Medication references
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/76)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session76_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session76_CookingWithCQL_Final.mp4)
      * 4:09 – Set up
      * 5:02 – Direct Reference Code Encounters in QI-Core
      * 10:40 – QI-Core Primary Code Path Discussion
@@ -413,7 +413,7 @@ _Please refer to updated information on the [QI-Core 4.1.1 patterns page](https:
 Agenda - Deep Dive - Intervals and Lists
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/75)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session75_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session75_CookingWithCQL_Final.mp4)
      * 4:01 – Interval Values
      * 14:07 – List Values
      * 18:58 – Aggregates (List of Values)
@@ -428,7 +428,7 @@ Agenda - Deep Dive - Intervals and Lists
 Agenda - Fluent Functions
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/74)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session74_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session74_CookingWithCQL_Final.mp4)
      * 4:20 - Deep Dive on Fluent Functions 
      * 12:32 - Using Fluent Functions using expressions with common patterns
      * 16:53 – US Core Tests in CQL 
@@ -443,7 +443,7 @@ Agenda - Fluent Functions
 Agenda - Troubleshooting CQL Expressions
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/73)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session73_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session73_CookingWithCQL_Final.mp4)
      * 4:05 – Medication Request Example
           * 7:45 – Inpatient Criteria Testing
           * 12:41 – Qualifying Encounters
@@ -457,7 +457,7 @@ Agenda - Troubleshooting CQL Expressions
 Agenda - Deep Dive - Queries
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/72)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session72_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session72_CookingWithCQL_Final.mp4)
      * 4:19 – Query intro and setup
      * 5:09 – Retrieves  
      * 9:30 – Query definition
@@ -475,7 +475,7 @@ Agenda - Deep Dive - Queries
 Agenda - Deep Dive - Operators and Functions
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/71)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session71_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session71_CookingWithCQL_Final.mp4)
      * 4:15 – Operators and Functions in CQL 
      * 5:58 – Comparison Operators 
      * 7:14 – Equality vs Equivalence 
@@ -495,7 +495,7 @@ Agenda - Deep Dive - Operators and Functions
 Agenda - Authoring Patterns
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/70)
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session70_CookingWithCQLwithCC_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session70_CookingWithCQLwithCC_Final.mp4)
      * 4:00 – Authoring Patterns Wiki Page
      * 8:16 – Patient expression logic
      * 14:01 – Encounters expression logic
@@ -517,7 +517,7 @@ Agenda - Building Shareable CQL - Colorectal Cancer Screening Example
      * Abbreviation 'Cs' as an alias
      * 'Most recent' versus 'last' in Clinical Quality Language
      * Clinical Quality Language evaluation service
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Cooking+with+CQL+with+CC_2022-12-08_Updated.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking+with+CQL+with+CC_2022-12-08_Updated.mp4)
      * 5:50 - Colorectal Cancer Screening Example
      * 9:54 - Flexible Sigmoidoscopy
      * 13:28 - Value Set Links in CQL
@@ -554,7 +554,7 @@ Negation in QI Core
      * Use of negation in future FHIR updates
      * Testing negation in QI-Core at the September 2022 Connectathon
      * Status information on negation in QI-Core
-* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session67_CookingWithCQL_Final.mp4)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session67_CookingWithCQL_Final.mp4)
      * 4:00 – Types of Negation  
      * 5:18 – Documentation of Events Not Done (What, When, Why, Negation) 
      * 7:26 – What did not occur element 
