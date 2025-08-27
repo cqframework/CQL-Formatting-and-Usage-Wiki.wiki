@@ -10,7 +10,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 1. Estimated Denominator Measures
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/94)
-
+* [Recording](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4)
+     * [3:45](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=225) - CMS Connectathon Report
+     * [4:33](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=273) - CQL R2 Ballot Review
+     * [23:51](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=1431) - Measure Narrative Review
+     * [36:25](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=2185) - Reference.type Caveat
+     * [43:14](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=2594) - Timezone testing
+     * [53:26](https://cooking-with-cql.s3.amazonaws.com/Session94_CookingWithCQL_Final.mp4#t=3206) - Estimated Denominator Measures 
 
 ## Cooking with CQL - Session 93 - 2025-06-26
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/93/_Agenda.md):
