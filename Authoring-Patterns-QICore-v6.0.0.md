@@ -656,7 +656,7 @@ _Reviewed 2025-07-22_
 The [Pregnancy Intent](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-pregnancyintent.html)
 This profile sets minimum expectations for the Observation resource to record, search, and fetch the “patient’s intent to become pregnant” over the next year.
 
-##### [Smoking Status](https://www.hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-smokingstatus.html)
+##### Smoking Status
 _Reviewed 2024-06-25_
 
 QI-Core includes the USCore [Smoking Status](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-smokingstatus.html) profile:
@@ -669,7 +669,7 @@ define SmokingStatus:
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
-##### [Laboratory Result](https://www.hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-lab.html)
+##### Laboratory Result
 _Reviewed 2024-06-25_
 
 Laboratory results in QI-Core use the [LaboratoryResultObservation](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-observation-lab.html) profile. By default, Laboratory results in QI-Core are characterized by the code element.
@@ -680,7 +680,7 @@ define LaboratoryResultObservation:
     where O.status in { 'final', 'amended', 'corrected' }
 ```
 
-##### [Clinical Result](https://www.hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-clinical-result.html)
+##### Clinical Result
 _Updated 2025-09-25_
 
 Clinical test results **(including imaging results)** in QI-Core use the [ObservationClinicalResult](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-observation-clinical-result.html) profile. By default, clinical test results in QI-Core are characterized by the code element.
@@ -695,7 +695,7 @@ Note that observations associated with imaging are expected to represent specifi
 
 > NOTE: US Core STU 5 defined two different profiles for clinical results, one for [test results](https://hl7.org/fhir/us/core/STU5.0.1/StructureDefinition-us-core-observation-clinical-test.html), and one for [imaging results](https://hl7.org/fhir/us/core/STU5.0.1/StructureDefinition-us-core-observation-imaging.html). These profiles were combined in US Core 6 in the clinical result profile. There is currently a known issue with the QI Core STU 6 clinical result profile that incorrectly indicates that the profile excludes imaging results. This issue is being tracked as [FHIR-50135](https://jira.hl7.org/browse/FHIR-50135), current plan is to address as an STU update publication of QI Core 6.
 
-##### [Surveys and assessment](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-observation-screening-assessment.html) 
+##### Surveys and Assessments
 _Reviewed 2024-06-25_
 
 **New from 4.1.1** Surveys and assessments in QI-Core use the [ObservationScreeningAssessment](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-observation-screening-assessment.html) profile. By default, survey observations in QI-Core are characterized by the code element.
@@ -723,7 +723,7 @@ NOTE: As with the other observation profiles, the status of a QI-Core Observatio
 #### Observations cancelled (not done)
 _Reviewed 2025-07-22_
 
-QI-Core defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicate that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-taskrejected.html) with [focus](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
+QI-Core defines an [ObservationCancelled](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-observationcancelled.html) profile originally intended to support identifying observations that were not performed for a particular reason. However, feedback from implementers and HL7 standards experts indicates that an observation not performed for a reason does not exist since no observations occurred. Therefore, there is no such concept of an observation cancelled. However, a user can reject a proposal to perform an observation. To express such a rejection in QI-Core, use [QI-Core TaskRejected](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-taskrejected.html) with [focus](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-taskrejected-definitions.html#diff_Task.focus) = [ServiceRequested](https://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-servicerequested.html) where the requested service is the intended observation represented as a code or a value set.
 
 ```cql
 define "Pap Test Rejected for Reason":
@@ -961,24 +961,62 @@ define "Application of intermittent pneumatic compression devices (IPC) Order Re
 #### Imaging Procedures
 _Updated 2025-09-25_
 
-In FHIR generally, because they involved significant and specialized information, imaging procedures (such as X-Rays, CT-Scans, MRIs, etc.) have resources designed specifically to represent imaging information. Overall, imaging procedures are represented using a combination of the following FHIR resources:
+In FHIR generally, because they involve significant and specialized information, imaging procedures (such as X-Rays, CT-Scans, MRIs, etc.) have resources designed specifically to represent imaging information. Overall, imaging procedures are represented using a combination of the following FHIR resources:
 
-* ServiceRequest - representing a proposal, plan, or order for an imaging procedure, using the `code` element to distinguish the type of procedure being ordered
-* Procedure - representing the actual performance of the imaging procedure
-* ImagingStudy - representing the resulting images and other DICOM content
-* DiagnosticReport - representing the resulting diagnosis of the imaging procedure
-* Observation - representing individual measurements and comments on the images
-* Claim - when used in a provider system, representing the claim for an imaging procedure
+* [ServiceRequest](http://hl7.org/fhir/R4/servicerequest.html) - representing a proposal, plan, or order for an imaging procedure, using the `code` element to distinguish the type of procedure being ordered
+* [Procedure](http://hl7.org/fhir/R4/procedure.html) - representing the actual performance of the imaging procedure, using the `code` element to distinguish the type of procedure performed
+* [ImagingStudy](http://hl7.org/fhir/R4/imagingstudy.html) - representing the resulting images and other DICOM content, using the `procedureCode`, `procedureReference`, and/or `basedOn` elements to associate the study to an order or procedure
+* [DiagnosticReport](http://hl7.org/fhir/R4/diagnosticreport.html) - representing the resulting diagnosis of the imaging procedure, using the `code` element to distinguish the type of test or report
+* [Observation](http://hl7.org/fhir/R4/observation.html) - representing individual measurements and comments on the images, using the `code` element to distinguish the type of measurement
+* [Claim](http://hl7.org/fhir/R4/claim.html) - when used in a provider system, representing the claim for an imaging procedure, specifically the `procedure[x]` element to distinguish the type of procedure performed
 
 Depending on the procedure, and the extent to which the results of that procedure are captured by clinical systems, there is variation in whether each of these resources is present for any given imaging procedure. In particular, [Some diagnostic procedures might not have a Procedure record. The Procedure record is only necessary when there is a need to capture information about the physical intervention that was performed to capture the diagnostic information (e.g. anaesthetic, incision, scope size, etc.)](https://hl7.org/fhir/procedure.html#bnr). As a result, authors must consider how to approach gathering information for specific procedures to ensure expressions match measure intent.
 
 For example, if measure intent is that a CT Scan was performed, regardless of the results of that scan, authors should consider looking in all of the above possible locations for evidence that a CT Scan was performed:
 
-* ServiceRequest with an intent of order and a status of completed
-* Procedure with an status of completed
-* ImagingStudy with a status of available
-* DiagnosticReport with a status of final, amended, appended, or corrected
-* Observation with a status of final, amended, or corrected
+* [ServiceRequest](#procedure-ordered) with an intent of order and a status of completed
+* [Procedure](#procedure-performed) with a status of completed
+* [ImagingStudy](http://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-imagingstudy.html) with a status of available and related by `basedOn` or one of the `procedure` elements
+* [DiagnosticReportNote](http://hl7.org/fhir/us/qicore/STU6/StructureDefinition-qicore-diagnosticreport-note) with a status of final, amended, appended, or corrected
+* [ObservationClinicalResult](#clinical-result) with a status of final, amended, or corrected
+
+If measure intent is only looking for the performance of the scan, not whether it was resulted, the first two may suffice:
+
+```cql
+define "CT Scan Order Completed":
+  ["ServiceRequest": "CT Scan Codes"] SR
+    where SR.intent = 'order'
+      and SR.status = 'completed'
+
+define "CT Scan Procedure Performed":
+  ["Procedure": "CT Scan Codes"] P
+    where P.status = 'completed'
+
+define "CT Scan Performed":
+  exists "CT Scan Order Completed"
+    or exists "CT Scan Procedure Performed"
+```
+
+However, if measure intent is that the scan was performed and resulted, diagnostic report provides the next level of checking:
+
+```cql
+define "CT Scan Diagnostic Report":
+  ["DiagnosticReportNote": "CT Scan Notes"] DR
+    where DR.status in ('final', 'amended', 'corrected', 'appended')
+```
+
+An additional check may be considered by looking for any imaging study results:
+
+```cql
+define "CT Scan Imaging Study":
+  ["ImagingStudy"] IS
+    where exists (IS.procedureCode C where C in "CT Scan Procedure Codes")
+      or exists ("CT Scan Procedure Performed" P
+        where IS.procedureReference.references(P)
+      )
+```
+
+As well as potentially looking for any measurements performed as part of the scan or study.
 
 > NOTE: This topic is a summary of discussion with the Orders & Observations Work Group in the following FHIR Zulip chat: https://chat.fhir.org/#narrow/channel/179256-Orders-and-Observation-WG/topic/How.20to.20represent.20CT-Scan.3F/with/541254708. Also note that part of that discussion suggests that [ChargeItem](https://hl7.org/fhir/R4/chargeitem.html) may be useful as a source of evidence that something was done. This needs followup and additional investigation.
 
