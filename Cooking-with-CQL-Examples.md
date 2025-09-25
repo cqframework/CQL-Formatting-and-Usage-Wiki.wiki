@@ -1,6 +1,6 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqi@lantanagroup.com.
 
-## Cooking with CQL - Session 94 - 2025-09-25
+## Cooking with CQL - Session 95 - 2025-09-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95/_Agenda.md):
 1. Connectathon 40 Report
 2. CQL R2 Ballot Results
