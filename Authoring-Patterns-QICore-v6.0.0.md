@@ -959,14 +959,14 @@ define "Application of intermittent pneumatic compression devices (IPC) Order Re
 ```
 
 #### Imaging Procedures
-_Updated 2025-09-25_
+_Updated 2025-10-08_
 
 In FHIR generally, because they involve significant and specialized information, imaging procedures (such as X-Rays, CT-Scans, MRIs, etc.) have resources designed specifically to represent imaging information. Overall, imaging procedures are represented using a combination of the following FHIR resources:
 
 * [ServiceRequest](http://hl7.org/fhir/R4/servicerequest.html) - representing a proposal, plan, or order for an imaging procedure, using the `code` element to distinguish the type of procedure being ordered
 * [Procedure](http://hl7.org/fhir/R4/procedure.html) - representing the actual performance of the imaging procedure, using the `code` element to distinguish the type of procedure performed
 * [ImagingStudy](http://hl7.org/fhir/R4/imagingstudy.html) - representing the resulting images and other DICOM content, using the `procedureCode`, `procedureReference`, and/or `basedOn` elements to associate the study to an order or procedure
-* [DiagnosticReport](http://hl7.org/fhir/R4/diagnosticreport.html) - representing the resulting diagnosis of the imaging procedure, using the `code` element to distinguish the type of test or report
+* [DiagnosticReport](http://hl7.org/fhir/R4/diagnosticreport.html) - representing the interpretation or clinical impression of the imaging procedure (detected or ruled out diagnoses), using the `code` element to distinguish the type of test or report
 * [Observation](http://hl7.org/fhir/R4/observation.html) - representing individual measurements and comments on the images, using the `code` element to distinguish the type of measurement
 * [Claim](http://hl7.org/fhir/R4/claim.html) - when used in a provider system, representing the claim for an imaging procedure, specifically the `procedure[x]` element to distinguish the type of procedure performed
 
