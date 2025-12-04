@@ -1,5 +1,17 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqi@lantanagroup.com.
 
+## Cooking with CQL - Session 96 - 2025-12-04
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96/_Agenda.md):
+1. Age Stratifier Example:
+    1. 1 week, 1 month, 1 year: How to characterize
+2. Value-based Stratifiers for non-subject-based measures
+3. Timing best-practice documentation
+4. Patient age calculation patterns
+5. Allergy patterns
+6. Observation patterns
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96)
+
 ## Cooking with CQL - Session 95 - 2025-09-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95/_Agenda.md):
 1. Connectathon 40 Report
