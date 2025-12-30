@@ -11,6 +11,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 6. Observation patterns
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4)
 
 ## Cooking with CQL - Session 95 - 2025-09-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95/_Agenda.md):
