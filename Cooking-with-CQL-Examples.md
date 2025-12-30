@@ -20,6 +20,14 @@ This page provides an index to the examples developed as part of the Cooking wit
 4. CQL US Review
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4)
+     * 4:09 - Agnda
+     * 5:07 - Connectathon 40 Report
+     * 11:09 - CQL R2 Ballot Results
+     * 12:17 - CT Scan Representation
+     * 20:21 - Q&A Discussion
+     * 40:13 - CQL US Review
+
 
 ## Cooking with CQL - Session 94 - 2025-07-24
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/94/_Agenda.md):
