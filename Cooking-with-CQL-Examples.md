@@ -41,7 +41,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/94)
 * [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4)
-     * [3:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=3m45s) - CMS Connectathon Report
+     * [3:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=225) - CMS Connectathon Report
      * [4:33](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=273) - CQL R2 Ballot Review
      * [23:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=1431) - Measure Narrative Review
      * [36:25](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session94_CookingWithCQL_Final.mp4#t=2185) - Reference.type Caveat
