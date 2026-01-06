@@ -12,6 +12,17 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96)
 * [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4)
+     * 4:05 – Agenda
+     * Announcements:
+          * 4:44 – January 2026 Ballots
+          * 7:09 – Connectathon 41 Report
+     * 8:42 – Measure Stratification Summary
+          * 10:06 – Age Stratifier example
+     * 12:28 – Value-based Stratifiers for non-subject-based measures
+     * 25:03 – Timing best-practice documentation
+     * 31:38 – Patient age calculation patterns
+     * 40:07 – Allergy patterns
+     * 46:19 – Observation patterns
 
 ## Cooking with CQL - Session 95 - 2025-09-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95/_Agenda.md):
