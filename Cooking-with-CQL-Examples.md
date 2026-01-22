@@ -1,5 +1,18 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqi@lantanagroup.com.
 
+## Cooking with CQL - Session 97 - 2026-01-22
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/97/_Agenda.md):
+1. Connectathon Highlights
+2. CMS dQM Public Comment Review Period
+3. FHIR IG Publisher Support for Measure Processing
+4. Pregnancy Patterns
+5. Imaging Patterns
+6. Mammography Patterns
+7. Claim and Explanation of Benefit Patterns
+8. QDM Support
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/97)
+
 ## Cooking with CQL - Session 96 - 2025-12-04
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96/_Agenda.md):
 1. Age Stratifier Example:
