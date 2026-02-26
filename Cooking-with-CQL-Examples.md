@@ -12,6 +12,16 @@ This page provides an index to the examples developed as part of the Cooking wit
 8. QDM Support
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/97)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4)
+     * 4:29 - Agenda
+     * 5:14 - Connectathon Highlights
+     * 8:36 - CMS dQM Public Comment Review Period
+     * 9:50 - FHIR IG Publisher Support for Measure Processing
+     * 13:15 - Pregnancy Patterns
+     * 15:57 - Imaging Patterns
+     * 19:11 - Claim and Explanation of Benefit Patterns
+     * 27:08 - Mammography Patterns
+     * 38:20 - QDM Support
 
 ## Cooking with CQL - Session 96 - 2025-12-04
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96/_Agenda.md):
