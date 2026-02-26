@@ -1,5 +1,14 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqi@lantanagroup.com.
 
+## Cooking with CQL - Session 98 - 2026-02-26
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/98/_Agenda.md):
+1. Upcoming Connectathons
+2. CQL US Common Ballot Review
+3. Liquid Template Updates
+4. Implications of Null Predicate Testing
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/97)
+
 ## Cooking with CQL - Session 97 - 2026-01-22
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/97/_Agenda.md):
 1. Connectathon Highlights
