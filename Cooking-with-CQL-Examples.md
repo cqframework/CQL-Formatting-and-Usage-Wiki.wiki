@@ -44,7 +44,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96)
 * [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4)
-         * [4:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=245) – Agenda
+     * [4:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=245) – Agenda
      * Announcements:
           * [4:44](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=284) – January 2026 Ballots
           * [7:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=429) – Connectathon 41 Report
