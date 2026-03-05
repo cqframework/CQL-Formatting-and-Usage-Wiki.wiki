@@ -65,7 +65,7 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95)
 * [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4)
-     * [4:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=249) - Agnda
+     * [4:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=249) - Agenda
      * [5:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=307) - Connectathon 40 Report
      * [11:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=669) - CQL R2 Ballot Results
      * [12:17](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=737) - CT Scan Representation
