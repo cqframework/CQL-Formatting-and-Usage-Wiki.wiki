@@ -22,15 +22,15 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/97)
 * [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4)
-     * 4:29 - Agenda
-     * 5:14 - Connectathon Highlights
-     * 8:36 - CMS dQM Public Comment Review Period
-     * 9:50 - FHIR IG Publisher Support for Measure Processing
-     * 13:15 - Pregnancy Patterns
-     * 15:57 - Imaging Patterns
-     * 19:11 - Claim and Explanation of Benefit Patterns
-     * 27:08 - Mammography Patterns
-     * 38:20 - QDM Support
+     * [4:29](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=269) - Agenda
+     * [5:14](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=314) - Connectathon Highlights
+     * [8:36](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=516) - CMS dQM Public Comment Review Period
+     * [9:50](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=590) - FHIR IG Publisher Support for Measure Processing
+     * [13:15](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=795) - Pregnancy Patterns
+     * [15:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=957) - Imaging Patterns
+     * [19:11](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=1151) - Claim and Explanation of Benefit Patterns
+     * [27:08](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=1628) - Mammography Patterns
+     * [38:20](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260122.mp4#t=2300) - QDM Support
 
 ## Cooking with CQL - Session 96 - 2025-12-04
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96/_Agenda.md):
@@ -44,17 +44,17 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/96)
 * [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4)
-     * 4:05 – Agenda
+         * [4:05](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=245) – Agenda
      * Announcements:
-          * 4:44 – January 2026 Ballots
-          * 7:09 – Connectathon 41 Report
-     * 8:42 – Measure Stratification Summary
-          * 10:06 – Age Stratifier example
-     * 12:28 – Value-based Stratifiers for non-subject-based measures
-     * 25:03 – Timing best-practice documentation
-     * 31:38 – Patient age calculation patterns
-     * 40:07 – Allergy patterns
-     * 46:19 – Observation patterns
+          * [4:44](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=284) – January 2026 Ballots
+          * [7:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=429) – Connectathon 41 Report
+     * [8:42](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=522) – Measure Stratification Summary
+          * [10:06](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=606) – Age Stratifier example
+     * [12:28](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=748) – Value-based Stratifiers for non-subject-based measures
+     * [25:03](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=1503) – Timing best-practice documentation
+     * [31:38](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=1898) – Patient age calculation patterns
+     * [40:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=2407) – Allergy patterns
+     * [46:19](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2096_Cooking-with-CQL-20251204.mp4#t=2779) – Observation patterns
 
 ## Cooking with CQL - Session 95 - 2025-09-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95/_Agenda.md):
@@ -65,12 +65,12 @@ This page provides an index to the examples developed as part of the Cooking wit
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/95)
 * [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4)
-     * 4:09 - Agnda
-     * 5:07 - Connectathon 40 Report
-     * 11:09 - CQL R2 Ballot Results
-     * 12:17 - CT Scan Representation
-     * 20:21 - Q&A Discussion
-     * 40:13 - CQL US Review
+     * [4:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=249) - Agnda
+     * [5:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=307) - Connectathon 40 Report
+     * [11:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=669) - CQL R2 Ballot Results
+     * [12:17](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=737) - CT Scan Representation
+     * [20:21](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=1221) - Q&A Discussion
+     * [40:13](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session%2095_Cooking-With-CQL-20250925.mp4#t=2413) - CQL US Review
 
 
 ## Cooking with CQL - Session 94 - 2025-07-24
