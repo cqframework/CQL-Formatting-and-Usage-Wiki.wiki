@@ -1,5 +1,12 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqi@lantanagroup.com.
 
+## Cooking with CQL - Session 100 - 2026-04-23
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/100/_Agenda.md):
+1. Announcements
+2. Ballot Reminders
+3. Cohort Definitions in Quality Measurement
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/100)
 
 ## Cooking with CQL - Session 99 - 2026-03-26
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/99/_Agenda.md):
