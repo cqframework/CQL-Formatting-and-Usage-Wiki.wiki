@@ -7,6 +7,16 @@ This page provides an index to the examples developed as part of the Cooking wit
 3. Cohort Definitions in Quality Measurement
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/100)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4)
+     * [3:59](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=239) - Agenda
+     * [4:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=256) - Announcements
+          * [4:30](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=270) - May Connectathon
+          * [4:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=291) - CMS Connectathon
+     * [5:48](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=348) - Ballot Reminders
+          * [5:55](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=355) - Quality Measure IG
+          * [6:48](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=408) - Data Exchange for Quality Measures 
+          * [7:21](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=441) - US Common
+     * [8:00](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session100-Cooking-with-CQL-April-2026.mp4#t=480) - Cohort Definitions in Quality Measurement
 
 ## Cooking with CQL - Session 99 - 2026-03-26
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/99/_Agenda.md):
@@ -15,6 +25,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 3. Using US Common in Measures
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/99)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session99-Cooking-With-CQL-20260326.mp4)
+     * [4:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session99-Cooking-With-CQL-20260326.mp4#t=249) - Agenda
+     * [4:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session99-Cooking-With-CQL-20260326.mp4#t=247) - Announcements
+          * [4:37](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session99-Cooking-With-CQL-20260326.mp4#t=277) - US Realm Connectathon
+          * [7:00](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session99-Cooking-With-CQL-20260326.mp4#t=420) - May Connectathon
+          * [7:44](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session99-Cooking-With-CQL-20260326.mp4#t=464) - CQL US Ballot Reminder
+     * [8:16](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session99-Cooking-With-CQL-20260326.mp4#t=496) - Using US Common in Measures
 
 ## Cooking with CQL - Session 98 - 2026-02-26
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/98/_Agenda.md):
@@ -24,6 +41,13 @@ This page provides an index to the examples developed as part of the Cooking wit
 4. Implications of Null Predicate Testing
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/98)
+* [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session98-Cooking-with-CQL-20260226.mp4)
+     * [3:42](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session98-Cooking-with-CQL-20260226.mp4#t=222) - Announcements
+          * [3:44](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session98-Cooking-with-CQL-20260226.mp4#t=224) - US Realm Connectathon
+          * [4:20](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session98-Cooking-with-CQL-20260226.mp4#t=260) - May Connectathon
+     * [4:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session98-Cooking-with-CQL-20260226.mp4#t=285) - CQL US Common Ballot Review
+     * [5:47](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session98-Cooking-with-CQL-20260226.mp4#t=347) - Liquid Template Updates
+     * [18:46](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session98-Cooking-with-CQL-20260226.mp4#t=1126) - Implications of Null Predicate Testing
 
 ## Cooking with CQL - Session 97 - 2026-01-22
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/97/_Agenda.md):
