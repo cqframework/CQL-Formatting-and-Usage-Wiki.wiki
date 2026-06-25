@@ -1,5 +1,19 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqi@lantanagroup.com.
 
+## Cooking with CQL - Session 101 - 2026-06-25
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/101/_Agenda.md):
+
+0. Announcements
+1. CQLIT-572 - Intervals for All Time
+2. Leap Years
+3. Encounter Diagnosis Prevalence Period?
+4. CQLIT-575 - Electronically Transmitted Prescription
+5. Condition Verification Status
+6. ObservationCancelled
+7. Negation Patterns
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/101)
+
 ## Cooking with CQL - Session 100 - 2026-04-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/100/_Agenda.md):
 1. Announcements
