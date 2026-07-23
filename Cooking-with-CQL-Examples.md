@@ -1,5 +1,13 @@
 This page provides an index to the examples developed as part of the Cooking with CQL Series of Webinars in reverse chronological order. Cooking with CQL examples are collected from various sources including participant submissions. Please feel free to submit examples to ecqi@lantanagroup.com.
 
+## Cooking with CQL - Session 102 - 2026-07-23
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/102/_Agenda.md):
+
+1. Guidance for Refactoring QI Core Measures to use US Quality Core
+2. Common CQL Artifacts for FHIR (US-Based) Discussion Topics
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/102)
+
 ## Cooking with CQL - Session 101 - 2026-06-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/101/_Agenda.md):
 
