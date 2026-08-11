@@ -12,6 +12,11 @@
 [Composite Measure Development](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Composite-Measure-Development)
 
 [Cooking with CQL Examples](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)
+
+  * [Sessions 51-100](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples-Sessions-51-100)
+
+  * [Sessions 1-50](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples-Sessions-1-50)
+
 <details>
   <summary>Cooking with CQL Q&A All Categories</summary>
 
