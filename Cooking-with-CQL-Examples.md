@@ -12,6 +12,7 @@ Existing links to a specific session on this page still resolve: each session an
 
 | Session | Date | Topics |
 |---:|---|---|
+| [103](#cooking-with-cql---session-103---2026-09-17) | 2026-09-17 | strategies for developing and refactoring measures to maximize readability and implementability of the resulting quality measures, as well as reuse within and across measures |
 | [102](#cooking-with-cql---session-102---2026-07-23) | 2026-07-23 | Refactoring QI-Core measures to use US Quality Core; Common CQL Artifacts for FHIR (US-Based) |
 | [101](#cooking-with-cql---session-101---2026-06-25) | 2026-06-25 | Intervals for all time; leap years; encounter diagnosis prevalence period; electronically transmitted prescription; condition verification status; ObservationCancelled; negation patterns |
 | <a name="cooking-with-cql---session-100---2026-04-23"></a>[100](Cooking-with-CQL-Examples-Sessions-51-100#cooking-with-cql---session-100---2026-04-23) | 2026-04-23 | Cohort definitions in quality measurement; ballot reminders |
@@ -95,6 +96,19 @@ Existing links to a specific session on this page still resolve: each session an
 | <a name="cooking-with-cql---session-22---2018-02-22"></a>[22](Cooking-with-CQL-Examples-Sessions-1-50#cooking-with-cql---session-22---2018-02-22) | 2018-02-22 | Encounter diagnoses; ED encounters; consecutive heart rates; allergy to eggs; smoking cessation |
 | <a name="cooking-with-cql---session-21---2018-01-18"></a>[21](Cooking-with-CQL-Examples-Sessions-1-50#cooking-with-cql---session-21---2018-01-18) | 2018-01-18 | 2nd Tylenol administration during an encounter; NCQA vaccination example; opioid MME calculation |
 | [20 and earlier](Archived-Cooking-with-CQL-Sessions-2016-and--2017) | 2016-04-28 to 2017-11-30 | Archived Cooking with CQL sessions, 2016 and 2017 |
+
+## Cooking with CQL - Session 103 - 2026-09-17
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/103/_Agenda.md):
+
+This session will take a deep dive into strategies for developing and refactoring measures to maximize readability and implementability of the resulting quality measures, as well as reuse within and across measures.
+
+1. Announcements
+2. Layering for Readability and Reuse
+3. Survey of Existing Patterns and Practices
+4. Refactoring for Reuse - CMS22
+5. Refactoring for Reuse - CMS165
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/103)
 
 ## Cooking with CQL - Session 102 - 2026-07-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/102/_Agenda.md):
