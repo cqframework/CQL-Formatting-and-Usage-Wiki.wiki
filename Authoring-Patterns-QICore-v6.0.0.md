@@ -3,6 +3,8 @@ This page provides discussion and best-practice recommendations for authoring pa
 
 Feedback on the patterns and discussion here can be provided by submitting a [New Issue](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/issues/new/choose) to this repository.
 
+> NOTE: The patterns here are specifically for use with QI Core 6 and are no longer maintained. Measure specifications are being migrated to use the newly published US Quality Core 0.5.0. For authoring patterns using US Quality Core, refer to the [Authoring Patterns](https://build.fhir.org/ig/cqframework/cms-qmd/patterns.html) topic in the draft CMS Quality Measure Development guidance.
+
 ## QI-Core Information Model Overview
 
 [HL7 Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/R4) is a platform specification for exchanging healthcare data. FHIR defines a core information model that can be profiled for use in a variety of applications across the healthcare industry. These profiles are defined in Implementation Guides that provide constraints on the ways that FHIR resources can be used in to support interoperability (i.e. the ability of both sides of an interaction to correctly interpret the information being exchanged).
