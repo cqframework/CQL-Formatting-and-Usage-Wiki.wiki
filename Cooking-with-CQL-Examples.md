@@ -118,6 +118,11 @@ This session will take a deep dive into strategies for developing and refactorin
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/102)
 
+[Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4)
+* [3:58](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=238) - Agenda
+* [4:38](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=278) - Refactoring Guidance
+* [35:24](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=2124) - US-CQL-Discussions
+
 ## Cooking with CQL - Session 101 - 2026-06-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/101/_Agenda.md):
 
@@ -131,3 +136,14 @@ This session will take a deep dive into strategies for developing and refactorin
 7. Negation Patterns
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/101)
+
+[Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4)
+* [3:09](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=189) - Agenda
+* [3:20](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=200) - Announcements
+* [4:08](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=248) - CQLIT-572 - Intervals for All Time (IntervalNullNull)
+* [8:46](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=526) - Leap Years
+* [10:31](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=631) - Encounter Diagnosis Prevalence Period
+* [16:41](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=1001) - CQLIT-575 - Prescription Transmission Method
+* [22:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=1360) - Condition Verification Status
+* [28:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=1687) - Observation Cancelled
+* [36:34](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-101-Cooking-with-CQL-20260625.mp4#t=2194) - Negation Patterns
