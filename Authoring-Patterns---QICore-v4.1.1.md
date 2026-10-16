@@ -1,4 +1,6 @@
 
+> NOTE: The patterns here are specifically for use with QI Core 4.1.1 and are no longer maintained. Measure specifications are being migrated to use the newly published US Quality Core 0.5.0. For authoring patterns using US Quality Core, refer to the [Authoring Patterns](https://build.fhir.org/ig/cqframework/cms-qmd/patterns.html) topic in the draft CMS Quality Measure Development guidance.
+
 [Draft_QDM5.6 to QICore4.1.1_March2023.docx](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/files/11180923/Draft_QDM5.6.to.QICore4.1.1_March2023.docx)
 
 This page provides discussion and best-practice recommendations for authoring patterns for accessing patient information in FHIR and CQL. For general conventions and guidance regarding the use of FHIR and CQL, refer to the [Using CQL](https://hl7.org/fhir/us/cqfmeasures/using-cql.html) topic in the Quality Measure IG.

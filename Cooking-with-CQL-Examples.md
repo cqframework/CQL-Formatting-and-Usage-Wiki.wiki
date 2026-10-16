@@ -3,8 +3,8 @@ This page provides an index to the examples developed as part of the Cooking wit
 Examples for earlier sessions are on companion pages:
 
 * [Cooking with CQL Examples - Sessions 51-100](Cooking-with-CQL-Examples-Sessions-51-100)
-* [Cooking with CQL Examples - Sessions 1-50](Cooking-with-CQL-Examples-Sessions-1-50) (sessions 21-50)
-* [Archived Cooking with CQL Sessions 2016 and 2017](Archived-Cooking-with-CQL-Sessions-2016-and--2017) (sessions 1-20)
+* [Cooking with CQL Examples - Sessions 21-50](Cooking-with-CQL-Examples-Sessions-1-50) (sessions 21-50)
+* [Archived Cooking with CQL Sessions 2016 and 2017 (1-20)](Archived-Cooking-with-CQL-Sessions-2016-and--2017) (sessions 1-20)
 
 Existing links to a specific session on this page still resolve: each session anchor is preserved on its row in the index below, which links to the full entry on the companion page.
 
@@ -12,7 +12,7 @@ Existing links to a specific session on this page still resolve: each session an
 
 | Session | Date | Topics |
 |---:|---|---|
-| [103](#cooking-with-cql---session-103---2026-09-17) | 2026-09-17 | strategies for developing and refactoring measures to maximize readability and implementability of the resulting quality measures, as well as reuse within and across measures |
+| [103](#user-content-cooking-with-cql---session-103---2026-09-17) | 2026-09-17 | strategies for developing and refactoring measures to maximize readability and implementability of the resulting quality measures, as well as reuse within and across measures |
 | [102](#cooking-with-cql---session-102---2026-07-23) | 2026-07-23 | Refactoring QI-Core measures to use US Quality Core; Common CQL Artifacts for FHIR (US-Based) |
 | [101](#cooking-with-cql---session-101---2026-06-25) | 2026-06-25 | Intervals for all time; leap years; encounter diagnosis prevalence period; electronically transmitted prescription; condition verification status; ObservationCancelled; negation patterns |
 | <a name="cooking-with-cql---session-100---2026-04-23"></a>[100](Cooking-with-CQL-Examples-Sessions-51-100#cooking-with-cql---session-100---2026-04-23) | 2026-04-23 | Cohort definitions in quality measurement; ballot reminders |
