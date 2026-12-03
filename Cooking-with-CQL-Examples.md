@@ -12,6 +12,7 @@ Existing links to a specific session on this page still resolve: each session an
 
 | Session | Date | Topics |
 |---:|---|---|
+| [105](#user-content-cooking-with-cql---session-105---2026-12-03) | 2026-12-03 | CQF Skills and debugging MADiE test cases |
 | [104](#user-content-cooking-with-cql---session-104---2026-10-22) | 2026-10-22 | shared library and authoring patterns updates and testing strategies |
 | [103](#user-content-cooking-with-cql---session-103---2026-09-17) | 2026-09-17 | strategies for developing and refactoring measures to maximize readability and implementability of the resulting quality measures, as well as reuse within and across measures |
 | [102](#cooking-with-cql---session-102---2026-07-23) | 2026-07-23 | Refactoring QI-Core measures to use US Quality Core; Common CQL Artifacts for FHIR (US-Based) |
@@ -97,6 +98,19 @@ Existing links to a specific session on this page still resolve: each session an
 | <a name="cooking-with-cql---session-22---2018-02-22"></a>[22](Cooking-with-CQL-Examples-Sessions-1-50#cooking-with-cql---session-22---2018-02-22) | 2018-02-22 | Encounter diagnoses; ED encounters; consecutive heart rates; allergy to eggs; smoking cessation |
 | <a name="cooking-with-cql---session-21---2018-01-18"></a>[21](Cooking-with-CQL-Examples-Sessions-1-50#cooking-with-cql---session-21---2018-01-18) | 2018-01-18 | 2nd Tylenol administration during an encounter; NCQA vaccination example; opioid MME calculation |
 | [20 and earlier](Archived-Cooking-with-CQL-Sessions-2016-and--2017) | 2016-04-28 to 2017-11-30 | Archived Cooking with CQL sessions, 2016 and 2017 |
+
+## Cooking with CQL - Session 105 - 2026-12-03
+[Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/105/_Agenda.md):
+
+This session will provide an introduction to the CQF Skills repository of agent skills for working with CQL and FHIR, as well as using those skills to debug test cases in MADiE and VSCode.
+
+1. Announcements
+3. CQF Skills and CQF Skills Demo repositories
+4. Debugging Measure Test Cases
+5. Why return USQualityCore profiles?
+6. [CQLIT-600](https://oncprojecttracking.healthit.gov/support/browse/CQLIT-600) - Medication-related resources
+
+* [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/105)
 
 ## Cooking with CQL - Session 104 - 2026-10-22
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/104/_Agenda.md):
