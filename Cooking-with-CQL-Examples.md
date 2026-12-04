@@ -120,7 +120,7 @@ This session will review recent shared library updates and testing approaches, a
 [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4)
 * [4:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=291) - Announcements
     * [4:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=297) - Using CQL Reconciliation and Publication Timeline
-    * [6:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=361) - Learning Health Ecosystem Materials [(https://confluence.hl7.org/pages/viewpage.action?pageId=498538059&spaceKey=CQIWC&title=Learning%2BHealth%2BEcosystem)](https://confluence.hl7.org/pages/viewpage.action?pageId=498538059&spaceKey=CQIWC&title=Learning%2BHealth%2BEcosystem)
+    * [6:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=361) - [Learning Health Ecosystem Materials](https://confluence.hl7.org/pages/viewpage.action?pageId=498538059&spaceKey=CQIWC&title=Learning%2BHealth%2BEcosystem)
 * [7:10](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=430) - Shared Library Updates
     * [7:12](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=432) - Newly Available Shared Libraries
     * [8:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=487) - Shared Library Testing Approaches
