@@ -117,26 +117,27 @@ This session will provide an introduction to the CQF Skills repository of agent 
 
 This session will review recent shared library updates and testing approaches, as well as a review of recent authoring patterns updates:
 
-1. Announcements
-    1. Using CQL Reconciliation and Publication Timeline
-    2. Learning Health Ecosystem Materials (https://confluence.hl7.org/spaces/CQIWC/pages/498538059/Learning+Health+Ecosystem)
-2. Shared Library Updates
-    1. Newly Available Shared Libraries
-    2. Shared Library Testing Approaches
-3. Pattern Additions/Updates
-    1. Claim diagnoses
-    2. Evidence of diagnosis during an encounter
-    3. History of condition
-    4. Known issues list
-    5. Slice index
-    6. Qualifying type names
-    7. Unspecified primary code paths
-    8. Reason for visit
-    9. Immunization recommendations
-    10. Nutrition orders
-    11. Encounter priority and elective vs non-elective encounters
-    12. Procedure/order priority and elective vs non-elective procedures
-    13. Encounter normalization logic
+[Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4)
+* [4:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=291) - Announcements
+    * [4:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=297) - Using CQL Reconciliation and Publication Timeline
+    * [6:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=361) - Learning Health Ecosystem Materials
+* [7:10](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=430) - Shared Library Updates
+    * [7:12](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=432) - Newly Available Shared Libraries
+    * [8:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=487) - Shared Library Testing Approaches
+* [13:52](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=832) - Pattern Additions/Updates
+    * [15:15](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=915) - Claim diagnoses
+    * [15:56](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=956) - Evidence of diagnosis during an encounter
+    * [25:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=1551) - History of condition
+    * [48:52](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=2932) - Known issues list
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Slice index
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Qualifying type names
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Unspecified primary code paths
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Reason for visit
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Immunization recommendations
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Nutrition orders
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Encounter priority and elective vs non-elective encounters
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Procedure/order priority and elective vs non-elective procedures
+    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Encounter normalization logic
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/104)
 
@@ -144,12 +145,6 @@ This session will review recent shared library updates and testing approaches, a
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/103/_Agenda.md):
 
 This session will take a deep dive into strategies for developing and refactoring measures to maximize readability and implementability of the resulting quality measures, as well as reuse within and across measures.
-
-1. Announcements
-2. Layering for Readability and Reuse
-3. Survey of Existing Patterns and Practices
-4. Refactoring for Reuse - CMS22
-5. Refactoring for Reuse - CMS165
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/103)
 
@@ -163,27 +158,15 @@ This session will take a deep dive into strategies for developing and refactorin
 ## Cooking with CQL - Session 102 - 2026-07-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/102/_Agenda.md):
 
-1. Guidance for Refactoring QI Core Measures to use US Quality Core
-2. Common CQL Artifacts for FHIR (US-Based) Discussion Topics
-
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/102)
 
 [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4)
 * [3:58](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=238) - Agenda
-* [4:38](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=278) - Refactoring Guidance
-* [35:24](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=2124) - US-CQL-Discussions
+* [4:38](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=278) - Guidance for Refactoring QI Core Measures to use US Quality Core
+* [35:24](https://cmsquality.blob.core.windows.net/cooking-with-cql/Session-102-CookingwithCQLJuly.mp4#t=2124) - Common CQL Artifacts for FHIR (US-Based) Discussion Topics
 
 ## Cooking with CQL - Session 101 - 2026-06-25
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/101/_Agenda.md):
-
-0. Announcements
-1. CQLIT-572 - Intervals for All Time
-2. Leap Years
-3. Encounter Diagnosis Prevalence Period?
-4. CQLIT-575 - Electronically Transmitted Prescription
-5. Condition Verification Status
-6. ObservationCancelled
-7. Negation Patterns
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/101)
 
