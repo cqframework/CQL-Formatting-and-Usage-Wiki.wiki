@@ -120,7 +120,7 @@ This session will review recent shared library updates and testing approaches, a
 [Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4)
 * [4:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=291) - Announcements
     * [4:57](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=297) - Using CQL Reconciliation and Publication Timeline
-    * [6:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=361) - [Learning Health Ecosystem Materials](https://confluence.hl7.org/pages/viewpage.action?pageId=498538059&spaceKey=CQIWC&title=Learning%2BHealth%2BEcosystem)
+    * [6:01](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=361) - Learning Health Ecosystem Materials
 * [7:10](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=430) - Shared Library Updates
     * [7:12](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=432) - Newly Available Shared Libraries
     * [8:07](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=487) - Shared Library Testing Approaches
@@ -130,14 +130,14 @@ This session will review recent shared library updates and testing approaches, a
     * [25:51](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=1551) - History of condition
     * [48:52](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=2932) - Known issues list
     * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Slice index
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Qualifying type names
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Unspecified primary code paths
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Reason for visit
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Immunization recommendations
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Nutrition orders
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Encounter priority and elective vs non-elective encounters
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Procedure/order priority and elective vs non-elective procedures
-    * [1:04:45](https://cmsquality.blob.core.windows.net/cooking-with-cql/CookingwithCQLOctober-Cleaned.mp4#t=3885) - Encounter normalization logic
+    * Qualifying type names
+    * Unspecified primary code paths
+    * Reason for visit
+    * Immunization recommendations
+    * Nutrition orders
+    * Encounter priority and elective vs non-elective encounters
+    * Procedure/order priority and elective vs non-elective procedures
+    * Encounter normalization logic
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/104)
 
