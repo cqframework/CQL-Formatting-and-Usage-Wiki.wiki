@@ -153,6 +153,13 @@ This session will take a deep dive into strategies for developing and refactorin
 
 * [Examples](http://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/103)
 
+[Recording](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260917-Final-cleaned.mp4)
+* [3:35](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260917-Final-cleaned.mp4#t=215) - Announcements
+* [5:15](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260917-Final-cleaned.mp4#t=315) - Layering for Readability and Reuse
+* [15:00](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260917-Final-cleaned.mp4#t=900) - Survey of Existing Patterns and Practices
+* [17:40](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260917-Final-cleaned.mp4#t=1060) - Refactoring for Reuse - CMS22
+* [45:33](https://cmsquality.blob.core.windows.net/cooking-with-cql/Cooking-With-CQL-20260917-Final-cleaned.mp4#t=2733) - Refactoring for Reuse - CMS165
+
 ## Cooking with CQL - Session 102 - 2026-07-23
 [Agenda](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/Cooking%20With%20CQL/102/_Agenda.md):
 
